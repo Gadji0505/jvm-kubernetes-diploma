@@ -1,0 +1,948 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T18:55:01Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-c2xrb",
+                "namespace": "jvm-opt",
+                "resourceVersion": "24529",
+                "uid": "256cea25-812d-4e63-8d5c-31ef7a996e05"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T18:55:01Z",
+            "message": "Pod sandbox changed, it will be killed and re-created.",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T18:55:01Z",
+                "name": "jvm-platform-target-59d4877b86-c2xrb.18e00323215c3a91",
+                "namespace": "jvm-opt",
+                "resourceVersion": "33361",
+                "uid": "1323f2ca-0415-4099-b521-62acb36c2bc1"
+            },
+            "reason": "SandboxChanged",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T18:55:02Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-c2xrb",
+                "namespace": "jvm-opt",
+                "resourceVersion": "24529",
+                "uid": "256cea25-812d-4e63-8d5c-31ef7a996e05"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T18:55:02Z",
+            "message": "Container image \"jvm-opt-target:0.1.0\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T18:55:02Z",
+                "name": "jvm-platform-target-59d4877b86-c2xrb.18e003235a37831a",
+                "namespace": "jvm-opt",
+                "resourceVersion": "33398",
+                "uid": "83c3033e-0274-4845-b7f7-a24d40663705"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T18:55:02Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-c2xrb",
+                "namespace": "jvm-opt",
+                "resourceVersion": "24529",
+                "uid": "256cea25-812d-4e63-8d5c-31ef7a996e05"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T18:55:02Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T18:55:02Z",
+                "name": "jvm-platform-target-59d4877b86-c2xrb.18e003238b4ef794",
+                "namespace": "jvm-opt",
+                "resourceVersion": "33425",
+                "uid": "cf726b4a-0cba-4fab-8c3c-f13deb41e2ad"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T18:55:03Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-c2xrb",
+                "namespace": "jvm-opt",
+                "resourceVersion": "24529",
+                "uid": "256cea25-812d-4e63-8d5c-31ef7a996e05"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T18:55:03Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T18:55:03Z",
+                "name": "jvm-platform-target-59d4877b86-c2xrb.18e003239be3e017",
+                "namespace": "jvm-opt",
+                "resourceVersion": "33436",
+                "uid": "d42a1535-bc20-4071-aa30-e3db1d97c053"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 7,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T18:55:05Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-c2xrb",
+                "namespace": "jvm-opt",
+                "resourceVersion": "24529",
+                "uid": "256cea25-812d-4e63-8d5c-31ef7a996e05"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T18:55:17Z",
+            "message": "Startup probe failed: Get \"http://10.244.2.2:8080/actuator/health/readiness\": dial tcp 10.244.2.2:8080: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T18:55:05Z",
+                "name": "jvm-platform-target-59d4877b86-c2xrb.18e003240fddfbd6",
+                "namespace": "jvm-opt",
+                "resourceVersion": "33606",
+                "uid": "7a687e6f-06a8-4954-908d-f6e8c41323ca"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:06:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-c2xrb",
+                "namespace": "jvm-opt",
+                "resourceVersion": "33618",
+                "uid": "256cea25-812d-4e63-8d5c-31ef7a996e05"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:06:34Z",
+            "message": "Pod was evicted by VPA Updater to apply resource recommendation.",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:06:34Z",
+                "name": "jvm-platform-target-59d4877b86-c2xrb.18e003c47cbacc7e",
+                "namespace": "jvm-opt",
+                "resourceVersion": "35021",
+                "uid": "092902b4-2f8d-4da4-8cbd-2706984bee0d"
+            },
+            "reason": "EvictedByVPA",
+            "reportingComponent": "vpa-updater",
+            "reportingInstance": "",
+            "source": {
+                "component": "vpa-updater"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:06:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-c2xrb",
+                "namespace": "jvm-opt",
+                "resourceVersion": "24529",
+                "uid": "256cea25-812d-4e63-8d5c-31ef7a996e05"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:06:34Z",
+            "message": "Stopping container target",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:06:34Z",
+                "name": "jvm-platform-target-59d4877b86-c2xrb.18e003c47cc99dae",
+                "namespace": "jvm-opt",
+                "resourceVersion": "35020",
+                "uid": "57e2528e-7747-4ae4-8a14-b96a1055c71a"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:06:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-qbd2t",
+                "namespace": "jvm-opt",
+                "resourceVersion": "35024",
+                "uid": "892974c7-9dc1-4ded-a8b1-bb9f792125f7"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:06:34Z",
+            "message": "Successfully assigned jvm-opt/jvm-platform-target-59d4877b86-qbd2t to jvm-opt-worker",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:06:34Z",
+                "name": "jvm-platform-target-59d4877b86-qbd2t.18e003c47f79d8d6",
+                "namespace": "jvm-opt",
+                "resourceVersion": "35030",
+                "uid": "0743f2fe-1021-4f29-b6ea-f25cb81bae0a"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:06:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-qbd2t",
+                "namespace": "jvm-opt",
+                "resourceVersion": "35028",
+                "uid": "892974c7-9dc1-4ded-a8b1-bb9f792125f7"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:06:34Z",
+            "message": "Container image \"jvm-opt-target:0.1.0\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:06:34Z",
+                "name": "jvm-platform-target-59d4877b86-qbd2t.18e003c4a39a2d33",
+                "namespace": "jvm-opt",
+                "resourceVersion": "35043",
+                "uid": "fec73ee1-71ac-4711-b36e-bee51ba4267f"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:06:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-qbd2t",
+                "namespace": "jvm-opt",
+                "resourceVersion": "35028",
+                "uid": "892974c7-9dc1-4ded-a8b1-bb9f792125f7"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:06:34Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:06:34Z",
+                "name": "jvm-platform-target-59d4877b86-qbd2t.18e003c4a6c3a6a5",
+                "namespace": "jvm-opt",
+                "resourceVersion": "35045",
+                "uid": "2d1f323d-a2d3-42f9-b84a-51f887aabb32"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:06:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-qbd2t",
+                "namespace": "jvm-opt",
+                "resourceVersion": "35028",
+                "uid": "892974c7-9dc1-4ded-a8b1-bb9f792125f7"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:06:34Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:06:34Z",
+                "name": "jvm-platform-target-59d4877b86-qbd2t.18e003c4acc9b3d2",
+                "namespace": "jvm-opt",
+                "resourceVersion": "35046",
+                "uid": "8d3a17a6-8939-4421-b969-7d8f95e17292"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:06:36Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-qbd2t",
+                "namespace": "jvm-opt",
+                "resourceVersion": "35028",
+                "uid": "892974c7-9dc1-4ded-a8b1-bb9f792125f7"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:06:38Z",
+            "message": "Startup probe failed: Get \"http://10.244.2.7:8080/actuator/health/readiness\": dial tcp 10.244.2.7:8080: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:06:36Z",
+                "name": "jvm-platform-target-59d4877b86-qbd2t.18e003c50ab923bc",
+                "namespace": "jvm-opt",
+                "resourceVersion": "35057",
+                "uid": "b9612503-e10e-4bbb-ac8a-c4847d1bb3a7"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:05:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-qf7qb",
+                "namespace": "jvm-opt",
+                "resourceVersion": "34858",
+                "uid": "50da7d1c-8189-411a-9e76-ef35dbbf0c8d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:05:34Z",
+            "message": "Successfully assigned jvm-opt/jvm-platform-target-59d4877b86-qf7qb to jvm-opt-worker2",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:05:34Z",
+                "name": "jvm-platform-target-59d4877b86-qf7qb.18e003b687b320f0",
+                "namespace": "jvm-opt",
+                "resourceVersion": "34863",
+                "uid": "ff25cbd4-6b20-4996-94b5-ad6826799b50"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:05:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-qf7qb",
+                "namespace": "jvm-opt",
+                "resourceVersion": "34859",
+                "uid": "50da7d1c-8189-411a-9e76-ef35dbbf0c8d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:05:34Z",
+            "message": "Container image \"jvm-opt-target:0.1.0\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:05:34Z",
+                "name": "jvm-platform-target-59d4877b86-qf7qb.18e003b6a9b8eaaf",
+                "namespace": "jvm-opt",
+                "resourceVersion": "34876",
+                "uid": "952d5bb9-ec93-408d-9a0a-2deebe23b96b"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker2",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker2"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:05:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-qf7qb",
+                "namespace": "jvm-opt",
+                "resourceVersion": "34859",
+                "uid": "50da7d1c-8189-411a-9e76-ef35dbbf0c8d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:05:34Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:05:34Z",
+                "name": "jvm-platform-target-59d4877b86-qf7qb.18e003b6ad62348e",
+                "namespace": "jvm-opt",
+                "resourceVersion": "34878",
+                "uid": "9eb0c8c9-3606-4e9e-97b9-caee86aae353"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker2",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker2"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:05:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-qf7qb",
+                "namespace": "jvm-opt",
+                "resourceVersion": "34859",
+                "uid": "50da7d1c-8189-411a-9e76-ef35dbbf0c8d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:05:34Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:05:34Z",
+                "name": "jvm-platform-target-59d4877b86-qf7qb.18e003b6b3d52416",
+                "namespace": "jvm-opt",
+                "resourceVersion": "34879",
+                "uid": "71bee800-ba6f-478e-8877-d3d6c125e590"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker2",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker2"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 3,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:05:36Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-qf7qb",
+                "namespace": "jvm-opt",
+                "resourceVersion": "34859",
+                "uid": "50da7d1c-8189-411a-9e76-ef35dbbf0c8d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:05:40Z",
+            "message": "Startup probe failed: Get \"http://10.244.1.9:8080/actuator/health/readiness\": dial tcp 10.244.1.9:8080: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:05:36Z",
+                "name": "jvm-platform-target-59d4877b86-qf7qb.18e003b713d264e1",
+                "namespace": "jvm-opt",
+                "resourceVersion": "34898",
+                "uid": "fb783bd7-8ae6-4093-aca1-4f9079633e82"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker2",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker2"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T18:55:00Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-qhcl2",
+                "namespace": "jvm-opt",
+                "resourceVersion": "24465",
+                "uid": "4987d6ab-f515-40e5-9158-f4b17e049aca"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T18:55:00Z",
+            "message": "Pod sandbox changed, it will be killed and re-created.",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T18:55:05Z",
+                "name": "jvm-platform-target-59d4877b86-qhcl2.18e00322e425eaf7",
+                "namespace": "jvm-opt",
+                "resourceVersion": "33516",
+                "uid": "bf43a537-c8a1-4316-85cd-a1a2bd19aaeb"
+            },
+            "reason": "SandboxChanged",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker2",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker2"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T18:55:02Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-qhcl2",
+                "namespace": "jvm-opt",
+                "resourceVersion": "24465",
+                "uid": "4987d6ab-f515-40e5-9158-f4b17e049aca"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T18:55:02Z",
+            "message": "Container image \"jvm-opt-target:0.1.0\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T18:55:06Z",
+                "name": "jvm-platform-target-59d4877b86-qhcl2.18e003235c1310c2",
+                "namespace": "jvm-opt",
+                "resourceVersion": "33532",
+                "uid": "961bbefb-2a12-461f-a19e-58f156bcd026"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker2",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker2"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T18:55:02Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-qhcl2",
+                "namespace": "jvm-opt",
+                "resourceVersion": "24465",
+                "uid": "4987d6ab-f515-40e5-9158-f4b17e049aca"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T18:55:02Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T18:55:06Z",
+                "name": "jvm-platform-target-59d4877b86-qhcl2.18e00323856c3288",
+                "namespace": "jvm-opt",
+                "resourceVersion": "33543",
+                "uid": "123d93dc-4fb7-4f90-9b9c-5dc6cd53d328"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker2",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker2"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T18:55:02Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-qhcl2",
+                "namespace": "jvm-opt",
+                "resourceVersion": "24465",
+                "uid": "4987d6ab-f515-40e5-9158-f4b17e049aca"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T18:55:02Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T18:55:06Z",
+                "name": "jvm-platform-target-59d4877b86-qhcl2.18e003238e62b53c",
+                "namespace": "jvm-opt",
+                "resourceVersion": "33546",
+                "uid": "21a8756f-39ac-47d0-841e-37e7eeacd198"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker2",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker2"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 7,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T18:55:04Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-qhcl2",
+                "namespace": "jvm-opt",
+                "resourceVersion": "24465",
+                "uid": "4987d6ab-f515-40e5-9158-f4b17e049aca"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T18:55:16Z",
+            "message": "Startup probe failed: Get \"http://10.244.1.5:8080/actuator/health/readiness\": dial tcp 10.244.1.5:8080: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T18:55:06Z",
+                "name": "jvm-platform-target-59d4877b86-qhcl2.18e00323d2dd253f",
+                "namespace": "jvm-opt",
+                "resourceVersion": "33602",
+                "uid": "6bfa0acb-779e-4371-87d1-f6e3fa140e85"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker2",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker2"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:05:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-qhcl2",
+                "namespace": "jvm-opt",
+                "resourceVersion": "33610",
+                "uid": "4987d6ab-f515-40e5-9158-f4b17e049aca"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:05:34Z",
+            "message": "Pod was evicted by VPA Updater to apply resource recommendation.",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:05:34Z",
+                "name": "jvm-platform-target-59d4877b86-qhcl2.18e003b68452cac7",
+                "namespace": "jvm-opt",
+                "resourceVersion": "34852",
+                "uid": "f282b696-103d-407c-90be-a4c355e54f09"
+            },
+            "reason": "EvictedByVPA",
+            "reportingComponent": "vpa-updater",
+            "reportingInstance": "",
+            "source": {
+                "component": "vpa-updater"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:05:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-qhcl2",
+                "namespace": "jvm-opt",
+                "resourceVersion": "24465",
+                "uid": "4987d6ab-f515-40e5-9158-f4b17e049aca"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:05:34Z",
+            "message": "Stopping container target",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:05:34Z",
+                "name": "jvm-platform-target-59d4877b86-qhcl2.18e003b6845eca77",
+                "namespace": "jvm-opt",
+                "resourceVersion": "34853",
+                "uid": "97eb7c1f-1d39-4c59-bc98-35605aa7c347"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker2",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker2"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:05:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{target}",
+                "kind": "Pod",
+                "name": "jvm-platform-target-59d4877b86-qhcl2",
+                "namespace": "jvm-opt",
+                "resourceVersion": "24465",
+                "uid": "4987d6ab-f515-40e5-9158-f4b17e049aca"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:05:34Z",
+            "message": "Readiness probe failed: Get \"http://10.244.1.5:8080/actuator/health/readiness\": dial tcp 10.244.1.5:8080: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:05:34Z",
+                "name": "jvm-platform-target-59d4877b86-qhcl2.18e003b695ced6da",
+                "namespace": "jvm-opt",
+                "resourceVersion": "34868",
+                "uid": "a00fcbcb-4995-4fcf-83b8-888e1fb22a9c"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "jvm-opt-worker2",
+            "source": {
+                "component": "kubelet",
+                "host": "jvm-opt-worker2"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:05:34Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "jvm-platform-target-59d4877b86",
+                "namespace": "jvm-opt",
+                "resourceVersion": "24537",
+                "uid": "f5a34b16-88cf-4396-9acc-0a3cf0af6b54"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:05:34Z",
+            "message": "Created pod: jvm-platform-target-59d4877b86-qf7qb",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:05:34Z",
+                "name": "jvm-platform-target-59d4877b86.18e003b686cda996",
+                "namespace": "jvm-opt",
+                "resourceVersion": "34860",
+                "uid": "40c501a0-03af-416f-8fc6-9aefae6c83ac"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:06:34Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "jvm-platform-target-59d4877b86",
+                "namespace": "jvm-opt",
+                "resourceVersion": "34911",
+                "uid": "f5a34b16-88cf-4396-9acc-0a3cf0af6b54"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:06:34Z",
+            "message": "Created pod: jvm-platform-target-59d4877b86-qbd2t",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:06:34Z",
+                "name": "jvm-platform-target-59d4877b86.18e003c47ea4eca9",
+                "namespace": "jvm-opt",
+                "resourceVersion": "35027",
+                "uid": "285a5d9d-2cb4-4b19-9708-705cdb1e346d"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:05:34Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling.k8s.io/v1",
+                "kind": "VerticalPodAutoscaler",
+                "name": "jvm-target-baseline",
+                "namespace": "jvm-opt",
+                "resourceVersion": "34774",
+                "uid": "10a2c482-189e-4337-b794-11314f34d4b8"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:05:34Z",
+            "message": "VPA Updater evicted Pod jvm-platform-target-59d4877b86-qhcl2 to apply resource recommendation.",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:05:34Z",
+                "name": "jvm-target-baseline.18e003b68453d0ff",
+                "namespace": "jvm-opt",
+                "resourceVersion": "34857",
+                "uid": "dbd13d8e-ce94-4e5e-b44b-15f632360179"
+            },
+            "reason": "EvictedPod",
+            "reportingComponent": "vpa-updater",
+            "reportingInstance": "",
+            "source": {
+                "component": "vpa-updater"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-19T19:06:34Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling.k8s.io/v1",
+                "kind": "VerticalPodAutoscaler",
+                "name": "jvm-target-baseline",
+                "namespace": "jvm-opt",
+                "resourceVersion": "34938",
+                "uid": "10a2c482-189e-4337-b794-11314f34d4b8"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-19T19:06:34Z",
+            "message": "VPA Updater evicted Pod jvm-platform-target-59d4877b86-c2xrb to apply resource recommendation.",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T19:06:34Z",
+                "name": "jvm-target-baseline.18e003c47cbbcab0",
+                "namespace": "jvm-opt",
+                "resourceVersion": "35025",
+                "uid": "5b0cdd20-5001-4613-8ed0-2fe2ae20e447"
+            },
+            "reason": "EvictedPod",
+            "reportingComponent": "vpa-updater",
+            "reportingInstance": "",
+            "source": {
+                "component": "vpa-updater"
+            },
+            "type": "Normal"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

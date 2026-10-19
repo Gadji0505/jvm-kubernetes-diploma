@@ -1,0 +1,5 @@
+Off: real recommendation obtained; actual resources unchanged
+Recreate: both own actuators blocked by competing-controller guard
+Recreate: all replacement Pods have applied VPA requests; heap and limits preserved
+Off restored; conditional maintenance rollout returned original JVM/resources
+Evidence: docs\evidence\phase-5-vpa-live-462add50d8ba.json

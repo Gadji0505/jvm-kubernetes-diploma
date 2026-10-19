@@ -27,3 +27,9 @@ Readiness требует observedGeneration и фактические replicas/u
 Остановка VPA не возвращает ресурсы существующих подов. Завершение baseline требует проверяемого maintenance rollout исходного template с новым Pod/JVM identity и корректного архивирования прежних intents, связанных с прежним spec hash. Такой reset учитывать отдельно от оптимизационных испытаний.
 
 Источники: [VPA installation1.7.1](https://github.com/kubernetes/autoscaler/blob/vertical-pod-autoscaler-1.7.1/vertical-pod-autoscaler/docs/installation.md), [API modes](https://github.com/kubernetes/autoscaler/blob/vertical-pod-autoscaler-1.7.1/vertical-pod-autoscaler/docs/api.md), [signed kubelet serving certificates](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/#enabling-signed-kubelet-serving-certificates).
+
+## Проверка приложения
+
+`python ./scripts/smoke_vpa.py` выполняет первый функциональный run при отсутствии jvm-target-baseline. Создаёт Off VPA, получает рекомендацию, включает Recreate, проверяет отказ обоих собственных actuators и actual applied resources всех replacement Pods. В finally возвращает Off, архивирует прежние completed intents в fsynced journal и делает UID/RV/spec-conditional maintenance rollout исходных ресурсов. Исходные heap/limits/env/image/replicas/strategy сохраняются; template получает только новый reset annotation. Тест оставляет свой VPA в Off и отказывается повторно захватывать существующий VPA без явного recovery/review. Для сравнительных повторов потребуется отдельный benchmark lifecycle manager.
+
+Run462add50d8ba terminal PASS: baseline500m/512Mi requests → VPA100m/640Mi → baseline500m/512Mi; limits1000m/1024Mi и heap128/512Mi сохранены. Raw journal, events, updater logs и JSON находятся в docs/evidence/phase-5-vpa-*. Это idle functional proof, не оценка SLO/экономии.

@@ -3,9 +3,11 @@
 Дата: 2026-10-19, Europe/Moscow.
 
 ## Current Phase & Step
-5.6a infrastructure завершена, готова к checkpoint: VPA1.7.1 + Metrics Server0.8.1 Ready, signed kubelet certificates, TLS на обоих metrics hops. Latest install9104 terminal PASS; tests9404 terminal PASS89unit+60HTTP, strict types0. Отдельный VPA workload baseline Off/update/interlock/reset ещё не проверен.
+5.6b functional VPA завершён, готов к checkpoint. Run462add50d8ba terminalPASS: Off recommendation, Recreate real updater/admission, обаактора blocked, actual requests100m/640Mi, limits/heap unchanged, finalmaintenance reset500m/512Mi на2новыхJVM restart0. VPA оставленOff. Suite59310 terminalPASS92unit+60HTTP strict0.
 
 ## Completed
+Фаза5.6a infrastructure: checkpointb4b80cd;89unit+60HTTP,strict0;4controllersReady,Metrics API3nodes с TLS,24заметки. Workload baseline pending.
+
 Фаза5.4c: checkpoint58f6c6f. 83 unit +60 HTTP, strict types0; live normal/quota/crash/QoS PASS, baseline restored,23 заметки, foundation0.
 
 Фаза 5.5 InPlaceActuator: checkpoint f269b8a. Реальные cohort CPU/memory apply/accept/rollback, accepted-intent reconciliation нового Pod, os._exit(23) recovery новым holder/Journal и quota403 partial rollback PASS. 80 unit + 50 HTTP integration, strict types 0 errors, foundation0, 22 заметки. Post-actuation collector3729ec391db5 PASS. Wrapper PIDs24752/24020/19460 отсутствуют, cleanup подтверждён; credentials удалены. Rollout/promotion ещё открыты.
@@ -27,6 +29,8 @@
 Фаза 4.4 collector: alignment/freshness/cohort, GC quantile, 80 unit + 16 HTTP integration tests и strict types. Коммит `9c5c553`; live collector acceptance остаётся открытым до Kubernetes.
 
 ## Test Status
+Актуально5.6b: phase-5-vpa-baseline-tests.txt PASS92unit+60HTTP,Pyright0. Live59923 terminal0:run462add50d8ba PASS. Rawjournal/EventEvictedByVPA/vpaUpdates подтверждают causal attribution. Baseline500m/512Mi→VPA100m/640Mi→500m/512Mi; heap128/512Mi,limits1000m/1024Mi сохранены. Reset UID disjoint с VPA cohort; finalpods584f6f59df-b624c/m2qfz restart0. VPA Off; temporary token/CA удалены.
+
 Актуально5.6a: phase-5-vpa-infrastructure-tests-final.txt PASS89unit+60HTTP, Pyright0. phase-5-vpa-secure-aggregation.txt terminal PASS:4deploymentsReady,Metrics API всех3nodes. Исторические failed/aborted logs сохранены. Docker Desktop после остановки запущен hidden; existing kind не пересоздавался. Новые node IP вызвали TLS SAN mismatch; проверенные новые CSR одобрены, TLS не отключён. У target после Docker restart по1restart; прежние baseline restart0 исторические.
 
 Актуально 5.4c: scripts/test.ps1 -TypeCheck PASS: 83 unit + 60 HTTP integration, strict Pyright 0 errors (phase-5-rollout-tests.txt). Normal promotion18.41s/heap18.40s; quota FailedCreate и rollback; crash exit23 + новый holder/journal восстановили previous config за50.64s с TTL; Guaranteed на обоих Pod и возврат Burstable. Live telemetry95e03d873aa6 PASS: 800/800 requests, 9/9 steps, restart0/OOM0. Числовой Java21 probe phase-5-jvm-options-live.json подтвердил heap и сохранение NBSP в option.
@@ -54,7 +58,7 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 24 заметки. Добавлена 22_VPA_и_подписанные_сертификаты_kubelet и инфраструктурная инструкция; добавлена 21_Rollout_JVM_и_закрепление_ресурсов; MOC/README/ADR0004 синхронизированы: promotion, actual-config rollback, durable recovery, server dry-run, ASCII JVM option parser, QoS live evidence. Главы04/05 и полный построчный walkthrough остаются открытыми.
 
 ## Next Immediate Action
-Сохранить VPA infrastructure checkpoint; далее5.6b реализовать/прогнать smoke_vpa.py: Off recommendations с настоящего VPA, actual unchanged; Lease удерживать в benchmark, active VPA блокирует обаактора; явный Recreate updater и actualPodresources; finallyOff и conditional maintenance rollout исходного template с новым reset annotation, archive/remove толькоизвестныеcompletedintents, проверкаUID/spec. Сохранить raw/evidence и вернутьbaseline. Установкасуществует, не пересоздаватькластер. Затем OTel/Grafana/fullcontroller/эксперименты/главы/audit.
+Сохранить checkpoint5.6b после foundation/diff. Далее5.3 остаток: реальная OTel интеграция и Grafana dashboards. Изучить pinned Java agent/Collector первоисточники; обеспечить единый JVM process identity до agent startup (не выдавать PodUID за полный JVM UUID), исключить duplicate scraping core job=target. Написать dashboards на проверенных metric names/labels и live проверить Collector+Grafana API без публикации credentials. Затем полноценный controller6.x, нагрузка изкластерачерезService, comparativeexperiments7, главы04/05, exhaustivewalkthrough/audit. VPA инфраструктура установлена, jvm-target-baseline Off. Не пересоздавать kind; после Dockerrestart IP могутпоменяться—проверить TLS CSR с helper передметриками.
 
 ## Команды и ограничения среды
 
@@ -69,7 +73,7 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 
 ## Ещё не выполнено
 
-VPA baseline; Grafana dashboards и OTel; замкнутый safety controller и живой online E2E; сравнительные эксперименты и статистика; финальные главы 04/05; полный построчный Obsidian walkthrough и итоговый аудит R01–R18. Telemetry, RBAC/QoS, cooperative Lease и низкоуровневый CPU resize/restore уже имеют live evidence, но это не завершает весь контур. Наличие готового ядра не означает завершение системы. Не маркировать goal complete до доказательства всех требований.
+Сравнительные VPA эксперименты; Grafana dashboards и OTel; замкнутый safety controller и живой online E2E; сравнительные эксперименты и статистика; финальные главы 04/05; полный построчный Obsidian walkthrough и итоговый аудит R01–R18. Telemetry, RBAC/QoS, cooperative Lease и низкоуровневый CPU resize/restore уже имеют live evidence, но это не завершает весь контур. Наличие готового ядра не означает завершение системы. Не маркировать goal complete до доказательства всех требований.
 
 ## Объём обязательств
 Полное задание: `C:/Users/User/.codex/attachments/92f4ebbd-b94e-4873-8a5c-e915ba693418/pasted-text-1.txt`.

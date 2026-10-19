@@ -1,7 +1,7 @@
 ---
 tags: [kubernetes, vpa, tls, baseline, code]
 aliases: [VPA baseline и TLS]
-status: infrastructure-implemented-baseline-pending
+status: live-baseline-verified
 created: 2026-10-19
 ---
 
@@ -58,11 +58,13 @@ CSR — запрос на подпись публичного ключа; при
 
 `tests/unit/test_vpa_infrastructure.py` строит настоящие RSA/ECDSA CSR и отвергает неверные subject/SAN/requester/groups/usages. Используется реальная криптография. Rendering тест читает настоящие vendored YAML, проверяет role links, pinned images и отсутствие insecure TLS.
 
-## Что ещё необходимо доказать
+## Функциональное подтверждение
 
-Инфраструктурная готовность отдельно от функционального VPA baseline. Предстоит получить рекомендацию в Off; доказать, что активный VPA блокирует собственный actuator; применить явный update mode; связать рекомендацию с actual pod resources; измерить disruption и вернуть исходные ресурсы. Off после применения не восстанавливает старые pod requests. Для reset нужен maintenance rollout и архивирование прежних intents, иначе их spec fingerprint больше не соответствует новому template.
+Run462add50d8ba PASS: Off выдал настоящую рекомендацию100m/640Mi без изменения runtime; Recreate заблокировал оба собственных актора, VPA Updater создал EvictedByVPA, admission записал vpaUpdates на новых Pod. Оба Pod получили фактические requests100m/640Mi с прежними limits1000m/1024Mi и heap128/512Mi. После Off conditional maintenance rollout вернул requests500m/512Mi, новые Pod/JVM identities и restart0. Полный suite92unit+60HTTP, strict types0. Evidence: docs/evidence/phase-5-vpa-live-462add50d8ba.json, hashchain journal, финальные события/updater logs. Availability samples отражают Deployment status, а не HTTP availability. Это функциональная проверка на idle target, не доказательство эффективности алгоритма и не сравнительный эксперимент. Off после применения не восстанавливает старые pod requests. Для reset нужен maintenance rollout и архивирование прежних intents, иначе их spec fingerprint больше не соответствует новому template.
 
 > [!exam]
 > Почему одного скриншота VPA recommendation недостаточно? Потому что он показывает решение recommender, а не успешное применение updater/admission, фактическое выделение ресурсов kubelet и сохранение SLO приложения. У каждого утверждения требуется свой источник evidence.
 
 Источники: [VPA API1.7.1](https://github.com/kubernetes/autoscaler/blob/vertical-pod-autoscaler-1.7.1/vertical-pod-autoscaler/docs/api.md), [VPA installation](https://github.com/kubernetes/autoscaler/blob/vertical-pod-autoscaler-1.7.1/vertical-pod-autoscaler/docs/installation.md), [Kubernetes kubelet TLS](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/#enabling-signed-kubelet-serving-certificates).
+
+`smoke_vpa.py::reset_patch` требует тот же Deployment UID, неизменный spec и прежние intent annotations; UID/RV tests атомарно защищают PATCH. Прежние intents сначала записываются в fsynced journal, затем убираются вместе со сменой template. Посторонние env/replicas/image/strategy сохраняются. Три независимых reset tests проверяют сохранение полей и отказ при внешнем UID/spec/intent. После теста известный VPA оставлен Off; повторный verifier намеренно отказывается молча захватывать существующий объект.

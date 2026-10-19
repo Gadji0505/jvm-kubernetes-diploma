@@ -1,0 +1,30 @@
+I1019 19:00:34.112579       1 updater.go:214] "No VPA objects to process"
+I1019 19:00:39.096564       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.36.3/tools/cache/reflector.go:343" type="*v1.Job" totalItems=6
+I1019 19:00:48.096038       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.36.3/tools/cache/reflector.go:343" type="*v1.Deployment" totalItems=6
+I1019 19:01:33.093759       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.36.3/tools/cache/reflector.go:343" type="*v1.ReplicationController" totalItems=7
+I1019 19:01:34.630710       1 updater.go:214] "No VPA objects to process"
+I1019 19:02:22.999975       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.36.3/tools/cache/reflector.go:343" type="*v1.Pod" totalItems=8
+I1019 19:02:34.103018       1 updater.go:214] "No VPA objects to process"
+I1019 19:02:38.091259       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.36.3/tools/cache/reflector.go:343" type="*v1.DaemonSet" totalItems=8
+I1019 19:02:45.090990       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.36.3/tools/cache/reflector.go:343" type="*v1.CronJob" totalItems=8
+I1019 19:02:46.096271       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.36.3/tools/cache/reflector.go:343" type="*v1.ReplicaSet" totalItems=8
+I1019 19:03:34.104781       1 updater.go:214] "No VPA objects to process"
+I1019 19:04:22.087664       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.36.3/tools/cache/reflector.go:343" type="*v1.LimitRange" totalItems=9
+I1019 19:04:34.100797       1 updater.go:214] "No VPA objects to process"
+I1019 19:04:35.995111       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.36.3/tools/cache/reflector.go:343" type="*v1.VerticalPodAutoscaler" totalItems=9
+I1019 19:04:46.086584       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.36.3/tools/cache/reflector.go:343" type="*v1.StatefulSet" totalItems=10
+I1019 19:05:34.098599       1 update_priority_calculator.go:154] "Pod accepted for update" pod="jvm-opt/jvm-platform-target-59d4877b86-qhcl2" updatePriority=1.05 processedRecommendations="target: target: 671089k 100m; uncappedTarget: 671089k 100m;"
+I1019 19:05:34.098672       1 update_priority_calculator.go:154] "Pod accepted for update" pod="jvm-opt/jvm-platform-target-59d4877b86-c2xrb" updatePriority=1.05 processedRecommendations="target: target: 671089k 100m; uncappedTarget: 671089k 100m;"
+I1019 19:05:34.098710       1 updater.go:441] "Evicting pod" pod="jvm-opt/jvm-platform-target-59d4877b86-qhcl2"
+I1019 19:05:34.133215       1 ca_rotation.go:93] "Checking CA file content" caFile="/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"
+I1019 19:05:34.133311       1 ca_rotation.go:111] "CA file unchanged, skipping transport rotation" caFile="/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"
+I1019 19:05:34.133504       1 event.go:389] "Event occurred" object="jvm-opt/jvm-platform-target-59d4877b86-qhcl2" fieldPath="" kind="Pod" apiVersion="v1" type="Normal" reason="EvictedByVPA" message="Pod was evicted by VPA Updater to apply resource recommendation."
+I1019 19:05:34.133564       1 event.go:389] "Event occurred" object="jvm-opt/jvm-target-baseline" fieldPath="" kind="VerticalPodAutoscaler" apiVersion="autoscaling.k8s.io/v1" type="Normal" reason="EvictedPod" message="VPA Updater evicted Pod jvm-platform-target-59d4877b86-qhcl2 to apply resource recommendation."
+I1019 19:06:34.099124       1 update_priority_calculator.go:154] "Pod accepted for update" pod="jvm-opt/jvm-platform-target-59d4877b86-c2xrb" updatePriority=1.05 processedRecommendations="target: target: 671089k 100m; uncappedTarget: 671089k 100m;"
+I1019 19:06:34.099256       1 update_priority_calculator.go:140] "Not updating a short-lived pod, request within recommended range" pod="jvm-opt/jvm-platform-target-59d4877b86-qf7qb"
+I1019 19:06:34.099298       1 updater.go:441] "Evicting pod" pod="jvm-opt/jvm-platform-target-59d4877b86-c2xrb"
+I1019 19:06:34.134774       1 event.go:389] "Event occurred" object="jvm-opt/jvm-platform-target-59d4877b86-c2xrb" fieldPath="" kind="Pod" apiVersion="v1" type="Normal" reason="EvictedByVPA" message="Pod was evicted by VPA Updater to apply resource recommendation."
+I1019 19:06:34.134809       1 event.go:389] "Event occurred" object="jvm-opt/jvm-target-baseline" fieldPath="" kind="VerticalPodAutoscaler" apiVersion="autoscaling.k8s.io/v1" type="Normal" reason="EvictedPod" message="VPA Updater evicted Pod jvm-platform-target-59d4877b86-c2xrb to apply resource recommendation."
+I1019 19:06:46.085514       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.36.3/tools/cache/reflector.go:343" type="*v1.Deployment" totalItems=14
+I1019 19:07:34.094794       1 updater.go:198] "Skipping VPA object because its mode is not  \"InPlaceOrRecreate\", \"InPlace\", \"Recreate\" or \"Auto\" and it doesn't have startupBoost configured" vpa="jvm-opt/jvm-target-baseline"
+I1019 19:07:34.094831       1 updater.go:214] "No VPA objects to process"
