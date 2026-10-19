@@ -1,0 +1,48 @@
+test_axis_alignment (test_domain.DomainTests.test_axis_alignment) ... ok
+test_decoding_projects_coupled_constraints (test_domain.DomainTests.test_decoding_projects_coupled_constraints) ... ok
+test_discrete_space_roundtrip (test_domain.DomainTests.test_discrete_space_roundtrip) ... ok
+test_integer_units_and_relations (test_domain.DomainTests.test_integer_units_and_relations) ... ok
+test_invalid_normalized_vectors (test_domain.DomainTests.test_invalid_normalized_vectors) ... ok
+test_load_context (test_domain.DomainTests.test_load_context) ... ok
+test_native_reserve_is_explicit (test_domain.DomainTests.test_native_reserve_is_explicit) ... ok
+test_roundtrip_configuration (test_domain.DomainTests.test_roundtrip_configuration) ... ok
+test_unaligned_configuration_rejected (test_domain.DomainTests.test_unaligned_configuration_rejected) ... ok
+test_wrong_dictionary_schema (test_domain.DomainTests.test_wrong_dictionary_schema) ... ok
+test_dropped_arrivals_cannot_hide_overload (test_domain.ObjectiveTests.test_dropped_arrivals_cannot_hide_overload) ... ok
+test_exact_slo_boundary_is_feasible (test_domain.ObjectiveTests.test_exact_slo_boundary_is_feasible) ... ok
+test_hand_computed_scalarization (test_domain.ObjectiveTests.test_hand_computed_scalarization) ... ok
+test_input_validation (test_domain.ObjectiveTests.test_input_validation) ... ok
+test_latency_and_error_constraints (test_domain.ObjectiveTests.test_latency_and_error_constraints) ... ok
+test_missing_or_stale_data_blocks_acceptance (test_domain.ObjectiveTests.test_missing_or_stale_data_blocks_acceptance) ... ok
+test_pareto_front_independent_example (test_domain.ObjectiveTests.test_pareto_front_independent_example) ... ok
+test_resource_budget_uses_requests_not_usage (test_domain.ObjectiveTests.test_resource_budget_uses_requests_not_usage) ... ok
+test_restart_and_oom_are_not_feasible (test_domain.ObjectiveTests.test_restart_and_oom_are_not_feasible) ... ok
+test_slo_policy_validation (test_domain.ObjectiveTests.test_slo_policy_validation) ... ok
+test_ignore_does_not_hide_research_outputs (test_foundation.FoundationTests.test_ignore_does_not_hide_research_outputs) ... ok
+test_original_assignment_preserved (test_foundation.FoundationTests.test_original_assignment_preserved) ... ok
+test_required_structure_and_links (test_foundation.FoundationTests.test_required_structure_and_links) ... ok
+test_bad_acquisition_and_projection_fail (test_search.SearchTests.test_bad_acquisition_and_projection_fail) ... ok
+test_budget_and_historical_monotonicity (test_search.SearchTests.test_budget_and_historical_monotonicity) ... ok
+test_hybrid_is_seed_reproducible (test_search.SearchTests.test_hybrid_is_seed_reproducible) ... ok
+test_invalid_options (test_search.SearchTests.test_invalid_options) ... ok
+test_projection_respects_real_resource_constraints (test_search.SearchTests.test_projection_respects_real_resource_constraints) ... ok
+test_deterministic_acquisition_limits (test_surrogate.AcquisitionTests.test_deterministic_acquisition_limits) ... ok
+test_ei_at_incumbent (test_surrogate.AcquisitionTests.test_ei_at_incumbent) ... ok
+test_invalid_moments (test_surrogate.AcquisitionTests.test_invalid_moments) ... ok
+test_joint_constraints_and_feasibility_first (test_surrogate.AcquisitionTests.test_joint_constraints_and_feasibility_first) ... ok
+test_standard_normal_reference_values (test_surrogate.AcquisitionTests.test_standard_normal_reference_values) ... ok
+test_uncertainty_rewards_exploration (test_surrogate.AcquisitionTests.test_uncertainty_rewards_exploration) ... ok
+test_covariance_is_positive_definite_for_distinct_points (test_surrogate.GPTests.test_covariance_is_positive_definite_for_distinct_points) ... ok
+test_evidence_tuning_does_not_worsen_original (test_surrogate.GPTests.test_evidence_tuning_does_not_worsen_original) ... ok
+test_invalid_training_and_prediction (test_surrogate.GPTests.test_invalid_training_and_prediction) ... ok
+test_kernel_values_from_definition (test_surrogate.GPTests.test_kernel_values_from_definition) ... ok
+test_one_observation_analytic_posterior (test_surrogate.GPTests.test_one_observation_analytic_posterior) ... ok
+test_repeated_noisy_inputs_are_stable (test_surrogate.GPTests.test_repeated_noisy_inputs_are_stable) ... ok
+test_standardized_posterior_affine_equivariance (test_surrogate.GPTests.test_standardized_posterior_affine_equivariance) ... ok
+test_transactional_fit_copies_inputs (test_surrogate.GPTests.test_transactional_fit_copies_inputs) ... ok
+test_two_observation_analytic_symmetric_case (test_surrogate.GPTests.test_two_observation_analytic_symmetric_case) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.188s
+
+OK
