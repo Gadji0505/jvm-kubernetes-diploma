@@ -1,0 +1,3 @@
+Actual quota 403 after partial apply; entire cohort restored without restart
+PASS real cohort actuation and recovery
+Evidence: docs\evidence\phase-5-cohort-live-9a2bdd7996d4.json

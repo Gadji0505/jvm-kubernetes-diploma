@@ -365,7 +365,8 @@ class RuntimeReader:
     def __init__(self, client: KubernetesClient, workload: WorkloadRef) -> None:
         self.client, self.workload = client, workload
 
-    async def _cohort(self) -> tuple[str, int, tuple[dict[str, object], ...]]:
+    async def cohort(self, *, require_ready: bool = True) -> tuple[str, int, tuple[dict[str, object], ...]]:
+        """Read ownership even when unready, so a failed configuration can be restored."""
         ref = self.workload
         ns = "/namespaces/" + ref.namespace
         deployment = await self.client.get("/apis/apps/v1" + ns + "/deployments/" + ref.deployment)
@@ -373,17 +374,23 @@ class RuntimeReader:
         spec, status = mapping(deployment.get("spec"), "deployment spec"), mapping(deployment.get("status"), "deployment status")
         uid = _text(metadata.get("uid"), "deployment UID")
         generation, count = _int(metadata.get("generation"), "generation", 1), _int(spec.get("replicas"), "replicas", 1)
-        if (_int(status.get("observedGeneration"), "observedGeneration") < generation
-                or any(_int(status.get(k), k) != count for k in ("replicas", "readyReplicas", "updatedReplicas", "availableReplicas"))):
-            raise KubernetesDataError("Deployment is not fully rolled out and Ready")
+        ready_fields = ("replicas", "readyReplicas", "updatedReplicas", "availableReplicas")
+        if require_ready:
+            if status.get("observedGeneration") is None or any(status.get(k) is None for k in ready_fields):
+                raise KubernetesTransition("Deployment readiness counters have not converged")
+            if (_int(status["observedGeneration"], "observedGeneration") < generation
+                    or any(_int(status[k], k) != count for k in ready_fields)):
+                raise KubernetesTransition("Deployment is not fully rolled out and Ready")
         replicasets = await self.client.list("/apis/apps/v1" + ns + "/replicasets", ref.selector)
         owned = {_text(mapping(r.get("metadata"), "ReplicaSet metadata").get("uid"), "ReplicaSet UID")
                  for r in replicasets if _controller_uid(r, "Deployment") == uid}
         if not owned:
             raise KubernetesDataError("No ReplicaSet belongs to the target Deployment")
         pods = await self.client.list("/api/v1" + ns + "/pods", ref.selector)
-        if len(pods) != count or any(_controller_uid(p, "ReplicaSet") not in owned for p in pods):
+        if any(_controller_uid(p, "ReplicaSet") not in owned for p in pods):
             raise KubernetesDataError("Pod selector does not identify exactly the Deployment cohort")
+        if len(pods) != count or any(mapping(p.get("metadata"), "Pod metadata").get("deletionTimestamp") for p in pods):
+            raise KubernetesTransition("Pod cohort is terminating or has not converged to Deployment replicas")
         return uid, generation, tuple(sorted(pods, key=lambda p: _text(mapping(p.get("metadata"), "pod metadata").get("name"), "pod name")))
 
     def _pod(self, pod: dict[str, object], config: dict[str, object]) -> PodRuntime:
@@ -394,14 +401,14 @@ class RuntimeReader:
             raise KubernetesDataError("Pod is outside the owned namespace/cohort or terminating")
         if status.get("phase") != "Running" or not any(c.get("type") == "Ready" and c.get("status") == "True"
                                                       for c in _objects(status.get("conditions"), "pod conditions")):
-            raise KubernetesDataError("Pod is not Ready and Running")
+            raise KubernetesTransition("Pod is not Ready and Running")
         candidates = [c for c in _objects(status.get("containerStatuses"), "container statuses") if c.get("name") == ref.container]
         containers = [c for c in _objects(spec.get("containers"), "pod containers") if c.get("name") == ref.container]
         if len(candidates) != 1 or len(containers) != 1:
             raise KubernetesDataError("Target container is missing or duplicated")
         container = candidates[0]
         if container.get("ready") is not True or "running" not in mapping(container.get("state"), "container state"):
-            raise KubernetesDataError("Target container is not running and Ready")
+            raise KubernetesTransition("Target container is not running and Ready")
         last = mapping(container.get("lastState"), "last container state")
         terminated = mapping(last["terminated"], "termination") if "terminated" in last else None
         reason = _text(terminated.get("reason"), "termination reason") if terminated is not None else None
@@ -425,11 +432,16 @@ class RuntimeReader:
     async def snapshot(self) -> RuntimeSnapshot:
         start = time.time()
         try:
-            uid, generation, before = await self._cohort()
+            uid, generation, before = await self.cohort()
             names = [_text(mapping(p.get("metadata"), "pod metadata").get("name"), "pod name") for p in before]
-            configs = await asyncio.gather(*(self.client.get(self.pod_proxy_path(name)) for name in names))
+            try:
+                configs = await asyncio.gather(*(self.client.get(self.pod_proxy_path(name)) for name in names))
+            except KubernetesStatusError as exc:
+                if exc.status == 404:
+                    raise KubernetesTransition("A listed Pod endpoint disappeared during snapshot") from exc
+                raise
             first = tuple(self._pod(p, config) for p, config in zip(before, configs, strict=True))
-            after_uid, after_generation, after = await self._cohort()
+            after_uid, after_generation, after = await self.cohort()
             second = tuple(self._pod(p, config) for p, config in zip(after, configs, strict=True))
             if (uid, generation, first) != (after_uid, after_generation, second):
                 raise KubernetesTransition("Runtime changed while collecting its snapshot")

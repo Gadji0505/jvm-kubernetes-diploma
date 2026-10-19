@@ -1,6 +1,6 @@
 # ADR 0003 Сохранение намерения при Pod resize
 
-Статус: принято для реализации, актуатор и reconciliation ещё не реализованы.
+Статус: InPlaceActuator, rollback, recovery и reconciliation реализованы и проверены на настоящем кластере; promotion в Deployment template и отдельный rollout engine остаются следующей задачей.
 
 ## Проблема
 
@@ -14,6 +14,8 @@ Durable intent хранится в журнале контроллера и в m
 
 Для постоянного закрепления принятой конфигурации обновить Deployment template и измерить вызванный этим rollout отдельно. Изменение Xms/Xmx всегда требует нового процесса JVM в данной реализации и проходит через rollout. После него требуется новый прогрев и новая проверка; метрики старого процесса не присваиваются новому.
 
+Уточнение по Kubernetes 1.36.4: изменение Deployment annotations увеличивает metadata.generation, поскольку annotations копируются в ReplicaSet. Поэтому intent нельзя привязать к неизменному generation. Начальное generation сохраняется для аудита; перед каждым изменением проверяются Deployment UID и SHA-256 канонического spec. Аннотации intent не входят в spec. В measurement window generation по-прежнему должен оставаться неизменным. Источник: Kubernetes pkg/registry/apps/deployment/strategy.go v1.36.4, PrepareForUpdate.
+
 При восстановлении pending trial контроллер сначала возвращает ранее принятую безопасную конфигурацию и подтверждает фактическое состояние. Он не продолжает незавершённый trial как успешный. Активный VPA с update mode, меняющим те же ресурсы, запрещает запуск своего актуатора.
 
 ## Проверки реализации
@@ -25,4 +27,4 @@ Durable intent хранится в журнале контроллера и в m
 - Новый Pod из старого шаблона не допускается в измерение до reconciliation.
 - Promotion в template учитывает перезапуск и период недоступности.
 
-Этот ADR не является доказательством готовности перечисленных функций. Evidence добавляется по мере реализации.
+Evidence: phase-5-cohort-live-589e10e7cde8.json подтверждает два Pod CPU/memory apply, accepted-intent reconciliation заменённого Pod, rollback и восстановление новым процессом/журналом после os._exit(23). Phase-5-cohort-live-9a2bdd7996d4.json подтверждает реальный partial apply, ResourceQuota 403 для второго Pod и полный rollback. HTTP fault tests дополняют live scope случаями NotReady/Infeasible, изменённого spec, чужого VPA/Lease и неизвестного write outcome. Promotion и rollout остаются неподтверждёнными; эти evidence не закрывают всю фазу 5 или online controller.

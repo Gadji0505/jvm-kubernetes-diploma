@@ -1,0 +1,6 @@
+Cohort CPU/memory apply and acceptance confirmed
+Replacement reconciled and entire cohort rolled back
+Child exited with code 23 after apply; waiting for observed Lease expiry
+Fresh Lease holder and fresh journal recovered the baseline
+PASS real cohort actuation and recovery
+Evidence: docs\evidence\phase-5-cohort-live-589e10e7cde8.json

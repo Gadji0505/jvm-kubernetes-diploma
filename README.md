@@ -16,7 +16,7 @@ python -m unittest discover -s "tests/unit" -v
 
 Для Python требуется 3.12+ и NumPy; зависимости зафиксированы в `pyproject.toml`. Java-сервис требует JDK 21 и Maven. Контейнерные проверки требуют работающего Docker Engine; кластерные проверки — изолированного Kubernetes-кластера. Прохождение unit-тестов не подтверждает работу в Kubernetes.
 
-Последний полный Python suite: 80 unit + 38 HTTP integration tests, strict Pyright без ошибок; Java target-service — 16 JUnit/HTTP tests. Проверка готового JAR: `python 'scripts/smoke_java.py'`. Инструкция сервиса: [src/target-service/README.md](src/target-service/README.md). Для запуска общего Python suite можно использовать `scripts/test.ps1 -PythonExecutable '<путь к Python>'`; флаг `-TypeCheck` включает strict Pyright. Внешние protocol fixtures проверяют HTTP-контракты; настоящие Kubernetes-проверки выполняются отдельно.
+Последний полный Python suite: 80 unit + 50 HTTP integration tests, strict Pyright без ошибок; Java target-service — 16 JUnit/HTTP tests. Проверка готового JAR: `python 'scripts/smoke_java.py'`. Инструкция сервиса: [src/target-service/README.md](src/target-service/README.md). Для запуска общего Python suite можно использовать `scripts/test.ps1 -PythonExecutable '<путь к Python>'`; флаг `-TypeCheck` включает strict Pyright. Внешние protocol fixtures проверяют HTTP-контракты; настоящие Kubernetes-проверки выполняются отдельно.
 
 ## Живые проверки на собственном стенде
 
@@ -30,11 +30,13 @@ $env:PYTHONUTF8 = '1'
 & './scripts/verify_cluster.ps1'
 & '<путь к Python>' './scripts/run_kubernetes_smoke.py'
 & '<путь к Python>' './scripts/smoke_kubernetes_writes.py'
+& '<путь к Python>' './scripts/smoke_cohort_actuation.py'
+& '<путь к Python>' './scripts/smoke_cohort_actuation.py' --quota-failure
 ```
 
 Первая проверка охватывает Helm/RBAC/QoS/rules. Вторая управляет своими loopback forwards и проверяет реальное окно телеметрии после прогрева. Третья получает краткоживущий токен optimizer ServiceAccount, проверяет TLS, ротацию токена, запрет Secrets, Lease, меняет CPU одного Pod и обязательно возвращает исходные ресурсы. Изменение подтверждается status.resources и независимым чтением cgroup v2 из операторского контекста. Токен и CA очищаются после проверки; в evidence не сохраняются. У verifier остаётся локальный fsynced журнал для диагностики.
 
-Эти проверки подтверждают измерения и низкоуровневые операции. Production actuator с durable Deployment intent, восстановлением после crash, rollout и замкнутый online controller ещё разрабатываются. CPU resize smoke не подменяет VPA baseline или сравнительные эксперименты. Port-forward выбирает один backend, поэтому его latency не является прямым измерением производительности Service.
+InPlaceActuator применяет CPU/память ко всей группе с durable Deployment intent, rollback и recovery. Cohort verifier намеренно заменяет один owned Pod и аварийно завершает дочерний процесс; он подтверждает reconciliation и восстановление по intent с новым журналом. Quota verifier проверяет настоящий 403 после частичного применения и полный возврат ресурсов. Запускать эти fault scenarios на собственном исследовательском стенде. Отдельный rollout engine, promotion в template и замкнутый online controller ещё разрабатываются. CPU resize smoke не подменяет VPA baseline или сравнительные эксперименты. Port-forward выбирает один backend, поэтому его latency не является прямым измерением производительности Service.
 
 ## База знаний
 

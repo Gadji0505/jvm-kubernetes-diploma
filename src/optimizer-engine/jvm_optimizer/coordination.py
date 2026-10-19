@@ -62,7 +62,7 @@ class KubernetesLease:
     """
 
     def __init__(self, client: KubernetesClient, namespace: str, *, name: str = "jvm-optimizer",
-                 holder: str | None = None, policy: LeasePolicy = LeasePolicy()) -> None:
+                 holder: str | None = None, policy: LeasePolicy = LeasePolicy(), acquire_timeout_s: float = 0) -> None:
         validate_dns(namespace)
         validate_dns(name)
         self.holder = holder or "optimizer-" + uuid4().hex
@@ -71,6 +71,8 @@ class KubernetesLease:
         if policy.duration_s <= client.options.total_timeout_s + client.options.request_timeout_s + 2 * policy.safety_margin_s:
             raise ValueError("Lease duration must exceed read/write deadlines and safety margins")
         self.client, self.namespace, self.name, self.policy = client, namespace, name, policy
+        finite("acquire timeout", acquire_timeout_s)
+        self.acquire_timeout_s = acquire_timeout_s
         self.collection = f"/apis/coordination.k8s.io/v1/namespaces/{namespace}/leases"
         self.path = self.collection + "/" + name
         self._uid: str | None = None
@@ -230,7 +232,7 @@ class KubernetesLease:
             self._lost_reason, self._held = type(exc).__name__, False
 
     async def __aenter__(self) -> KubernetesLease:
-        await self.acquire()
+        await self.acquire(self.acquire_timeout_s)
         self._task = asyncio.create_task(self._heartbeat(), name="jvm-optimizer-lease-renew")
         return self
 

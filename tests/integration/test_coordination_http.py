@@ -137,8 +137,11 @@ class CoordinationHttpTests(unittest.IsolatedAsyncioTestCase):
                 await a.ensure_held()
                 with self.assertRaises(LeaseBusy):
                     await b.acquire()
-                await asyncio.sleep(0.15)
-                self.assertGreater(len(self.writes), 3)
+                renewed = self.lease['spec']['renewTime']
+                deadline = time.monotonic() + 0.8
+                while self.lease['spec']['renewTime'] == renewed:
+                    self.assertLess(time.monotonic(), deadline, 'Background heartbeat did not renew the live lease')
+                    await asyncio.sleep(0.01)
                 self.assertEqual('writer-a', self.lease['spec']['holderIdentity'])
             await b.acquire()
             self.assertEqual('writer-b', self.lease['spec']['holderIdentity'])
@@ -182,9 +185,14 @@ class CoordinationHttpTests(unittest.IsolatedAsyncioTestCase):
             b = KubernetesLease(client, 'jvm-opt', holder='writer-b', policy=self.policy)
             async with b:
                 self.write_mode = 'server_failure_after_commit'
-                await asyncio.sleep(0.15)
-                with self.assertRaises(LeaseLost):
-                    b.check_local()
+                deadline = time.monotonic() + 0.8
+                while True:
+                    try:
+                        b.check_local()
+                    except LeaseLost:
+                        break
+                    self.assertLess(time.monotonic(), deadline, 'Failed heartbeat did not revoke ownership')
+                    await asyncio.sleep(0.01)
                 self.write_mode = 'normal'
 
     async def test_uncertain_lease_creation_reads_back_without_second_post(self) -> None:
