@@ -1,0 +1,37 @@
+# Build and local execution
+**/target/
+**/build/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+.tools/
+artifacts/runtime/
+artifacts/test-runs/
+artifacts/java-smoke/
+*.log
+*.hprof
+hs_err_pid*
+# Editors and operating systems
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+~$*
+# Credentials and local endpoints
+.env
+.env.*
+!.env.example
+*kubeconfig*
+*.key
+*.p12
+# Existing private coursework extracts are inputs, not repository deliverables
+coursework_*_extracted.txt
+# Keep thesis, vault, experiment protocols and reviewed evidence tracked.
