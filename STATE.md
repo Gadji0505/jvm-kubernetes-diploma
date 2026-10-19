@@ -3,7 +3,7 @@
 Дата: 2026-10-19, Europe/Moscow.
 
 ## Current Phase & Step
-Фаза 4.4, identity substep завершён: Java/JAR/Docker/Prometheus проверки пройдены; checkpoint. Следующий substep — telemetry aggregation/coverage, ещё не начат.
+Фаза 4.4 collector реализован и проверен numerical/HTTP tests; live acceptance с настоящим Kubernetes ещё требуется в 4.5/5. Подготовка checkpoint, далее isolated kind/Helm и monitoring.
 
 ## Completed
 Фаза 0: каталоги, сохранённое задание + SHA-256, ROADMAP, README, требования R01–R18, ADR, шесть заметок и валидатор навигации. Коммит `d3d78f4`.
@@ -13,8 +13,10 @@
 Фаза 3: Java 21/Spring Boot 3.5.16, 13 JUnit/HTTP tests, JAR и Docker smoke, cgroups v2, 2 заметки, первые главы. Коммит `2fbdb41`.
 Фаза 4.1–4.2: open-loop load generator, 5 scenarios, 68 unit + 5 loopback integration tests, strict types и 80/80 real-JAR measured requests. Коммит `27a50c6`.
 Фаза 4.3: typed Prometheus API, parser/retries/deadline, 76 unit + 10 HTTP integration и strict types; live Prometheus 3.15.0/JVM тест. Коммит `3db9a26`.
+Фаза 4.4 identity: JVM prefix+UUID, GC buckets, 16 Java tests и повторные JAR/Docker/Prometheus smoke. Коммит `44ec1a6`.
 
 ## Test Status
+Актуальный collector suite: 80 unit + 16 real HTTP integration tests, OK, strict Pyright `0 errors, 0 warnings, 0 informations`. Лог docs/evidence/phase-4-telemetry-tests.txt. Проверены hand-computed GC p99=98.2ms, joint memory peak=400MiB, common coverage, stale/missing samples, changed pod/container/process, duplicate scrape и actual GC counter consistency. Live Kubernetes collector пока НЕ проверен.
 Актуальный identity substep: Maven verify — BUILD SUCCESS, 16 tests, 0 failures/errors/skips (docs/evidence/phase-4-identity-java-tests.txt). JAR/Docker/Prometheus smoke PASS; новые evidence phase-4-identity-{jar,docker,prometheus}.json. JVM run = prefix + UUID; GC pause buckets проверены реальной аллокацией. Текущий JAR SHA-256 2b8ce1fe296e7f4788316edd9827c7b06c108cd7493c925486df9a968c71bf78; Docker ID sha256:443833a234d5f29668dd0cd861cdc770f9cab2333662844986775ed5f290ed98. Старые phase-3/phase-4 evidence ниже являются историческими результатами прежнего кода.
 Последний полный suite: `scripts/test.ps1 -PythonExecutable <bundled Python>`: `Ran 61 tests in 0.805s ... OK`. Лог: docs/evidence/phase-2-complete-tests.txt. Pyright 1.1.407 в strict mode: `0 errors, 0 warnings, 0 informations`; лог docs/evidence/phase-2-types.txt. Для Pyright требуется разрешённый запуск дочернего Python; в sandbox он не находит NumPy, хотя standalone Python работает.
 Фаза 4: финальный `scripts/test.ps1 -PythonExecutable <bundled Python> -TypeCheck` — 68 unit + 5 loopback HTTP integration tests, оба OK, strict Pyright `0 errors, 0 warnings, 0 informations`. Лог docs/evidence/phase-4-load-tests.txt. Тесты выявили coarse Windows time.monotonic/asyncio early wake и независимые wall-clock anchors; исправлено на perf_counter, повторную проверку deadline и одну timeline для warmup/measure. aiohttp 3.14.5 установлен в .tools/python; pip-created ACL недоступны из sandbox, проверки с зависимостями запускать require_escalated. Системные ACL не менялись.
@@ -27,14 +29,13 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
-Шестнадцать заметок; добавлена 14_Процесс_JVM_и_испытание, ADR 0002, обновлены Java walkthrough/README/MOC. В thesis рабочие 00,01,02,03,06; эмпирическая глава и итоговое заключение ещё не написаны.
+Семнадцать заметок; добавлена 15_Окно_телеметрии_и_полнота, MOC синхронизирован. Identity/GC ADR и Java walkthrough актуальны. В thesis рабочие 00,01,02,03,06; эмпирическая глава и итоговое заключение ещё не написаны.
 
 ## Next Immediate Action
-1. Прочитать STATE/ROADMAP, выполнить git status. Последний функциональный checkpoint 3db9a26; незавершённых exec-сессий нет. Smoke-контейнеры/сети удалены, Docker Desktop остаётся запущенным для дальнейшей работы.
-2. Сначала оформить ADR об идентичности JVM и trial. Сейчас Java common tag `trial_id` берётся из startup env TRIAL_ID. При in-place resize процесс не меняется, поэтому этот tag нельзя выдавать за новый trial. В application.properties/WorkloadController.java переименовать startup identity в JVM_RUN_ID / jvm_run_id / jvmRunId, обновить реальные HTTP/JAR/Docker/Prometheus smoke и заметки. Отдельный controller trial привязывать через точное окно, pod UID и фактическую конфигурацию. Исторические raw evidence не переписывать; новые проверки сохранять с новым fingerprint.
-3. В application.properties включить `management.metrics.distribution.percentiles-histogram.jvm.gc.pause=true` и осмысленные SLO buckets; проверить, что /actuator/prometheus отдаёт jvm_gc_pause_seconds_bucket. Пересобрать Maven/JAR/образ после изменений и повторить затронутые smoke.
-4. Реализовать telemetry.py: scope namespace/pods+UID/container/JVM run, per-pod CPU/memory/heap/throttle query_range, timestamp()-based age, aligned grid и общая coverage всех ожидаемых pod. Не принимать заполненный range query за свежие scrape samples. Не превращать пустые/NaN series в ноль. Restarts/OOM и неизменность cohort получить из обязательного снимка Kubernetes до/после окна, не назначать default=0. GC p99=0 допустим только при явно измеренном нуле GC events; отсутствие ряда не означает ноль. Сохранять исходные query results для аудита.
-5. После numerical/parser tests и Obsidian checkpoint подготовить isolated kind/Helm и проверить настоящую telemetry на кластере. Официальные версии уже проверены GitHub API: kind v0.33.0, Helm v3.22.1; бинарники ещё не скачаны. Проверять SHA-256 официальных загрузок. Клиент kubectl v1.36.1; existing minikube context не доказывает живой кластер. Не менять чужой кластер и глобальный kubeconfig: отдельный kubeconfig в artifacts/runtime (игнорируется Git).
+1. Сохранить telemetry checkpoint; затем начать фазу 5.1 со scripts/install_cluster_tools.ps1. Скачать kind v0.33.0 и Helm v3.22.1 из официальных источников в .tools/bin, сверить опубликованные SHA-256 и записать infra/toolchain.lock.json. Бинарники ещё не скачаны.
+2. Прочитать kind release metadata, выбрать поддерживаемый node image и закрепить digest в infra/k8s/kind-config.yaml. Проверить Docker Server и свободные ресурсы. Создать собственный kind cluster jvm-opt (1 control-plane + 2 workers), kubeconfig только artifacts/runtime/kubeconfig-kind.yaml. Не менять minikube или глобальный kubeconfig. Клиент kubectl v1.36.1; проверять version skew с фактическим server.
+3. Развернуть monitoring/target Helm manifests, явно задать jobs target/kubelet-cadvisor, labels pod_uid и реальные jvm_run_id. Получить реальные pod/container/JVM identities и обязательные RuntimeWindow snapshots. Collector должен пройти на настоящих CPU/memory/heap/throttle series. До этого live acceptance 4.5 НЕ завершён.
+4. TelemetryCollector уже реализован в telemetry.py; его RuntimeWindow требует bracketing offered+drain и неизменности identity. Никаких default=0 для событий в runtime adapter. Для in-place resize проверять status.containerStatuses.resources, а не только desired spec или allocatedResources; официальная документация проверена текущим turn. Добавить actual rollback/RBAC/QoS/VPA и controller по ROADMAP.
 
 ## Команды и ограничения среды
 
