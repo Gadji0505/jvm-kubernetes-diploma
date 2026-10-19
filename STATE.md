@@ -3,7 +3,7 @@
 Дата: 2026-10-19, Europe/Moscow.
 
 ## Current Phase & Step
-Фаза 4.3 реализована, прошла protocol tests и live Prometheus/JVM smoke; checkpoint. Затем 4.4 — telemetry window/coverage/attribution и сбор Measurement, параллельно подготовка isolated kind infra.
+Фаза 4.3 завершена коммитом 3db9a26: protocol tests и live Prometheus/JVM smoke. Ближайший шаг 4.4 — telemetry window/coverage/attribution и сбор Measurement; код 4.4 ещё не начат. Полная цель остаётся активной.
 
 ## Completed
 Фаза 0: каталоги, сохранённое задание + SHA-256, ROADMAP, README, требования R01–R18, ADR, шесть заметок и валидатор навигации. Коммит `d3d78f4`.
@@ -12,6 +12,7 @@
 Фаза 2.4–2.5: online.py, journal.py, direct baselines, 61 тест в полном suite, strict Pyright 0 ошибок. Коммит `3fbc52d`.
 Фаза 3: Java 21/Spring Boot 3.5.16, 13 JUnit/HTTP tests, JAR и Docker smoke, cgroups v2, 2 заметки, первые главы. Коммит `2fbdb41`.
 Фаза 4.1–4.2: open-loop load generator, 5 scenarios, 68 unit + 5 loopback integration tests, strict types и 80/80 real-JAR measured requests. Коммит `27a50c6`.
+Фаза 4.3: typed Prometheus API, parser/retries/deadline, 76 unit + 10 HTTP integration и strict types; live Prometheus 3.15.0/JVM тест. Коммит `3db9a26`.
 
 ## Test Status
 Последний полный suite: `scripts/test.ps1 -PythonExecutable <bundled Python>`: `Ran 61 tests in 0.805s ... OK`. Лог: docs/evidence/phase-2-complete-tests.txt. Pyright 1.1.407 в strict mode: `0 errors, 0 warnings, 0 informations`; лог docs/evidence/phase-2-types.txt. Для Pyright требуется разрешённый запуск дочернего Python; в sandbox он не находит NumPy, хотя standalone Python работает.
@@ -29,7 +30,26 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Пятнадцать заметок; добавлена 13_Prometheus_API_и_качество_данных. MOC и библиография синхронизированы. В thesis рабочие 00,01,02,03,06; эмпирическая глава и итоговое заключение ещё не написаны.
 
 ## Next Immediate Action
-Закрепить phase 4.3 commit после проверки новых wiki links. Реализовать telemetry.py с per-pod coverage, исходной freshness и явными event counters из Kubernetes; не превращать отсутствие series в ноль. Для GC histogram включить JVM pause buckets в Java properties и проверить сборку. Затем isolated kind cluster/Helm. Официальные версии проверены GitHub API: kind v0.33.0, Helm v3.22.1; бинарники ещё не скачаны. Docker работает; existing minikube context не доказывает живой кластер. Клиент kubectl v1.36.1. Все новые CLI/infra изменения нужно тестировать и фиксировать, а не оставлять как описания.
+1. Прочитать STATE/ROADMAP, выполнить git status. Последний функциональный checkpoint 3db9a26; незавершённых exec-сессий нет. Smoke-контейнеры/сети удалены, Docker Desktop остаётся запущенным для дальнейшей работы.
+2. Сначала оформить ADR об идентичности JVM и trial. Сейчас Java common tag `trial_id` берётся из startup env TRIAL_ID. При in-place resize процесс не меняется, поэтому этот tag нельзя выдавать за новый trial. В application.properties/WorkloadController.java переименовать startup identity в JVM_RUN_ID / jvm_run_id / jvmRunId, обновить реальные HTTP/JAR/Docker/Prometheus smoke и заметки. Отдельный controller trial привязывать через точное окно, pod UID и фактическую конфигурацию. Исторические raw evidence не переписывать; новые проверки сохранять с новым fingerprint.
+3. В application.properties включить `management.metrics.distribution.percentiles-histogram.jvm.gc.pause=true` и осмысленные SLO buckets; проверить, что /actuator/prometheus отдаёт jvm_gc_pause_seconds_bucket. Пересобрать Maven/JAR/образ после изменений и повторить затронутые smoke.
+4. Реализовать telemetry.py: scope namespace/pods+UID/container/JVM run, per-pod CPU/memory/heap/throttle query_range, timestamp()-based age, aligned grid и общая coverage всех ожидаемых pod. Не принимать заполненный range query за свежие scrape samples. Не превращать пустые/NaN series в ноль. Restarts/OOM и неизменность cohort получить из обязательного снимка Kubernetes до/после окна, не назначать default=0. GC p99=0 допустим только при явно измеренном нуле GC events; отсутствие ряда не означает ноль. Сохранять исходные query results для аудита.
+5. После numerical/parser tests и Obsidian checkpoint подготовить isolated kind/Helm и проверить настоящую telemetry на кластере. Официальные версии уже проверены GitHub API: kind v0.33.0, Helm v3.22.1; бинарники ещё не скачаны. Проверять SHA-256 официальных загрузок. Клиент kubectl v1.36.1; existing minikube context не доказывает живой кластер. Не менять чужой кластер и глобальный kubeconfig: отдельный kubeconfig в artifacts/runtime (игнорируется Git).
+
+## Команды и ограничения среды
+
+- Bundled Python: `C:/Users/User/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe`; NumPy 2.3.5 встроен.
+- Maven: `C:/Program Files/Maven/apache-maven-3.9.15/bin/mvn.cmd`; локальный repo `<workspace>/.tools/m2`.
+- Java: `C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe`.
+- `scripts/test.ps1 -PythonExecutable <bundled Python> -TypeCheck` запускает все Python unit/integration + strict Pyright. Для aiohttp/Pyright нужны require_escalated из-за read ACL pip-created folders/дочернего Python, обычный sandbox не находит установленные модули. Не ослаблять системные права ради обхода.
+- Docker CLI named pipe требует require_escalated. Docker Server 29.8.2 / Desktop 4.94.0 проверен, 12 CPU и 7966240768 bytes RAM. Собственный образ jvm-opt-target:0.1.0; base JRE и Prometheus закреплены digest.
+- Windows Python tempfile mode 0700 создаёт недоступные sandbox каталоги: test scratch создаются с наследованием прав в artifacts/test-runs; удаление только после проверки resolved path внутри root.
+- Все shell-команды начинают с `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8`; Python UTF-8 и кавычки для кириллических путей обязательны. MAVEN_OPTS задаёт file.encoding/sun.stdout.encoding/sun.stderr.encoding UTF-8.
+- Git metadata read-only в sandbox: локальные commit выполнять разрешённым require_escalated git, identity `Codex <codex@localhost>` через параметры -c; пользовательский Git config не менялся. Ветка codex/jvm-online-optimization. Исходные private coursework extracts оставлены и игнорируются.
+
+## Ещё не выполнено
+
+Полная telemetry aggregation, Kubernetes actuator/RBAC/QoS/resize/VPA, Helm/monitoring dashboards, safety controller/rollback/lease, живой online E2E, сравнительные эксперименты и статистика, финальные главы 04/05, полный построчный Obsidian walkthrough и итоговый аудит R01–R18. Наличие готового ядра не означает завершение системы. Не маркировать goal complete до доказательства всех требований.
 
 ## Объём обязательств
 Полное задание: `C:/Users/User/.codex/attachments/92f4ebbd-b94e-4873-8a5c-e915ba693418/pasted-text-1.txt`.
