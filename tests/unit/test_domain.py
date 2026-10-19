@@ -4,7 +4,7 @@ import math
 import random
 import sys
 import unittest
-from dataclasses import replace
+from dataclasses import asdict, replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src/optimizer-engine"))
@@ -80,6 +80,11 @@ class DomainTests(unittest.TestCase):
 
 
 class ObjectiveTests(unittest.TestCase):
+    def test_measurement_serialization_requires_exact_schema(self) -> None:
+        self.assertEqual(MEASUREMENT, Measurement.from_dict(asdict(MEASUREMENT)))
+        with self.assertRaises(ValueError):
+            Measurement.from_dict({"started_at": 0})
+
     def test_hand_computed_scalarization(self) -> None:
         result = assess(CONFIG, MEASUREMENT)
         self.assertTrue(result.feasible)

@@ -88,8 +88,8 @@ class GaussianProcess:
             kernel = covariance(inputs, inputs, parameters)
             kernel.flat[::len(inputs) + 1] += parameters.noise_variance + parameters.jitter
             try:
-                cholesky = np.linalg.cholesky(kernel)
-                alpha = np.linalg.solve(cholesky.T, np.linalg.solve(cholesky, normalized))
+                cholesky = np.asarray(np.linalg.cholesky(kernel), dtype=np.float64)
+                alpha = np.asarray(np.linalg.solve(cholesky.T, np.linalg.solve(cholesky, normalized)), dtype=np.float64)
             except np.linalg.LinAlgError:
                 continue
             evidence = float(-0.5 * normalized @ alpha - np.log(np.diag(cholesky)).sum()

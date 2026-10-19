@@ -3,10 +3,10 @@ from __future__ import annotations
 
 import math
 from dataclasses import asdict, dataclass, field
-from typing import Mapping, Sequence
+from typing import Mapping, Sequence, cast
 
 
-def finite(name: str, value: float, minimum: float = 0.0) -> None:
+def finite(name: str, value: object, minimum: float = 0.0) -> None:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{name} must be a finite number")
     if not math.isfinite(value) or value < minimum:
@@ -93,7 +93,7 @@ class SearchSpace:
 
     def __post_init__(self) -> None:
         integer("native reserve", self.native_reserve_mib)
-        if len(self.axes) != 6 or not all(isinstance(a, Axis) for a in self.axes):
+        if len(self.axes) != 6 or not all(isinstance(a, Axis) for a in cast(tuple[object, ...], self.axes)):
             raise ValueError("Search space must have six resource axes")
         xms, xmx, cr, cl, mr, ml = self.axes
         if (xms.low > xmx.low or cr.low > cl.low or mr.low > ml.low
@@ -167,6 +167,22 @@ class Measurement:
     max_staleness_s: float
     restarts: int = 0
     oom_kills: int = 0
+
+    @classmethod
+    def from_dict(cls, value: Mapping[str, object]) -> Measurement:
+        if set(value) != set(cls.__dataclass_fields__):
+            raise ValueError("Measurement schema mismatch")
+        return cls(
+            started_at=cast(float, value["started_at"]), ended_at=cast(float, value["ended_at"]),
+            scheduled=cast(int, value["scheduled"]), started=cast(int, value["started"]),
+            succeeded=cast(int, value["succeeded"]), failed=cast(int, value["failed"]),
+            dropped=cast(int, value["dropped"]), latency_p95_ms=cast(float, value["latency_p95_ms"]),
+            latency_p99_ms=cast(float, value["latency_p99_ms"]), cpu_mean_cores=cast(float, value["cpu_mean_cores"]),
+            memory_peak_mib=cast(float, value["memory_peak_mib"]), heap_peak_mib=cast(float, value["heap_peak_mib"]),
+            gc_pause_p99_ms=cast(float, value["gc_pause_p99_ms"]), throttled_fraction=cast(float, value["throttled_fraction"]),
+            coverage_fraction=cast(float, value["coverage_fraction"]), max_staleness_s=cast(float, value["max_staleness_s"]),
+            restarts=cast(int, value["restarts"]), oom_kills=cast(int, value["oom_kills"]),
+        )
 
     def __post_init__(self) -> None:
         for name in ("started_at", "ended_at", "latency_p95_ms", "latency_p99_ms",
