@@ -54,6 +54,24 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: metadata.uid
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: OTLP_METRICS_ENABLED
+              value: {{ .Values.otel.enabled | quote }}
+            - name: OTLP_METRICS_URL
+              value: {{ .Values.otel.url | quote }}
+            - name: OTLP_METRICS_STEP
+              value: {{ .Values.otel.step | quote }}
             - name: JAVA_TOOL_OPTIONS
               value: {{ printf "-Xms%dm -Xmx%dm -XX:+UseG1GC -Xlog:gc*:stdout:time,level,tags" (int .Values.jvm.xmsMiB) (int .Values.jvm.xmxMiB) | quote }}
           ports:

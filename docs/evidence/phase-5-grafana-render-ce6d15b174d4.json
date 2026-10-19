@@ -1,0 +1,27 @@
+{
+  "status": "FAIL",
+  "run_id": "ce6d15b174d4",
+  "transport_pid": 6572,
+  "screenshots": [
+    {
+      "uid": "jvm-opt-runtime",
+      "file": "phase-5-grafana-jvm-opt-runtime-ce6d15b174d4.png",
+      "data_query_errors": [],
+      "client_errors": [],
+      "paint_timeout": false,
+      "no_data_messages": 0,
+      "canvas_count": 8
+    },
+    {
+      "uid": "jvm-opt-resources",
+      "file": "phase-5-grafana-jvm-opt-resources-ce6d15b174d4.png",
+      "data_query_errors": [],
+      "client_errors": [],
+      "paint_timeout": true,
+      "no_data_messages": 0,
+      "canvas_count": 0
+    }
+  ],
+  "error": "Error: A dashboard has query errors or unexpected empty panels: jvm-opt-resources",
+  "transport_stopped": true
+}

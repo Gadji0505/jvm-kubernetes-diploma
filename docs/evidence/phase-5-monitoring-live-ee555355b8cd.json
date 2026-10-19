@@ -1,0 +1,3629 @@
+{
+  "status": "FAIL",
+  "run_id": "ee555355b8cd",
+  "started_at": 1792438022.4365714,
+  "scope": "Functional runtime/metrics/dashboard validation; Pod proxy traffic is not a service performance experiment",
+  "transport_pids": [
+    26792,
+    15728
+  ],
+  "runtime_before": {
+    "started_at": 1792438023.6745675,
+    "completed_at": 1792438023.7514486,
+    "deployment_uid": "e54c279e-5c1e-4399-ba01-fec94cab87f3",
+    "deployment_generation": 44,
+    "pods": [
+      {
+        "identity": {
+          "name": "jvm-platform-target-7f7fc9bd4-h6jlh",
+          "uid": "5977074b-8f75-4c4f-bb1e-e987138de849",
+          "jvm_run_id": "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34",
+          "container_id": "containerd://56f7c7f541bfcd7717b00ca5e6cdf1b6eff212cab11dde5aa6b2ed6746c1645b"
+        },
+        "restarts": 0,
+        "last_termination_reason": null,
+        "initial_heap_bytes": 134217728,
+        "maximum_heap_bytes": 536870912,
+        "available_processors": 1,
+        "desired_resources": {
+          "cpu_request_m": 500,
+          "cpu_limit_m": 1000,
+          "memory_request_bytes": 536870912,
+          "memory_limit_bytes": 1073741824
+        },
+        "applied_resources": {
+          "cpu_request_m": 500,
+          "cpu_limit_m": 1000,
+          "memory_request_bytes": 536870912,
+          "memory_limit_bytes": 1073741824
+        },
+        "node": "jvm-opt-worker2",
+        "qos_class": "Burstable",
+        "raw_pod": {
+          "metadata": {
+            "name": "jvm-platform-target-7f7fc9bd4-h6jlh",
+            "generateName": "jvm-platform-target-7f7fc9bd4-",
+            "namespace": "jvm-opt",
+            "uid": "5977074b-8f75-4c4f-bb1e-e987138de849",
+            "resourceVersion": "36961",
+            "generation": 1,
+            "creationTimestamp": "2026-10-19T19:22:55Z",
+            "labels": {
+              "app.kubernetes.io/instance": "jvm-platform",
+              "app.kubernetes.io/managed-by": "Helm",
+              "app.kubernetes.io/name": "jvm-target",
+              "pod-template-hash": "7f7fc9bd4",
+              "research.jvm-opt/owner": "diploma"
+            },
+            "annotations": {
+              "research.jvm-opt/vpa-baseline-reset": "462add50d8ba"
+            },
+            "ownerReferences": [
+              {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "jvm-platform-target-7f7fc9bd4",
+                "uid": "557aef3f-c76c-405c-ace5-efd6b103a57c",
+                "controller": true,
+                "blockOwnerDeletion": true
+              }
+            ],
+            "managedFields": [
+              {
+                "manager": "kube-controller-manager",
+                "operation": "Update",
+                "apiVersion": "v1",
+                "time": "2026-10-19T19:22:55Z",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                  "f:metadata": {
+                    "f:annotations": {
+                      ".": {},
+                      "f:research.jvm-opt/vpa-baseline-reset": {}
+                    },
+                    "f:generateName": {},
+                    "f:labels": {
+                      ".": {},
+                      "f:app.kubernetes.io/instance": {},
+                      "f:app.kubernetes.io/managed-by": {},
+                      "f:app.kubernetes.io/name": {},
+                      "f:pod-template-hash": {},
+                      "f:research.jvm-opt/owner": {}
+                    },
+                    "f:ownerReferences": {
+                      ".": {},
+                      "k:{\"uid\":\"557aef3f-c76c-405c-ace5-efd6b103a57c\"}": {}
+                    }
+                  },
+                  "f:spec": {
+                    "f:automountServiceAccountToken": {},
+                    "f:containers": {
+                      "k:{\"name\":\"target\"}": {
+                        ".": {},
+                        "f:env": {
+                          ".": {},
+                          "k:{\"name\":\"JAVA_TOOL_OPTIONS\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"JVM_RUN_ID\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          },
+                          "k:{\"name\":\"OTLP_METRICS_ENABLED\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"OTLP_METRICS_STEP\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"OTLP_METRICS_URL\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"POD_NAME\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          },
+                          "k:{\"name\":\"POD_NAMESPACE\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          },
+                          "k:{\"name\":\"POD_UID\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          }
+                        },
+                        "f:image": {},
+                        "f:imagePullPolicy": {},
+                        "f:livenessProbe": {
+                          ".": {},
+                          "f:failureThreshold": {},
+                          "f:httpGet": {
+                            ".": {},
+                            "f:path": {},
+                            "f:port": {},
+                            "f:scheme": {}
+                          },
+                          "f:periodSeconds": {},
+                          "f:successThreshold": {},
+                          "f:timeoutSeconds": {}
+                        },
+                        "f:name": {},
+                        "f:ports": {
+                          ".": {},
+                          "k:{\"containerPort\":8080,\"protocol\":\"TCP\"}": {
+                            ".": {},
+                            "f:containerPort": {},
+                            "f:name": {},
+                            "f:protocol": {}
+                          }
+                        },
+                        "f:readinessProbe": {
+                          ".": {},
+                          "f:failureThreshold": {},
+                          "f:httpGet": {
+                            ".": {},
+                            "f:path": {},
+                            "f:port": {},
+                            "f:scheme": {}
+                          },
+                          "f:periodSeconds": {},
+                          "f:successThreshold": {},
+                          "f:timeoutSeconds": {}
+                        },
+                        "f:resizePolicy": {},
+                        "f:resources": {
+                          ".": {},
+                          "f:limits": {
+                            ".": {},
+                            "f:cpu": {},
+                            "f:memory": {}
+                          },
+                          "f:requests": {
+                            ".": {},
+                            "f:cpu": {},
+                            "f:memory": {}
+                          }
+                        },
+                        "f:securityContext": {
+                          ".": {},
+                          "f:allowPrivilegeEscalation": {},
+                          "f:capabilities": {
+                            ".": {},
+                            "f:drop": {}
+                          },
+                          "f:readOnlyRootFilesystem": {}
+                        },
+                        "f:startupProbe": {
+                          ".": {},
+                          "f:failureThreshold": {},
+                          "f:httpGet": {
+                            ".": {},
+                            "f:path": {},
+                            "f:port": {},
+                            "f:scheme": {}
+                          },
+                          "f:periodSeconds": {},
+                          "f:successThreshold": {},
+                          "f:timeoutSeconds": {}
+                        },
+                        "f:terminationMessagePath": {},
+                        "f:terminationMessagePolicy": {},
+                        "f:volumeMounts": {
+                          ".": {},
+                          "k:{\"mountPath\":\"/tmp\"}": {
+                            ".": {},
+                            "f:mountPath": {},
+                            "f:name": {}
+                          }
+                        }
+                      }
+                    },
+                    "f:dnsPolicy": {},
+                    "f:enableServiceLinks": {},
+                    "f:restartPolicy": {},
+                    "f:schedulerName": {},
+                    "f:securityContext": {
+                      ".": {},
+                      "f:runAsGroup": {},
+                      "f:runAsNonRoot": {},
+                      "f:runAsUser": {},
+                      "f:seccompProfile": {
+                        ".": {},
+                        "f:type": {}
+                      }
+                    },
+                    "f:serviceAccount": {},
+                    "f:serviceAccountName": {},
+                    "f:terminationGracePeriodSeconds": {},
+                    "f:topologySpreadConstraints": {
+                      ".": {},
+                      "k:{\"topologyKey\":\"kubernetes.io/hostname\",\"whenUnsatisfiable\":\"DoNotSchedule\"}": {
+                        ".": {},
+                        "f:labelSelector": {},
+                        "f:maxSkew": {},
+                        "f:topologyKey": {},
+                        "f:whenUnsatisfiable": {}
+                      }
+                    },
+                    "f:volumes": {
+                      ".": {},
+                      "k:{\"name\":\"temporary\"}": {
+                        ".": {},
+                        "f:emptyDir": {
+                          ".": {},
+                          "f:medium": {},
+                          "f:sizeLimit": {}
+                        },
+                        "f:name": {}
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "manager": "kubelet",
+                "operation": "Update",
+                "apiVersion": "v1",
+                "time": "2026-10-19T19:23:03Z",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                  "f:status": {
+                    "f:allocatedResources": {
+                      ".": {},
+                      "f:cpu": {},
+                      "f:memory": {}
+                    },
+                    "f:conditions": {
+                      "k:{\"type\":\"ContainersReady\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      },
+                      "k:{\"type\":\"Initialized\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      },
+                      "k:{\"type\":\"PodReadyToStartContainers\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      },
+                      "k:{\"type\":\"PodScheduled\"}": {
+                        "f:observedGeneration": {}
+                      },
+                      "k:{\"type\":\"Ready\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      }
+                    },
+                    "f:containerStatuses": {},
+                    "f:hostIP": {},
+                    "f:hostIPs": {},
+                    "f:observedGeneration": {},
+                    "f:phase": {},
+                    "f:podIP": {},
+                    "f:podIPs": {
+                      ".": {},
+                      "k:{\"ip\":\"10.244.1.11\"}": {
+                        ".": {},
+                        "f:ip": {}
+                      }
+                    },
+                    "f:resources": {
+                      ".": {},
+                      "f:limits": {
+                        ".": {},
+                        "f:cpu": {},
+                        "f:memory": {}
+                      },
+                      "f:requests": {
+                        ".": {},
+                        "f:cpu": {},
+                        "f:memory": {}
+                      }
+                    },
+                    "f:startTime": {}
+                  }
+                },
+                "subresource": "status"
+              }
+            ]
+          },
+          "spec": {
+            "volumes": [
+              {
+                "name": "temporary",
+                "emptyDir": {
+                  "medium": "Memory",
+                  "sizeLimit": "64Mi"
+                }
+              }
+            ],
+            "containers": [
+              {
+                "name": "target",
+                "image": "jvm-opt-target:0.1.0-otel",
+                "ports": [
+                  {
+                    "name": "http",
+                    "containerPort": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "JVM_RUN_ID",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.uid"
+                      }
+                    }
+                  },
+                  {
+                    "name": "POD_UID",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.uid"
+                      }
+                    }
+                  },
+                  {
+                    "name": "POD_NAME",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.name"
+                      }
+                    }
+                  },
+                  {
+                    "name": "POD_NAMESPACE",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.namespace"
+                      }
+                    }
+                  },
+                  {
+                    "name": "OTLP_METRICS_ENABLED",
+                    "value": "true"
+                  },
+                  {
+                    "name": "OTLP_METRICS_URL",
+                    "value": "http://jvm-otel-collector.monitoring.svc:4318/v1/metrics"
+                  },
+                  {
+                    "name": "OTLP_METRICS_STEP",
+                    "value": "5s"
+                  },
+                  {
+                    "name": "JAVA_TOOL_OPTIONS",
+                    "value": "-Xms128m -Xmx512m -XX:+UseG1GC -Xlog:gc*:stdout:time,level,tags"
+                  }
+                ],
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "1Gi"
+                  },
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  }
+                },
+                "resizePolicy": [
+                  {
+                    "resourceName": "cpu",
+                    "restartPolicy": "NotRequired"
+                  },
+                  {
+                    "resourceName": "memory",
+                    "restartPolicy": "NotRequired"
+                  }
+                ],
+                "volumeMounts": [
+                  {
+                    "name": "temporary",
+                    "mountPath": "/tmp"
+                  }
+                ],
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/actuator/health/liveness",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "timeoutSeconds": 2,
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "failureThreshold": 3
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/actuator/health/readiness",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "timeoutSeconds": 2,
+                  "periodSeconds": 2,
+                  "successThreshold": 1,
+                  "failureThreshold": 3
+                },
+                "startupProbe": {
+                  "httpGet": {
+                    "path": "/actuator/health/readiness",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "timeoutSeconds": 2,
+                  "periodSeconds": 2,
+                  "successThreshold": 1,
+                  "failureThreshold": 60
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true,
+                  "allowPrivilegeEscalation": false
+                }
+              }
+            ],
+            "restartPolicy": "Always",
+            "terminationGracePeriodSeconds": 30,
+            "dnsPolicy": "ClusterFirst",
+            "serviceAccountName": "jvm-platform-target",
+            "serviceAccount": "jvm-platform-target",
+            "automountServiceAccountToken": false,
+            "nodeName": "jvm-opt-worker2",
+            "securityContext": {
+              "runAsUser": 10001,
+              "runAsGroup": 10001,
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "schedulerName": "default-scheduler",
+            "tolerations": [
+              {
+                "key": "node.kubernetes.io/not-ready",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              },
+              {
+                "key": "node.kubernetes.io/unreachable",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              }
+            ],
+            "priority": 0,
+            "enableServiceLinks": true,
+            "preemptionPolicy": "PreemptLowerPriority",
+            "topologySpreadConstraints": [
+              {
+                "maxSkew": 1,
+                "topologyKey": "kubernetes.io/hostname",
+                "whenUnsatisfiable": "DoNotSchedule",
+                "labelSelector": {
+                  "matchLabels": {
+                    "app.kubernetes.io/instance": "jvm-platform",
+                    "app.kubernetes.io/name": "jvm-target"
+                  }
+                }
+              }
+            ]
+          },
+          "status": {
+            "observedGeneration": 1,
+            "phase": "Running",
+            "conditions": [
+              {
+                "type": "PodReadyToStartContainers",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-10-19T19:22:55Z"
+              },
+              {
+                "type": "Initialized",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-10-19T19:22:55Z"
+              },
+              {
+                "type": "Ready",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-10-19T19:23:03Z"
+              },
+              {
+                "type": "ContainersReady",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-10-19T19:23:03Z"
+              },
+              {
+                "type": "PodScheduled",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-10-19T19:22:55Z"
+              }
+            ],
+            "hostIP": "172.18.0.4",
+            "hostIPs": [
+              {
+                "ip": "172.18.0.4"
+              }
+            ],
+            "podIP": "10.244.1.11",
+            "podIPs": [
+              {
+                "ip": "10.244.1.11"
+              }
+            ],
+            "startTime": "2026-10-19T19:22:55Z",
+            "containerStatuses": [
+              {
+                "name": "target",
+                "state": {
+                  "running": {
+                    "startedAt": "2026-10-19T19:22:55Z"
+                  }
+                },
+                "lastState": {},
+                "ready": true,
+                "restartCount": 0,
+                "image": "docker.io/library/jvm-opt-target:0.1.0-otel",
+                "imageID": "docker.io/library/import-2026-10-19@sha256:703292c0aa34f7cc150ad0477954c31d36c7954d2228d59f736c4628abc9e4a2",
+                "containerID": "containerd://56f7c7f541bfcd7717b00ca5e6cdf1b6eff212cab11dde5aa6b2ed6746c1645b",
+                "started": true,
+                "allocatedResources": {
+                  "cpu": "500m",
+                  "memory": "512Mi"
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "1Gi"
+                  },
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "temporary",
+                    "mountPath": "/tmp"
+                  }
+                ],
+                "user": {
+                  "linux": {
+                    "uid": 10001,
+                    "gid": 10001,
+                    "supplementalGroups": [
+                      10001
+                    ]
+                  }
+                }
+              }
+            ],
+            "qosClass": "Burstable",
+            "allocatedResources": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "requests": {
+                "cpu": "489m",
+                "memory": "512Mi"
+              }
+            }
+          }
+        },
+        "raw_configuration": {
+          "jvmRunId": "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34",
+          "javaVersion": "21.0.11+10-LTS",
+          "initialHeapBytes": 134217728,
+          "maximumHeapBytes": 536870912,
+          "availableProcessors": 1,
+          "collectors": [
+            "G1 Young Generation",
+            "G1 Concurrent GC",
+            "G1 Old Generation"
+          ]
+        }
+      },
+      {
+        "identity": {
+          "name": "jvm-platform-target-7f7fc9bd4-lnzzs",
+          "uid": "1bfed990-e84e-422c-8321-ff75b286b071",
+          "jvm_run_id": "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d",
+          "container_id": "containerd://8930b075321833940cdffb803137fffc708a38af4a8ae850667bb56b69553330"
+        },
+        "restarts": 0,
+        "last_termination_reason": null,
+        "initial_heap_bytes": 134217728,
+        "maximum_heap_bytes": 536870912,
+        "available_processors": 1,
+        "desired_resources": {
+          "cpu_request_m": 500,
+          "cpu_limit_m": 1000,
+          "memory_request_bytes": 536870912,
+          "memory_limit_bytes": 1073741824
+        },
+        "applied_resources": {
+          "cpu_request_m": 500,
+          "cpu_limit_m": 1000,
+          "memory_request_bytes": 536870912,
+          "memory_limit_bytes": 1073741824
+        },
+        "node": "jvm-opt-worker",
+        "qos_class": "Burstable",
+        "raw_pod": {
+          "metadata": {
+            "name": "jvm-platform-target-7f7fc9bd4-lnzzs",
+            "generateName": "jvm-platform-target-7f7fc9bd4-",
+            "namespace": "jvm-opt",
+            "uid": "1bfed990-e84e-422c-8321-ff75b286b071",
+            "resourceVersion": "37028",
+            "generation": 1,
+            "creationTimestamp": "2026-10-19T19:23:03Z",
+            "labels": {
+              "app.kubernetes.io/instance": "jvm-platform",
+              "app.kubernetes.io/managed-by": "Helm",
+              "app.kubernetes.io/name": "jvm-target",
+              "pod-template-hash": "7f7fc9bd4",
+              "research.jvm-opt/owner": "diploma"
+            },
+            "annotations": {
+              "research.jvm-opt/vpa-baseline-reset": "462add50d8ba"
+            },
+            "ownerReferences": [
+              {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "jvm-platform-target-7f7fc9bd4",
+                "uid": "557aef3f-c76c-405c-ace5-efd6b103a57c",
+                "controller": true,
+                "blockOwnerDeletion": true
+              }
+            ],
+            "managedFields": [
+              {
+                "manager": "kube-controller-manager",
+                "operation": "Update",
+                "apiVersion": "v1",
+                "time": "2026-10-19T19:23:03Z",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                  "f:metadata": {
+                    "f:annotations": {
+                      ".": {},
+                      "f:research.jvm-opt/vpa-baseline-reset": {}
+                    },
+                    "f:generateName": {},
+                    "f:labels": {
+                      ".": {},
+                      "f:app.kubernetes.io/instance": {},
+                      "f:app.kubernetes.io/managed-by": {},
+                      "f:app.kubernetes.io/name": {},
+                      "f:pod-template-hash": {},
+                      "f:research.jvm-opt/owner": {}
+                    },
+                    "f:ownerReferences": {
+                      ".": {},
+                      "k:{\"uid\":\"557aef3f-c76c-405c-ace5-efd6b103a57c\"}": {}
+                    }
+                  },
+                  "f:spec": {
+                    "f:automountServiceAccountToken": {},
+                    "f:containers": {
+                      "k:{\"name\":\"target\"}": {
+                        ".": {},
+                        "f:env": {
+                          ".": {},
+                          "k:{\"name\":\"JAVA_TOOL_OPTIONS\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"JVM_RUN_ID\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          },
+                          "k:{\"name\":\"OTLP_METRICS_ENABLED\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"OTLP_METRICS_STEP\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"OTLP_METRICS_URL\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"POD_NAME\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          },
+                          "k:{\"name\":\"POD_NAMESPACE\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          },
+                          "k:{\"name\":\"POD_UID\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          }
+                        },
+                        "f:image": {},
+                        "f:imagePullPolicy": {},
+                        "f:livenessProbe": {
+                          ".": {},
+                          "f:failureThreshold": {},
+                          "f:httpGet": {
+                            ".": {},
+                            "f:path": {},
+                            "f:port": {},
+                            "f:scheme": {}
+                          },
+                          "f:periodSeconds": {},
+                          "f:successThreshold": {},
+                          "f:timeoutSeconds": {}
+                        },
+                        "f:name": {},
+                        "f:ports": {
+                          ".": {},
+                          "k:{\"containerPort\":8080,\"protocol\":\"TCP\"}": {
+                            ".": {},
+                            "f:containerPort": {},
+                            "f:name": {},
+                            "f:protocol": {}
+                          }
+                        },
+                        "f:readinessProbe": {
+                          ".": {},
+                          "f:failureThreshold": {},
+                          "f:httpGet": {
+                            ".": {},
+                            "f:path": {},
+                            "f:port": {},
+                            "f:scheme": {}
+                          },
+                          "f:periodSeconds": {},
+                          "f:successThreshold": {},
+                          "f:timeoutSeconds": {}
+                        },
+                        "f:resizePolicy": {},
+                        "f:resources": {
+                          ".": {},
+                          "f:limits": {
+                            ".": {},
+                            "f:cpu": {},
+                            "f:memory": {}
+                          },
+                          "f:requests": {
+                            ".": {},
+                            "f:cpu": {},
+                            "f:memory": {}
+                          }
+                        },
+                        "f:securityContext": {
+                          ".": {},
+                          "f:allowPrivilegeEscalation": {},
+                          "f:capabilities": {
+                            ".": {},
+                            "f:drop": {}
+                          },
+                          "f:readOnlyRootFilesystem": {}
+                        },
+                        "f:startupProbe": {
+                          ".": {},
+                          "f:failureThreshold": {},
+                          "f:httpGet": {
+                            ".": {},
+                            "f:path": {},
+                            "f:port": {},
+                            "f:scheme": {}
+                          },
+                          "f:periodSeconds": {},
+                          "f:successThreshold": {},
+                          "f:timeoutSeconds": {}
+                        },
+                        "f:terminationMessagePath": {},
+                        "f:terminationMessagePolicy": {},
+                        "f:volumeMounts": {
+                          ".": {},
+                          "k:{\"mountPath\":\"/tmp\"}": {
+                            ".": {},
+                            "f:mountPath": {},
+                            "f:name": {}
+                          }
+                        }
+                      }
+                    },
+                    "f:dnsPolicy": {},
+                    "f:enableServiceLinks": {},
+                    "f:restartPolicy": {},
+                    "f:schedulerName": {},
+                    "f:securityContext": {
+                      ".": {},
+                      "f:runAsGroup": {},
+                      "f:runAsNonRoot": {},
+                      "f:runAsUser": {},
+                      "f:seccompProfile": {
+                        ".": {},
+                        "f:type": {}
+                      }
+                    },
+                    "f:serviceAccount": {},
+                    "f:serviceAccountName": {},
+                    "f:terminationGracePeriodSeconds": {},
+                    "f:topologySpreadConstraints": {
+                      ".": {},
+                      "k:{\"topologyKey\":\"kubernetes.io/hostname\",\"whenUnsatisfiable\":\"DoNotSchedule\"}": {
+                        ".": {},
+                        "f:labelSelector": {},
+                        "f:maxSkew": {},
+                        "f:topologyKey": {},
+                        "f:whenUnsatisfiable": {}
+                      }
+                    },
+                    "f:volumes": {
+                      ".": {},
+                      "k:{\"name\":\"temporary\"}": {
+                        ".": {},
+                        "f:emptyDir": {
+                          ".": {},
+                          "f:medium": {},
+                          "f:sizeLimit": {}
+                        },
+                        "f:name": {}
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "manager": "kubelet",
+                "operation": "Update",
+                "apiVersion": "v1",
+                "time": "2026-10-19T19:23:12Z",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                  "f:status": {
+                    "f:allocatedResources": {
+                      ".": {},
+                      "f:cpu": {},
+                      "f:memory": {}
+                    },
+                    "f:conditions": {
+                      "k:{\"type\":\"ContainersReady\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      },
+                      "k:{\"type\":\"Initialized\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      },
+                      "k:{\"type\":\"PodReadyToStartContainers\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      },
+                      "k:{\"type\":\"PodScheduled\"}": {
+                        "f:observedGeneration": {}
+                      },
+                      "k:{\"type\":\"Ready\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      }
+                    },
+                    "f:containerStatuses": {},
+                    "f:hostIP": {},
+                    "f:hostIPs": {},
+                    "f:observedGeneration": {},
+                    "f:phase": {},
+                    "f:podIP": {},
+                    "f:podIPs": {
+                      ".": {},
+                      "k:{\"ip\":\"10.244.2.10\"}": {
+                        ".": {},
+                        "f:ip": {}
+                      }
+                    },
+                    "f:resources": {
+                      ".": {},
+                      "f:limits": {
+                        ".": {},
+                        "f:cpu": {},
+                        "f:memory": {}
+                      },
+                      "f:requests": {
+                        ".": {},
+                        "f:cpu": {},
+                        "f:memory": {}
+                      }
+                    },
+                    "f:startTime": {}
+                  }
+                },
+                "subresource": "status"
+              }
+            ]
+          },
+          "spec": {
+            "volumes": [
+              {
+                "name": "temporary",
+                "emptyDir": {
+                  "medium": "Memory",
+                  "sizeLimit": "64Mi"
+                }
+              }
+            ],
+            "containers": [
+              {
+                "name": "target",
+                "image": "jvm-opt-target:0.1.0-otel",
+                "ports": [
+                  {
+                    "name": "http",
+                    "containerPort": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "JVM_RUN_ID",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.uid"
+                      }
+                    }
+                  },
+                  {
+                    "name": "POD_UID",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.uid"
+                      }
+                    }
+                  },
+                  {
+                    "name": "POD_NAME",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.name"
+                      }
+                    }
+                  },
+                  {
+                    "name": "POD_NAMESPACE",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.namespace"
+                      }
+                    }
+                  },
+                  {
+                    "name": "OTLP_METRICS_ENABLED",
+                    "value": "true"
+                  },
+                  {
+                    "name": "OTLP_METRICS_URL",
+                    "value": "http://jvm-otel-collector.monitoring.svc:4318/v1/metrics"
+                  },
+                  {
+                    "name": "OTLP_METRICS_STEP",
+                    "value": "5s"
+                  },
+                  {
+                    "name": "JAVA_TOOL_OPTIONS",
+                    "value": "-Xms128m -Xmx512m -XX:+UseG1GC -Xlog:gc*:stdout:time,level,tags"
+                  }
+                ],
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "1Gi"
+                  },
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  }
+                },
+                "resizePolicy": [
+                  {
+                    "resourceName": "cpu",
+                    "restartPolicy": "NotRequired"
+                  },
+                  {
+                    "resourceName": "memory",
+                    "restartPolicy": "NotRequired"
+                  }
+                ],
+                "volumeMounts": [
+                  {
+                    "name": "temporary",
+                    "mountPath": "/tmp"
+                  }
+                ],
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/actuator/health/liveness",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "timeoutSeconds": 2,
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "failureThreshold": 3
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/actuator/health/readiness",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "timeoutSeconds": 2,
+                  "periodSeconds": 2,
+                  "successThreshold": 1,
+                  "failureThreshold": 3
+                },
+                "startupProbe": {
+                  "httpGet": {
+                    "path": "/actuator/health/readiness",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "timeoutSeconds": 2,
+                  "periodSeconds": 2,
+                  "successThreshold": 1,
+                  "failureThreshold": 60
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true,
+                  "allowPrivilegeEscalation": false
+                }
+              }
+            ],
+            "restartPolicy": "Always",
+            "terminationGracePeriodSeconds": 30,
+            "dnsPolicy": "ClusterFirst",
+            "serviceAccountName": "jvm-platform-target",
+            "serviceAccount": "jvm-platform-target",
+            "automountServiceAccountToken": false,
+            "nodeName": "jvm-opt-worker",
+            "securityContext": {
+              "runAsUser": 10001,
+              "runAsGroup": 10001,
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "schedulerName": "default-scheduler",
+            "tolerations": [
+              {
+                "key": "node.kubernetes.io/not-ready",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              },
+              {
+                "key": "node.kubernetes.io/unreachable",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              }
+            ],
+            "priority": 0,
+            "enableServiceLinks": true,
+            "preemptionPolicy": "PreemptLowerPriority",
+            "topologySpreadConstraints": [
+              {
+                "maxSkew": 1,
+                "topologyKey": "kubernetes.io/hostname",
+                "whenUnsatisfiable": "DoNotSchedule",
+                "labelSelector": {
+                  "matchLabels": {
+                    "app.kubernetes.io/instance": "jvm-platform",
+                    "app.kubernetes.io/name": "jvm-target"
+                  }
+                }
+              }
+            ]
+          },
+          "status": {
+            "observedGeneration": 1,
+            "phase": "Running",
+            "conditions": [
+              {
+                "type": "PodReadyToStartContainers",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-10-19T19:23:04Z"
+              },
+              {
+                "type": "Initialized",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-10-19T19:23:03Z"
+              },
+              {
+                "type": "Ready",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-10-19T19:23:12Z"
+              },
+              {
+                "type": "ContainersReady",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-10-19T19:23:12Z"
+              },
+              {
+                "type": "PodScheduled",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-10-19T19:23:03Z"
+              }
+            ],
+            "hostIP": "172.18.0.2",
+            "hostIPs": [
+              {
+                "ip": "172.18.0.2"
+              }
+            ],
+            "podIP": "10.244.2.10",
+            "podIPs": [
+              {
+                "ip": "10.244.2.10"
+              }
+            ],
+            "startTime": "2026-10-19T19:23:03Z",
+            "containerStatuses": [
+              {
+                "name": "target",
+                "state": {
+                  "running": {
+                    "startedAt": "2026-10-19T19:23:04Z"
+                  }
+                },
+                "lastState": {},
+                "ready": true,
+                "restartCount": 0,
+                "image": "docker.io/library/jvm-opt-target:0.1.0-otel",
+                "imageID": "docker.io/library/import-2026-10-19@sha256:703292c0aa34f7cc150ad0477954c31d36c7954d2228d59f736c4628abc9e4a2",
+                "containerID": "containerd://8930b075321833940cdffb803137fffc708a38af4a8ae850667bb56b69553330",
+                "started": true,
+                "allocatedResources": {
+                  "cpu": "500m",
+                  "memory": "512Mi"
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "1Gi"
+                  },
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "temporary",
+                    "mountPath": "/tmp"
+                  }
+                ],
+                "user": {
+                  "linux": {
+                    "uid": 10001,
+                    "gid": 10001,
+                    "supplementalGroups": [
+                      10001
+                    ]
+                  }
+                }
+              }
+            ],
+            "qosClass": "Burstable",
+            "allocatedResources": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "requests": {
+                "cpu": "489m",
+                "memory": "512Mi"
+              }
+            }
+          }
+        },
+        "raw_configuration": {
+          "jvmRunId": "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d",
+          "javaVersion": "21.0.11+10-LTS",
+          "initialHeapBytes": 134217728,
+          "maximumHeapBytes": 536870912,
+          "availableProcessors": 1,
+          "collectors": [
+            "G1 Young Generation",
+            "G1 Concurrent GC",
+            "G1 Old Generation"
+          ]
+        }
+      }
+    ]
+  },
+  "direct_metrics": {
+    "kind": "vector",
+    "series": [
+      {
+        "labels": [
+          [
+            "__name__",
+            "jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "heap"
+          ],
+          [
+            "container",
+            "target"
+          ],
+          [
+            "endpoint",
+            "http"
+          ],
+          [
+            "id",
+            "G1 Eden Space"
+          ],
+          [
+            "instance",
+            "10.244.1.11:8080"
+          ],
+          [
+            "job",
+            "target"
+          ],
+          [
+            "jvm_run_id",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "namespace",
+            "jvm-opt"
+          ],
+          [
+            "pod",
+            "jvm-platform-target-7f7fc9bd4-h6jlh"
+          ],
+          [
+            "pod_uid",
+            "5977074b-8f75-4c4f-bb1e-e987138de849"
+          ],
+          [
+            "service",
+            "jvm-platform-target"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.331,
+            "value": 45088768.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "heap"
+          ],
+          [
+            "container",
+            "target"
+          ],
+          [
+            "endpoint",
+            "http"
+          ],
+          [
+            "id",
+            "G1 Old Gen"
+          ],
+          [
+            "instance",
+            "10.244.1.11:8080"
+          ],
+          [
+            "job",
+            "target"
+          ],
+          [
+            "jvm_run_id",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "namespace",
+            "jvm-opt"
+          ],
+          [
+            "pod",
+            "jvm-platform-target-7f7fc9bd4-h6jlh"
+          ],
+          [
+            "pod_uid",
+            "5977074b-8f75-4c4f-bb1e-e987138de849"
+          ],
+          [
+            "service",
+            "jvm-platform-target"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.331,
+            "value": 14130536.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "heap"
+          ],
+          [
+            "container",
+            "target"
+          ],
+          [
+            "endpoint",
+            "http"
+          ],
+          [
+            "id",
+            "G1 Survivor Space"
+          ],
+          [
+            "instance",
+            "10.244.1.11:8080"
+          ],
+          [
+            "job",
+            "target"
+          ],
+          [
+            "jvm_run_id",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "namespace",
+            "jvm-opt"
+          ],
+          [
+            "pod",
+            "jvm-platform-target-7f7fc9bd4-h6jlh"
+          ],
+          [
+            "pod_uid",
+            "5977074b-8f75-4c4f-bb1e-e987138de849"
+          ],
+          [
+            "service",
+            "jvm-platform-target"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.331,
+            "value": 6291456.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "target"
+          ],
+          [
+            "endpoint",
+            "http"
+          ],
+          [
+            "id",
+            "CodeHeap 'non-nmethods'"
+          ],
+          [
+            "instance",
+            "10.244.1.11:8080"
+          ],
+          [
+            "job",
+            "target"
+          ],
+          [
+            "jvm_run_id",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "namespace",
+            "jvm-opt"
+          ],
+          [
+            "pod",
+            "jvm-platform-target-7f7fc9bd4-h6jlh"
+          ],
+          [
+            "pod_uid",
+            "5977074b-8f75-4c4f-bb1e-e987138de849"
+          ],
+          [
+            "service",
+            "jvm-platform-target"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.331,
+            "value": 1597056.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "target"
+          ],
+          [
+            "endpoint",
+            "http"
+          ],
+          [
+            "id",
+            "CodeHeap 'non-profiled nmethods'"
+          ],
+          [
+            "instance",
+            "10.244.1.11:8080"
+          ],
+          [
+            "job",
+            "target"
+          ],
+          [
+            "jvm_run_id",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "namespace",
+            "jvm-opt"
+          ],
+          [
+            "pod",
+            "jvm-platform-target-7f7fc9bd4-h6jlh"
+          ],
+          [
+            "pod_uid",
+            "5977074b-8f75-4c4f-bb1e-e987138de849"
+          ],
+          [
+            "service",
+            "jvm-platform-target"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.331,
+            "value": 3425664.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "target"
+          ],
+          [
+            "endpoint",
+            "http"
+          ],
+          [
+            "id",
+            "CodeHeap 'profiled nmethods'"
+          ],
+          [
+            "instance",
+            "10.244.1.11:8080"
+          ],
+          [
+            "job",
+            "target"
+          ],
+          [
+            "jvm_run_id",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "namespace",
+            "jvm-opt"
+          ],
+          [
+            "pod",
+            "jvm-platform-target-7f7fc9bd4-h6jlh"
+          ],
+          [
+            "pod_uid",
+            "5977074b-8f75-4c4f-bb1e-e987138de849"
+          ],
+          [
+            "service",
+            "jvm-platform-target"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.331,
+            "value": 13036416.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "target"
+          ],
+          [
+            "endpoint",
+            "http"
+          ],
+          [
+            "id",
+            "Compressed Class Space"
+          ],
+          [
+            "instance",
+            "10.244.1.11:8080"
+          ],
+          [
+            "job",
+            "target"
+          ],
+          [
+            "jvm_run_id",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "namespace",
+            "jvm-opt"
+          ],
+          [
+            "pod",
+            "jvm-platform-target-7f7fc9bd4-h6jlh"
+          ],
+          [
+            "pod_uid",
+            "5977074b-8f75-4c4f-bb1e-e987138de849"
+          ],
+          [
+            "service",
+            "jvm-platform-target"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.331,
+            "value": 5883016.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "target"
+          ],
+          [
+            "endpoint",
+            "http"
+          ],
+          [
+            "id",
+            "Metaspace"
+          ],
+          [
+            "instance",
+            "10.244.1.11:8080"
+          ],
+          [
+            "job",
+            "target"
+          ],
+          [
+            "jvm_run_id",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "namespace",
+            "jvm-opt"
+          ],
+          [
+            "pod",
+            "jvm-platform-target-7f7fc9bd4-h6jlh"
+          ],
+          [
+            "pod_uid",
+            "5977074b-8f75-4c4f-bb1e-e987138de849"
+          ],
+          [
+            "service",
+            "jvm-platform-target"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.331,
+            "value": 45648128.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "heap"
+          ],
+          [
+            "container",
+            "target"
+          ],
+          [
+            "endpoint",
+            "http"
+          ],
+          [
+            "id",
+            "G1 Eden Space"
+          ],
+          [
+            "instance",
+            "10.244.2.10:8080"
+          ],
+          [
+            "job",
+            "target"
+          ],
+          [
+            "jvm_run_id",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "namespace",
+            "jvm-opt"
+          ],
+          [
+            "pod",
+            "jvm-platform-target-7f7fc9bd4-lnzzs"
+          ],
+          [
+            "pod_uid",
+            "1bfed990-e84e-422c-8321-ff75b286b071"
+          ],
+          [
+            "service",
+            "jvm-platform-target"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.331,
+            "value": 46137344.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "heap"
+          ],
+          [
+            "container",
+            "target"
+          ],
+          [
+            "endpoint",
+            "http"
+          ],
+          [
+            "id",
+            "G1 Old Gen"
+          ],
+          [
+            "instance",
+            "10.244.2.10:8080"
+          ],
+          [
+            "job",
+            "target"
+          ],
+          [
+            "jvm_run_id",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "namespace",
+            "jvm-opt"
+          ],
+          [
+            "pod",
+            "jvm-platform-target-7f7fc9bd4-lnzzs"
+          ],
+          [
+            "pod_uid",
+            "1bfed990-e84e-422c-8321-ff75b286b071"
+          ],
+          [
+            "service",
+            "jvm-platform-target"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.331,
+            "value": 13606248.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "heap"
+          ],
+          [
+            "container",
+            "target"
+          ],
+          [
+            "endpoint",
+            "http"
+          ],
+          [
+            "id",
+            "G1 Survivor Space"
+          ],
+          [
+            "instance",
+            "10.244.2.10:8080"
+          ],
+          [
+            "job",
+            "target"
+          ],
+          [
+            "jvm_run_id",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "namespace",
+            "jvm-opt"
+          ],
+          [
+            "pod",
+            "jvm-platform-target-7f7fc9bd4-lnzzs"
+          ],
+          [
+            "pod_uid",
+            "1bfed990-e84e-422c-8321-ff75b286b071"
+          ],
+          [
+            "service",
+            "jvm-platform-target"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.331,
+            "value": 6815744.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "target"
+          ],
+          [
+            "endpoint",
+            "http"
+          ],
+          [
+            "id",
+            "CodeHeap 'non-nmethods'"
+          ],
+          [
+            "instance",
+            "10.244.2.10:8080"
+          ],
+          [
+            "job",
+            "target"
+          ],
+          [
+            "jvm_run_id",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "namespace",
+            "jvm-opt"
+          ],
+          [
+            "pod",
+            "jvm-platform-target-7f7fc9bd4-lnzzs"
+          ],
+          [
+            "pod_uid",
+            "1bfed990-e84e-422c-8321-ff75b286b071"
+          ],
+          [
+            "service",
+            "jvm-platform-target"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.331,
+            "value": 1597568.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "target"
+          ],
+          [
+            "endpoint",
+            "http"
+          ],
+          [
+            "id",
+            "CodeHeap 'non-profiled nmethods'"
+          ],
+          [
+            "instance",
+            "10.244.2.10:8080"
+          ],
+          [
+            "job",
+            "target"
+          ],
+          [
+            "jvm_run_id",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "namespace",
+            "jvm-opt"
+          ],
+          [
+            "pod",
+            "jvm-platform-target-7f7fc9bd4-lnzzs"
+          ],
+          [
+            "pod_uid",
+            "1bfed990-e84e-422c-8321-ff75b286b071"
+          ],
+          [
+            "service",
+            "jvm-platform-target"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.331,
+            "value": 3450368.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "target"
+          ],
+          [
+            "endpoint",
+            "http"
+          ],
+          [
+            "id",
+            "CodeHeap 'profiled nmethods'"
+          ],
+          [
+            "instance",
+            "10.244.2.10:8080"
+          ],
+          [
+            "job",
+            "target"
+          ],
+          [
+            "jvm_run_id",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "namespace",
+            "jvm-opt"
+          ],
+          [
+            "pod",
+            "jvm-platform-target-7f7fc9bd4-lnzzs"
+          ],
+          [
+            "pod_uid",
+            "1bfed990-e84e-422c-8321-ff75b286b071"
+          ],
+          [
+            "service",
+            "jvm-platform-target"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.331,
+            "value": 12880512.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "target"
+          ],
+          [
+            "endpoint",
+            "http"
+          ],
+          [
+            "id",
+            "Compressed Class Space"
+          ],
+          [
+            "instance",
+            "10.244.2.10:8080"
+          ],
+          [
+            "job",
+            "target"
+          ],
+          [
+            "jvm_run_id",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "namespace",
+            "jvm-opt"
+          ],
+          [
+            "pod",
+            "jvm-platform-target-7f7fc9bd4-lnzzs"
+          ],
+          [
+            "pod_uid",
+            "1bfed990-e84e-422c-8321-ff75b286b071"
+          ],
+          [
+            "service",
+            "jvm-platform-target"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.331,
+            "value": 5881424.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "target"
+          ],
+          [
+            "endpoint",
+            "http"
+          ],
+          [
+            "id",
+            "Metaspace"
+          ],
+          [
+            "instance",
+            "10.244.2.10:8080"
+          ],
+          [
+            "job",
+            "target"
+          ],
+          [
+            "jvm_run_id",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "namespace",
+            "jvm-opt"
+          ],
+          [
+            "pod",
+            "jvm-platform-target-7f7fc9bd4-lnzzs"
+          ],
+          [
+            "pod_uid",
+            "1bfed990-e84e-422c-8321-ff75b286b071"
+          ],
+          [
+            "service",
+            "jvm-platform-target"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.331,
+            "value": 45714288.0
+          }
+        ]
+      }
+    ],
+    "warnings": [],
+    "infos": []
+  },
+  "otlp_metrics": {
+    "kind": "vector",
+    "series": [
+      {
+        "labels": [
+          [
+            "__name__",
+            "otel_jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "heap"
+          ],
+          [
+            "container",
+            "collector"
+          ],
+          [
+            "endpoint",
+            "metrics"
+          ],
+          [
+            "exported_instance",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "exported_job",
+            "jvm-target-service"
+          ],
+          [
+            "id",
+            "G1 Eden Space"
+          ],
+          [
+            "instance",
+            "10.244.2.9:8889"
+          ],
+          [
+            "job",
+            "target-otel"
+          ],
+          [
+            "jvm_run_id",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "k8s_namespace_name",
+            "jvm-opt"
+          ],
+          [
+            "k8s_pod_name",
+            "jvm-platform-target-7f7fc9bd4-h6jlh"
+          ],
+          [
+            "k8s_pod_uid",
+            "5977074b-8f75-4c4f-bb1e-e987138de849"
+          ],
+          [
+            "namespace",
+            "monitoring"
+          ],
+          [
+            "pod",
+            "jvm-otel-collector-79485b6578-rvphr"
+          ],
+          [
+            "service",
+            "jvm-otel-collector"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.337,
+            "value": 46137344.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "otel_jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "heap"
+          ],
+          [
+            "container",
+            "collector"
+          ],
+          [
+            "endpoint",
+            "metrics"
+          ],
+          [
+            "exported_instance",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "exported_job",
+            "jvm-target-service"
+          ],
+          [
+            "id",
+            "G1 Old Gen"
+          ],
+          [
+            "instance",
+            "10.244.2.9:8889"
+          ],
+          [
+            "job",
+            "target-otel"
+          ],
+          [
+            "jvm_run_id",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "k8s_namespace_name",
+            "jvm-opt"
+          ],
+          [
+            "k8s_pod_name",
+            "jvm-platform-target-7f7fc9bd4-h6jlh"
+          ],
+          [
+            "k8s_pod_uid",
+            "5977074b-8f75-4c4f-bb1e-e987138de849"
+          ],
+          [
+            "namespace",
+            "monitoring"
+          ],
+          [
+            "pod",
+            "jvm-otel-collector-79485b6578-rvphr"
+          ],
+          [
+            "service",
+            "jvm-otel-collector"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.337,
+            "value": 14130536.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "otel_jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "heap"
+          ],
+          [
+            "container",
+            "collector"
+          ],
+          [
+            "endpoint",
+            "metrics"
+          ],
+          [
+            "exported_instance",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "exported_job",
+            "jvm-target-service"
+          ],
+          [
+            "id",
+            "G1 Survivor Space"
+          ],
+          [
+            "instance",
+            "10.244.2.9:8889"
+          ],
+          [
+            "job",
+            "target-otel"
+          ],
+          [
+            "jvm_run_id",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "k8s_namespace_name",
+            "jvm-opt"
+          ],
+          [
+            "k8s_pod_name",
+            "jvm-platform-target-7f7fc9bd4-h6jlh"
+          ],
+          [
+            "k8s_pod_uid",
+            "5977074b-8f75-4c4f-bb1e-e987138de849"
+          ],
+          [
+            "namespace",
+            "monitoring"
+          ],
+          [
+            "pod",
+            "jvm-otel-collector-79485b6578-rvphr"
+          ],
+          [
+            "service",
+            "jvm-otel-collector"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.337,
+            "value": 6291456.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "otel_jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "collector"
+          ],
+          [
+            "endpoint",
+            "metrics"
+          ],
+          [
+            "exported_instance",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "exported_job",
+            "jvm-target-service"
+          ],
+          [
+            "id",
+            "CodeHeap 'non-nmethods'"
+          ],
+          [
+            "instance",
+            "10.244.2.9:8889"
+          ],
+          [
+            "job",
+            "target-otel"
+          ],
+          [
+            "jvm_run_id",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "k8s_namespace_name",
+            "jvm-opt"
+          ],
+          [
+            "k8s_pod_name",
+            "jvm-platform-target-7f7fc9bd4-h6jlh"
+          ],
+          [
+            "k8s_pod_uid",
+            "5977074b-8f75-4c4f-bb1e-e987138de849"
+          ],
+          [
+            "namespace",
+            "monitoring"
+          ],
+          [
+            "pod",
+            "jvm-otel-collector-79485b6578-rvphr"
+          ],
+          [
+            "service",
+            "jvm-otel-collector"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.337,
+            "value": 1597056.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "otel_jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "collector"
+          ],
+          [
+            "endpoint",
+            "metrics"
+          ],
+          [
+            "exported_instance",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "exported_job",
+            "jvm-target-service"
+          ],
+          [
+            "id",
+            "CodeHeap 'non-profiled nmethods'"
+          ],
+          [
+            "instance",
+            "10.244.2.9:8889"
+          ],
+          [
+            "job",
+            "target-otel"
+          ],
+          [
+            "jvm_run_id",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "k8s_namespace_name",
+            "jvm-opt"
+          ],
+          [
+            "k8s_pod_name",
+            "jvm-platform-target-7f7fc9bd4-h6jlh"
+          ],
+          [
+            "k8s_pod_uid",
+            "5977074b-8f75-4c4f-bb1e-e987138de849"
+          ],
+          [
+            "namespace",
+            "monitoring"
+          ],
+          [
+            "pod",
+            "jvm-otel-collector-79485b6578-rvphr"
+          ],
+          [
+            "service",
+            "jvm-otel-collector"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.337,
+            "value": 3426432.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "otel_jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "collector"
+          ],
+          [
+            "endpoint",
+            "metrics"
+          ],
+          [
+            "exported_instance",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "exported_job",
+            "jvm-target-service"
+          ],
+          [
+            "id",
+            "CodeHeap 'profiled nmethods'"
+          ],
+          [
+            "instance",
+            "10.244.2.9:8889"
+          ],
+          [
+            "job",
+            "target-otel"
+          ],
+          [
+            "jvm_run_id",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "k8s_namespace_name",
+            "jvm-opt"
+          ],
+          [
+            "k8s_pod_name",
+            "jvm-platform-target-7f7fc9bd4-h6jlh"
+          ],
+          [
+            "k8s_pod_uid",
+            "5977074b-8f75-4c4f-bb1e-e987138de849"
+          ],
+          [
+            "namespace",
+            "monitoring"
+          ],
+          [
+            "pod",
+            "jvm-otel-collector-79485b6578-rvphr"
+          ],
+          [
+            "service",
+            "jvm-otel-collector"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.337,
+            "value": 13080320.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "otel_jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "collector"
+          ],
+          [
+            "endpoint",
+            "metrics"
+          ],
+          [
+            "exported_instance",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "exported_job",
+            "jvm-target-service"
+          ],
+          [
+            "id",
+            "Compressed Class Space"
+          ],
+          [
+            "instance",
+            "10.244.2.9:8889"
+          ],
+          [
+            "job",
+            "target-otel"
+          ],
+          [
+            "jvm_run_id",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "k8s_namespace_name",
+            "jvm-opt"
+          ],
+          [
+            "k8s_pod_name",
+            "jvm-platform-target-7f7fc9bd4-h6jlh"
+          ],
+          [
+            "k8s_pod_uid",
+            "5977074b-8f75-4c4f-bb1e-e987138de849"
+          ],
+          [
+            "namespace",
+            "monitoring"
+          ],
+          [
+            "pod",
+            "jvm-otel-collector-79485b6578-rvphr"
+          ],
+          [
+            "service",
+            "jvm-otel-collector"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.337,
+            "value": 5883016.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "otel_jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "collector"
+          ],
+          [
+            "endpoint",
+            "metrics"
+          ],
+          [
+            "exported_instance",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "exported_job",
+            "jvm-target-service"
+          ],
+          [
+            "id",
+            "Metaspace"
+          ],
+          [
+            "instance",
+            "10.244.2.9:8889"
+          ],
+          [
+            "job",
+            "target-otel"
+          ],
+          [
+            "jvm_run_id",
+            "5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34"
+          ],
+          [
+            "k8s_namespace_name",
+            "jvm-opt"
+          ],
+          [
+            "k8s_pod_name",
+            "jvm-platform-target-7f7fc9bd4-h6jlh"
+          ],
+          [
+            "k8s_pod_uid",
+            "5977074b-8f75-4c4f-bb1e-e987138de849"
+          ],
+          [
+            "namespace",
+            "monitoring"
+          ],
+          [
+            "pod",
+            "jvm-otel-collector-79485b6578-rvphr"
+          ],
+          [
+            "service",
+            "jvm-otel-collector"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.337,
+            "value": 45667536.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "otel_jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "heap"
+          ],
+          [
+            "container",
+            "collector"
+          ],
+          [
+            "endpoint",
+            "metrics"
+          ],
+          [
+            "exported_instance",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "exported_job",
+            "jvm-target-service"
+          ],
+          [
+            "id",
+            "G1 Eden Space"
+          ],
+          [
+            "instance",
+            "10.244.2.9:8889"
+          ],
+          [
+            "job",
+            "target-otel"
+          ],
+          [
+            "jvm_run_id",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "k8s_namespace_name",
+            "jvm-opt"
+          ],
+          [
+            "k8s_pod_name",
+            "jvm-platform-target-7f7fc9bd4-lnzzs"
+          ],
+          [
+            "k8s_pod_uid",
+            "1bfed990-e84e-422c-8321-ff75b286b071"
+          ],
+          [
+            "namespace",
+            "monitoring"
+          ],
+          [
+            "pod",
+            "jvm-otel-collector-79485b6578-rvphr"
+          ],
+          [
+            "service",
+            "jvm-otel-collector"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.337,
+            "value": 45088768.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "otel_jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "heap"
+          ],
+          [
+            "container",
+            "collector"
+          ],
+          [
+            "endpoint",
+            "metrics"
+          ],
+          [
+            "exported_instance",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "exported_job",
+            "jvm-target-service"
+          ],
+          [
+            "id",
+            "G1 Old Gen"
+          ],
+          [
+            "instance",
+            "10.244.2.9:8889"
+          ],
+          [
+            "job",
+            "target-otel"
+          ],
+          [
+            "jvm_run_id",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "k8s_namespace_name",
+            "jvm-opt"
+          ],
+          [
+            "k8s_pod_name",
+            "jvm-platform-target-7f7fc9bd4-lnzzs"
+          ],
+          [
+            "k8s_pod_uid",
+            "1bfed990-e84e-422c-8321-ff75b286b071"
+          ],
+          [
+            "namespace",
+            "monitoring"
+          ],
+          [
+            "pod",
+            "jvm-otel-collector-79485b6578-rvphr"
+          ],
+          [
+            "service",
+            "jvm-otel-collector"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.337,
+            "value": 13606248.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "otel_jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "heap"
+          ],
+          [
+            "container",
+            "collector"
+          ],
+          [
+            "endpoint",
+            "metrics"
+          ],
+          [
+            "exported_instance",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "exported_job",
+            "jvm-target-service"
+          ],
+          [
+            "id",
+            "G1 Survivor Space"
+          ],
+          [
+            "instance",
+            "10.244.2.9:8889"
+          ],
+          [
+            "job",
+            "target-otel"
+          ],
+          [
+            "jvm_run_id",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "k8s_namespace_name",
+            "jvm-opt"
+          ],
+          [
+            "k8s_pod_name",
+            "jvm-platform-target-7f7fc9bd4-lnzzs"
+          ],
+          [
+            "k8s_pod_uid",
+            "1bfed990-e84e-422c-8321-ff75b286b071"
+          ],
+          [
+            "namespace",
+            "monitoring"
+          ],
+          [
+            "pod",
+            "jvm-otel-collector-79485b6578-rvphr"
+          ],
+          [
+            "service",
+            "jvm-otel-collector"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.337,
+            "value": 6815744.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "otel_jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "collector"
+          ],
+          [
+            "endpoint",
+            "metrics"
+          ],
+          [
+            "exported_instance",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "exported_job",
+            "jvm-target-service"
+          ],
+          [
+            "id",
+            "CodeHeap 'non-nmethods'"
+          ],
+          [
+            "instance",
+            "10.244.2.9:8889"
+          ],
+          [
+            "job",
+            "target-otel"
+          ],
+          [
+            "jvm_run_id",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "k8s_namespace_name",
+            "jvm-opt"
+          ],
+          [
+            "k8s_pod_name",
+            "jvm-platform-target-7f7fc9bd4-lnzzs"
+          ],
+          [
+            "k8s_pod_uid",
+            "1bfed990-e84e-422c-8321-ff75b286b071"
+          ],
+          [
+            "namespace",
+            "monitoring"
+          ],
+          [
+            "pod",
+            "jvm-otel-collector-79485b6578-rvphr"
+          ],
+          [
+            "service",
+            "jvm-otel-collector"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.337,
+            "value": 1597568.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "otel_jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "collector"
+          ],
+          [
+            "endpoint",
+            "metrics"
+          ],
+          [
+            "exported_instance",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "exported_job",
+            "jvm-target-service"
+          ],
+          [
+            "id",
+            "CodeHeap 'non-profiled nmethods'"
+          ],
+          [
+            "instance",
+            "10.244.2.9:8889"
+          ],
+          [
+            "job",
+            "target-otel"
+          ],
+          [
+            "jvm_run_id",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "k8s_namespace_name",
+            "jvm-opt"
+          ],
+          [
+            "k8s_pod_name",
+            "jvm-platform-target-7f7fc9bd4-lnzzs"
+          ],
+          [
+            "k8s_pod_uid",
+            "1bfed990-e84e-422c-8321-ff75b286b071"
+          ],
+          [
+            "namespace",
+            "monitoring"
+          ],
+          [
+            "pod",
+            "jvm-otel-collector-79485b6578-rvphr"
+          ],
+          [
+            "service",
+            "jvm-otel-collector"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.337,
+            "value": 3450368.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "otel_jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "collector"
+          ],
+          [
+            "endpoint",
+            "metrics"
+          ],
+          [
+            "exported_instance",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "exported_job",
+            "jvm-target-service"
+          ],
+          [
+            "id",
+            "CodeHeap 'profiled nmethods'"
+          ],
+          [
+            "instance",
+            "10.244.2.9:8889"
+          ],
+          [
+            "job",
+            "target-otel"
+          ],
+          [
+            "jvm_run_id",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "k8s_namespace_name",
+            "jvm-opt"
+          ],
+          [
+            "k8s_pod_name",
+            "jvm-platform-target-7f7fc9bd4-lnzzs"
+          ],
+          [
+            "k8s_pod_uid",
+            "1bfed990-e84e-422c-8321-ff75b286b071"
+          ],
+          [
+            "namespace",
+            "monitoring"
+          ],
+          [
+            "pod",
+            "jvm-otel-collector-79485b6578-rvphr"
+          ],
+          [
+            "service",
+            "jvm-otel-collector"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.337,
+            "value": 12863104.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "otel_jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "collector"
+          ],
+          [
+            "endpoint",
+            "metrics"
+          ],
+          [
+            "exported_instance",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "exported_job",
+            "jvm-target-service"
+          ],
+          [
+            "id",
+            "Compressed Class Space"
+          ],
+          [
+            "instance",
+            "10.244.2.9:8889"
+          ],
+          [
+            "job",
+            "target-otel"
+          ],
+          [
+            "jvm_run_id",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "k8s_namespace_name",
+            "jvm-opt"
+          ],
+          [
+            "k8s_pod_name",
+            "jvm-platform-target-7f7fc9bd4-lnzzs"
+          ],
+          [
+            "k8s_pod_uid",
+            "1bfed990-e84e-422c-8321-ff75b286b071"
+          ],
+          [
+            "namespace",
+            "monitoring"
+          ],
+          [
+            "pod",
+            "jvm-otel-collector-79485b6578-rvphr"
+          ],
+          [
+            "service",
+            "jvm-otel-collector"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.337,
+            "value": 5881424.0
+          }
+        ]
+      },
+      {
+        "labels": [
+          [
+            "__name__",
+            "otel_jvm_memory_used_bytes"
+          ],
+          [
+            "application",
+            "jvm-target-service"
+          ],
+          [
+            "area",
+            "nonheap"
+          ],
+          [
+            "container",
+            "collector"
+          ],
+          [
+            "endpoint",
+            "metrics"
+          ],
+          [
+            "exported_instance",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "exported_job",
+            "jvm-target-service"
+          ],
+          [
+            "id",
+            "Metaspace"
+          ],
+          [
+            "instance",
+            "10.244.2.9:8889"
+          ],
+          [
+            "job",
+            "target-otel"
+          ],
+          [
+            "jvm_run_id",
+            "1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d"
+          ],
+          [
+            "k8s_namespace_name",
+            "jvm-opt"
+          ],
+          [
+            "k8s_pod_name",
+            "jvm-platform-target-7f7fc9bd4-lnzzs"
+          ],
+          [
+            "k8s_pod_uid",
+            "1bfed990-e84e-422c-8321-ff75b286b071"
+          ],
+          [
+            "namespace",
+            "monitoring"
+          ],
+          [
+            "pod",
+            "jvm-otel-collector-79485b6578-rvphr"
+          ],
+          [
+            "service",
+            "jvm-otel-collector"
+          ]
+        ],
+        "samples": [
+          {
+            "timestamp": 1792438024.337,
+            "value": 45713368.0
+          }
+        ]
+      }
+    ],
+    "warnings": [],
+    "infos": []
+  },
+  "error_type": "AssertionError",
+  "error": "Actual workload did not reach OTLP counter",
+  "finished_at": 1792438024.347422
+}

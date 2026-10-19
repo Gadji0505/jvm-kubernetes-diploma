@@ -1,0 +1,23 @@
+{
+  "status": "FAIL",
+  "run_id": "eebcbb7ba56c",
+  "transport_pid": 9948,
+  "screenshots": [
+    {
+      "uid": "jvm-opt-runtime",
+      "file": "phase-5-grafana-jvm-opt-runtime-eebcbb7ba56c.png",
+      "data_query_errors": [],
+      "no_data_messages": 0,
+      "canvas_count": 8
+    },
+    {
+      "uid": "jvm-opt-resources",
+      "file": "phase-5-grafana-jvm-opt-resources-eebcbb7ba56c.png",
+      "data_query_errors": [],
+      "no_data_messages": 0,
+      "canvas_count": 8
+    }
+  ],
+  "error": "TimeoutError: page.waitForFunction: Timeout 30000ms exceeded.",
+  "transport_stopped": false
+}

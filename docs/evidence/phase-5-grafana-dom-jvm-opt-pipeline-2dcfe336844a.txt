@@ -1,0 +1,63 @@
+Skip to main content
+Grafana
+
+Bookmarks
+
+Starred
+
+Dashboards
+
+Explore
+
+Drilldown
+
+Alerting
+
+Connections
+
+Administration
+
+Dashboards
+JVM Research Telemetry Pipeline
+Search...
+ctrl+k
+Last 15 minutes
+UTC
+Refresh
+1m
+Make editable
+Prometheus
+Prometheus
+Target Pod
+All
+JVM process
+All
+JVM research dashboards
+JVM memory by direct / OTLP paths
+direct 1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d
+direct 5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34
+OTLP 1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d
+OTLP 5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34
+Source sample age direct / OTLP
+direct 1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d
+direct 5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34
+OTLP 1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d
+OTLP 5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34
+Completed workload direct / OTLP
+direct 1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d
+direct 5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34
+OTLP 1bfed990-e84e-422c-8321-ff75b286b071-512b4645-1d16-48ca-bec5-f74aa019ae9d
+OTLP 5977074b-8f75-4c4f-bb1e-e987138de849-b98e6737-1ef3-4429-a47c-db184bc96f34
+Scrape health by path
+target-otel jvm-otel-collector-79485b6578-rvphr
+otel-collector jvm-otel-collector-79485b6578-rvphr
+target jvm-platform-target-7f7fc9bd4-h6jlh
+target jvm-platform-target-7f7fc9bd4-lnzzs
+Collector accepted metric points / second
+accepted
+Collector refused metric points / second
+refused
+Direct JVM processes missing OTLP data
+No data
+Collector resident memory
+jvm-otel-collector-79485b6578-rvphr

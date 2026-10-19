@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "run_id": "2dcfe336844a",
+  "transport_pid": 26584,
+  "screenshots": [
+    {
+      "uid": "jvm-opt-runtime",
+      "file": "phase-5-grafana-jvm-opt-runtime-2dcfe336844a.png",
+      "data_query_errors": [],
+      "client_errors": [],
+      "paint_timeout": false,
+      "no_data_messages": 0,
+      "canvas_count": 8
+    },
+    {
+      "uid": "jvm-opt-resources",
+      "file": "phase-5-grafana-jvm-opt-resources-2dcfe336844a.png",
+      "data_query_errors": [],
+      "client_errors": [],
+      "paint_timeout": false,
+      "no_data_messages": 0,
+      "canvas_count": 8
+    },
+    {
+      "uid": "jvm-opt-pipeline",
+      "file": "phase-5-grafana-jvm-opt-pipeline-2dcfe336844a.png",
+      "data_query_errors": [],
+      "client_errors": [],
+      "paint_timeout": false,
+      "no_data_messages": 1,
+      "canvas_count": 7
+    }
+  ],
+  "transport_stopped": true
+}

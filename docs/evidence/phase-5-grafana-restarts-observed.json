@@ -1,0 +1,174 @@
+[
+  {
+    "allocatedResources": {
+      "cpu": "50m",
+      "memory": "128Mi"
+    },
+    "containerID": "containerd://a922779a2a4e259b95c6122a82035748b097e3c975010759932e6a60c000adb2",
+    "image": "docker.io/grafana/grafana:13.2.4-distroless",
+    "imageID": "docker.io/grafana/grafana@sha256:ae3d3add290adbe6a88412229f5d76fd7bb82743050881698642d3d62f277e35",
+    "lastState": {
+      "terminated": {
+        "containerID": "containerd://1d2e512d90796a417e10858313a4285d8c742bc74e4c8109eeb67db118f2cf27",
+        "exitCode": 137,
+        "finishedAt": "2026-10-19T19:37:17Z",
+        "reason": "Error",
+        "startedAt": "2026-10-19T18:55:05Z"
+      }
+    },
+    "name": "grafana",
+    "ready": true,
+    "resources": {
+      "limits": {
+        "cpu": "500m",
+        "memory": "512Mi"
+      },
+      "requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      }
+    },
+    "restartCount": 2,
+    "started": true,
+    "state": {
+      "running": {
+        "startedAt": "2026-10-19T19:37:17Z"
+      }
+    },
+    "user": {
+      "linux": {
+        "gid": 472,
+        "supplementalGroups": [
+          472
+        ],
+        "uid": 472
+      }
+    },
+    "volumeMounts": [
+      {
+        "mountPath": "/tmp",
+        "name": "tmp"
+      },
+      {
+        "mountPath": "/etc/grafana/grafana.ini",
+        "name": "config"
+      },
+      {
+        "mountPath": "/var/lib/grafana",
+        "name": "storage"
+      },
+      {
+        "mountPath": "/var/lib/grafana-search",
+        "name": "search"
+      },
+      {
+        "mountPath": "/tmp/dashboards",
+        "name": "sc-dashboard-volume"
+      },
+      {
+        "mountPath": "/etc/grafana/provisioning/dashboards/sc-dashboardproviders.yaml",
+        "name": "sc-dashboard-provider"
+      },
+      {
+        "mountPath": "/etc/grafana/provisioning/datasources",
+        "name": "sc-datasources-volume"
+      },
+      {
+        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+        "name": "kube-api-access-zjkd6",
+        "readOnly": true,
+        "recursiveReadOnly": "Disabled"
+      }
+    ]
+  },
+  {
+    "containerID": "containerd://055dfc0c7585159ae31fb6c6f9267cdfcef56a2f88ab14019064c3a1e98d2836",
+    "image": "quay.io/kiwigrid/k8s-sidecar:2.14.1",
+    "imageID": "quay.io/kiwigrid/k8s-sidecar@sha256:092dbe0c335fba9af414a27630ca68f34df6185784fa847d9954187e69dbfdd7",
+    "lastState": {
+      "terminated": {
+        "containerID": "containerd://8f3d78f010094d1cb3f78ae1f75d12394ea5c9c3d4d07dd974a13a1158d7a5bb",
+        "exitCode": 255,
+        "finishedAt": "2026-10-19T18:54:54Z",
+        "reason": "Unknown",
+        "startedAt": "2026-10-19T13:06:35Z"
+      }
+    },
+    "name": "grafana-sc-dashboard",
+    "ready": true,
+    "resources": {},
+    "restartCount": 1,
+    "started": true,
+    "state": {
+      "running": {
+        "startedAt": "2026-10-19T18:55:04Z"
+      }
+    },
+    "user": {
+      "linux": {
+        "gid": 472,
+        "supplementalGroups": [
+          472
+        ],
+        "uid": 472
+      }
+    },
+    "volumeMounts": [
+      {
+        "mountPath": "/tmp/dashboards",
+        "name": "sc-dashboard-volume"
+      },
+      {
+        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+        "name": "kube-api-access-zjkd6",
+        "readOnly": true,
+        "recursiveReadOnly": "Disabled"
+      }
+    ]
+  },
+  {
+    "containerID": "containerd://2622eb16e5d4e3f2a9754dc8be76073d4153ed221ec1f7247307b60291e54f1b",
+    "image": "quay.io/kiwigrid/k8s-sidecar:2.14.1",
+    "imageID": "quay.io/kiwigrid/k8s-sidecar@sha256:092dbe0c335fba9af414a27630ca68f34df6185784fa847d9954187e69dbfdd7",
+    "lastState": {
+      "terminated": {
+        "containerID": "containerd://2075a047720fb93dedd8a57ee0000715f3677a8a459e78426799367351093e5f",
+        "exitCode": 255,
+        "finishedAt": "2026-10-19T18:54:54Z",
+        "reason": "Unknown",
+        "startedAt": "2026-10-19T13:06:35Z"
+      }
+    },
+    "name": "grafana-sc-datasources",
+    "ready": true,
+    "resources": {},
+    "restartCount": 1,
+    "started": true,
+    "state": {
+      "running": {
+        "startedAt": "2026-10-19T18:55:04Z"
+      }
+    },
+    "user": {
+      "linux": {
+        "gid": 472,
+        "supplementalGroups": [
+          472
+        ],
+        "uid": 472
+      }
+    },
+    "volumeMounts": [
+      {
+        "mountPath": "/etc/grafana/provisioning/datasources",
+        "name": "sc-datasources-volume"
+      },
+      {
+        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+        "name": "kube-api-access-zjkd6",
+        "readOnly": true,
+        "recursiveReadOnly": "Disabled"
+      }
+    ]
+  }
+]

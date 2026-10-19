@@ -194,7 +194,10 @@ class ActuationFixture(unittest.IsolatedAsyncioTestCase):
         self.scratch = ROOT / 'artifacts/test-runs' / ('actuation-' + uuid.uuid4().hex)
         self.scratch.mkdir(parents=True, mode=0o777)
         self.journal = Journal(self.scratch / 'events.jsonl')
-        self.client = KubernetesClient(self.url, KubernetesOptions(request_timeout_s=0.1, total_timeout_s=0.3, backoff_s=0), allow_loopback_http=True)
+        # The fixture tests protocol/CAS/recovery, not a sub-100ms Windows
+        # scheduling guarantee. Browser/Docker startup can pause this event loop
+        # longer than that; use bounded timeouts that still permit real rollback.
+        self.client = KubernetesClient(self.url, KubernetesOptions(request_timeout_s=1, total_timeout_s=3, backoff_s=0), allow_loopback_http=True)
         await self.client.__aenter__()
 
     async def asyncTearDown(self) -> None:
@@ -289,12 +292,13 @@ class ActuationHttpTests(ActuationFixture):
 
     async def test_infeasible_and_unready_candidates_roll_back(self) -> None:
         async with KubernetesLease(self.client, 'jvm-opt') as lease:
-            actuator = self.actuator(lease, timeout=0.15)
+            actuator = self.actuator(lease, timeout=1)
             for index, mode in enumerate(('infeasible', 'unready'), 1):
                 self.mode = mode
-                with self.assertRaises(ActuationError):
+                with self.assertRaises(ActuationError) as rejected:
                     await actuator.apply(self.candidate, index)
-                self.assertEqual('rolled_back', self.stored().state)
+                self.assertEqual('rolled_back', self.stored().state,
+                    f'{type(rejected.exception).__name__}: {rejected.exception}; cause={rejected.exception.__cause__!r}')
                 self.assertEqual(self.baseline, configuration_of(await actuator.reader.snapshot()))
 
     async def test_heap_qos_native_reserve_and_restart_policy_reject_before_intent(self) -> None:

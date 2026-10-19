@@ -1,0 +1,84 @@
+Skip to main content
+Grafana
+
+Bookmarks
+
+Starred
+
+Dashboards
+
+Explore
+
+Drilldown
+
+Alerting
+
+Connections
+
+Administration
+
+Dashboards
+JVM Research Runtime
+Search...
+ctrl+k
+Last 15 minutes
+UTC
+Refresh
+5s
+Make editable
+Prometheus
+Prometheus
+Target Pod
+All
+JVM process
+All
+JVM research dashboards
+Heap used / committed / maximum
+jvm-platform-target-584f6f59df-b624c used
+jvm-platform-target-584f6f59df-m2qfz used
+jvm-platform-target-7f7fc9bd4-h6jlh used
+jvm-platform-target-7f7fc9bd4-lnzzs used
+jvm-platform-target-584f6f59df-b624c committed
+jvm-platform-target-584f6f59df-m2qfz committed
+jvm-platform-target-7f7fc9bd4-h6jlh committed
+jvm-platform-target-7f7fc9bd4-lnzzs committed
+jvm-platform-target-584f6f59df-b624c max
+jvm-platform-target-584f6f59df-m2qfz max
+jvm-platform-target-7f7fc9bd4-h6jlh max
+jvm-platform-target-7f7fc9bd4-lnzzs max
+Non-heap used
+jvm-platform-target-584f6f59df-b624c
+jvm-platform-target-584f6f59df-m2qfz
+jvm-platform-target-7f7fc9bd4-h6jlh
+jvm-platform-target-7f7fc9bd4-lnzzs
+Workload allocated bytes / second
+jvm-platform-target-584f6f59df-b624c
+jvm-platform-target-584f6f59df-m2qfz
+jvm-platform-target-7f7fc9bd4-h6jlh
+jvm-platform-target-7f7fc9bd4-lnzzs
+Recorded GC pause time
+jvm-platform-target-584f6f59df-b624c ms/s
+jvm-platform-target-584f6f59df-m2qfz ms/s
+jvm-platform-target-7f7fc9bd4-h6jlh ms/s
+jvm-platform-target-7f7fc9bd4-lnzzs ms/s
+GC pause p99
+jvm-platform-target-584f6f59df-b624c
+jvm-platform-target-584f6f59df-m2qfz
+jvm-platform-target-7f7fc9bd4-h6jlh
+jvm-platform-target-7f7fc9bd4-lnzzs
+Workload retained bytes
+jvm-platform-target-584f6f59df-b624c
+jvm-platform-target-7f7fc9bd4-h6jlh
+jvm-platform-target-7f7fc9bd4-lnzzs
+jvm-platform-target-584f6f59df-m2qfz
+Live threads
+jvm-platform-target-584f6f59df-b624c
+jvm-platform-target-7f7fc9bd4-h6jlh
+jvm-platform-target-7f7fc9bd4-lnzzs
+jvm-platform-target-584f6f59df-m2qfz
+Inflight admitted workload
+jvm-platform-target-584f6f59df-b624c
+jvm-platform-target-7f7fc9bd4-h6jlh
+jvm-platform-target-7f7fc9bd4-lnzzs
+jvm-platform-target-584f6f59df-m2qfz
+Powered by

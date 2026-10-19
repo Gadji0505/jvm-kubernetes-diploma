@@ -1,0 +1,1 @@
+PASS actual Grafana dashboards rendered; inspect all 3 PNGs for visual QA

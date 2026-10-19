@@ -1,0 +1,1 @@
+PASS pinned Collector Ready; app delivery must be verified separately

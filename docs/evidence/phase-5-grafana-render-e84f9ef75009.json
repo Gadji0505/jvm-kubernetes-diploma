@@ -1,0 +1,8 @@
+{
+  "status": "FAIL",
+  "run_id": "e84f9ef75009",
+  "transport_pid": 18652,
+  "screenshots": [],
+  "error": "Error: Grafana transport exited",
+  "transport_stopped": true
+}

@@ -1,0 +1,13 @@
+Unable to find image 'otel/opentelemetry-collector-contrib:0.163.1@sha256:1175b03003053962012f5a231f5567f66a3e8fdb960c7835c0e48f7aa1555806' locally
+docker.io/otel/opentelemetry-collector-contrib@sha256:1175b03003053962012f5a231f5567f66a3e8fdb960c7835c0e48f7aa1555806: Pulling from otel/opentelemetry-collector-contrib
+71b1b4a3cc88: Pulling fs layer
+0b44eecd6f66: Pulling fs layer
+5c88e1250ab8: Pulling fs layer
+71b1b4a3cc88: Download complete
+0b44eecd6f66: Download complete
+0b44eecd6f66: Pull complete
+5c88e1250ab8: Download complete
+5c88e1250ab8: Pull complete
+71b1b4a3cc88: Pull complete
+Digest: sha256:1175b03003053962012f5a231f5567f66a3e8fdb960c7835c0e48f7aa1555806
+Status: Downloaded newer image for otel/opentelemetry-collector-contrib@sha256:1175b03003053962012f5a231f5567f66a3e8fdb960c7835c0e48f7aa1555806

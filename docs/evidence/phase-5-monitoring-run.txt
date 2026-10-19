@@ -1,0 +1,18 @@
+Evidence: docs\evidence\phase-5-monitoring-live-ee555355b8cd.json
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\verify_monitoring.py", line 176, in <module>
+    main()
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\verify_monitoring.py", line 116, in main
+    asyncio.run(verify_identity(urls['prometheus'], config['server'], ca, token, report))
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\verify_monitoring.py", line 65, in verify_identity
+    raise AssertionError('Actual workload did not reach OTLP counter')
+AssertionError: Actual workload did not reach OTLP counter

@@ -1,0 +1,791 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "checksum/config": "291e7a3b52808a7a401ef858d37800af89e86244c86170863ffd7cfe24059242",
+          "checksum/sc-dashboard-provider-config": "e70bf6a851099d385178a76de9757bb0bef8299da6d8443602590e44f05fdf24",
+          "checksum/secret": "340160770655953fc6d501a5b25158a36e4b2a8681cddc90e2fc3041b6126b58",
+          "kubectl.kubernetes.io/default-container": "grafana"
+        },
+        "creationTimestamp": "2026-10-19T19:41:06Z",
+        "generateName": "jvm-monitoring-grafana-5f7c96bb88-",
+        "generation": 1,
+        "labels": {
+          "app.kubernetes.io/instance": "jvm-monitoring",
+          "app.kubernetes.io/name": "grafana",
+          "app.kubernetes.io/version": "13.2.4",
+          "helm.sh/chart": "grafana-14.0.1",
+          "pod-template-hash": "5f7c96bb88"
+        },
+        "name": "jvm-monitoring-grafana-5f7c96bb88-xzkgs",
+        "namespace": "monitoring",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "jvm-monitoring-grafana-5f7c96bb88",
+            "uid": "6708fdf0-8efc-4c8a-b6f9-359bf1776d22"
+          }
+        ],
+        "resourceVersion": "39046",
+        "uid": "40688d4f-1989-4bf4-87eb-6527ecd33d8e"
+      },
+      "spec": {
+        "automountServiceAccountToken": true,
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "METHOD",
+                "value": "WATCH"
+              },
+              {
+                "name": "LABEL",
+                "value": "grafana_dashboard"
+              },
+              {
+                "name": "LABEL_VALUE",
+                "value": "1"
+              },
+              {
+                "name": "FOLDER",
+                "value": "/tmp/dashboards"
+              },
+              {
+                "name": "RESOURCE",
+                "value": "both"
+              },
+              {
+                "name": "NAMESPACE",
+                "value": "ALL"
+              },
+              {
+                "name": "REQ_USERNAME",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "admin-user",
+                    "name": "jvm-monitoring-grafana"
+                  }
+                }
+              },
+              {
+                "name": "REQ_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "admin-password",
+                    "name": "jvm-monitoring-grafana"
+                  }
+                }
+              },
+              {
+                "name": "REQ_URL",
+                "value": "http://localhost:3000/api/admin/provisioning/dashboards/reload"
+              },
+              {
+                "name": "REQ_METHOD",
+                "value": "POST"
+              }
+            ],
+            "image": "quay.io/kiwigrid/k8s-sidecar:2.14.1",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "grafana-sc-dashboard",
+            "resources": {},
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "readOnlyRootFilesystem": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/tmp/dashboards",
+                "name": "sc-dashboard-volume"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-545p8",
+                "readOnly": true
+              }
+            ]
+          },
+          {
+            "env": [
+              {
+                "name": "METHOD",
+                "value": "WATCH"
+              },
+              {
+                "name": "LABEL",
+                "value": "grafana_datasource"
+              },
+              {
+                "name": "LABEL_VALUE",
+                "value": "1"
+              },
+              {
+                "name": "FOLDER",
+                "value": "/etc/grafana/provisioning/datasources"
+              },
+              {
+                "name": "RESOURCE",
+                "value": "both"
+              },
+              {
+                "name": "REQ_USERNAME",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "admin-user",
+                    "name": "jvm-monitoring-grafana"
+                  }
+                }
+              },
+              {
+                "name": "REQ_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "admin-password",
+                    "name": "jvm-monitoring-grafana"
+                  }
+                }
+              },
+              {
+                "name": "REQ_URL",
+                "value": "http://localhost:3000/api/admin/provisioning/datasources/reload"
+              },
+              {
+                "name": "REQ_METHOD",
+                "value": "POST"
+              }
+            ],
+            "image": "quay.io/kiwigrid/k8s-sidecar:2.14.1",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "grafana-sc-datasources",
+            "resources": {},
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "readOnlyRootFilesystem": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/etc/grafana/provisioning/datasources",
+                "name": "sc-datasources-volume"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-545p8",
+                "readOnly": true
+              }
+            ]
+          },
+          {
+            "env": [
+              {
+                "name": "POD_IP",
+                "valueFrom": {
+                  "fieldRef": {
+                    "apiVersion": "v1",
+                    "fieldPath": "status.podIP"
+                  }
+                }
+              },
+              {
+                "name": "GF_SECURITY_ADMIN_USER",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "admin-user",
+                    "name": "jvm-monitoring-grafana"
+                  }
+                }
+              },
+              {
+                "name": "GF_SECURITY_ADMIN_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "admin-password",
+                    "name": "jvm-monitoring-grafana"
+                  }
+                }
+              },
+              {
+                "name": "GF_PATHS_DATA",
+                "value": "/var/lib/grafana/"
+              },
+              {
+                "name": "GF_PATHS_LOGS",
+                "value": "/var/log/grafana"
+              },
+              {
+                "name": "GF_PATHS_PLUGINS",
+                "value": "/var/lib/grafana/plugins"
+              },
+              {
+                "name": "GF_PATHS_PROVISIONING",
+                "value": "/etc/grafana/provisioning"
+              },
+              {
+                "name": "GF_UNIFIED_STORAGE_INDEX_PATH",
+                "value": "/var/lib/grafana-search/bleve"
+              },
+              {
+                "name": "GOMEMLIMIT",
+                "value": "460MiB"
+              }
+            ],
+            "image": "docker.io/grafana/grafana:13.2.4-distroless",
+            "imagePullPolicy": "IfNotPresent",
+            "livenessProbe": {
+              "failureThreshold": 10,
+              "httpGet": {
+                "path": "/api/health",
+                "port": "grafana",
+                "scheme": "HTTP"
+              },
+              "initialDelaySeconds": 60,
+              "periodSeconds": 10,
+              "successThreshold": 1,
+              "timeoutSeconds": 30
+            },
+            "name": "grafana",
+            "ports": [
+              {
+                "containerPort": 3000,
+                "name": "grafana",
+                "protocol": "TCP"
+              },
+              {
+                "containerPort": 9094,
+                "name": "gossip-tcp",
+                "protocol": "TCP"
+              },
+              {
+                "containerPort": 9094,
+                "name": "gossip-udp",
+                "protocol": "UDP"
+              },
+              {
+                "containerPort": 6060,
+                "name": "profiling",
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/api/health",
+                "port": "grafana",
+                "scheme": "HTTP"
+              },
+              "periodSeconds": 10,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "privileged": false,
+              "readOnlyRootFilesystem": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/etc/grafana/grafana.ini",
+                "name": "config",
+                "subPath": "grafana.ini"
+              },
+              {
+                "mountPath": "/var/lib/grafana",
+                "name": "storage"
+              },
+              {
+                "mountPath": "/var/lib/grafana-search",
+                "name": "search"
+              },
+              {
+                "mountPath": "/tmp/dashboards",
+                "name": "sc-dashboard-volume"
+              },
+              {
+                "mountPath": "/etc/grafana/provisioning/dashboards/sc-dashboardproviders.yaml",
+                "name": "sc-dashboard-provider",
+                "subPath": "provider.yaml"
+              },
+              {
+                "mountPath": "/etc/grafana/provisioning/datasources",
+                "name": "sc-datasources-volume"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-545p8",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "initContainers": [
+          {
+            "command": [
+              "chown",
+              "-R",
+              "472:472",
+              "/var/lib/grafana"
+            ],
+            "image": "docker.io/library/busybox:1.38.0",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "init-chown-data",
+            "resources": {},
+            "securityContext": {
+              "capabilities": {
+                "add": [
+                  "CHOWN",
+                  "DAC_OVERRIDE"
+                ],
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "readOnlyRootFilesystem": false,
+              "runAsNonRoot": false,
+              "runAsUser": 0,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/lib/grafana",
+                "name": "storage"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-545p8",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "nodeName": "jvm-opt-worker",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {
+          "fsGroup": 472,
+          "runAsGroup": 472,
+          "runAsNonRoot": true,
+          "runAsUser": 472
+        },
+        "serviceAccount": "jvm-monitoring-grafana",
+        "serviceAccountName": "jvm-monitoring-grafana",
+        "shareProcessNamespace": false,
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "emptyDir": {},
+            "name": "tmp"
+          },
+          {
+            "configMap": {
+              "defaultMode": 420,
+              "name": "jvm-monitoring-grafana"
+            },
+            "name": "config"
+          },
+          {
+            "name": "storage",
+            "persistentVolumeClaim": {
+              "claimName": "jvm-monitoring-grafana"
+            }
+          },
+          {
+            "emptyDir": {},
+            "name": "search"
+          },
+          {
+            "emptyDir": {},
+            "name": "sc-dashboard-volume"
+          },
+          {
+            "configMap": {
+              "defaultMode": 420,
+              "name": "jvm-monitoring-grafana-config-dashboards"
+            },
+            "name": "sc-dashboard-provider"
+          },
+          {
+            "emptyDir": {},
+            "name": "sc-datasources-volume"
+          },
+          {
+            "name": "kube-api-access-545p8",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "allocatedResources": {
+          "cpu": "50m",
+          "memory": "128Mi"
+        },
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-19T19:41:07Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-19T19:41:07Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-19T19:41:18Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-19T19:41:18Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-19T19:41:06Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "50m",
+              "memory": "128Mi"
+            },
+            "containerID": "containerd://02c94c0abe561019ac44efeccecb7d168e1c34db24f40d8c8bc498bae7a1c405",
+            "image": "docker.io/grafana/grafana:13.2.4-distroless",
+            "imageID": "docker.io/grafana/grafana@sha256:ae3d3add290adbe6a88412229f5d76fd7bb82743050881698642d3d62f277e35",
+            "lastState": {},
+            "name": "grafana",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-10-19T19:41:07Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 472,
+                "supplementalGroups": [
+                  472
+                ],
+                "uid": 472
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/etc/grafana/grafana.ini",
+                "name": "config"
+              },
+              {
+                "mountPath": "/var/lib/grafana",
+                "name": "storage"
+              },
+              {
+                "mountPath": "/var/lib/grafana-search",
+                "name": "search"
+              },
+              {
+                "mountPath": "/tmp/dashboards",
+                "name": "sc-dashboard-volume"
+              },
+              {
+                "mountPath": "/etc/grafana/provisioning/dashboards/sc-dashboardproviders.yaml",
+                "name": "sc-dashboard-provider"
+              },
+              {
+                "mountPath": "/etc/grafana/provisioning/datasources",
+                "name": "sc-datasources-volume"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-545p8",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          },
+          {
+            "containerID": "containerd://cbf574bc644353fc06dc70e8edb4250b8c41798f75346630f548032bc1012b81",
+            "image": "quay.io/kiwigrid/k8s-sidecar:2.14.1",
+            "imageID": "quay.io/kiwigrid/k8s-sidecar@sha256:092dbe0c335fba9af414a27630ca68f34df6185784fa847d9954187e69dbfdd7",
+            "lastState": {},
+            "name": "grafana-sc-dashboard",
+            "ready": true,
+            "resources": {},
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-10-19T19:41:07Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 472,
+                "supplementalGroups": [
+                  472
+                ],
+                "uid": 472
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/tmp/dashboards",
+                "name": "sc-dashboard-volume"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-545p8",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          },
+          {
+            "containerID": "containerd://58162913219bcf1a4a7b50cf25f1048059122c70672b6b18e94c215767163db9",
+            "image": "quay.io/kiwigrid/k8s-sidecar:2.14.1",
+            "imageID": "quay.io/kiwigrid/k8s-sidecar@sha256:092dbe0c335fba9af414a27630ca68f34df6185784fa847d9954187e69dbfdd7",
+            "lastState": {},
+            "name": "grafana-sc-datasources",
+            "ready": true,
+            "resources": {},
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-10-19T19:41:07Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 472,
+                "supplementalGroups": [
+                  472
+                ],
+                "uid": 472
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/etc/grafana/provisioning/datasources",
+                "name": "sc-datasources-volume"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-545p8",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "hostIP": "172.18.0.2",
+        "hostIPs": [
+          {
+            "ip": "172.18.0.2"
+          }
+        ],
+        "initContainerStatuses": [
+          {
+            "containerID": "containerd://16ac8c60a34506635cadc71eb396c34cb06b5278c56e35184b7193c9c3bf1dee",
+            "image": "docker.io/library/busybox:1.38.0",
+            "imageID": "docker.io/library/busybox@sha256:fd7dc98638c8e305f4dc34e979f1c0fdfdcaeb0fbf8fcff77ae834b6da3d7e6e",
+            "lastState": {},
+            "name": "init-chown-data",
+            "ready": true,
+            "resources": {},
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "terminated": {
+                "containerID": "containerd://16ac8c60a34506635cadc71eb396c34cb06b5278c56e35184b7193c9c3bf1dee",
+                "exitCode": 0,
+                "finishedAt": "2026-10-19T19:41:07Z",
+                "reason": "Completed",
+                "startedAt": "2026-10-19T19:41:07Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 472,
+                "supplementalGroups": [
+                  10,
+                  472
+                ],
+                "uid": 0
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/var/lib/grafana",
+                "name": "storage"
+              },
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-545p8",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "observedGeneration": 1,
+        "phase": "Running",
+        "podIP": "10.244.2.12",
+        "podIPs": [
+          {
+            "ip": "10.244.2.12"
+          }
+        ],
+        "qosClass": "Burstable",
+        "resources": {
+          "limits": {
+            "cpu": "500m",
+            "memory": "512Mi"
+          },
+          "requests": {
+            "cpu": "28m",
+            "memory": "128Mi"
+          }
+        },
+        "startTime": "2026-10-19T19:41:06Z"
+      }
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

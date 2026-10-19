@@ -1,0 +1,2 @@
+PASS actual JAR OTLP metrics/GC histogram/resource identity through pinned Collector
+Evidence: docs\evidence\phase-5-otel-smoke-a6714f1730a9.json

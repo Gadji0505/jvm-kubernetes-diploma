@@ -1,0 +1,24 @@
+{
+  "image": "jvm-opt-target:0.1.0-otel",
+  "docker_image_id": "sha256:15d6bafa0bb06643e8cf4e0762ba3ccfb73db9715cbcbe0a893842b7c7034613",
+  "descriptor": {
+    "mediaType": "application/vnd.oci.image.index.v1+json",
+    "digest": "sha256:15d6bafa0bb06643e8cf4e0762ba3ccfb73db9715cbcbe0a893842b7c7034613",
+    "size": 856
+  },
+  "jar_sha256": "b53bb99738d5969a673ae75b5e60baec94333f3eb2ac177383e4dee657fa59cd",
+  "runtime_images": [
+    {
+      "pod": "jvm-platform-target-7f7fc9bd4-h6jlh",
+      "image": "jvm-opt-target:0.1.0-otel",
+      "image_id": "docker.io/library/import-2026-10-19@sha256:703292c0aa34f7cc150ad0477954c31d36c7954d2228d59f736c4628abc9e4a2",
+      "deployed_jar_sha256": "b53bb99738d5969a673ae75b5e60baec94333f3eb2ac177383e4dee657fa59cd"
+    },
+    {
+      "pod": "jvm-platform-target-7f7fc9bd4-lnzzs",
+      "image": "jvm-opt-target:0.1.0-otel",
+      "image_id": "docker.io/library/import-2026-10-19@sha256:703292c0aa34f7cc150ad0477954c31d36c7954d2228d59f736c4628abc9e4a2",
+      "deployed_jar_sha256": "b53bb99738d5969a673ae75b5e60baec94333f3eb2ac177383e4dee657fa59cd"
+    }
+  ]
+}

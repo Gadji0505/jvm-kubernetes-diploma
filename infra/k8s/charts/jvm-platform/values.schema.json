@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
-  "required": ["replicaCount", "image", "jvm", "resources", "qosClass", "monitoring", "optimizer", "quota"],
+  "required": ["replicaCount", "image", "jvm", "resources", "qosClass", "monitoring", "otel", "optimizer", "quota"],
   "properties": {
     "replicaCount": {"type": "integer", "minimum": 1, "maximum": 8},
     "qosClass": {"enum": ["Burstable", "Guaranteed"]},
@@ -17,6 +17,10 @@
       "enabled": {"type": "boolean"}, "prometheusRelease": {"type": "string", "minLength": 1},
       "scrapeInterval": {"type": "string", "pattern": "^[1-9][0-9]*s$"},
       "scrapeTimeout": {"type": "string", "pattern": "^[1-9][0-9]*s$"}, "job": {"type": "string", "minLength": 1}}},
+    "otel": {"type": "object", "required": ["enabled", "url", "step"], "properties": {
+      "enabled": {"type": "boolean"},
+      "url": {"type": "string", "pattern": "^https?://[^/@?# ]+\\/v1/metrics$"},
+      "step": {"type": "string", "pattern": "^([1-9]|[1-5][0-9]|60)s$"}}},
     "optimizer": {"type": "object", "required": ["serviceAccountName"], "properties": {"serviceAccountName": {"type": "string", "minLength": 1}}},
     "quota": {"type": "object", "required": ["requestsCpu", "requestsMemory", "limitsCpu", "limitsMemory", "pods"]}
   },

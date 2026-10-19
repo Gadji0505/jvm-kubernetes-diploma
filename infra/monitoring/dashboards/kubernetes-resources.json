@@ -1,0 +1,521 @@
+{
+  "uid": "jvm-opt-resources",
+  "title": "JVM Research Kubernetes Resources",
+  "tags": [
+    "jvm-opt",
+    "research"
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "timezone": "utc",
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Container CPU usage / request / limit",
+      "description": "Usage from cAdvisor; requests/limits from kube-state-metrics. A lower limit alone is not lower consumption.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$datasource"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "cores",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(pod)(rate(container_cpu_usage_seconds_total{job=\"kubelet-cadvisor\",namespace=\"jvm-opt\",container=\"target\",pod=~\"$pod\"}[1m]))",
+          "legendFormat": "{{pod}} usage",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$datasource"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "kube_pod_container_resource_requests{namespace=\"jvm-opt\",container=\"target\",pod=~\"$pod\",resource=\"cpu\",unit=\"core\"}",
+          "legendFormat": "{{pod}} request",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$datasource"
+          }
+        },
+        {
+          "refId": "C",
+          "expr": "kube_pod_container_resource_limits{namespace=\"jvm-opt\",container=\"target\",pod=~\"$pod\",resource=\"cpu\",unit=\"core\"}",
+          "legendFormat": "{{pod}} limit",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$datasource"
+          }
+        }
+      ],
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Container working set / memory request / limit",
+      "description": "Working set is a cgroup-derived measure, not heap used or a complete application live set.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$datasource"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "container_memory_working_set_bytes{job=\"kubelet-cadvisor\",namespace=\"jvm-opt\",container=\"target\",pod=~\"$pod\"}",
+          "legendFormat": "{{pod}} working set",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$datasource"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "kube_pod_container_resource_requests{namespace=\"jvm-opt\",container=\"target\",pod=~\"$pod\",resource=\"memory\",unit=\"byte\"}",
+          "legendFormat": "{{pod}} request",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$datasource"
+          }
+        },
+        {
+          "refId": "C",
+          "expr": "kube_pod_container_resource_limits{namespace=\"jvm-opt\",container=\"target\",pod=~\"$pod\",resource=\"memory\",unit=\"byte\"}",
+          "legendFormat": "{{pod}} limit",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$datasource"
+          }
+        }
+      ],
+      "id": 2,
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "CFS throttled periods",
+      "description": "Fraction of scheduling periods throttled, not percent of requested CPU lost. Missing/zero denominators remain gaps.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$datasource"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(pod)(rate(container_cpu_cfs_throttled_periods_total{job=\"kubelet-cadvisor\",namespace=\"jvm-opt\",container=\"target\",pod=~\"$pod\"}[1m])) / sum by(pod)(rate(container_cpu_cfs_periods_total{job=\"kubelet-cadvisor\",namespace=\"jvm-opt\",container=\"target\",pod=~\"$pod\"}[1m])) * 100",
+          "legendFormat": "{{pod}}",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$datasource"
+          }
+        }
+      ],
+      "id": 3,
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Completed workload / second",
+      "description": "Server completions. Offered arrivals and dropped requests are recorded independently by the open-loop generator.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$datasource"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(pod)(rate(workload_requests_completed_total{job=\"target\",namespace=\"jvm-opt\",pod=~\"$pod\",jvm_run_id=~\"$jvm\"}[1m]))",
+          "legendFormat": "{{pod}}",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$datasource"
+          }
+        }
+      ],
+      "id": 4,
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Server workload p95 / p99",
+      "description": "Server-side admitted workload duration. End-to-end SLOs use independent load-generator latency including failures.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$datasource"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95,sum by(pod,le)(rate(workload_duration_seconds_bucket{job=\"target\",namespace=\"jvm-opt\",pod=~\"$pod\",jvm_run_id=~\"$jvm\"}[1m]))) * 1000",
+          "legendFormat": "{{pod}} p95",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$datasource"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "histogram_quantile(0.99,sum by(pod,le)(rate(workload_duration_seconds_bucket{job=\"target\",namespace=\"jvm-opt\",pod=~\"$pod\",jvm_run_id=~\"$jvm\"}[1m]))) * 1000",
+          "legendFormat": "{{pod}} p99",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$datasource"
+          }
+        }
+      ],
+      "id": 5,
+      "gridPos": {
+        "x": 0,
+        "y": 18,
+        "w": 12,
+        "h": 9
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Admission rejections / second",
+      "description": "Admission capacity rejections (HTTP429), not every possible HTTP/network error.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$datasource"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(pod)(rate(workload_requests_rejected_total{job=\"target\",namespace=\"jvm-opt\",pod=~\"$pod\",jvm_run_id=~\"$jvm\"}[1m]))",
+          "legendFormat": "{{pod}}",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$datasource"
+          }
+        }
+      ],
+      "id": 6,
+      "gridPos": {
+        "x": 12,
+        "y": 18,
+        "w": 12,
+        "h": 9
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Target container restart count",
+      "description": "Counter is per Pod UID. Pod replacement starts a different series; consult rollout/optimizer journals for cohort changes.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$datasource"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "kube_pod_container_status_restarts_total{namespace=\"jvm-opt\",container=\"target\",pod=~\"$pod\"}",
+          "legendFormat": "{{pod}}",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$datasource"
+          }
+        }
+      ],
+      "id": 7,
+      "gridPos": {
+        "x": 0,
+        "y": 27,
+        "w": 12,
+        "h": 9
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Target readiness",
+      "description": "Ready container count per target pod; application HTTP availability must be measured independently.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$datasource"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "kube_pod_container_status_ready{namespace=\"jvm-opt\",container=\"target\",pod=~\"$pod\"}",
+          "legendFormat": "{{pod}}",
+          "range": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$datasource"
+          }
+        }
+      ],
+      "id": 8,
+      "gridPos": {
+        "x": 12,
+        "y": 27,
+        "w": 12,
+        "h": 9
+      }
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "datasource",
+        "label": "Prometheus",
+        "type": "datasource",
+        "query": "prometheus",
+        "refresh": 1
+      },
+      {
+        "name": "pod",
+        "label": "Target Pod",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "$datasource"
+        },
+        "query": "label_values(up{job=\"target\",namespace=\"jvm-opt\"},pod)",
+        "refresh": 1,
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        }
+      },
+      {
+        "name": "jvm",
+        "label": "JVM process",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "$datasource"
+        },
+        "query": "label_values(jvm_memory_used_bytes{job=\"target\",namespace=\"jvm-opt\"},jvm_run_id)",
+        "refresh": 1,
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        }
+      }
+    ]
+  },
+  "links": [
+    {
+      "type": "dashboards",
+      "tags": [
+        "jvm-opt"
+      ],
+      "title": "JVM research dashboards",
+      "asDropdown": true
+    }
+  ],
+  "annotations": {
+    "list": []
+  }
+}

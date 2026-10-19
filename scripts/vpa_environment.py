@@ -50,10 +50,10 @@ def deployment_ready(obj: dict) -> bool:
             and status.get('unavailableReplicas', 0) == 0)
 
 
-def wait_deployment(name: str, timeout_s: float = 180) -> dict:
+def wait_deployment(name: str, timeout_s: float = 180, namespace: str = NAMESPACE) -> dict:
     deadline = time.monotonic() + timeout_s
     while True:
-        obj = json.loads(kubectl('get', 'deployment', name, '-n', NAMESPACE, '-o', 'json'))
+        obj = json.loads(kubectl('get', 'deployment', name, '-n', namespace, '-o', 'json'))
         if deployment_ready(obj):
             return obj
         if time.monotonic() >= deadline:

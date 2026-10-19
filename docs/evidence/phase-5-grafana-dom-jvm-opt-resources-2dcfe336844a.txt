@@ -1,0 +1,69 @@
+Skip to main content
+Grafana
+
+Bookmarks
+
+Starred
+
+Dashboards
+
+Explore
+
+Drilldown
+
+Alerting
+
+Connections
+
+Administration
+
+Dashboards
+JVM Research Kubernetes Resources
+Search...
+ctrl+k
+Last 15 minutes
+UTC
+Refresh
+1m
+Make editable
+Prometheus
+Prometheus
+Target Pod
+All
+JVM process
+All
+JVM research dashboards
+Container CPU usage / request / limit
+jvm-platform-target-7f7fc9bd4-h6jlh usage
+jvm-platform-target-7f7fc9bd4-lnzzs usage
+jvm-platform-target-7f7fc9bd4-lnzzs request
+jvm-platform-target-7f7fc9bd4-h6jlh request
+jvm-platform-target-7f7fc9bd4-lnzzs limit
+jvm-platform-target-7f7fc9bd4-h6jlh limit
+Container working set / memory request / limit
+jvm-platform-target-7f7fc9bd4-lnzzs working set
+jvm-platform-target-7f7fc9bd4-h6jlh working set
+jvm-platform-target-7f7fc9bd4-lnzzs request
+jvm-platform-target-7f7fc9bd4-h6jlh request
+jvm-platform-target-7f7fc9bd4-lnzzs limit
+jvm-platform-target-7f7fc9bd4-h6jlh limit
+CFS throttled periods
+jvm-platform-target-7f7fc9bd4-h6jlh
+jvm-platform-target-7f7fc9bd4-lnzzs
+Completed workload / second
+jvm-platform-target-7f7fc9bd4-h6jlh
+jvm-platform-target-7f7fc9bd4-lnzzs
+Server workload p95 / p99
+jvm-platform-target-7f7fc9bd4-h6jlh p95
+jvm-platform-target-7f7fc9bd4-lnzzs p95
+jvm-platform-target-7f7fc9bd4-h6jlh p99
+jvm-platform-target-7f7fc9bd4-lnzzs p99
+Admission rejections / second
+jvm-platform-target-7f7fc9bd4-h6jlh
+jvm-platform-target-7f7fc9bd4-lnzzs
+Target container restart count
+jvm-platform-target-7f7fc9bd4-h6jlh
+jvm-platform-target-7f7fc9bd4-lnzzs
+Target readiness
+jvm-platform-target-7f7fc9bd4-h6jlh
+jvm-platform-target-7f7fc9bd4-lnzzs

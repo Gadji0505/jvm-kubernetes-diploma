@@ -1,6 +1,6 @@
 # Целевой Java сервис
 
-Java 21, Spring Boot 3.5.16. Приложение создаёт воспроизводимую CPU/allocation/retention нагрузку на HTTP-запрос и экспортирует JVM/workload метрики через Micrometer Prometheus.
+Java 21, Spring Boot 3.5.16. Приложение создаёт воспроизводимую CPU/allocation/retention нагрузку на HTTP-запрос и экспортирует JVM/workload метрики через Micrometer Prometheus и отдельный OTLP registry.
 
 Из корня проекта:
 
@@ -26,3 +26,5 @@ Invoke-WebRequest 'http://127.0.0.1:8080/actuator/prometheus'
 Проверка готового JAR: `python 'scripts/smoke_java.py'`. Она запускает собственный процесс на localhost со свободным портом, проверяет 32 запроса и метрики и завершает этот процесс.
 
 Dockerfile использует JAVA_TOOL_OPTIONS для передачи startup JVM flags через стандартный механизм JVM. Команда ENTRYPOINT не применяет shell expansion. Образ и его digest проверяются отдельным контейнерным тестом; локальный JAR smoke не заменяет этот тест.
+
+OTLP по умолчанию выключен для локального JAR. Для отправки в свой Collector задаются OTLP_METRICS_ENABLED=true, OTLP_METRICS_URL=http://HOST:4318/v1/metrics и OTLP_METRICS_STEP=5s. Resource service.instance.id равен тому же JVM UUID; Kubernetes metadata передаётся отдельно через POD_UID/POD_NAME/POD_NAMESPACE. Transport uses1s connect/2s read budgets, cumulative counters и seconds-based histograms. Подробности и реальные проверки: [OTLP/Collector](../../infra/monitoring/otel/README.md).

@@ -1,0 +1,47 @@
+Skip to main content
+Grafana
+
+Bookmarks
+
+Starred
+
+Dashboards
+
+Explore
+
+Drilldown
+
+Alerting
+
+Connections
+
+Administration
+
+Dashboards
+JVM Research Kubernetes Resources
+Search...
+ctrl+k
+Last 15 minutes
+UTC
+Cancel
+5s
+Make editable
+Prometheus
+Prometheus
+Target Pod
+All
+JVM process
+All
+JVM research dashboards
+‌
+
+
+Container CPU usage / request / limit
+Container working set / memory request / limit
+CFS throttled periods
+Completed workload / second
+Server workload p95 / p99
+Admission rejections / second
+Target container restart count
+Target readiness
+Powered by

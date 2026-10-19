@@ -23,6 +23,11 @@ alertmanager:
         memory: 256Mi
 grafana:
   enabled: true
+  deploymentStrategy:
+    type: Recreate
+  grafana.ini:
+    database:
+      wal: true
   resources:
     requests:
       cpu: 50m

@@ -12,3 +12,9 @@
 8. Prometheus Operator Authors. Getting Started. [Официальная документация](https://prometheus-operator.dev/docs/developer/getting-started/).
 9. Prometheus Authors. HTTP API. [Официальная документация](https://prometheus.io/docs/prometheus/latest/querying/api/).
 10. aiohttp Authors. Client Reference. [Официальная документация](https://docs.aiohttp.org/en/stable/client_reference.html).
+
+11. Micrometer Authors. OTLP registry1.15.12. [Документация](https://docs.micrometer.io/micrometer/reference/1.15/implementations/otlp.html).
+12. OpenTelemetry Authors. Collector Prometheus Exporter. [Исходник и документация0.163.0](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.163.0/exporter/prometheusexporter/README.md).
+13. OpenTelemetry Authors. Collector internal telemetry. [Документация](https://opentelemetry.io/docs/collector/internal-telemetry/).
+14. Kubernetes Autoscaler Authors. VPA1.7.1 API. [Документация](https://github.com/kubernetes/autoscaler/blob/vertical-pod-autoscaler-1.7.1/vertical-pod-autoscaler/docs/api.md).
+15. Grafana Labs. Grafana database configuration and SQLite WAL. [Документация](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/#database).

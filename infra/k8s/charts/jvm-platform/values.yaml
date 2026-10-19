@@ -1,7 +1,7 @@
 replicaCount: 2
 image:
   repository: jvm-opt-target
-  tag: "0.1.0"
+  tag: "0.1.0-otel"
   pullPolicy: Never
 jvm:
   xmsMiB: 128
@@ -21,6 +21,10 @@ monitoring:
   scrapeInterval: 5s
   scrapeTimeout: 4s
   job: target
+otel:
+  enabled: true
+  url: http://jvm-otel-collector.monitoring.svc:4318/v1/metrics
+  step: 5s
 optimizer:
   serviceAccountName: jvm-optimizer
 quota:

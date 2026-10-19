@@ -1,0 +1,124 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< ru.shurpaev.diploma:target-service >-----------------
+[INFO] Building JVM optimization target service 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ target-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ target-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 10 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ target-service ---
+[INFO] skip non existing resourceDirectory C:\Users\User\Documents\ChatGPT\Дипломная 2\src\target-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ target-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ target-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ru.shurpaev.diploma.HttpIntegrationTest
+22:13:49.776 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [ru.shurpaev.diploma.HttpIntegrationTest]: HttpIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:13:49.949 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration ru.shurpaev.diploma.TargetApplication for test class ru.shurpaev.diploma.HttpIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-10-19T22:13:50.489+03:00  INFO 7316 --- [jvm-target-service] [           main] r.shurpaev.diploma.HttpIntegrationTest   : Starting HttpIntegrationTest using Java 21.0.11 with PID 7316 (started by User in C:\Users\User\Documents\ChatGPT\Дипломная 2\src\target-service)
+2026-10-19T22:13:50.491+03:00  INFO 7316 --- [jvm-target-service] [           main] r.shurpaev.diploma.HttpIntegrationTest   : No active profile set, falling back to 1 default profile: "default"
+2026-10-19T22:13:51.853+03:00  INFO 7316 --- [jvm-target-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-10-19T22:13:51.871+03:00  INFO 7316 --- [jvm-target-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-10-19T22:13:51.871+03:00  INFO 7316 --- [jvm-target-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-10-19T22:13:51.943+03:00  INFO 7316 --- [jvm-target-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-10-19T22:13:51.943+03:00  INFO 7316 --- [jvm-target-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1436 ms
+2026-10-19T22:13:53.011+03:00  INFO 7316 --- [jvm-target-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-10-19T22:13:53.402+03:00  INFO 7316 --- [jvm-target-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 55581 (http) with context path '/'
+2026-10-19T22:13:53.421+03:00  INFO 7316 --- [jvm-target-service] [           main] r.shurpaev.diploma.HttpIntegrationTest   : Started HttpIntegrationTest in 3.28 seconds (process running for 4.37)
+2026-10-19T22:13:53.821+03:00  INFO 7316 --- [jvm-target-service] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-10-19T22:13:53.822+03:00  INFO 7316 --- [jvm-target-service] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-10-19T22:13:53.823+03:00  INFO 7316 --- [jvm-target-service] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.958 s -- in ru.shurpaev.diploma.HttpIntegrationTest
+[INFO] Running ru.shurpaev.diploma.JvmIdentityTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in ru.shurpaev.diploma.JvmIdentityTest
+[INFO] Running ru.shurpaev.diploma.OtlpIntegrationTest
+2026-10-19T22:13:55.598+03:00  INFO 7316 --- [jvm-target-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [ru.shurpaev.diploma.OtlpIntegrationTest]: OtlpIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-10-19T22:13:55.604+03:00  INFO 7316 --- [jvm-target-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration ru.shurpaev.diploma.TargetApplication for test class ru.shurpaev.diploma.OtlpIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-10-19T22:13:55.670+03:00  INFO 7316 --- [jvm-target-service] [           main] r.shurpaev.diploma.OtlpIntegrationTest   : Starting OtlpIntegrationTest using Java 21.0.11 with PID 7316 (started by User in C:\Users\User\Documents\ChatGPT\Дипломная 2\src\target-service)
+2026-10-19T22:13:55.671+03:00  INFO 7316 --- [jvm-target-service] [           main] r.shurpaev.diploma.OtlpIntegrationTest   : No active profile set, falling back to 1 default profile: "default"
+2026-10-19T22:13:56.067+03:00  INFO 7316 --- [jvm-target-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-10-19T22:13:56.071+03:00  INFO 7316 --- [jvm-target-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-10-19T22:13:56.071+03:00  INFO 7316 --- [jvm-target-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-10-19T22:13:56.116+03:00  INFO 7316 --- [jvm-target-service] [           main] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-10-19T22:13:56.117+03:00  INFO 7316 --- [jvm-target-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 444 ms
+2026-10-19T22:13:56.399+03:00  INFO 7316 --- [jvm-target-service] [           main] i.m.c.instrument.push.PushMeterRegistry  : Publishing metrics for OtlpMeterRegistry every 1s to http://127.0.0.1:57946/v1/metrics with resource attributes {k8s.namespace.name=jvm-opt, k8s.pod.uid=otlp-test-pod, service.name=jvm-target-service, k8s.pod.name=target-test, service.instance.id=local-8e8e793e-19f0-43c4-af94-427456a5489d}
+2026-10-19T22:13:56.617+03:00  INFO 7316 --- [jvm-target-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-10-19T22:13:56.642+03:00  INFO 7316 --- [jvm-target-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 57947 (http) with context path '/'
+2026-10-19T22:13:56.647+03:00  INFO 7316 --- [jvm-target-service] [           main] r.shurpaev.diploma.OtlpIntegrationTest   : Started OtlpIntegrationTest in 1.035 seconds (process running for 7.602)
+2026-10-19T22:13:56.668+03:00  INFO 7316 --- [jvm-target-service] [o-auto-2-exec-1] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-10-19T22:13:56.669+03:00  INFO 7316 --- [jvm-target-service] [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-10-19T22:13:56.670+03:00  INFO 7316 --- [jvm-target-service] [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-10-19T22:13:58.216+03:00  WARN 7316 --- [jvm-target-service] [trics-publisher] i.m.registry.otlp.OtlpMeterRegistry      : Failed to publish metrics to OTLP receiver (context: url=http://127.0.0.1:57946/v1/metrics, resource-attributes={k8s.namespace.name=jvm-opt, k8s.pod.uid=otlp-test-pod, service.name=jvm-target-service, k8s.pod.name=target-test, service.instance.id=local-8e8e793e-19f0-43c4-af94-427456a5489d})
+
+io.micrometer.registry.otlp.OtlpHttpMetricsSender$OtlpHttpMetricsSendUnsuccessfulException: Server responded with HTTP status code 503 and body <no response body>
+	at io.micrometer.registry.otlp.OtlpHttpMetricsSender.send(OtlpHttpMetricsSender.java:61) ~[micrometer-registry-otlp-1.15.12.jar:1.15.12]
+	at io.micrometer.registry.otlp.OtlpMeterRegistry.publish(OtlpMeterRegistry.java:191) ~[micrometer-registry-otlp-1.15.12.jar:1.15.12]
+	at io.micrometer.core.instrument.push.PushMeterRegistry.publishSafelyOrSkipIfInProgress(PushMeterRegistry.java:64) ~[micrometer-core-1.15.12.jar:1.15.12]
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572) ~[na:na]
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:358) ~[na:na]
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-10-19T22:13:59.291+03:00  INFO 7316 --- [jvm-target-service] [           main] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-10-19T22:13:59.319+03:00  INFO 7316 --- [jvm-target-service] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.762 s -- in ru.shurpaev.diploma.OtlpIntegrationTest
+[INFO] Running ru.shurpaev.diploma.ProcessOtlpConfigTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in ru.shurpaev.diploma.ProcessOtlpConfigTest
+[INFO] Running ru.shurpaev.diploma.RetentionStoreTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in ru.shurpaev.diploma.RetentionStoreTest
+[INFO] Running ru.shurpaev.diploma.WorkloadServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.047 s -- in ru.shurpaev.diploma.WorkloadServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ target-service ---
+[INFO] Building jar: C:\Users\User\Documents\ChatGPT\Дипломная 2\src\target-service\target\target-service-0.1.0.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ target-service ---
+[INFO] Replacing main artifact C:\Users\User\Documents\ChatGPT\Дипломная 2\src\target-service\target\target-service-0.1.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\User\Documents\ChatGPT\Дипломная 2\src\target-service\target\target-service-0.1.0.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  19.771 s
+[INFO] Finished at: 2026-10-19T22:14:02+03:00
+[INFO] ------------------------------------------------------------------------

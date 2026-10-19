@@ -1,0 +1,423 @@
+{
+  "status": "PASS",
+  "scope": "Collector infrastructure readiness, not evidence of application OTLP delivery",
+  "deployment": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+      "annotations": {
+        "deployment.kubernetes.io/revision": "1"
+      },
+      "creationTimestamp": "2026-10-19T19:20:24Z",
+      "generation": 1,
+      "name": "jvm-otel-collector",
+      "namespace": "monitoring",
+      "resourceVersion": "36751",
+      "uid": "cb073961-6367-4fdf-b644-8bbe5c77acc3"
+    },
+    "spec": {
+      "progressDeadlineSeconds": 600,
+      "replicas": 1,
+      "revisionHistoryLimit": 10,
+      "selector": {
+        "matchLabels": {
+          "app.kubernetes.io/name": "jvm-otel-collector"
+        }
+      },
+      "strategy": {
+        "type": "Recreate"
+      },
+      "template": {
+        "metadata": {
+          "annotations": {
+            "research.jvm-opt/config-sha256": "bbf96e9fef70212062a17545ca07d023669a3c4c99cc7841606246928a20c16d"
+          },
+          "labels": {
+            "app.kubernetes.io/name": "jvm-otel-collector"
+          }
+        },
+        "spec": {
+          "automountServiceAccountToken": false,
+          "containers": [
+            {
+              "args": [
+                "--config=/etc/otelcol-contrib/collector.yaml"
+              ],
+              "env": [
+                {
+                  "name": "GOMEMLIMIT",
+                  "value": "192MiB"
+                }
+              ],
+              "image": "otel/opentelemetry-collector-contrib:0.163.1@sha256:1175b03003053962012f5a231f5567f66a3e8fdb960c7835c0e48f7aa1555806",
+              "imagePullPolicy": "IfNotPresent",
+              "livenessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/",
+                  "port": "health",
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 10,
+                "successThreshold": 1,
+                "timeoutSeconds": 1
+              },
+              "name": "collector",
+              "ports": [
+                {
+                  "containerPort": 4318,
+                  "name": "otlp-http",
+                  "protocol": "TCP"
+                },
+                {
+                  "containerPort": 8889,
+                  "name": "metrics",
+                  "protocol": "TCP"
+                },
+                {
+                  "containerPort": 8888,
+                  "name": "self-metrics",
+                  "protocol": "TCP"
+                },
+                {
+                  "containerPort": 13133,
+                  "name": "health",
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/",
+                  "port": "health",
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 2,
+                "successThreshold": 1,
+                "timeoutSeconds": 1
+              },
+              "resources": {
+                "limits": {
+                  "cpu": "500m",
+                  "memory": "256Mi"
+                },
+                "requests": {
+                  "cpu": "50m",
+                  "memory": "64Mi"
+                }
+              },
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "readOnlyRootFilesystem": true
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/etc/otelcol-contrib",
+                  "name": "config",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {
+            "runAsNonRoot": true,
+            "runAsUser": 10001,
+            "seccompProfile": {
+              "type": "RuntimeDefault"
+            }
+          },
+          "terminationGracePeriodSeconds": 30,
+          "volumes": [
+            {
+              "configMap": {
+                "defaultMode": 420,
+                "name": "jvm-otel-collector"
+              },
+              "name": "config"
+            }
+          ]
+        }
+      }
+    },
+    "status": {
+      "availableReplicas": 1,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-19T19:21:33Z",
+          "lastUpdateTime": "2026-10-19T19:21:33Z",
+          "message": "Deployment has minimum availability.",
+          "reason": "MinimumReplicasAvailable",
+          "status": "True",
+          "type": "Available"
+        },
+        {
+          "lastTransitionTime": "2026-10-19T19:20:24Z",
+          "lastUpdateTime": "2026-10-19T19:21:33Z",
+          "message": "ReplicaSet \"jvm-otel-collector-79485b6578\" has successfully progressed.",
+          "reason": "NewReplicaSetAvailable",
+          "status": "True",
+          "type": "Progressing"
+        }
+      ],
+      "observedGeneration": 1,
+      "readyReplicas": 1,
+      "replicas": 1,
+      "terminatingReplicas": 0,
+      "updatedReplicas": 1
+    }
+  },
+  "manifest": {
+    "apiVersion": "v1",
+    "kind": "List",
+    "items": [
+      {
+        "apiVersion": "v1",
+        "kind": "ConfigMap",
+        "metadata": {
+          "name": "jvm-otel-collector",
+          "namespace": "monitoring"
+        },
+        "data": {
+          "collector.yaml": "receivers:\n  otlp:\n    protocols:\n      http:\n        endpoint: 0.0.0.0:4318\n        max_request_body_size: 4194304\nprocessors:\n  memory_limiter:\n    check_interval: 1s\n    limit_mib: 160\n    spike_limit_mib: 32\n  batch:\n    timeout: 1s\n    send_batch_size: 1024\n    send_batch_max_size: 2048\nexporters:\n  prometheus:\n    endpoint: 0.0.0.0:8889\n    namespace: otel\n    send_timestamps: true\n    metric_expiration: 20s\n    translation_strategy: UnderscoreEscapingWithSuffixes\n    resource_constant_labels:\n      included: [k8s.pod.uid, k8s.pod.name, k8s.namespace.name]\nextensions:\n  health_check:\n    endpoint: 0.0.0.0:13133\nservice:\n  extensions: [health_check]\n  pipelines:\n    metrics:\n      receivers: [otlp]\n      processors: [memory_limiter, batch]\n      exporters: [prometheus]\n  telemetry:\n    metrics:\n      level: normal\n      readers:\n        - pull:\n            exporter:\n              prometheus:\n                host: 0.0.0.0\n                port: 8888\n"
+        }
+      },
+      {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "metadata": {
+          "name": "jvm-otel-collector",
+          "namespace": "monitoring"
+        },
+        "spec": {
+          "replicas": 1,
+          "strategy": {
+            "type": "Recreate"
+          },
+          "selector": {
+            "matchLabels": {
+              "app.kubernetes.io/name": "jvm-otel-collector"
+            }
+          },
+          "template": {
+            "metadata": {
+              "labels": {
+                "app.kubernetes.io/name": "jvm-otel-collector"
+              },
+              "annotations": {
+                "research.jvm-opt/config-sha256": "bbf96e9fef70212062a17545ca07d023669a3c4c99cc7841606246928a20c16d"
+              }
+            },
+            "spec": {
+              "automountServiceAccountToken": false,
+              "securityContext": {
+                "runAsNonRoot": true,
+                "runAsUser": 10001,
+                "seccompProfile": {
+                  "type": "RuntimeDefault"
+                }
+              },
+              "containers": [
+                {
+                  "name": "collector",
+                  "image": "otel/opentelemetry-collector-contrib:0.163.1@sha256:1175b03003053962012f5a231f5567f66a3e8fdb960c7835c0e48f7aa1555806",
+                  "args": [
+                    "--config=/etc/otelcol-contrib/collector.yaml"
+                  ],
+                  "env": [
+                    {
+                      "name": "GOMEMLIMIT",
+                      "value": "192MiB"
+                    }
+                  ],
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "readOnlyRootFilesystem": true,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    }
+                  },
+                  "resources": {
+                    "requests": {
+                      "cpu": "50m",
+                      "memory": "64Mi"
+                    },
+                    "limits": {
+                      "cpu": "500m",
+                      "memory": "256Mi"
+                    }
+                  },
+                  "ports": [
+                    {
+                      "name": "otlp-http",
+                      "containerPort": 4318
+                    },
+                    {
+                      "name": "metrics",
+                      "containerPort": 8889
+                    },
+                    {
+                      "name": "self-metrics",
+                      "containerPort": 8888
+                    },
+                    {
+                      "name": "health",
+                      "containerPort": 13133
+                    }
+                  ],
+                  "readinessProbe": {
+                    "httpGet": {
+                      "path": "/",
+                      "port": "health"
+                    },
+                    "periodSeconds": 2
+                  },
+                  "livenessProbe": {
+                    "httpGet": {
+                      "path": "/",
+                      "port": "health"
+                    },
+                    "periodSeconds": 10
+                  },
+                  "volumeMounts": [
+                    {
+                      "name": "config",
+                      "mountPath": "/etc/otelcol-contrib",
+                      "readOnly": true
+                    }
+                  ]
+                }
+              ],
+              "volumes": [
+                {
+                  "name": "config",
+                  "configMap": {
+                    "name": "jvm-otel-collector"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Service",
+        "metadata": {
+          "name": "jvm-otel-collector",
+          "namespace": "monitoring",
+          "labels": {
+            "app.kubernetes.io/name": "jvm-otel-collector"
+          }
+        },
+        "spec": {
+          "selector": {
+            "app.kubernetes.io/name": "jvm-otel-collector"
+          },
+          "ports": [
+            {
+              "name": "otlp-http",
+              "port": 4318,
+              "targetPort": "otlp-http"
+            },
+            {
+              "name": "metrics",
+              "port": 8889,
+              "targetPort": "metrics"
+            },
+            {
+              "name": "self-metrics",
+              "port": 8888,
+              "targetPort": "self-metrics"
+            }
+          ]
+        }
+      },
+      {
+        "apiVersion": "monitoring.coreos.com/v1",
+        "kind": "ServiceMonitor",
+        "metadata": {
+          "name": "jvm-otel-data",
+          "namespace": "monitoring",
+          "labels": {
+            "release": "jvm-monitoring"
+          }
+        },
+        "spec": {
+          "selector": {
+            "matchLabels": {
+              "app.kubernetes.io/name": "jvm-otel-collector"
+            }
+          },
+          "namespaceSelector": {
+            "matchNames": [
+              "monitoring"
+            ]
+          },
+          "endpoints": [
+            {
+              "port": "metrics",
+              "interval": "5s",
+              "scrapeTimeout": "4s",
+              "honorTimestamps": true,
+              "relabelings": [
+                {
+                  "targetLabel": "job",
+                  "replacement": "target-otel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "apiVersion": "monitoring.coreos.com/v1",
+        "kind": "ServiceMonitor",
+        "metadata": {
+          "name": "jvm-otel-self",
+          "namespace": "monitoring",
+          "labels": {
+            "release": "jvm-monitoring"
+          }
+        },
+        "spec": {
+          "selector": {
+            "matchLabels": {
+              "app.kubernetes.io/name": "jvm-otel-collector"
+            }
+          },
+          "namespaceSelector": {
+            "matchNames": [
+              "monitoring"
+            ]
+          },
+          "endpoints": [
+            {
+              "port": "self-metrics",
+              "interval": "5s",
+              "scrapeTimeout": "4s",
+              "honorTimestamps": true,
+              "relabelings": [
+                {
+                  "targetLabel": "job",
+                  "replacement": "otel-collector"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+Every actual Pod/JVM has matching direct and OTLP identity, fresh source timestamps and workload counts
+PASS 3 Grafana dashboards provisioned and all PromQL queries accepted by live Prometheus
+Evidence: docs\evidence\phase-5-monitoring-live-d837fe6a070f.json
+Owned loopback transports stopped; temporary credentials removed
