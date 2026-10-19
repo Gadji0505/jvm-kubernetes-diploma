@@ -1,0 +1,7 @@
+{
+  "warmup_s": 10,
+  "stages": [
+    {"name": "low", "duration_s": 30, "start_rps": 50, "end_rps": 50},
+    {"name": "step-high", "duration_s": 30, "start_rps": 200, "end_rps": 200}
+  ]
+}

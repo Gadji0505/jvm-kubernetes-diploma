@@ -1,0 +1,6 @@
+{
+  "warmup_s": 10,
+  "stages": [
+    {"name": "steady", "duration_s": 60, "start_rps": 100, "end_rps": 100, "profile": "MIXED", "allocation_kib": 1024, "cpu_iterations": 10000}
+  ]
+}

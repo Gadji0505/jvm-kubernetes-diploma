@@ -1,0 +1,7 @@
+{
+  "warmup_s": 10,
+  "stages": [
+    {"name": "ramp-up", "duration_s": 30, "start_rps": 20, "end_rps": 300},
+    {"name": "ramp-down", "duration_s": 30, "start_rps": 300, "end_rps": 20}
+  ]
+}

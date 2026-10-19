@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "warmup": {
+    "phase": "warmup",
+    "started_at": 1792411842.977048,
+    "offered_end_at": 1792411843.477048,
+    "drain_end_at": 1792411843.494272,
+    "scheduled": 10,
+    "started": 10,
+    "succeeded": 10,
+    "failed": 0,
+    "dropped": 0,
+    "p95_ms": 22.59061003045645,
+    "p99_ms": 23.11844203050714,
+    "goodput_rps": 20.0,
+    "actual_start_rps": 20.0,
+    "error_fraction": 0.0,
+    "completion_fraction": 1.0,
+    "peak_inflight": 1
+  },
+  "measured": {
+    "phase": "measure",
+    "started_at": 1792411843.4943323,
+    "offered_end_at": 1792411845.9943323,
+    "drain_end_at": 1792411846.008535,
+    "scheduled": 80,
+    "started": 80,
+    "succeeded": 80,
+    "failed": 0,
+    "dropped": 0,
+    "p95_ms": 18.801165032200515,
+    "p99_ms": 22.554671998135724,
+    "goodput_rps": 32.0,
+    "actual_start_rps": 32.0,
+    "error_fraction": 0.0,
+    "completion_fraction": 1.0,
+    "peak_inflight": 2
+  },
+  "raw_log": "docs\\evidence\\phase-4-jar-requests-1d05fb9f.jsonl",
+  "jvm_counter_verified": true,
+  "scope": "Real local JVM workload; not an optimizer comparison"
+}

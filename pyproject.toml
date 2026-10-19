@@ -7,15 +7,16 @@ name = "jvm-kubernetes-online-optimizer"
 version = "0.1.0"
 description = "Contextual online Bayesian optimization of JVM and Kubernetes resources"
 requires-python = ">=3.12"
-dependencies = ["numpy==2.3.5"]
+dependencies = ["numpy==2.3.5", "aiohttp==3.14.5"]
 
 [tool.setuptools]
-package-dir = {"" = "src/optimizer-engine"}
+package-dir = {"" = "src/optimizer-engine", "jvm_load" = "src/load-generator/jvm_load"}
 
 [tool.setuptools.packages.find]
-where = ["src/optimizer-engine"]
+where = ["src/optimizer-engine", "src/load-generator"]
 
 [tool.pyright]
 pythonVersion = "3.12"
 typeCheckingMode = "strict"
-include = ["src/optimizer-engine/jvm_optimizer"]
+include = ["src/optimizer-engine/jvm_optimizer", "src/load-generator/jvm_load"]
+extraPaths = ["src/optimizer-engine", "src/load-generator", ".tools/python"]

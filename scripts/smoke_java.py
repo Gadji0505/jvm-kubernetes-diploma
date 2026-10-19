@@ -2,12 +2,15 @@
 from __future__ import annotations
 
 import argparse
+import asyncio
 import hashlib
 import json
 import os
 import re
 import subprocess
 import time
+import sys
+import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.error import HTTPError
@@ -16,7 +19,7 @@ from urllib.request import ProxyHandler, Request, build_opener
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def smoke(java: str) -> dict[str, object]:
+def smoke(java: str, load_generator: bool = False) -> dict[str, object]:
     jar = ROOT / "src/target-service/target/target-service-0.1.0.jar"
     if not jar.is_file():
         raise FileNotFoundError("Run Maven verify before the JAR smoke test")
@@ -88,6 +91,30 @@ def smoke(java: str) -> dict[str, object]:
                 if match is None or float(match.group(1)) != completed[profile]:
                     raise AssertionError(f"Prometheus counter for {profile} disagrees with HTTP completions")
             (work / "metrics.prom").write_text(metrics, encoding="utf-8")
+            if load_generator:
+                from dataclasses import asdict
+                sys.path.insert(0, str(ROOT / ".tools/python"))
+                sys.path.insert(0, str(ROOT / "src/load-generator"))
+                sys.path.insert(0, str(ROOT / "src/optimizer-engine"))
+                from jvm_load.runner import RunnerOptions, run_load
+                from jvm_load.schedule import TrafficStage
+                raw_log = ROOT / "docs/evidence" / ("phase-4-jar-requests-" + uuid.uuid4().hex[:8] + ".jsonl")
+                warmup, measured = asyncio.run(run_load(base, [
+                    TrafficStage("steady", 1, 20, 20),
+                    TrafficStage("burst", 0.5, 80, 80),
+                    TrafficStage("recovery", 1, 20, 20),
+                ], RunnerOptions(concurrency=8, max_scheduler_lag_s=0.5), raw_log, warmup_s=0.5))
+                if warmup is None or measured.scheduled != 80 or measured.succeeded != 80 or measured.dropped:
+                    raise AssertionError(f"Open-loop JAR load did not complete its known schedule: {measured}")
+                _, after_load = get("/actuator/prometheus")
+                match = re.search(r'workload_requests_completed_total\{[^}]*profile="MIXED"[^}]*\}\s+([0-9.Ee+-]+)', after_load)
+                if match is None or float(match.group(1)) != 8 + warmup.succeeded + measured.succeeded:
+                    raise AssertionError("Open-loop generator and real JVM completion counter disagree")
+                load_evidence = {"status": "PASS", "warmup": asdict(warmup), "measured": asdict(measured),
+                                 "raw_log": str(raw_log.relative_to(ROOT)), "jvm_counter_verified": True,
+                                 "scope": "Real local JVM workload; not an optimizer comparison"}
+                (ROOT / "docs/evidence/phase-4-jar-load.json").write_text(
+                    json.dumps(load_evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             if get("/retained", "DELETE")[0] != 200:
                 raise AssertionError("Retained state could not be cleared")
             gc_log = work / "gc.log"
@@ -110,8 +137,9 @@ def smoke(java: str) -> dict[str, object]:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--java", default="java")
+    parser.add_argument("--load-generator", action="store_true")
     args = parser.parse_args()
-    result = smoke(args.java)
+    result = smoke(args.java, args.load_generator)
     destination = ROOT / "docs/evidence/phase-3-jar-smoke.json"
     destination.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))

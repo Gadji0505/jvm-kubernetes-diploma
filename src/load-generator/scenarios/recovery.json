@@ -1,0 +1,8 @@
+{
+  "warmup_s": 10,
+  "stages": [
+    {"name": "pre-pressure", "duration_s": 20, "start_rps": 50, "end_rps": 50},
+    {"name": "memory-pressure", "duration_s": 20, "start_rps": 200, "end_rps": 200, "profile": "RETENTION", "allocation_kib": 2048, "retain_kib": 64, "cpu_iterations": 10000},
+    {"name": "recovery", "duration_s": 20, "start_rps": 50, "end_rps": 50, "profile": "MIXED"}
+  ]
+}

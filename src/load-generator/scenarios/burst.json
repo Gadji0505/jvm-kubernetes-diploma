@@ -1,0 +1,8 @@
+{
+  "warmup_s": 10,
+  "stages": [
+    {"name": "baseline", "duration_s": 20, "start_rps": 50, "end_rps": 50},
+    {"name": "burst", "duration_s": 5, "start_rps": 500, "end_rps": 500},
+    {"name": "after-burst", "duration_s": 35, "start_rps": 50, "end_rps": 50}
+  ]
+}
