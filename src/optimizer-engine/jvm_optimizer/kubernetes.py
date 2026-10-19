@@ -35,6 +35,32 @@ class KubernetesDataError(KubernetesError):
     """Missing, ambiguous or changing runtime state cannot support a trial."""
 
 
+class KubernetesWriteUncertain(KubernetesError):
+    """A write may have reached the server; read back instead of blind retry."""
+
+
+class KubernetesTransition(KubernetesDataError):
+    """A snapshot crossed an ongoing transition; retry observation outside a trial."""
+
+
+def object_identity(resource: dict[str, object]) -> tuple[str, str]:
+    meta = mapping(resource.get("metadata"), "resource metadata")
+    return _text(meta.get("uid"), "resource UID"), _text(meta.get("resourceVersion"), "resourceVersion")
+
+
+def conditional_changes(resource: dict[str, object], changes: list[dict[str, object]]) -> list[dict[str, object]]:
+    uid, version = object_identity(resource)
+    if not changes:
+        raise ValueError("Conditional PATCH requires changes")
+    for change in changes:
+        path = change.get("path")
+        if (change.get("op") not in ("add", "replace", "remove") or not isinstance(path, str)
+                or not path.startswith("/") or path in ("/metadata", "/metadata/uid", "/metadata/resourceVersion")):
+            raise ValueError("Changes must preserve metadata UID and resourceVersion")
+    return [{"op": "test", "path": "/metadata/uid", "value": uid},
+            {"op": "test", "path": "/metadata/resourceVersion", "value": version}, *changes]
+
+
 def _text(value: object, name: str) -> str:
     if not isinstance(value, str) or not value or len(value) > 4096:
         raise KubernetesDataError(f"Missing or invalid {name}")
@@ -82,6 +108,16 @@ class ContainerResources:
     cpu_limit_m: int
     memory_request_bytes: int
     memory_limit_bytes: int
+
+    def __post_init__(self) -> None:
+        for name in self.__dataclass_fields__:
+            integer(name, getattr(self, name))
+        if self.cpu_request_m > self.cpu_limit_m or self.memory_request_bytes > self.memory_limit_bytes:
+            raise ValueError("Resource requests must not exceed limits")
+
+    def to_api(self) -> dict[str, object]:
+        return {"requests": {"cpu": f"{self.cpu_request_m}m", "memory": str(self.memory_request_bytes)},
+                "limits": {"cpu": f"{self.cpu_limit_m}m", "memory": str(self.memory_limit_bytes)}}
 
     @classmethod
     def parse(cls, value: object) -> ContainerResources:
@@ -144,6 +180,18 @@ class KubernetesClient:
             await self._session.close()
             self._session = None
 
+    def _headers(self) -> dict[str, str]:
+        headers = {"Accept": "application/json"}
+        if self._token_file is not None:
+            try:
+                token = self._token_file.read_text(encoding="utf-8").strip()
+            except OSError:
+                raise KubernetesError("Service-account token cannot be read") from None
+            if not token or any(c.isspace() for c in token):
+                raise KubernetesError("Service-account token is missing or malformed")
+            headers["Authorization"] = "Bearer " + token
+        return headers
+
     async def get(self, path: str, params: dict[str, str] | None = None) -> dict[str, object]:
         if not path.startswith(("/api/", "/apis/")) or ".." in path or "?" in path or "#" in path:
             raise ValueError("A Kubernetes API path without traversal/query is required")
@@ -153,16 +201,7 @@ class KubernetesClient:
         try:
             async with asyncio.timeout(self.options.total_timeout_s):
                 for attempt in range(self.options.attempts):
-                    headers: dict[str, str] = {"Accept": "application/json"}
-                    if self._token_file is not None:
-                        # Read on every attempt to support projected service-account token rotation.
-                        try:
-                            token = self._token_file.read_text(encoding="utf-8").strip()
-                        except OSError:
-                            raise KubernetesError("Service-account token cannot be read") from None
-                        if not token or any(c.isspace() for c in token):
-                            raise KubernetesError("Service-account token is missing or malformed")
-                        headers["Authorization"] = "Bearer " + token
+                    headers = self._headers()  # projected token can rotate between attempts
                     try:
                         async with session.get(self.base_url + path, params=params, headers=headers,
                                                allow_redirects=False) as response:
@@ -187,6 +226,46 @@ class KubernetesClient:
                 raise KubernetesError("Kubernetes unavailable after bounded retries")
         except TimeoutError as exc:
             raise KubernetesError("Kubernetes read exceeded total retry deadline") from exc
+
+    async def create(self, path: str, resource: dict[str, object]) -> dict[str, object]:
+        return await self._write("POST", path, resource)
+
+    async def patch(self, path: str, resource: dict[str, object],
+                    changes: list[dict[str, object]]) -> dict[str, object]:
+        return await self._write("PATCH", path, conditional_changes(resource, changes))
+
+    async def _write(self, method: str, path: str, payload: object) -> dict[str, object]:
+        if not path.startswith(("/api/", "/apis/")) or ".." in path or "?" in path or "#" in path:
+            raise ValueError("A Kubernetes API path without traversal/query is required")
+        session = self._session
+        if session is None:
+            raise RuntimeError("KubernetesClient must be used in async with")
+        body = json.dumps(payload, allow_nan=False, separators=(",", ":")).encode("utf-8")
+        if len(body) > self.options.max_response_bytes:
+            raise ValueError("Write payload exceeds configured byte budget")
+        headers = self._headers()
+        headers["Content-Type"] = "application/json-patch+json" if method == "PATCH" else "application/json"
+        try:
+            # Writes deliberately have ONE attempt; even a timeout/5xx can follow a committed write.
+            async with asyncio.timeout(self.options.total_timeout_s):
+                async with session.request(method, self.base_url + path, headers=headers, data=body,
+                                           allow_redirects=False) as response:
+                    if 500 <= response.status < 600:
+                        raise KubernetesWriteUncertain("Write returned server failure; read back authoritative state")
+                    if response.status not in (200, 201):
+                        raise KubernetesStatusError(response.status)
+                    content = bytearray()
+                    async for chunk in response.content.iter_chunked(16384):
+                        content.extend(chunk)
+                        if len(content) > self.options.max_response_bytes:
+                            raise KubernetesWriteUncertain("Write response exceeds byte budget; read back state")
+                    try:
+                        result: object = json.loads(content)
+                        return mapping(result, "write response")
+                    except (ValueError, UnicodeDecodeError):
+                        raise KubernetesWriteUncertain("Write response is invalid; read back state") from None
+        except (aiohttp.ClientError, OSError, TimeoutError):
+            raise KubernetesWriteUncertain("Write transport failed; outcome unknown, read back state") from None
 
     async def list(self, path: str, selector: str) -> tuple[dict[str, object], ...]:
         result: list[dict[str, object]] = []
@@ -353,7 +432,7 @@ class RuntimeReader:
             after_uid, after_generation, after = await self._cohort()
             second = tuple(self._pod(p, config) for p, config in zip(after, configs, strict=True))
             if (uid, generation, first) != (after_uid, after_generation, second):
-                raise KubernetesDataError("Runtime changed while collecting its snapshot")
+                raise KubernetesTransition("Runtime changed while collecting its snapshot")
             return RuntimeSnapshot(start, time.time(), uid, generation, second)
         except (ValueError, TypeError) as exc:
             raise KubernetesDataError("Invalid runtime API contract: " + str(exc)) from exc

@@ -3,8 +3,10 @@
 Дата: 2026-10-19, Europe/Moscow.
 
 ## Current Phase & Step
-Фаза 5.4a readonly API + live collector acceptance PASS. 80 unit + 27 HTTP integration, strict types 0 errors. Run 673536adb619: 800/800 requests, 9/9 complete steps, age 5.125s, реальный ограниченный SA RBAC и неизменный cohort. Фаза 5.4b–5.5 mutation/resize/rollback ещё не реализована. Следующий шаг — Kubernetes PATCH с optimistic concurrency и Lease/VPA safety по ADR0003.
+Фаза 5.4b primitives PASS: bounded writes без blind retry, UID/RV CAS, monotonic cooperative Lease, resize/VPA discovery/interlock. Реальный TLS ServiceAccount + token rotation + Secrets deny + occupied Lease deny + CPU resize/restore + cgroups PASS run 4950f2765e0a. Фаза 5.5 production actuator с durable cohort intent/rollback/recovery ещё открыта. Raw single-Pod smoke не подменяет актуатор.
 ## Completed
+Фаза 5.4a: readonly Kubernetes API, проверка owner chain и bracketed runtime, quantities, source freshness, live collector acceptance и 20 заметок — checkpoint bfee063. Полный suite 80 unit + 27 HTTP integration, strict types 0 errors. Run 673536adb619 PASS, managed forwards cleaned up. Mutation/resize/rollback остаются открытыми.
+
 Фаза 5.2–5.3 Helm/monitoring/RBAC/QoS/rules: PASS 16 checks, foundation 0 errors, Obsidian 19 заметок; checkpoint 56d0cc0. Live collector и actuator остаются открытыми.
 
 Фаза 0: каталоги, сохранённое задание + SHA-256, ROADMAP, README, требования R01–R18, ADR, шесть заметок и валидатор навигации. Коммит `d3d78f4`.
@@ -18,6 +20,8 @@
 Фаза 4.4 collector: alignment/freshness/cohort, GC quantile, 80 unit + 16 HTTP integration tests и strict types. Коммит `9c5c553`; live collector acceptance остаётся открытым до Kubernetes.
 
 ## Test Status
+Актуально 5.4b: scripts/test.ps1 -TypeCheck PASS, 80 unit + 38 HTTP integration, strict types 0 errors; docs/evidence/phase-5-coordination-tests.txt. scripts/smoke_kubernetes_writes.py PASS: run 4950f2765e0a, TLS CA verified, rotated SA token, Secrets403, LeaseBusy второго writer, staleRV отклонён. CPU request/limit 500/1000 -> 600/1100 -> 500/1000m; kernel quota/period 100000/100000 -> 110000/100000 -> original, weight59->67->59. JVM availableProcessors1->2->1, restart0, UID/containerID/JVM UUID/heap неизменны. Token/CA удалены. Run 4e7662c8ae83 исторический FAIL на snapshot transition, возврат ресурсов после него отдельно подтверждён. Run 370e1385bbd0 PASS status-based; 4950f2765e0a добавил независимый kernel observer из operator context. Lease release подтверждён. Foundation PASS 0 errors, 21 заметка.
+
 Актуально 5.4a: scripts/test.ps1 -TypeCheck PASS: 80 unit + 27 HTTP integration, strict Pyright 0 errors. scripts/run_kubernetes_smoke.py PASS: measured 800/800, 9/9 complete steps, max age 5.125s, heap 143.631MiB, working set 518.945MiB, CPU 0.053825 cores, GC p99 2.09049ms. Это функциональная проверка через port-forward одного backend, не сравнительный experiment. Evidence phase-5-live-telemetry-673536adb619.json + managed-run.txt и raw request logs. Исторические failed runs 89ba4bad443f (cadvisor source stale) и b6ecb83a8281 (старые forwards lost после kubelet restart) сохранены. Три kubelet реально используют housekeeping 2s, nodes Ready, target restarts 0. Target Helm revision 2 включает readonly ReplicaSet RBAC. Wrapper-owned PIDs 19800/29152/23912 после PASS отсутствуют; cleanup подтверждён.
 
 Toolchain PASS: kind v0.33.0/go1.26.7, Helm v3.22.1, SHA-256 совпали. Cluster PASS: 1 control-plane + 2 workers Ready, Kubernetes server v1.36.4/client v1.36.1, containerd 2.3.4. Логи phase-5-toolchain.txt и phase-5-cluster-create.txt. Собственный target Helm lint --strict: 1 chart linted, 0 failed; template создан в artifacts/runtime/target-rendered.yaml. Monitoring chart 92.10.1/operator v0.94.1 установлен: Helm revision 2 deployed. Target chart revision 1 deployed. scripts/verify_cluster.ps1 PASS: 16 checks, пять invalid configurations rejected, Guaranteed server dry-run, семь RBAC allow/deny, два Ready Burstable pod на разных worker, promtool SUCCESS: 6 rules found. Evidence phase-5-cluster-validation.{txt,json}. Реальные series JVM имеют job=target/pod_uid/jvm_run_id, cAdvisor job=kubelet-cadvisor/container=target. Полное collector window acceptance ещё не выполнено.
@@ -34,10 +38,10 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
-Двадцать заметок; добавлена 18_Runtime_Kubernetes_и_свежесть с разбором API, quantities, ownership и трёх live runs; MOC синхронизирован. ADR0003 принят как план реализации durable resource intent; не считать актуатор завершённым. В thesis рабочие 00,01,02,03,06; эмпирическая глава и итоговое заключение ещё не написаны.
+Двадцать одна заметка; добавлена 19_Lease_CAS_и_реальный_resize: monotonic TTL, CAS, write uncertainty, cgroup round-trip, реальная TLS auth и честные границы Lease; MOC и README синхронизированы. ADR0003 принят как план реализации durable resource intent; не считать актуатор завершённым. В thesis рабочие 00,01,02,03,06; эмпирическая глава и итоговое заключение ещё не написаны.
 
 ## Next Immediate Action
-Начать 5.4b–5.5: реализовать typed PATCH (JSON Patch tests UID/resourceVersion; не повторять слепо неоднозначные writes), API capability discovery pods/resize, VPA interlock и single-writer Lease. Затем actuator с реальным in-place resize CPU и обратно, проверкой containerStatuses.resources и неизменности JVM; rollout для heap с подтверждённым rollback. ADR0003 описывает durable annotation intent для Pod-only trial и отдельную promotion в Deployment template. Readonly RuntimeReader/collector уже прошёл live: повторять acceptance лишь после меняющих контракт правок. Скрипт scripts/run_kubernetes_smoke.py сам владеет loopback transport и делает cleanup. Старые manual forwards 70476/66781 terminal lost connection; manual API proxies 73460/93608 закрываются на checkpoint. Использовать только artifacts/runtime/kubeconfig-kind.yaml/context kind-jvm-opt. Не пересоздавать cluster. Безопасность writes требует отдельных живых тестов, текущий PASS относится к чтению и измерениям.
+Создать src/optimizer-engine/jvm_optimizer/actuation.py с полноценным InPlaceActuator по ADR0003: journal fsync перед intent; Deployment metadata annotation research.jvm-opt/resource-intent (схема, operation ID, UID/generation, previous/candidate Configuration, state applying/applied/accepted/rolling_back/rolled_back); optimistic UID/RV CAS для annotation и каждого Pod resize; Lease.ensure_held и VPA interlock перед каждой мутацией. Требовать неизменные JVM flags для in-place, native reserve, сохранение фактического QoS с учётом контейнеров, реально применённые status.resources и отсутствие active resize conditions. Патчить весь owned cohort, сохранять дополнительные resource keys, ждать stable snapshots с KubernetesTransition как retry только вне measurement. Partial failure -> проверенный rollback; LeaseLost/VPA conflict -> durable recovery required без перезаписи чужого writer. Recovery pending intent -> безопасная previous configuration; accepted/rolled_back intent -> reconciliation ресурсов новых owned Pod до измерения. Promotion в Deployment template вызывает отдельный учитываемый rollout; JVM flags требуют rollout. Создать независимые negative HTTP tests и live cohort apply/rollback/crash-recovery; существующий single-Pod smoke только доказывает primitives. Кластер уже есть, все исходные resources восстановлены. Никаких активных port-forwards: предыдущий wrapper выполнил cleanup. TLS production client уже проверен, credentials временные в ignored artifacts/runtime. После этого реализовать rollout/rollback и VPA baseline по ROADMAP.
 ## Команды и ограничения среды
 
 - Bundled Python: `C:/Users/User/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe`; NumPy 2.3.5 встроен.
@@ -51,14 +55,8 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 
 ## Ещё не выполнено
 
-Полная telemetry aggregation, Kubernetes actuator/RBAC/QoS/resize/VPA, Helm/monitoring dashboards, safety controller/rollback/lease, живой online E2E, сравнительные эксперименты и статистика, финальные главы 04/05, полный построчный Obsidian walkthrough и итоговый аудит R01–R18. Наличие готового ядра не означает завершение системы. Не маркировать goal complete до доказательства всех требований.
+Production Kubernetes actuator с durable intent, cohort resize/rollback/crash recovery и rollout; VPA baseline; Grafana dashboards и OTel; замкнутый safety controller и живой online E2E; сравнительные эксперименты и статистика; финальные главы 04/05; полный построчный Obsidian walkthrough и итоговый аудит R01–R18. Telemetry, RBAC/QoS, cooperative Lease и низкоуровневый CPU resize/restore уже имеют live evidence, но это не завершает весь контур. Наличие готового ядра не означает завершение системы. Не маркировать goal complete до доказательства всех требований.
 
 ## Объём обязательств
 Полное задание: `C:/Users/User/.codex/attachments/92f4ebbd-b94e-4873-8a5c-e915ba693418/pasted-text-1.txt`.
 Система должна включать Java 21 target-service, online Bayesian optimizer с гибридными метаэвристиками, генератор нагрузки, реальную интеграцию Prometheus/Kubernetes, requests/limits/QoS/RBAC/VPA/in-place resize, тесты, академические главы и подробную связанную базу Obsidian. Фаза 0 не является завершением цели.
-
-
-
-
-
-

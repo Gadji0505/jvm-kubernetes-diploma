@@ -1,0 +1,37 @@
+Evidence: docs\evidence\phase-5-writes-live-4e7662c8ae83.json
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\smoke_kubernetes_writes.py", line 128, in verify
+    resized = await wait_applied(reader, original, selected.identity.name, desired)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\smoke_kubernetes_writes.py", line 53, in wait_applied
+    snapshot = await reader.snapshot()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\kubernetes.py", line 431, in snapshot
+    raise KubernetesDataError("Runtime changed while collecting its snapshot")
+jvm_optimizer.kubernetes.KubernetesDataError: Runtime changed while collecting its snapshot
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\smoke_kubernetes_writes.py", line 188, in <module>
+    main()
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\smoke_kubernetes_writes.py", line 172, in main
+    asyncio.run(verify(cluster['server'], ca, token, output, journal))
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\smoke_kubernetes_writes.py", line 152, in verify
+    restored = await wait_applied(reader, original, selected.identity.name, selected.desired_resources)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\smoke_kubernetes_writes.py", line 53, in wait_applied
+    snapshot = await reader.snapshot()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\kubernetes.py", line 431, in snapshot
+    raise KubernetesDataError("Runtime changed while collecting its snapshot")
+jvm_optimizer.kubernetes.KubernetesDataError: Runtime changed while collecting its snapshot

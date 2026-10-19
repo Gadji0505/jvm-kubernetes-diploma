@@ -13,6 +13,7 @@ node_modules/
 artifacts/runtime/
 artifacts/test-runs/
 artifacts/java-smoke/
+docs/evidence/*.jsonl.lock
 *.log
 *.hprof
 hs_err_pid*

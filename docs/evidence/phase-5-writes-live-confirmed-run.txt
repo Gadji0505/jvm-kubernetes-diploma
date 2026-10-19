@@ -1,0 +1,4 @@
+Actual in-place CPU resources confirmed; same JVM process
+Original CPU resources restored; no Pod/container/JVM restart
+PASS real Kubernetes write-safety smoke
+Evidence: docs\evidence\phase-5-writes-live-370e1385bbd0.json
