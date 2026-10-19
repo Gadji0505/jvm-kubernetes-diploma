@@ -3,7 +3,7 @@
 Дата: 2026-10-19, Europe/Moscow.
 
 ## Current Phase & Step
-Фаза 4.4 collector реализован и проверен numerical/HTTP tests; live acceptance с настоящим Kubernetes ещё требуется в 4.5/5. Подготовка checkpoint, далее isolated kind/Helm и monitoring.
+Фаза 5.1 завершена: три kind nodes Ready; sessions 99434 и 9299 terminal success. Фаза 5.2–5.3 START: собственный target chart lint/render PASS, monitoring chart 92.10.1 получен; server dry-run/install впереди.
 
 ## Completed
 Фаза 0: каталоги, сохранённое задание + SHA-256, ROADMAP, README, требования R01–R18, ADR, шесть заметок и валидатор навигации. Коммит `d3d78f4`.
@@ -14,8 +14,10 @@
 Фаза 4.1–4.2: open-loop load generator, 5 scenarios, 68 unit + 5 loopback integration tests, strict types и 80/80 real-JAR measured requests. Коммит `27a50c6`.
 Фаза 4.3: typed Prometheus API, parser/retries/deadline, 76 unit + 10 HTTP integration и strict types; live Prometheus 3.15.0/JVM тест. Коммит `3db9a26`.
 Фаза 4.4 identity: JVM prefix+UUID, GC buckets, 16 Java tests и повторные JAR/Docker/Prometheus smoke. Коммит `44ec1a6`.
+Фаза 4.4 collector: alignment/freshness/cohort, GC quantile, 80 unit + 16 HTTP integration tests и strict types. Коммит `9c5c553`; live collector acceptance остаётся открытым до Kubernetes.
 
 ## Test Status
+Toolchain PASS: kind v0.33.0/go1.26.7, Helm v3.22.1, SHA-256 совпали. Cluster PASS: 1 control-plane + 2 workers Ready, Kubernetes server v1.36.4/client v1.36.1, containerd 2.3.4. Логи phase-5-toolchain.txt и phase-5-cluster-create.txt. Собственный target Helm lint --strict: 1 chart linted, 0 failed; template создан в artifacts/runtime/target-rendered.yaml. Monitoring chart pinned 92.10.1/operator v0.94.1, defaults скачаны в .tools/charts; ещё не установлен.
 Актуальный collector suite: 80 unit + 16 real HTTP integration tests, OK, strict Pyright `0 errors, 0 warnings, 0 informations`. Лог docs/evidence/phase-4-telemetry-tests.txt. Проверены hand-computed GC p99=98.2ms, joint memory peak=400MiB, common coverage, stale/missing samples, changed pod/container/process, duplicate scrape и actual GC counter consistency. Live Kubernetes collector пока НЕ проверен.
 Актуальный identity substep: Maven verify — BUILD SUCCESS, 16 tests, 0 failures/errors/skips (docs/evidence/phase-4-identity-java-tests.txt). JAR/Docker/Prometheus smoke PASS; новые evidence phase-4-identity-{jar,docker,prometheus}.json. JVM run = prefix + UUID; GC pause buckets проверены реальной аллокацией. Текущий JAR SHA-256 2b8ce1fe296e7f4788316edd9827c7b06c108cd7493c925486df9a968c71bf78; Docker ID sha256:443833a234d5f29668dd0cd861cdc770f9cab2333662844986775ed5f290ed98. Старые phase-3/phase-4 evidence ниже являются историческими результатами прежнего кода.
 Последний полный suite: `scripts/test.ps1 -PythonExecutable <bundled Python>`: `Ran 61 tests in 0.805s ... OK`. Лог: docs/evidence/phase-2-complete-tests.txt. Pyright 1.1.407 в strict mode: `0 errors, 0 warnings, 0 informations`; лог docs/evidence/phase-2-types.txt. Для Pyright требуется разрешённый запуск дочернего Python; в sandbox он не находит NumPy, хотя standalone Python работает.
@@ -29,7 +31,7 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
-Семнадцать заметок; добавлена 15_Окно_телеметрии_и_полнота, MOC синхронизирован. Identity/GC ADR и Java walkthrough актуальны. В thesis рабочие 00,01,02,03,06; эмпирическая глава и итоговое заключение ещё не написаны.
+Восемнадцать заметок; добавлена 16_Локальный_кластер_и_инструменты, MOC синхронизирован. В thesis рабочие 00,01,02,03,06; эмпирическая глава и итоговое заключение ещё не написаны.
 
 ## Next Immediate Action
 1. Сохранить telemetry checkpoint; затем начать фазу 5.1 со scripts/install_cluster_tools.ps1. Скачать kind v0.33.0 и Helm v3.22.1 из официальных источников в .tools/bin, сверить опубликованные SHA-256 и записать infra/toolchain.lock.json. Бинарники ещё не скачаны.
