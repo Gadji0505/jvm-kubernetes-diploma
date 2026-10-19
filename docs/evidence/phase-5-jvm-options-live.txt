@@ -1,0 +1,98 @@
+Picked up JAVA_TOOL_OPTIONS: -Dlabel=two�words -Xmx640m -Xms128m
+Property settings:
+    file.encoding = UTF-8
+    file.separator = \
+    java.class.path = 
+    java.class.version = 65.0
+    java.home = C:\Program Files\Eclipse Adoptium\jdk-21.0.11.10-hotspot
+    java.io.tmpdir = C:\Users\User\AppData\Local\Temp\
+    java.library.path = C:\Program Files\Eclipse Adoptium\jdk-21.0.11.10-hotspot\bin
+        C:\WINDOWS\Sun\Java\bin
+        C:\WINDOWS\system32
+        C:\WINDOWS
+        C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell
+        C:\Users\User\.codex\tmp\arg0\codex-arg0qiAhjv
+        C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\libheif\libheif\bin
+        C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\jxrlib\jxrlib\bin
+        C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\poppler\Library\bin
+        C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\bin\override
+        C:\Program Files\Eclipse Adoptium\jdk-21.0.11.10-hotspot\bin
+        C:\WINDOWS\system32
+        C:\WINDOWS
+        C:\WINDOWS\System32\Wbem
+        C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+        C:\WINDOWS\System32\OpenSSH\
+        C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common
+        C:\Program Files\Git\cmd
+        C:\Program Files\Eclipse Adoptium\jdk-21.0.11.10-hotspot\\bin
+        C:\Program Files\Microsoft SQL Server\170\Tools\Binn\
+        C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\
+        C:\Program Files\Kubernetes\Minikube
+        C:\Program Files\nodejs\
+        C:\Program Files\dotnet\
+        C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\
+        C:\Program Files\k6\
+        C:\Program Files\Docker\Docker\resources\bin
+        C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell
+        C:\Users\User\AppData\Local\Microsoft\WindowsApps
+        C:\Users\User\AppData\Local\Python\bin
+        C:\Users\User\AppData\Local\Programs\Microsoft VS Code\bin
+        C:\Users\User\AppData\Local\Programs\Ollama
+        C:\Users\User\AppData\Local\Kingsoft\WPS Office\12.1.0.27458\clitool
+        C:\Users\User\AppData\Local\Unity\bin
+        C:\Users\User\.dotnet\tools
+        C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\bin\fallback
+        C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin
+        C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\git\cmd
+        C:\Users\User\AppData\Local\OpenAI\Codex\bin\77fbd4d52e601e0a
+        C:\Users\User\AppData\Local\OpenAI\Codex\bin\9614f1d9b40d9c4f
+        .
+    java.runtime.name = OpenJDK Runtime Environment
+    java.runtime.version = 21.0.11+10-LTS
+    java.specification.name = Java Platform API Specification
+    java.specification.vendor = Oracle Corporation
+    java.specification.version = 21
+    java.vendor = Eclipse Adoptium
+    java.vendor.url = https://adoptium.net/
+    java.vendor.url.bug = https://github.com/adoptium/adoptium-support/issues
+    java.vendor.version = Temurin-21.0.11+10
+    java.version = 21.0.11
+    java.version.date = 2026-04-21
+    java.vm.compressedOopsMode = 32-bit
+    java.vm.info = mixed mode, sharing
+    java.vm.name = OpenJDK 64-Bit Server VM
+    java.vm.specification.name = Java Virtual Machine Specification
+    java.vm.specification.vendor = Oracle Corporation
+    java.vm.specification.version = 21
+    java.vm.vendor = Eclipse Adoptium
+    java.vm.version = 21.0.11+10-LTS
+    jdk.debug = release
+    label = two�words
+    line.separator = \r \n 
+    native.encoding = Cp1251
+    os.arch = amd64
+    os.name = Windows 11
+    os.version = 10.0
+    path.separator = ;
+    stderr.encoding = Cp1251
+    stdout.encoding = Cp1251
+    sun.arch.data.model = 64
+    sun.boot.library.path = C:\Program Files\Eclipse Adoptium\jdk-21.0.11.10-hotspot\bin
+    sun.cpu.endian = little
+    sun.cpu.isalist = amd64
+    sun.io.unicode.encoding = UnicodeLittle
+    sun.java.launcher = SUN_STANDARD
+    sun.jnu.encoding = Cp1251
+    sun.management.compiler = HotSpot 64-Bit Tiered Compilers
+    sun.os.patch.level = 
+    user.country = RU
+    user.dir = C:\Users\User\Documents\ChatGPT\��������� 2
+    user.home = C:\Users\User
+    user.language = ru
+    user.name = User
+    user.script = 
+    user.variant = 
+
+openjdk version "21.0.11" 2026-04-21 LTS
+OpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)

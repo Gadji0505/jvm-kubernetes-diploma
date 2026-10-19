@@ -1,0 +1,4 @@
+Accepted in-place config promoted into Deployment template
+Actual Xms192m/Xmx640m verified; previous accepted config restored
+PASS real rollout scenario: normal
+Evidence: docs\evidence\phase-5-rollout-live-57011094abaf.json

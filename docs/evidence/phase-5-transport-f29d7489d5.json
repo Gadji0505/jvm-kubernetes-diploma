@@ -1,0 +1,60 @@
+{
+  "run_id": "f29d7489d5",
+  "status": "PASS",
+  "processes": [
+    {
+      "name": "api",
+      "pid": 25424,
+      "log": "docs\\evidence\\phase-5-forward-api-f29d7489d5.txt",
+      "command": [
+        "kubectl",
+        "--kubeconfig",
+        "C:\\Users\\User\\Documents\\ChatGPT\\Дипломная 2\\artifacts\\runtime\\kubeconfig-kind.yaml",
+        "--context",
+        "kind-jvm-opt",
+        "--as=system:serviceaccount:jvm-opt:jvm-optimizer",
+        "proxy",
+        "--address=127.0.0.1",
+        "--accept-hosts=^127\\.0\\.0\\.1$",
+        "--port=56234"
+      ]
+    },
+    {
+      "name": "prometheus",
+      "pid": 14188,
+      "log": "docs\\evidence\\phase-5-forward-prometheus-f29d7489d5.txt",
+      "command": [
+        "kubectl",
+        "--kubeconfig",
+        "C:\\Users\\User\\Documents\\ChatGPT\\Дипломная 2\\artifacts\\runtime\\kubeconfig-kind.yaml",
+        "--context",
+        "kind-jvm-opt",
+        "-n",
+        "monitoring",
+        "port-forward",
+        "service/jvm-monitoring-prometheus",
+        "56235:9090",
+        "--address=127.0.0.1"
+      ]
+    },
+    {
+      "name": "target",
+      "pid": 2872,
+      "log": "docs\\evidence\\phase-5-forward-target-f29d7489d5.txt",
+      "command": [
+        "kubectl",
+        "--kubeconfig",
+        "C:\\Users\\User\\Documents\\ChatGPT\\Дипломная 2\\artifacts\\runtime\\kubeconfig-kind.yaml",
+        "--context",
+        "kind-jvm-opt",
+        "-n",
+        "jvm-opt",
+        "port-forward",
+        "service/jvm-platform-target",
+        "56236:8080",
+        "--address=127.0.0.1"
+      ]
+    }
+  ],
+  "exit_code": 0
+}

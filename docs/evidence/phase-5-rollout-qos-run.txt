@@ -1,0 +1,3 @@
+Actual Guaranteed QoS verified; original QoS restored through rollout
+PASS real rollout scenario: qos
+Evidence: docs\evidence\phase-5-rollout-live-e2cd6c2b3e3d.json

@@ -80,6 +80,7 @@ class KubernetesLease:
         self._held = False
         self._lost_reason: str | None = None
         self._lock = asyncio.Lock()
+        self.operation_lock = asyncio.Lock()
         self._task: asyncio.Task[None] | None = None
         self._observed_record: str | None = None
         self._observed_at = 0.0

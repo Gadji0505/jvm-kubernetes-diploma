@@ -1,0 +1,4 @@
+Rollout child exited 23; observing Lease expiry before recovery
+Fresh process and journal restored the previous heap/template
+PASS real rollout scenario: crash
+Evidence: docs\evidence\phase-5-rollout-live-4502583af72c.json

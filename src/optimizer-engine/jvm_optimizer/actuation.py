@@ -20,6 +20,7 @@ from .kubernetes import (ContainerResources, KubernetesClient, KubernetesDataErr
 from .telemetry import PodIdentity
 
 INTENT_ANNOTATION = "research.jvm-opt/resource-intent"
+ROLLOUT_ANNOTATION = "research.jvm-opt/rollout-intent"
 IntentState = Literal["applying", "applied", "accepted", "rolling_back", "rolled_back"]
 
 
@@ -151,13 +152,25 @@ class InPlaceActuator:
         self.client, self.workload, self.lease, self.journal, self.policy = client, workload, lease, journal, policy
         self.reader = RuntimeReader(client, workload)
         self.deployment_path = f"/apis/apps/v1/namespaces/{workload.namespace}/deployments/{workload.deployment}"
-        self._lock = asyncio.Lock()
+        self._lock = lease.operation_lock
 
     async def _guard(self) -> None:
         cap = await check_capabilities(self.client, self.workload)
         if not cap.resize:
             raise RolloutRequired("pods/resize PATCH is unavailable; use an explicit rollout")
         await self.lease.ensure_held()
+        deployment = await self._deployment()
+        annotations = mapping(mapping(deployment.get("metadata"), "metadata").get("annotations", {}), "annotations")
+        if ROLLOUT_ANNOTATION in annotations:
+            raw = annotations[ROLLOUT_ANNOTATION]
+            if not isinstance(raw, str):
+                raise RecoveryRequired("Rollout intent is malformed")
+            try:
+                rollout = mapping(json.loads(raw), "rollout intent")
+            except ValueError as exc:
+                raise RecoveryRequired("Rollout intent is malformed") from exc
+            if type(rollout.get("schema")) is not int or rollout.get("schema") != 1 or rollout.get("state") not in ("accepted", "rolled_back"):
+                raise RecoveryRequired("Recover or assess the pending rollout before in-place mutation")
 
     async def _deployment(self) -> dict[str, object]:
         obj = await self.client.get(self.deployment_path)

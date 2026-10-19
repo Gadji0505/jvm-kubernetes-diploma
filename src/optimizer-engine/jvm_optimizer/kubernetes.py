@@ -234,7 +234,13 @@ class KubernetesClient:
                     changes: list[dict[str, object]]) -> dict[str, object]:
         return await self._write("PATCH", path, conditional_changes(resource, changes))
 
-    async def _write(self, method: str, path: str, payload: object) -> dict[str, object]:
+    async def preview_patch(self, path: str, resource: dict[str, object],
+                            changes: list[dict[str, object]]) -> dict[str, object]:
+        """Server validation/defaulting/canonicalization without persisting the patch."""
+        return await self._write("PATCH", path, conditional_changes(resource, changes), {"dryRun": "All"})
+
+    async def _write(self, method: str, path: str, payload: object,
+                     params: dict[str, str] | None = None) -> dict[str, object]:
         if not path.startswith(("/api/", "/apis/")) or ".." in path or "?" in path or "#" in path:
             raise ValueError("A Kubernetes API path without traversal/query is required")
         session = self._session
@@ -249,7 +255,7 @@ class KubernetesClient:
             # Writes deliberately have ONE attempt; even a timeout/5xx can follow a committed write.
             async with asyncio.timeout(self.options.total_timeout_s):
                 async with session.request(method, self.base_url + path, headers=headers, data=body,
-                                           allow_redirects=False) as response:
+                                           params=params, allow_redirects=False) as response:
                     if 500 <= response.status < 600:
                         raise KubernetesWriteUncertain("Write returned server failure; read back authoritative state")
                     if response.status not in (200, 201):

@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import copy
 import json
+import re
 import shutil
 import sys
 import unittest
@@ -42,7 +43,7 @@ def patched(document, operations):
     return result
 
 
-class ActuationHttpTests(unittest.IsolatedAsyncioTestCase):
+class ActuationFixture(unittest.IsolatedAsyncioTestCase):
     """Stateful HTTP protocol tests; real cluster tests provide independent validation."""
 
     async def asyncSetUp(self) -> None:
@@ -50,6 +51,9 @@ class ActuationHttpTests(unittest.IsolatedAsyncioTestCase):
         self.mode = 'normal'
         self.vpa_active = False
         self.resize_available = True
+        self.rollout_controller = False
+        self.rollout_fault = None
+        self.rollout_pending = False
         self.writes = []
         self.lease = None
         self.baseline = Configuration(128, 512, 500, 1000, 512, 1024)
@@ -76,6 +80,12 @@ class ActuationHttpTests(unittest.IsolatedAsyncioTestCase):
                     'restartCount': 0, 'containerID': 'containerd://' + str(i) * 64, 'resources': copy.deepcopy(resources)}]}}
             self.configs[name] = {'jvmRunId': f'jvm-process-{i}', 'initialHeapBytes': 128 * 1024 ** 2,
                                  'maximumHeapBytes': 512 * 1024 ** 2, 'availableProcessors': 1}
+        template = copy.deepcopy(self.pods['target-a']['spec'])
+        template.pop('nodeName')
+        template['containers'][0].update({'image': 'target:fixture', 'env': [
+            {'name': 'JAVA_TOOL_OPTIONS', 'value': '-XX:+UseG1GC -Xms128m -Xmx512m'},
+            {'name': 'KEEP_ENV', 'value': 'unchanged'}]})
+        self.deployment['spec']['template'] = {'metadata': {'labels': {'research.jvm-opt/owner': 'diploma', 'app': 'target'}}, 'spec': template}
 
         async def handler(request: web.Request) -> web.Response:
             path = request.path
@@ -120,6 +130,18 @@ class ActuationHttpTests(unittest.IsolatedAsyncioTestCase):
                 changed = patched(current, operations)
             except (ValueError, KeyError):
                 return web.Response(status=422)
+            if kind == 'deployment' and self.rollout_controller:
+                for container in changed['spec']['template']['spec']['containers']:
+                    for values in container['resources'].values():
+                        cpu = values.get('cpu', '')
+                        if cpu.endswith('m') and int(cpu[:-1]) % 1000 == 0:
+                            values['cpu'] = str(int(cpu[:-1]) // 1000)
+                        memory = values.get('memory', '')
+                        if memory.isdigit():
+                            size = int(memory)
+                            values['memory'] = str(size // 1024 ** 3) + 'Gi' if size % 1024 ** 3 == 0 else str(size // 1024 ** 2) + 'Mi'
+            if request.query.get('dryRun') == 'All':
+                return web.json_response(changed)
             self.writes.append((kind, name, copy.deepcopy(operations)))
             if kind == 'pod':
                 cpu = changed['spec']['containers'][0]['resources']['requests']['cpu']
@@ -144,16 +166,22 @@ class ActuationHttpTests(unittest.IsolatedAsyncioTestCase):
                 if candidate and self.mode == 'lease_lost':
                     self.lease['spec']['holderIdentity'] = 'other-writer'
             self.version += 1
-            if kind == 'deployment' and changed['metadata'].get('annotations') != current['metadata'].get('annotations'):
+            spec_changed = kind == 'deployment' and changed['spec'] != current['spec']
+            if kind == 'deployment' and (spec_changed or changed['metadata'].get('annotations') != current['metadata'].get('annotations')):
                 changed['metadata']['generation'] = current['metadata']['generation'] + 1
                 changed['status']['observedGeneration'] = changed['metadata']['generation']
             changed['metadata']['resourceVersion'] = str(self.version)
             current.clear()
             current.update(changed)
+            if self.rollout_controller and spec_changed:
+                self.render_rollout()
             ready_count = sum(p['status']['containerStatuses'][0]['ready'] for p in self.pods.values())
-            self.deployment['status']['readyReplicas'] = ready_count
-            self.deployment['status']['availableReplicas'] = ready_count
+            if not self.rollout_pending:
+                self.deployment['status']['readyReplicas'] = ready_count
+                self.deployment['status']['availableReplicas'] = ready_count
             if kind == 'pod' and self.mode == 'unknown_write':
+                return web.Response(status=500)
+            if kind == 'deployment' and self.mode == 'unknown_rollout_write':
                 return web.Response(status=500)
             return web.json_response(current)
 
@@ -185,6 +213,44 @@ class ActuationHttpTests(unittest.IsolatedAsyncioTestCase):
     def target_writes(self):
         return [w for w in self.writes if w[0] != 'lease']
 
+    def render_rollout(self):
+        """Explicit protocol controller fixture, independently checked by live Deployment tests."""
+        template = self.deployment['spec']['template']
+        container = template['spec']['containers'][0]
+        status = self.deployment['status']
+        status['conditions'] = []
+        if self.rollout_fault and container['resources']['requests']['cpu'] == '2100m':
+            self.rollout_pending = True
+            status.update({'updatedReplicas': 1, 'readyReplicas': 1, 'availableReplicas': 1})
+            if self.rollout_fault == 'quota':
+                status['conditions'] = [{'type': 'ReplicaFailure', 'status': 'True', 'reason': 'FailedCreate'}]
+            return
+        self.rollout_pending = False
+        self.rs['metadata']['uid'] = 'rs-' + str(self.version)
+        options = next(e['value'] for e in container['env'] if e['name'] == 'JAVA_TOOL_OPTIONS')
+        initial = int(re.search(r'-Xms(\d+)m', options)[1]) * 1024 ** 2
+        maximum = int(re.search(r'-Xmx(\d+)m', options)[1]) * 1024 ** 2
+        prototypes = list(self.pods.values())
+        self.pods, self.configs = {}, {}
+        for i, prototype in enumerate(prototypes):
+            pod = copy.deepcopy(prototype)
+            name = f'target-rollout-{self.version}-{i}'
+            pod['metadata'].update({'name': name, 'uid': str(uuid.uuid4()), 'resourceVersion': str(self.version),
+                'ownerReferences': [{'controller': True, 'kind': 'ReplicaSet', 'uid': self.rs['metadata']['uid']}]})
+            pod['spec'] = copy.deepcopy(template['spec'])
+            pod['spec']['nodeName'] = f'worker-{i}'
+            pod['status']['conditions'] = [{'type': 'Ready', 'status': 'True'}]
+            target = pod['status']['containerStatuses'][0]
+            target.update({'ready': True, 'restartCount': 0, 'containerID': 'containerd://' + uuid.uuid4().hex * 2,
+                           'resources': copy.deepcopy(container['resources'])})
+            self.pods[name] = pod
+            self.configs[name] = {'jvmRunId': 'jvm-rollout-' + uuid.uuid4().hex, 'initialHeapBytes': initial,
+                                  'maximumHeapBytes': maximum, 'availableProcessors': 1}
+        status.update({'replicas': len(self.pods), 'updatedReplicas': len(self.pods),
+                       'readyReplicas': len(self.pods), 'availableReplicas': len(self.pods)})
+
+
+class ActuationHttpTests(ActuationFixture):
     async def test_cohort_apply_accept_rollback_and_extra_keys(self) -> None:
         async with KubernetesLease(self.client, 'jvm-opt') as lease:
             actuator = self.actuator(lease)

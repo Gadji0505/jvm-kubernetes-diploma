@@ -1,0 +1,17 @@
+{
+  "labelCodepoints": [
+    116,
+    119,
+    111,
+    160,
+    119,
+    111,
+    114,
+    100,
+    115
+  ],
+  "initialHeapBytes": 134217728,
+  "maximumHeapBytes": 671088640,
+  "status": "PASS",
+  "scope": "Actual Java21 option parser and heap; numeric codepoints avoid Windows native stderr encoding ambiguity"
+}

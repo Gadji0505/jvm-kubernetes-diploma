@@ -1,0 +1,18 @@
+Forwarding from 127.0.0.1:56236 -> 8080
+Handling connection for 56236
+E1019 19:32:26.029542    2872 portforward.go:502] "Unhandled Error" err="error copying from local connection to remote stream: writeto tcp4 127.0.0.1:56236->127.0.0.1:56244: read tcp4 127.0.0.1:56236->127.0.0.1:56244: wsarecv: An existing connection was forcibly closed by the remote host."
+Handling connection for 56236
+Handling connection for 56236
+Handling connection for 56236
+Handling connection for 56236
+Handling connection for 56236
+Handling connection for 56236
+Handling connection for 56236
+Handling connection for 56236
+Handling connection for 56236
+Handling connection for 56236
+Handling connection for 56236
+Handling connection for 56236
+Handling connection for 56236
+Handling connection for 56236
+Handling connection for 56236
