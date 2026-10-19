@@ -1,0 +1,33 @@
+test_divergent_or_premature_model_resolution_blocks_recovery (test_trials.TrialLedgerTests.test_divergent_or_premature_model_resolution_blocks_recovery) ... ok
+test_illegal_transitions_preserve_file_and_state (test_trials.TrialLedgerTests.test_illegal_transitions_preserve_file_and_state) ... ok
+test_incomplete_metrics_are_retained_but_not_numeric_model_observations (test_trials.TrialLedgerTests.test_incomplete_metrics_are_retained_but_not_numeric_model_observations) ... ok
+test_interrupted_begin_and_orphan_ask_have_explicit_failure_records (test_trials.TrialLedgerTests.test_interrupted_begin_and_orphan_ask_have_explicit_failure_records) ... ok
+test_model_failure_gap_is_recovered_without_duplicate_failure (test_trials.TrialLedgerTests.test_model_failure_gap_is_recovered_without_duplicate_failure) ... ok
+test_model_tell_gap_is_recovered_without_duplicate_learning (test_trials.TrialLedgerTests.test_model_tell_gap_is_recovered_without_duplicate_learning) ... ok
+test_real_files_reopen_at_each_stage_and_learn_only_at_completion (test_trials.TrialLedgerTests.test_real_files_reopen_at_each_stage_and_learn_only_at_completion) ... ok
+test_reference_mode_sequence_and_uuid_invariants (test_trials.TrialLedgerTests.test_reference_mode_sequence_and_uuid_invariants) ... ok
+test_same_policy_and_environment_required_and_lock_released_on_rejection (test_trials.TrialLedgerTests.test_same_policy_and_environment_required_and_lock_released_on_rejection) ... ok
+test_valid_hash_chain_cannot_hide_forged_accept_decision (test_trials.TrialLedgerTests.test_valid_hash_chain_cannot_hide_forged_accept_decision) ... ok
+test_valid_slo_breach_and_worse_objective_are_observations_after_rollback (test_trials.TrialLedgerTests.test_valid_slo_breach_and_worse_objective_are_observations_after_rollback) ... ok
+test_wrong_actual_state_cannot_train_or_complete (test_trials.TrialLedgerTests.test_wrong_actual_state_cannot_train_or_complete) ... ok
+test_small_stationary_noise_does_not_trigger (test_online.DriftTests.test_small_stationary_noise_does_not_trigger) ... ok
+test_stationary_then_positive_or_negative_shift (test_online.DriftTests.test_stationary_then_positive_or_negative_shift) ... ok
+test_real_file_chain_and_detached_events (test_online.JournalTests.test_real_file_chain_and_detached_events) ... ok
+test_single_writer_real_lock (test_online.JournalTests.test_single_writer_real_lock) ... ok
+test_tamper_and_truncation_rejected (test_online.JournalTests.test_tamper_and_truncation_rejected) ... ok
+test_baseline_is_physical_pending_trial_and_replays (test_online.OnlineTests.test_baseline_is_physical_pending_trial_and_replays) ... ok
+test_closed_engine_cannot_return_pending_or_accept_results (test_online.OnlineTests.test_closed_engine_cannot_return_pending_or_accept_results) ... ok
+test_initial_design_to_real_model_update (test_online.OnlineTests.test_initial_design_to_real_model_update) ... ok
+test_invalid_baseline_does_not_change_journal_or_pending (test_online.OnlineTests.test_invalid_baseline_does_not_change_journal_or_pending) ... ok
+test_large_context_change_starts_new_epoch (test_online.OnlineTests.test_large_context_change_starts_new_epoch) ... ok
+test_lcb_mode_and_window_bound (test_online.OnlineTests.test_lcb_mode_and_window_bound) ... ok
+test_missing_telemetry_is_recorded_but_excluded_from_training (test_online.OnlineTests.test_missing_telemetry_is_recorded_but_excluded_from_training) ... ok
+test_pending_ask_is_idempotent_and_context_bound (test_online.OnlineTests.test_pending_ask_is_idempotent_and_context_bound) ... ok
+test_pending_trial_and_future_seed_survive_restart (test_online.OnlineTests.test_pending_trial_and_future_seed_survive_restart) ... ok
+test_policy_fingerprint_and_failure_recovery (test_online.OnlineTests.test_policy_fingerprint_and_failure_recovery) ... ok
+test_remeasurement_is_new_observation_not_cache (test_online.OnlineTests.test_remeasurement_is_new_observation_not_cache) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.956s
+
+OK

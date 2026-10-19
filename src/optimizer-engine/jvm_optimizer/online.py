@@ -90,6 +90,22 @@ class Proposal:
             finite("predicted mean", self.predicted_mean, -math.inf)
             finite("predicted std", self.predicted_std)
 
+    @classmethod
+    def from_dict(cls, raw: dict[str, object]) -> Proposal:
+        value = raw.copy()
+        config = Configuration.from_dict(cast(dict[str, int], mapping(value.pop("configuration"), "config")))
+        raw_context = mapping(value.pop("context"), "context")
+        if set(raw_context) != {"arrival_rps", "allocation_kib", "cpu_iterations"}:
+            raise ValueError("Invalid context schema")
+        context = LoadContext(cast(float, raw_context["arrival_rps"]),
+                              cast(float, raw_context["allocation_kib"]),
+                              cast(int, raw_context["cpu_iterations"]))
+        if set(value) != {"trial_id", "epoch", "mode", "predicted_mean", "predicted_std"}:
+            raise ValueError("Invalid proposal schema")
+        return cls(cast(int, value["trial_id"]), config, context, cast(int, value["epoch"]),
+                   cast(str, value["mode"]), cast(float | None, value["predicted_mean"]),
+                   cast(float | None, value["predicted_std"]))
+
 
 @dataclass(frozen=True, slots=True)
 class Observation:
@@ -278,25 +294,13 @@ class OnlineOptimizer:
         if kind == "proposal" and set(event) == {"kind", "proposal"}:
             if self.pending is not None:
                 raise ValueError("Journal proposes a trial before resolving the previous one")
-            value = mapping(event["proposal"], "proposal").copy()
-            config = Configuration.from_dict(cast(dict[str, int], mapping(value.pop("configuration"), "config")))
-            raw_context = mapping(value.pop("context"), "context")
-            if set(raw_context) != {"arrival_rps", "allocation_kib", "cpu_iterations"}:
-                raise ValueError("Invalid context schema")
-            context = LoadContext(cast(float, raw_context["arrival_rps"]),
-                                  cast(float, raw_context["allocation_kib"]),
-                                  cast(int, raw_context["cpu_iterations"]))
-            if set(value) != {"trial_id", "epoch", "mode", "predicted_mean", "predicted_std"}:
-                raise ValueError("Invalid proposal schema")
-            proposal = Proposal(cast(int, value["trial_id"]), config, context, cast(int, value["epoch"]),
-                                cast(str, value["mode"]), cast(float | None, value["predicted_mean"]),
-                                cast(float | None, value["predicted_std"]))
-            self.space.validate(config)
+            proposal = Proposal.from_dict(mapping(event["proposal"], "proposal"))
+            self.space.validate(proposal.configuration)
             if proposal.trial_id != self._next_trial or proposal.epoch not in (self.epoch, self.epoch + 1):
                 raise ValueError("Invalid trial sequence or epoch")
             if proposal.epoch > self.epoch:
                 self._drift = DriftState()
-            self.pending, self.epoch, self._last_context = proposal, proposal.epoch, context
+            self.pending, self.epoch, self._last_context = proposal, proposal.epoch, proposal.context
             self._next_trial += 1
         elif kind == "observation" and set(event) == {"kind", "trial_id", "measurement", "drift"}:
             proposal = self._pending(cast(int, event["trial_id"]))
