@@ -1,0 +1,24 @@
+{{- if .Values.monitoring.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "jvm-platform.name" . }}
+  labels:
+    release: {{ .Values.monitoring.prometheusRelease }}
+spec:
+  jobLabel: metrics-job
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: jvm-target
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  namespaceSelector:
+    matchNames: [{{ .Release.Namespace }}]
+  endpoints:
+    - port: http
+      path: /actuator/prometheus
+      interval: {{ .Values.monitoring.scrapeInterval }}
+      scrapeTimeout: {{ .Values.monitoring.scrapeTimeout }}
+      relabelings:
+        - sourceLabels: [__meta_kubernetes_pod_uid]
+          targetLabel: pod_uid
+{{- end }}

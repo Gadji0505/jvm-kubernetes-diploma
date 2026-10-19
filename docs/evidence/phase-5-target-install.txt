@@ -1,0 +1,25 @@
+==> Linting C:\Users\User\Documents\ChatGPT\Дипломная 2\infra\k8s\charts\jvm-platform
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+namespace/jvm-opt created
+resourcequota/jvm-research-budget created (server dry run)
+poddisruptionbudget.policy/jvm-platform-target created (server dry run)
+serviceaccount/jvm-platform-target created (server dry run)
+serviceaccount/jvm-optimizer created (server dry run)
+role.rbac.authorization.k8s.io/jvm-optimizer created (server dry run)
+rolebinding.rbac.authorization.k8s.io/jvm-optimizer created (server dry run)
+service/jvm-platform-target created (server dry run)
+deployment.apps/jvm-platform-target created (server dry run)
+prometheusrule.monitoring.coreos.com/jvm-platform-target created (server dry run)
+servicemonitor.monitoring.coreos.com/jvm-platform-target created (server dry run)
+Release "jvm-platform" does not exist. Installing it now.
+NAME: jvm-platform
+LAST DEPLOYED: Mon Oct 19 16:03:43 2026
+NAMESPACE: jvm-opt
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NAME                                   READY   STATUS    RESTARTS   AGE   IP           NODE              NOMINATED NODE   READINESS GATES
+jvm-platform-target-59d4877b86-74vwx   1/1     Running   0          13s   10.244.1.6   jvm-opt-worker2   <none>           <none>
+jvm-platform-target-59d4877b86-x99bf   1/1     Running   0          12s   10.244.2.7   jvm-opt-worker    <none>           <none>

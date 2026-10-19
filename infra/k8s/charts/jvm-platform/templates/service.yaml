@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "jvm-platform.name" . }}
+  labels:
+    {{- include "jvm-platform.labels" . | nindent 4 }}
+    metrics-job: {{ .Values.monitoring.job | quote }}
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: jvm-target
+    app.kubernetes.io/instance: {{ .Release.Name }}
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "jvm-platform.name" . }}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: jvm-target
+      app.kubernetes.io/instance: {{ .Release.Name }}

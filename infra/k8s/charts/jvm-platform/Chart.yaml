@@ -1,0 +1,6 @@
+apiVersion: v2
+name: jvm-platform
+description: JVM optimization target, bounded RBAC, resource policy and observability integration
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

@@ -1,0 +1,31 @@
+replicaCount: 2
+image:
+  repository: jvm-opt-target
+  tag: "0.1.0"
+  pullPolicy: Never
+jvm:
+  xmsMiB: 128
+  xmxMiB: 512
+  nativeReserveMiB: 128
+resources:
+  requests:
+    cpuMillicores: 500
+    memoryMiB: 512
+  limits:
+    cpuMillicores: 1000
+    memoryMiB: 1024
+qosClass: Burstable
+monitoring:
+  enabled: true
+  prometheusRelease: jvm-monitoring
+  scrapeInterval: 5s
+  scrapeTimeout: 4s
+  job: target
+optimizer:
+  serviceAccountName: jvm-optimizer
+quota:
+  requestsCpu: "4"
+  requestsMemory: 4Gi
+  limitsCpu: "8"
+  limitsMemory: 8Gi
+  pods: "8"

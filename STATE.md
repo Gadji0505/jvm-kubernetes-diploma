@@ -3,8 +3,7 @@
 Дата: 2026-10-19, Europe/Moscow.
 
 ## Current Phase & Step
-Фаза 5.1 завершена: три kind nodes Ready; sessions 99434 и 9299 terminal success. Фаза 5.2–5.3 START: собственный target chart lint/render PASS, monitoring chart 92.10.1 получен; server dry-run/install впереди.
-
+Фаза 5.2–5.3: monitoring revision 2 deployed, target revision 1 deployed; два target Ready на разных worker. Проверка scripts/verify_cluster.ps1 завершена PASS 16 checks. Следующий микро-шаг — live collector acceptance на реальном Kubernetes, затем actuator. Отдельно повторно прочитаны оба исходных DOCX и сохранён разбор курсовых и план обучения docs/coursework-review-and-learning-plan.md.
 ## Completed
 Фаза 0: каталоги, сохранённое задание + SHA-256, ROADMAP, README, требования R01–R18, ADR, шесть заметок и валидатор навигации. Коммит `d3d78f4`.
 Фаза 1: domain.py, objective.py, политики SLO/quality, Pareto front и 20 доменных тестов. Коммит `5548ba2`.
@@ -17,7 +16,7 @@
 Фаза 4.4 collector: alignment/freshness/cohort, GC quantile, 80 unit + 16 HTTP integration tests и strict types. Коммит `9c5c553`; live collector acceptance остаётся открытым до Kubernetes.
 
 ## Test Status
-Toolchain PASS: kind v0.33.0/go1.26.7, Helm v3.22.1, SHA-256 совпали. Cluster PASS: 1 control-plane + 2 workers Ready, Kubernetes server v1.36.4/client v1.36.1, containerd 2.3.4. Логи phase-5-toolchain.txt и phase-5-cluster-create.txt. Собственный target Helm lint --strict: 1 chart linted, 0 failed; template создан в artifacts/runtime/target-rendered.yaml. Monitoring chart pinned 92.10.1/operator v0.94.1, defaults скачаны в .tools/charts; ещё не установлен.
+Toolchain PASS: kind v0.33.0/go1.26.7, Helm v3.22.1, SHA-256 совпали. Cluster PASS: 1 control-plane + 2 workers Ready, Kubernetes server v1.36.4/client v1.36.1, containerd 2.3.4. Логи phase-5-toolchain.txt и phase-5-cluster-create.txt. Собственный target Helm lint --strict: 1 chart linted, 0 failed; template создан в artifacts/runtime/target-rendered.yaml. Monitoring chart 92.10.1/operator v0.94.1 установлен: Helm revision 2 deployed. Target chart revision 1 deployed. scripts/verify_cluster.ps1 PASS: 16 checks, пять invalid configurations rejected, Guaranteed server dry-run, семь RBAC allow/deny, два Ready Burstable pod на разных worker, promtool SUCCESS: 6 rules found. Evidence phase-5-cluster-validation.{txt,json}. Реальные series JVM имеют job=target/pod_uid/jvm_run_id, cAdvisor job=kubelet-cadvisor/container=target. Полное collector window acceptance ещё не выполнено.
 Актуальный collector suite: 80 unit + 16 real HTTP integration tests, OK, strict Pyright `0 errors, 0 warnings, 0 informations`. Лог docs/evidence/phase-4-telemetry-tests.txt. Проверены hand-computed GC p99=98.2ms, joint memory peak=400MiB, common coverage, stale/missing samples, changed pod/container/process, duplicate scrape и actual GC counter consistency. Live Kubernetes collector пока НЕ проверен.
 Актуальный identity substep: Maven verify — BUILD SUCCESS, 16 tests, 0 failures/errors/skips (docs/evidence/phase-4-identity-java-tests.txt). JAR/Docker/Prometheus smoke PASS; новые evidence phase-4-identity-{jar,docker,prometheus}.json. JVM run = prefix + UUID; GC pause buckets проверены реальной аллокацией. Текущий JAR SHA-256 2b8ce1fe296e7f4788316edd9827c7b06c108cd7493c925486df9a968c71bf78; Docker ID sha256:443833a234d5f29668dd0cd861cdc770f9cab2333662844986775ed5f290ed98. Старые phase-3/phase-4 evidence ниже являются историческими результатами прежнего кода.
 Последний полный suite: `scripts/test.ps1 -PythonExecutable <bundled Python>`: `Ran 61 tests in 0.805s ... OK`. Лог: docs/evidence/phase-2-complete-tests.txt. Pyright 1.1.407 в strict mode: `0 errors, 0 warnings, 0 informations`; лог docs/evidence/phase-2-types.txt. Для Pyright требуется разрешённый запуск дочернего Python; в sandbox он не находит NumPy, хотя standalone Python работает.
@@ -31,14 +30,10 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
-Восемнадцать заметок; добавлена 16_Локальный_кластер_и_инструменты, MOC синхронизирован. В thesis рабочие 00,01,02,03,06; эмпирическая глава и итоговое заключение ещё не написаны.
+Девятнадцать заметок; добавлена 17_Helm_RBAC_и_наблюдаемость, MOC синхронизирован. В thesis рабочие 00,01,02,03,06; эмпирическая глава и итоговое заключение ещё не написаны.
 
 ## Next Immediate Action
-1. Сохранить telemetry checkpoint; затем начать фазу 5.1 со scripts/install_cluster_tools.ps1. Скачать kind v0.33.0 и Helm v3.22.1 из официальных источников в .tools/bin, сверить опубликованные SHA-256 и записать infra/toolchain.lock.json. Бинарники ещё не скачаны.
-2. Прочитать kind release metadata, выбрать поддерживаемый node image и закрепить digest в infra/k8s/kind-config.yaml. Проверить Docker Server и свободные ресурсы. Создать собственный kind cluster jvm-opt (1 control-plane + 2 workers), kubeconfig только artifacts/runtime/kubeconfig-kind.yaml. Не менять minikube или глобальный kubeconfig. Клиент kubectl v1.36.1; проверять version skew с фактическим server.
-3. Развернуть monitoring/target Helm manifests, явно задать jobs target/kubelet-cadvisor, labels pod_uid и реальные jvm_run_id. Получить реальные pod/container/JVM identities и обязательные RuntimeWindow snapshots. Collector должен пройти на настоящих CPU/memory/heap/throttle series. До этого live acceptance 4.5 НЕ завершён.
-4. TelemetryCollector уже реализован в telemetry.py; его RuntimeWindow требует bracketing offered+drain и неизменности identity. Никаких default=0 для событий в runtime adapter. Для in-place resize проверять status.containerStatuses.resources, а не только desired spec или allocatedResources; официальная документация проверена текущим turn. Добавить actual rollback/RBAC/QoS/VPA и controller по ROADMAP.
-
+Начать live collector acceptance: реализовать runtime snapshot (реальный Kubernetes Pod UID/containerID/restarts/lastState + JVM /configuration identity) и прогнать 30–60 секунд настоящей нагрузки с RuntimeWindow before/after. Monitoring upgrade session 71171 terminal success revision 2. Target install terminal success revision 1. Temporary Prometheus port-forward session 41407 остановить перед checkpoint; при следующем шаге создать собственный loopback forward заново. Использовать только artifacts/runtime/kubeconfig-kind.yaml/context kind-jvm-opt. После acceptance реализовать полноценный HTTP Kubernetes adapter/actuator и решить ADR о сохранении Pod-only resize при перезапуске/замене Pod. Кластер создан, повторно create/install не запускать без проверки release status. При нехватке Windows RAM ранее однократно выполнено sync/drop_caches=1 внутри собственного control-plane; данные и процессы сохранены.
 ## Команды и ограничения среды
 
 - Bundled Python: `C:/Users/User/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe`; NumPy 2.3.5 встроен.
@@ -57,3 +52,5 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 ## Объём обязательств
 Полное задание: `C:/Users/User/.codex/attachments/92f4ebbd-b94e-4873-8a5c-e915ba693418/pasted-text-1.txt`.
 Система должна включать Java 21 target-service, online Bayesian optimizer с гибридными метаэвристиками, генератор нагрузки, реальную интеграцию Prometheus/Kubernetes, requests/limits/QoS/RBAC/VPA/in-place resize, тесты, академические главы и подробную связанную базу Obsidian. Фаза 0 не является завершением цели.
+
+

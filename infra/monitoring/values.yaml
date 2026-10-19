@@ -1,0 +1,111 @@
+fullnameOverride: jvm-monitoring
+alertmanager:
+  enabled: true
+  config:
+    global:
+      resolve_timeout: 5m
+    route:
+      receiver: local-only
+      group_by: [alertname, namespace, pod]
+      group_wait: 10s
+      group_interval: 1m
+      repeat_interval: 4h
+    receivers:
+      - name: local-only
+      - name: 'null'
+  alertmanagerSpec:
+    resources:
+      requests:
+        cpu: 20m
+        memory: 64Mi
+      limits:
+        cpu: 250m
+        memory: 256Mi
+grafana:
+  enabled: true
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  persistence:
+    enabled: true
+    size: 1Gi
+  sidecar:
+    dashboards:
+      enabled: true
+      searchNamespace: ALL
+    datasources:
+      enabled: true
+prometheusOperator:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+prometheus:
+  prometheusSpec:
+    replicas: 1
+    retention: 1d
+    retentionSize: 4GB
+    scrapeInterval: 5s
+    evaluationInterval: 5s
+    scrapeClassicHistograms: true
+    convertClassicHistogramsToNHCB: false
+    serviceMonitorSelectorNilUsesHelmValues: true
+    podMonitorSelectorNilUsesHelmValues: true
+    resources:
+      requests:
+        cpu: 200m
+        memory: 512Mi
+      limits:
+        cpu: "1"
+        memory: 1536Mi
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          accessModes: [ReadWriteOnce]
+          resources:
+            requests:
+              storage: 5Gi
+kubelet:
+  serviceMonitor:
+    interval: 5s
+    scrapeTimeout: 4s
+    cAdvisor: true
+    honorTimestamps: true
+    trackTimestampsStaleness: true
+    cAdvisorMetricRelabelings:
+      - action: replace
+        targetLabel: job
+        replacement: kubelet-cadvisor
+kube-state-metrics:
+  resources:
+    requests:
+      cpu: 20m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+prometheus-node-exporter:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+# kind exposes these control-plane component endpoints only on node loopback.
+# JVM/container telemetry uses kubelet, node-exporter and kube-state-metrics.
+kubeEtcd:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeProxy:
+  enabled: false

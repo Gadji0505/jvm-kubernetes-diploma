@@ -1,0 +1,64 @@
+{{- if .Values.monitoring.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: {{ include "jvm-platform.name" . }}
+  labels:
+    release: {{ .Values.monitoring.prometheusRelease }}
+spec:
+  groups:
+    - name: jvm-research-slo
+      rules:
+        - alert: JvmHeapPressure
+          expr: |
+            sum by(pod)(jvm_memory_used_bytes{namespace="{{ .Release.Namespace }}",job="{{ .Values.monitoring.job }}",area="heap"})
+            / max by(pod)(jvm_memory_max_bytes{namespace="{{ .Release.Namespace }}",job="{{ .Values.monitoring.job }}",area="heap"}) > 0.9
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: Sustained heap pressure on the G1 JVM target
+        - alert: JvmGcPauseHigh
+          expr: |
+            histogram_quantile(0.99, sum by(pod,le)(rate(jvm_gc_pause_seconds_bucket{namespace="{{ .Release.Namespace }}",job="{{ .Values.monitoring.job }}"}[2m]))) > 0.5
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: GC pause p99 above 500 milliseconds
+        - alert: JvmHttpLatencyHigh
+          expr: |
+            histogram_quantile(0.95, sum by(le)(rate(http_server_requests_seconds_bucket{namespace="{{ .Release.Namespace }}",job="{{ .Values.monitoring.job }}",uri="/work"}[2m]))) > 0.2
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: Target HTTP p95 above 200 milliseconds
+        - alert: JvmHttpErrorRateHigh
+          expr: |
+            sum(rate(http_server_requests_seconds_count{namespace="{{ .Release.Namespace }}",job="{{ .Values.monitoring.job }}",uri="/work",status=~"5..|429"}[2m]))
+            / clamp_min(sum(rate(http_server_requests_seconds_count{namespace="{{ .Release.Namespace }}",job="{{ .Values.monitoring.job }}",uri="/work"}[2m])), 1e-12) > 0.01
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: HTTP failures or admission rejections above one percent
+        - alert: JvmCpuThrottlingHigh
+          expr: |
+            sum by(pod)(rate(container_cpu_cfs_throttled_periods_total{namespace="{{ .Release.Namespace }}",job="kubelet-cadvisor",container="target"}[2m]))
+            / clamp_min(sum by(pod)(rate(container_cpu_cfs_periods_total{namespace="{{ .Release.Namespace }}",job="kubelet-cadvisor",container="target"}[2m])), 1e-12) > 0.2
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: CPU throttled in over twenty percent of CFS periods
+        - alert: JvmTargetUnavailable
+          expr: |
+            absent(up{namespace="{{ .Release.Namespace }}",job="{{ .Values.monitoring.job }}"})
+            or (sum(up{namespace="{{ .Release.Namespace }}",job="{{ .Values.monitoring.job }}"}) == 0)
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: No JVM target can be scraped
+{{- end }}

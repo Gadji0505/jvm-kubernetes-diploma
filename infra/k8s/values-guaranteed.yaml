@@ -1,0 +1,8 @@
+qosClass: Guaranteed
+resources:
+  requests:
+    cpuMillicores: 1000
+    memoryMiB: 1024
+  limits:
+    cpuMillicores: 1000
+    memoryMiB: 1024
