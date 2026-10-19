@@ -3,9 +3,13 @@
 Дата: 2026-10-19, Europe/Moscow.
 
 ## Current Phase & Step
-5.3c OTLP/Collector/Grafana реализованы и проверены, готовы к checkpoint. Java19tests PASS; Python98unit+60HTTP strict0 (29322 terminal0). LocalJAR/Collector a6714f1730a9 PASS; liveK8s d837fe6a070f PASS,34queries и обе реальные process identities; visual2dcfe336844a PASS3PNG, все просмотрены. Grafana WAL/Recreate применены monitoring revision3; target OTLP image revision3. Полный onlinecontroller ещё открыт.
+6.1a PASS: baseline proposals и заранее закреплённые operation UUID; 100unit+68HTTP, strict0, foundation0. Подготовлен checkpoint; полный controller ещё открыт.
+
+5.3c OTLP/Collector/Grafana реализованы и проверены, checkpointe1fefd4. Java19tests PASS; Python98unit+60HTTP strict0 (29322 terminal0). LocalJAR/Collector a6714f1730a9 PASS; liveK8s d837fe6a070f PASS,34queries и обе реальные process identities; visual2dcfe336844a PASS3PNG, все просмотрены. Grafana WAL/Recreate применены monitoring revision3; target OTLP image revision3. Полный onlinecontroller ещё открыт.
 
 ## Completed
+Фаза5.3c: checkpointe1fefd4. Единая JVM identity в OTLP, pinnedCollector,3liveGrafana dashboards/24panels; Java19,Python98+60strict0,34livequeries,3visuallyinspectedPNG,26заметок.
+
 Фаза5.6b: checkpoint505bf3d. VPA Off→Recreate→Off/maintenance reset live462add50d8ba PASS;92unit+60HTTP,strict0,foundation0;24заметки.
 
 Фаза5.6a infrastructure: checkpointb4b80cd;89unit+60HTTP,strict0;4controllersReady,Metrics API3nodes с TLS,24заметки. Workload baseline pending.
@@ -31,6 +35,7 @@
 Фаза 4.4 collector: alignment/freshness/cohort, GC quantile, 80 unit + 16 HTTP integration tests и strict types. Коммит `9c5c553`; live collector acceptance остаётся открытым до Kubernetes.
 
 ## Test Status
+6.1a: `docs/evidence/phase-6-controller-primitives-tests-verified.txt`: Ran100tests1.101s OK; Ran68tests62.639s OK; 0errors/0warnings/0informations. Foundation PASS0. Первый лог сохранён: тестыPASS, reportUnnecessaryIsInstance исправлен, повторный suite полностьюPASS.
 Актуально5.3c: docs/evidence/phase-5-monitoring-regression-verified.txt PASS98unit+60HTTP,strict0; Maven phase-5-otlp-java-final.txt BUILD SUCCESS19tests0failures/errors/skips. JARb53bb99738d5969a673ae75b5e60baec94333f3eb2ac177383e4dee657fa59cd совпал sha256sum внутри обоихPod. Imagejvm-opt-target:0.1.0-otel index15d6bafa..., runtime import digest703292c... зафиксированы в provenance. Collector0.163.1 pinned1175b030... Ready; OTLP SDK cumulative seconds, common JVM identity. K8s rund837fe6a070f:2подови34PromQL безwarnings, новые counters доставлены, sourceages в[-2,15]s, transports11904/27312 завершены, credentials удалены. Visual2dcfe336844a:8/8/7canvas, expectedmissingpanelNoData1,query/clienterrors0,transport26584stopped. SQLite_BUSY/liveness restart Grafana доказан previouslogs; WAL=true/Recreate исправлены, новыйGrafana3/3 restart0. Исторические FAIL/PNG сохранены. Один regression FAIL на150ms fixture rollback поднагрузкой: фикстуре даны bounded1s/3s HTTP и1s failure/rollback budget; productionpolicy90s не менялась, финальныйsuitePASS.
 
 Актуально5.6b: phase-5-vpa-baseline-tests.txt PASS92unit+60HTTP,Pyright0. Live59923 terminal0:run462add50d8ba PASS. Rawjournal/EventEvictedByVPA/vpaUpdates подтверждают causal attribution. Baseline500m/512Mi→VPA100m/640Mi→500m/512Mi; heap128/512Mi,limits1000m/1024Mi сохранены. Reset UID disjoint с VPA cohort; finalpods584f6f59df-b624c/m2qfz restart0. VPA Off; temporary token/CA удалены.
@@ -59,10 +64,13 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
+6.1a:27заметок;25_Baseline_и_идентичность_операции: physical calibration, replay, pending invariants, UUID crash gap, границы идемпотентности/Lease; MOCобновлён.
 26заметок: добавлены23_OTLP_и_единый_идентификатор_JVM и24_Grafana_и_проверка_данных; MOC, ADR0005, README, target-service/monitoring инструкции и thesis03/06 обновлены. Документированы protobuf/503, cumulative/units, jobseparation,actualPodUUID mapping, dashboardmath, SQLiteWAL и визуальнаяQA. Полный построчныйwalkthrough всехфайлов,04/05 иэксперименты ещё открыты.
 
 ## Next Immediate Action
-Сохранить checkpoint5.3c после finalfoundation/diff. Затем START6.1: прочитать online.py/journal.py/domain.py/objective.py/loadgen/telemetry/actuation/rollout API и реализовать явный controller propose→validate→apply→ready→warmup→measure→assess→accept/rollback→learn. SingleLease нацикл,stop/cooldown, fsynced stage transitions и crashresume без fabricatedobservation. Для живого Service E2E нужен pinned Linux Python runner image с NumPy/aiohttp, optimizer+loadgen внутриkind и прямой http://jvm-platform-target.jvm-opt.svc:8080; port-forward не использовать для сравнительных latency. Поддержать явный выбор in-place/rollout иVPAOffinterlock, baseline/promotion/fingerprint. Начать протокольными state-machine tests, затем actual onlineE2E/restart/Promfailure/OOM. VPA baseline объекта jvm-target-baseline оставленOff. Текущие targetPod7f7fc9bd4-h6jlh/lnzzs restart0,heap128/512 resources500/1000m,512/1024Mi. Не пересоздаватькластер; послеDockerrestart verifyCSR/TLS. Затем comparativeprotocol+experiments7,04/05,полныйvault/export/auditR01–R18.
+После checkpoint6.1a реализовать durable controller trial ledger и сам цикл. BEGIN должен содержать planned UUID до apply; decision fsync до accept/rollback; replay должен сшивать model.pending/observation с operation intent и не создавать измерение при прерванной пробе. Использовать отдельные model/operation journals; baseline calibration обязательна при новом context/epoch. Продолжить фактическими HTTP contract tests, затем внутри kind прямой Service E2E. Низкоуровневые apply теперь принимают keyword operation_id. Текущий code в6.1a ещё не замкнутый controller.
+
+Checkpoint5.3c сохранёнe1fefd4. Следующее действие START6.1: прочитать online.py/journal.py/domain.py/objective.py/loadgen/telemetry/actuation/rollout API и реализовать явный controller propose→validate→apply→ready→warmup→measure→assess→accept/rollback→learn. SingleLease нацикл,stop/cooldown, fsynced stage transitions и crashresume без fabricatedobservation. Для живого Service E2E нужен pinned Linux Python runner image с NumPy/aiohttp, optimizer+loadgen внутриkind и прямой http://jvm-platform-target.jvm-opt.svc:8080; port-forward не использовать для сравнительных latency. Поддержать явный выбор in-place/rollout иVPAOffinterlock, baseline/promotion/fingerprint. Начать протокольными state-machine tests, затем actual onlineE2E/restart/Promfailure/OOM. VPA baseline объекта jvm-target-baseline оставленOff. Текущие targetPod7f7fc9bd4-h6jlh/lnzzs restart0,heap128/512 resources500/1000m,512/1024Mi. Не пересоздаватькластер; послеDockerrestart verifyCSR/TLS. Затем comparativeprotocol+experiments7,04/05,полныйvault/export/auditR01–R18.
 
 ## Команды и ограничения среды
 

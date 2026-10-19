@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import sys
+import uuid
 from dataclasses import replace
 from pathlib import Path
 
@@ -23,6 +24,30 @@ class RolloutHttpTests(protocol.ActuationFixture):
 
     def roller(self, lease, timeout=0.4):
         return RolloutActuator(self.client, self.ref, lease, self.journal, RolloutPolicy(timeout_s=timeout, poll_s=0.01))
+
+    async def test_planned_rollout_identity_and_reuse_guard(self):
+        planned = str(uuid.uuid4())
+        async with KubernetesLease(self.client, 'jvm-opt') as lease:
+            actor = self.roller(lease)
+            result = await actor.apply(replace(self.baseline, xmx_mib=640), 1, operation_id=planned)
+            self.assertEqual(planned, result.intent.operation_id)
+            self.assertEqual(planned, (await actor.intent()).operation_id)
+            await actor.accept(planned)
+            writes_before = copy.deepcopy(self.target_writes())
+            with self.assertRaises(RecoveryRequired):
+                await actor.apply(self.baseline, 1, operation_id=planned)
+            self.assertEqual(writes_before, self.target_writes())
+            await actor.rollback(planned)
+
+    async def test_invalid_rollout_identity_never_changes_remote_state(self):
+        async with KubernetesLease(self.client, 'jvm-opt') as lease:
+            actor = self.roller(lease)
+            events_before = self.journal.events
+            writes_before = copy.deepcopy(self.target_writes())
+            with self.assertRaises(ValueError):
+                await actor.apply(self.baseline, 1, operation_id='malformed')
+            self.assertEqual(events_before, self.journal.events)
+            self.assertEqual(writes_before, self.target_writes())
 
     async def test_heap_rollout_accept_and_rollback(self):
         async with KubernetesLease(self.client, 'jvm-opt') as lease:

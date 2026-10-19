@@ -216,6 +216,31 @@ class ActuationFixture(unittest.IsolatedAsyncioTestCase):
     def target_writes(self):
         return [w for w in self.writes if w[0] != 'lease']
 
+    async def test_planned_operation_identity_survives_remote_apply_and_rejects_reuse(self):
+        planned = str(uuid.uuid4())
+        async with KubernetesLease(self.client, 'jvm-opt') as lease:
+            actor = self.actuator(lease)
+            result = await actor.apply(self.candidate, 1, operation_id=planned)
+            self.assertEqual(planned, result.intent.operation_id)
+            self.assertEqual(planned, self.stored().operation_id)
+            await actor.accept(planned)
+            writes_before = copy.deepcopy(self.target_writes())
+            with self.assertRaises(RecoveryRequired):
+                await actor.apply(self.candidate, 1, operation_id=planned)
+            self.assertEqual(writes_before, self.target_writes())
+            await actor.rollback(planned)
+
+    async def test_invalid_planned_identity_is_rejected_without_remote_writes(self):
+        async with KubernetesLease(self.client, 'jvm-opt') as lease:
+            actor = self.actuator(lease)
+            writes_before = copy.deepcopy(self.target_writes())
+            events_before = self.journal.events
+            for value in ('', 'not-a-uuid', uuid.uuid4().hex, str(uuid.uuid4()).upper()):
+                with self.assertRaises(ValueError):
+                    await actor.apply(self.candidate, 1, operation_id=value)
+            self.assertEqual(writes_before, self.target_writes())
+            self.assertEqual(events_before, self.journal.events)
+
     def render_rollout(self):
         """Explicit protocol controller fixture, independently checked by live Deployment tests."""
         template = self.deployment['spec']['template']

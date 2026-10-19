@@ -16,7 +16,7 @@ from jvm_optimizer.journal import Journal
 from jvm_optimizer.objective import SLO
 from jvm_optimizer.online import DriftState, OnlineOptimizer, OnlineOptions
 from jvm_optimizer.search import SearchOptions
-from test_domain import MEASUREMENT
+from test_domain import CONFIG, MEASUREMENT
 
 TEST_TEMP = Path(__file__).resolve().parents[2] / 'artifacts/test-runs'
 TEST_TEMP.mkdir(parents=True, exist_ok=True)
@@ -76,6 +76,39 @@ class JournalTests(unittest.TestCase):
 
 
 class OnlineTests(unittest.TestCase):
+    def test_baseline_is_physical_pending_trial_and_replays(self) -> None:
+        with scratch_directory() as directory:
+            path = Path(directory) / "baseline.jsonl"
+            with OnlineOptimizer(path, options=OPTIONS) as engine:
+                proposal = engine.ask(CONTEXT, baseline=CONFIG)
+                self.assertEqual("baseline", proposal.mode)
+                self.assertEqual(CONFIG, proposal.configuration)
+                self.assertEqual([], engine.observations)
+                self.assertEqual(proposal, engine.ask(CONTEXT, baseline=CONFIG))
+                self.assertEqual(proposal, engine.ask(CONTEXT))
+                with self.assertRaises(ValueError):
+                    engine.ask(CONTEXT, baseline=replace(CONFIG, xmx_mib=640))
+            with OnlineOptimizer(path, options=OPTIONS) as restored:
+                self.assertEqual(proposal, restored.pending)
+                assessment = restored.tell(proposal.trial_id, MEASUREMENT)
+                self.assertTrue(assessment.feasible)
+                self.assertEqual(1, len(restored.observations))
+                self.assertEqual("initial", restored.ask(CONTEXT).mode)
+
+    def test_invalid_baseline_does_not_change_journal_or_pending(self) -> None:
+        with scratch_directory() as directory:
+            path = Path(directory) / "baseline.jsonl"
+            with OnlineOptimizer(path, options=OPTIONS) as engine:
+                original = path.read_bytes()
+                with self.assertRaises(ValueError):
+                    engine.ask(CONTEXT, baseline=replace(CONFIG, cpu_request_m=501))
+                self.assertEqual(original, path.read_bytes())
+                self.assertIsNone(engine.pending)
+                random_proposal = engine.ask(CONTEXT)
+                with self.assertRaises(ValueError):
+                    engine.ask(CONTEXT, baseline=random_proposal.configuration)
+                self.assertEqual(random_proposal, engine.pending)
+
     def test_initial_design_to_real_model_update(self) -> None:
         with scratch_directory() as directory, OnlineOptimizer(Path(directory) / "history.jsonl", options=OPTIONS) as engine:
             for index in range(3):

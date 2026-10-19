@@ -82,7 +82,7 @@ class Proposal:
     def __post_init__(self) -> None:
         integer("trial_id", self.trial_id)
         integer("epoch", self.epoch, 0)
-        if self.mode not in ("initial", "remeasure", "bayesian"):
+        if self.mode not in ("initial", "remeasure", "bayesian", "baseline"):
             raise ValueError("Unknown proposal mode")
         if (self.predicted_mean is None) != (self.predicted_std is None):
             raise ValueError("Both predicted moments must be present or absent")
@@ -209,17 +209,29 @@ class OnlineOptimizer:
         return Proposal(self._next_trial, config, context, epoch, "bayesian",
                         float(prediction.mean[0]), float(prediction.std[0]))
 
-    def ask(self, context: LoadContext) -> Proposal:
+    def ask(self, context: LoadContext, *, baseline: Configuration | None = None) -> Proposal:
+        """Persist a physical trial, optionally calibrating a declared baseline first.
+
+        A baseline is measured by the caller like any other proposal; it carries
+        no cached objective or implied safety certificate. Pending requests are
+        immutable, including their requested mode and configuration.
+        """
         if self._closed:
             raise RuntimeError("Optimizer is closed")
+        if baseline is not None:
+            self.space.validate(baseline)
         if self.pending is not None:
             if context != self.pending.context:
                 raise ValueError("A pending trial must be resolved before changing context")
+            if baseline is not None and (self.pending.mode != "baseline"
+                    or baseline != self.pending.configuration):
+                raise ValueError("A pending trial cannot be replaced by a different baseline")
             return self.pending
         epoch = self.epoch
         if self._last_context is not None and self._context_distance(self._last_context, context) > self.options.context_shift_threshold:
             epoch += 1
-        proposal = self._propose(context, epoch)
+        proposal = (self._propose(context, epoch) if baseline is None else
+                    Proposal(self._next_trial, baseline, context, epoch, "baseline"))
         self._journal.append({"kind": "proposal", "proposal": asdict(proposal)})
         if epoch > self.epoch:
             self._drift = DriftState()

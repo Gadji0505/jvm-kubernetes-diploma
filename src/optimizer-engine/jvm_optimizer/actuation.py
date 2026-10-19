@@ -47,6 +47,15 @@ def resources_for(config: Configuration) -> ContainerResources:
                               config.memory_request_mib * 1024 ** 2, config.memory_limit_mib * 1024 ** 2)
 
 
+def planned_operation_id(value: str | None) -> str:
+    """Validate a controller's durable operation identity before any API call."""
+    if value is None:
+        return str(uuid4())
+    if str(UUID(value)) != value:
+        raise ValueError("Operation identity must be a canonical UUID")
+    return value
+
+
 def configuration_of(snapshot: RuntimeSnapshot) -> Configuration:
     values: list[Configuration] = []
     for pod in snapshot.pods:
@@ -380,8 +389,9 @@ class InPlaceActuator:
             self.journal.append({"kind": "pod_resize_desired_confirmed", "operation_id": intent.operation_id, "pod": name})
         return await self._wait(intent, config, before)
 
-    async def apply(self, config: Configuration, trial_id: int) -> ResizeResult:
+    async def apply(self, config: Configuration, trial_id: int, *, operation_id: str | None = None) -> ResizeResult:
         integer("trial id", trial_id)
+        planned = planned_operation_id(operation_id)
         async with self._lock:
             started = time.perf_counter()
             await self._guard()
@@ -399,7 +409,9 @@ class InPlaceActuator:
                     raise RecoveryRequired("Resolve or reconcile the existing resource intent first")
             for pod in before.pods:
                 self._validate_resize(pod.raw_pod, config)
-            intent = ResourceIntent(str(uuid4()), before.deployment_uid, before.deployment_generation, self._spec_hash(original_deployment), trial_id,
+            if old is not None and old.operation_id == planned:
+                raise RecoveryRequired("Operation identity already exists; recover it instead of reapplying")
+            intent = ResourceIntent(planned, before.deployment_uid, before.deployment_generation, self._spec_hash(original_deployment), trial_id,
                                     self.lease.holder, "applying", previous, config, before.identities, tuple(p.restarts for p in before.pods))
             self.journal.append({"kind": "resize_trial_begin", "intent": asdict(intent), "before": asdict(before)})
             await self._persist(intent, old)

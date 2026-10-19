@@ -8,10 +8,10 @@ import json
 import time
 from dataclasses import asdict, dataclass, replace
 from typing import cast
-from uuid import UUID, uuid4
+from uuid import UUID
 
 from .actuation import (INTENT_ANNOTATION, ROLLOUT_ANNOTATION, ActuationError, InPlaceActuator,
-    IntentState, RecoveryRequired, ResizePolicy, ResourceIntent, configuration_of, resources_for)
+    IntentState, RecoveryRequired, ResizePolicy, ResourceIntent, configuration_of, resources_for, planned_operation_id)
 from .coordination import KubernetesLease, check_capabilities
 from .domain import Configuration, finite, integer
 from .journal import Journal, canonical, mapping
@@ -326,8 +326,9 @@ class RolloutActuator:
         except TimeoutError as exc:
             raise ActuationError("Rollout did not reach the actual candidate before deadline") from exc
 
-    async def apply(self, config: Configuration, trial_id: int) -> RolloutResult:
+    async def apply(self, config: Configuration, trial_id: int, *, operation_id: str | None = None) -> RolloutResult:
         integer("trial id", trial_id)
+        planned = planned_operation_id(operation_id)
         if config.xmx_mib + self.policy.native_reserve_mib > config.memory_limit_mib:
             raise ActuationError("Rollout violates native memory reserve")
         async with self._lock:
@@ -357,7 +358,11 @@ class RolloutActuator:
                 [{"op": "add", "path": "/spec", "value": rollback_raw}])
             candidate = mapping(candidate_preview.get("spec"), "canonical candidate spec")
             rollback = mapping(rollback_preview.get("spec"), "canonical rollback spec")
-            intent = RolloutIntent(str(uuid4()), before.deployment_uid, trial_id, self.lease.holder, "applying",
+            if old is not None and old.operation_id == planned:
+                raise RecoveryRequired("Operation identity already exists; recover it instead of reapplying")
+            if resource is not None and resource.operation_id == planned:
+                raise RecoveryRequired("Operation identity belongs to a resource intent")
+            intent = RolloutIntent(planned, before.deployment_uid, trial_id, self.lease.holder, "applying",
                 previous, config, baseline, candidate, rollback, cast(str | None, raw_resource), before.identities)
             samples: list[RolloutSample] = []
             self.journal.append({"kind": "rollout_trial_begin", "intent": asdict(intent), "before": asdict(before)})
