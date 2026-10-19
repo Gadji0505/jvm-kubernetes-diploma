@@ -1,0 +1,26 @@
+Real cohort verified: jvm-platform-target-59d4877b86-74vwx, jvm-platform-target-59d4877b86-x99bf
+Evidence: docs\evidence\phase-5-live-telemetry-b6ecb83a8281.json
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\smoke_kubernetes_telemetry.py", line 81, in <module>
+    asyncio.run(verify(parser.parse_args()))
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\smoke_kubernetes_telemetry.py", line 54, in verify
+    telemetry = await collector.collect(scope, measured, runtime)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\telemetry.py", line 265, in collect
+    results_list = await asyncio.gather(*(self.client.query_range(q, start, end, self.policy.step_s) for q in queries.values()))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\prometheus.py", line 168, in query_range
+    return await self._request("query_range", params, "matrix")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\prometheus.py", line 216, in _request
+    raise PrometheusError(f"Prometheus unavailable after {self.options.attempts} attempts: {last_reason}")
+jvm_optimizer.prometheus.PrometheusError: Prometheus unavailable after 3 attempts: transport unavailable or timed out

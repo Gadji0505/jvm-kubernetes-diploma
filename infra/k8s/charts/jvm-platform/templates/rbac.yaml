@@ -15,6 +15,9 @@ metadata:
   name: {{ .Values.optimizer.serviceAccountName }}
 rules:
   - apiGroups: [apps]
+    resources: [replicasets]
+    verbs: [get, list]
+  - apiGroups: [apps]
     resources: [deployments]
     resourceNames: [{{ include "jvm-platform.name" . }}]
     verbs: [get, patch, update]

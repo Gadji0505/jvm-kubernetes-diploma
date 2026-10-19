@@ -1,0 +1,17 @@
+Real cohort verified: jvm-platform-target-59d4877b86-74vwx, jvm-platform-target-59d4877b86-x99bf
+Evidence: docs\evidence\phase-5-live-telemetry-89ba4bad443f.json
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\smoke_kubernetes_telemetry.py", line 81, in <module>
+    asyncio.run(verify(parser.parse_args()))
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\smoke_kubernetes_telemetry.py", line 57, in verify
+    raise AssertionError('Actual cohort telemetry lacks complete fresh coverage')
+AssertionError: Actual cohort telemetry lacks complete fresh coverage

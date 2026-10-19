@@ -1,0 +1,6 @@
+PASS jvm-opt-control-plane actual kubelet --housekeeping-interval=2s
+PASS jvm-opt-worker actual kubelet --housekeeping-interval=2s
+PASS jvm-opt-worker2 actual kubelet --housekeeping-interval=2s
+node/jvm-opt-control-plane condition met
+node/jvm-opt-worker condition met
+node/jvm-opt-worker2 condition met

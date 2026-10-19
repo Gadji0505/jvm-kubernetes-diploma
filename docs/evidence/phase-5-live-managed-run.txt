@@ -1,0 +1,30 @@
+Transport ready: api
+Transport ready: prometheus
+Transport ready: target
+Real cohort verified: jvm-platform-target-59d4877b86-74vwx, jvm-platform-target-59d4877b86-x99bf
+{
+  "status": "PASS",
+  "measurement": {
+    "started_at": 1792416345.173581,
+    "ended_at": 1792416385.173581,
+    "scheduled": 800,
+    "started": 800,
+    "succeeded": 800,
+    "failed": 0,
+    "dropped": 0,
+    "latency_p95_ms": 19.516469991649465,
+    "latency_p99_ms": 21.587337017408906,
+    "cpu_mean_cores": 0.05382506955802392,
+    "memory_peak_mib": 518.9453125,
+    "heap_peak_mib": 143.63072204589844,
+    "gc_pause_p99_ms": 2.0904933809523807,
+    "throttled_fraction": 0.008368200836820085,
+    "coverage_fraction": 1.0,
+    "max_staleness_s": 5.125,
+    "restarts": 0,
+    "oom_kills": 0
+  },
+  "complete_steps": 9,
+  "expected_steps": 9
+}
+Evidence: docs\evidence\phase-5-live-telemetry-673536adb619.json

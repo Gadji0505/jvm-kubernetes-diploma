@@ -18,7 +18,7 @@ class TelemetryError(RuntimeError):
     """An unverifiable window must be recorded as a failed trial, not fabricated."""
 
 
-def _dns(name: str, subdomain: bool = False) -> None:
+def validate_dns(name: str, subdomain: bool = False) -> None:
     pieces = name.split(".") if subdomain else [name]
     if len(name) > (253 if subdomain else 63) or not all(
             re.fullmatch(r"[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?", p) for p in pieces):
@@ -33,7 +33,7 @@ class PodIdentity:
     container_id: str
 
     def __post_init__(self) -> None:
-        _dns(self.name, subdomain=True)
+        validate_dns(self.name, subdomain=True)
         if str(UUID(self.uid)) != self.uid:
             raise ValueError("Pod UID must be canonical UUID")
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,191}", self.jvm_run_id):
@@ -52,8 +52,8 @@ class MetricScope:
     container_job: str = "kubelet-cadvisor"
 
     def __post_init__(self) -> None:
-        _dns(self.namespace)
-        _dns(self.container)
+        validate_dns(self.namespace)
+        validate_dns(self.container)
         integer("trial id", self.trial_id)
         for job in (self.jvm_job, self.container_job):
             if not job or len(job) > 253 or any(ord(char) < 32 for char in job):

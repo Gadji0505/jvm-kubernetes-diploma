@@ -25,6 +25,7 @@ if (@($clusters) -contains 'jvm-opt') {
 }
 & kubectl --kubeconfig "$kubeconfigPath" --context 'kind-jvm-opt' wait --for=condition=Ready nodes --all --timeout=180s
 if ($LASTEXITCODE -ne 0) { throw 'One or more Kubernetes nodes are not Ready' }
+& "$PSScriptRoot/configure_kubelet_metrics.ps1"
 & kubectl --kubeconfig "$kubeconfigPath" --context 'kind-jvm-opt' get nodes -o wide
 if ($LASTEXITCODE -ne 0) { throw 'Cannot read cluster nodes' }
 & kubectl --kubeconfig "$kubeconfigPath" --context 'kind-jvm-opt' version -o json

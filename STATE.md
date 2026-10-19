@@ -3,8 +3,10 @@
 Дата: 2026-10-19, Europe/Moscow.
 
 ## Current Phase & Step
-Фаза 5.2–5.3: monitoring revision 2 deployed, target revision 1 deployed; два target Ready на разных worker. Проверка scripts/verify_cluster.ps1 завершена PASS 16 checks. Следующий микро-шаг — live collector acceptance на реальном Kubernetes, затем actuator. Отдельно повторно прочитаны оба исходных DOCX и сохранён разбор курсовых и план обучения docs/coursework-review-and-learning-plan.md.
+Фаза 5.4a readonly API + live collector acceptance PASS. 80 unit + 27 HTTP integration, strict types 0 errors. Run 673536adb619: 800/800 requests, 9/9 complete steps, age 5.125s, реальный ограниченный SA RBAC и неизменный cohort. Фаза 5.4b–5.5 mutation/resize/rollback ещё не реализована. Следующий шаг — Kubernetes PATCH с optimistic concurrency и Lease/VPA safety по ADR0003.
 ## Completed
+Фаза 5.2–5.3 Helm/monitoring/RBAC/QoS/rules: PASS 16 checks, foundation 0 errors, Obsidian 19 заметок; checkpoint 56d0cc0. Live collector и actuator остаются открытыми.
+
 Фаза 0: каталоги, сохранённое задание + SHA-256, ROADMAP, README, требования R01–R18, ADR, шесть заметок и валидатор навигации. Коммит `d3d78f4`.
 Фаза 1: domain.py, objective.py, политики SLO/quality, Pareto front и 20 доменных тестов. Коммит `5548ba2`.
 Фаза 2.1–2.3: surrogate.py, acquisition.py, search.py, 20 дополнительных numerical/search tests и заметка. Коммит `3f94a6a`.
@@ -16,6 +18,8 @@
 Фаза 4.4 collector: alignment/freshness/cohort, GC quantile, 80 unit + 16 HTTP integration tests и strict types. Коммит `9c5c553`; live collector acceptance остаётся открытым до Kubernetes.
 
 ## Test Status
+Актуально 5.4a: scripts/test.ps1 -TypeCheck PASS: 80 unit + 27 HTTP integration, strict Pyright 0 errors. scripts/run_kubernetes_smoke.py PASS: measured 800/800, 9/9 complete steps, max age 5.125s, heap 143.631MiB, working set 518.945MiB, CPU 0.053825 cores, GC p99 2.09049ms. Это функциональная проверка через port-forward одного backend, не сравнительный experiment. Evidence phase-5-live-telemetry-673536adb619.json + managed-run.txt и raw request logs. Исторические failed runs 89ba4bad443f (cadvisor source stale) и b6ecb83a8281 (старые forwards lost после kubelet restart) сохранены. Три kubelet реально используют housekeeping 2s, nodes Ready, target restarts 0. Target Helm revision 2 включает readonly ReplicaSet RBAC. Wrapper-owned PIDs 19800/29152/23912 после PASS отсутствуют; cleanup подтверждён.
+
 Toolchain PASS: kind v0.33.0/go1.26.7, Helm v3.22.1, SHA-256 совпали. Cluster PASS: 1 control-plane + 2 workers Ready, Kubernetes server v1.36.4/client v1.36.1, containerd 2.3.4. Логи phase-5-toolchain.txt и phase-5-cluster-create.txt. Собственный target Helm lint --strict: 1 chart linted, 0 failed; template создан в artifacts/runtime/target-rendered.yaml. Monitoring chart 92.10.1/operator v0.94.1 установлен: Helm revision 2 deployed. Target chart revision 1 deployed. scripts/verify_cluster.ps1 PASS: 16 checks, пять invalid configurations rejected, Guaranteed server dry-run, семь RBAC allow/deny, два Ready Burstable pod на разных worker, promtool SUCCESS: 6 rules found. Evidence phase-5-cluster-validation.{txt,json}. Реальные series JVM имеют job=target/pod_uid/jvm_run_id, cAdvisor job=kubelet-cadvisor/container=target. Полное collector window acceptance ещё не выполнено.
 Актуальный collector suite: 80 unit + 16 real HTTP integration tests, OK, strict Pyright `0 errors, 0 warnings, 0 informations`. Лог docs/evidence/phase-4-telemetry-tests.txt. Проверены hand-computed GC p99=98.2ms, joint memory peak=400MiB, common coverage, stale/missing samples, changed pod/container/process, duplicate scrape и actual GC counter consistency. Live Kubernetes collector пока НЕ проверен.
 Актуальный identity substep: Maven verify — BUILD SUCCESS, 16 tests, 0 failures/errors/skips (docs/evidence/phase-4-identity-java-tests.txt). JAR/Docker/Prometheus smoke PASS; новые evidence phase-4-identity-{jar,docker,prometheus}.json. JVM run = prefix + UUID; GC pause buckets проверены реальной аллокацией. Текущий JAR SHA-256 2b8ce1fe296e7f4788316edd9827c7b06c108cd7493c925486df9a968c71bf78; Docker ID sha256:443833a234d5f29668dd0cd861cdc770f9cab2333662844986775ed5f290ed98. Старые phase-3/phase-4 evidence ниже являются историческими результатами прежнего кода.
@@ -30,10 +34,10 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
-Девятнадцать заметок; добавлена 17_Helm_RBAC_и_наблюдаемость, MOC синхронизирован. В thesis рабочие 00,01,02,03,06; эмпирическая глава и итоговое заключение ещё не написаны.
+Двадцать заметок; добавлена 18_Runtime_Kubernetes_и_свежесть с разбором API, quantities, ownership и трёх live runs; MOC синхронизирован. ADR0003 принят как план реализации durable resource intent; не считать актуатор завершённым. В thesis рабочие 00,01,02,03,06; эмпирическая глава и итоговое заключение ещё не написаны.
 
 ## Next Immediate Action
-Начать live collector acceptance: реализовать runtime snapshot (реальный Kubernetes Pod UID/containerID/restarts/lastState + JVM /configuration identity) и прогнать 30–60 секунд настоящей нагрузки с RuntimeWindow before/after. Monitoring upgrade session 71171 terminal success revision 2. Target install terminal success revision 1. Temporary Prometheus port-forward session 41407 остановить перед checkpoint; при следующем шаге создать собственный loopback forward заново. Использовать только artifacts/runtime/kubeconfig-kind.yaml/context kind-jvm-opt. После acceptance реализовать полноценный HTTP Kubernetes adapter/actuator и решить ADR о сохранении Pod-only resize при перезапуске/замене Pod. Кластер создан, повторно create/install не запускать без проверки release status. При нехватке Windows RAM ранее однократно выполнено sync/drop_caches=1 внутри собственного control-plane; данные и процессы сохранены.
+Начать 5.4b–5.5: реализовать typed PATCH (JSON Patch tests UID/resourceVersion; не повторять слепо неоднозначные writes), API capability discovery pods/resize, VPA interlock и single-writer Lease. Затем actuator с реальным in-place resize CPU и обратно, проверкой containerStatuses.resources и неизменности JVM; rollout для heap с подтверждённым rollback. ADR0003 описывает durable annotation intent для Pod-only trial и отдельную promotion в Deployment template. Readonly RuntimeReader/collector уже прошёл live: повторять acceptance лишь после меняющих контракт правок. Скрипт scripts/run_kubernetes_smoke.py сам владеет loopback transport и делает cleanup. Старые manual forwards 70476/66781 terminal lost connection; manual API proxies 73460/93608 закрываются на checkpoint. Использовать только artifacts/runtime/kubeconfig-kind.yaml/context kind-jvm-opt. Не пересоздавать cluster. Безопасность writes требует отдельных живых тестов, текущий PASS относится к чтению и измерениям.
 ## Команды и ограничения среды
 
 - Bundled Python: `C:/Users/User/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe`; NumPy 2.3.5 встроен.
@@ -52,5 +56,9 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 ## Объём обязательств
 Полное задание: `C:/Users/User/.codex/attachments/92f4ebbd-b94e-4873-8a5c-e915ba693418/pasted-text-1.txt`.
 Система должна включать Java 21 target-service, online Bayesian optimizer с гибридными метаэвристиками, генератор нагрузки, реальную интеграцию Prometheus/Kubernetes, requests/limits/QoS/RBAC/VPA/in-place resize, тесты, академические главы и подробную связанную базу Obsidian. Фаза 0 не является завершением цели.
+
+
+
+
 
 

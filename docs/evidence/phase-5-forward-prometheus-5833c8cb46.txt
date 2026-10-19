@@ -1,0 +1,12 @@
+Forwarding from 127.0.0.1:65227 -> 9090
+Handling connection for 65227
+Handling connection for 65227
+Handling connection for 65227
+Handling connection for 65227
+Handling connection for 65227
+Handling connection for 65227
+Handling connection for 65227
+Handling connection for 65227
+Handling connection for 65227
+Handling connection for 65227
+Handling connection for 65227
