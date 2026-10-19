@@ -40,7 +40,7 @@ class HttpIntegrationTest {
         var response = http.getForEntity("/actuator/prometheus", String.class);
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(response.getBody()).contains("jvm_memory_used_bytes", "workload_requests_completed_total",
-                "workload_allocated_bytes_total", "workload_duration_seconds_bucket", "trial_id=\"local\"");
+                "workload_allocated_bytes_total", "workload_duration_seconds_bucket", "jvm_run_id=\"local-");
     }
 
     @Test
@@ -50,7 +50,24 @@ class HttpIntegrationTest {
         assertThat(response.getBody()).isNotNull();
         assertThat(response.getBody().get("maximumHeapBytes").asLong()).isPositive();
         assertThat(response.getBody().get("collectors").isArray()).isTrue();
-        assertThat(response.getBody().get("trialId").asText()).isEqualTo("local");
+        assertThat(response.getBody().get("jvmRunId").asText()).startsWith("local-");
+        assertThat(response.getBody().has("trialId")).isFalse();
+    }
+
+    @Test
+    void processIdentityIsStableAndGcHistogramContainsRealEvents() {
+        var initial = http.getForEntity("/configuration", JsonNode.class).getBody();
+        assertThat(initial).isNotNull();
+        for (int i = 0; i < 16; i++) {
+            assertThat(http.getForEntity("/work?profile=ALLOCATION&allocationKib=8192", String.class).getStatusCode())
+                    .isEqualTo(HttpStatus.OK);
+        }
+        var after = http.getForEntity("/configuration", JsonNode.class).getBody();
+        assertThat(after).isNotNull();
+        assertThat(after.get("jvmRunId")).isEqualTo(initial.get("jvmRunId"));
+        String metrics = http.getForEntity("/actuator/prometheus", String.class).getBody();
+        assertThat(metrics).contains("jvm_gc_pause_seconds_bucket", "jvm_gc_pause_seconds_count",
+                "jvm_run_id=\"" + initial.get("jvmRunId").asText() + "\"");
     }
 
     @Test

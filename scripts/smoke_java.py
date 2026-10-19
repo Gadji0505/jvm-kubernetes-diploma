@@ -30,7 +30,7 @@ def smoke(java: str, load_generator: bool = False) -> dict[str, object]:
                "-Dfile.encoding=UTF-8", "-Xlog:gc*:file=gc.log:time,level,tags",
                "-jar", str(jar), "--server.address=127.0.0.1", "--server.port=0"]
     environment = dict(os.environ)
-    environment["TRIAL_ID"] = "jar-smoke"
+    environment["JVM_RUN_ID"] = "jar-smoke"
     with console.open("wb") as output:
         process = subprocess.Popen(command, cwd=work, env=environment, stdout=output,
                                    stderr=subprocess.STDOUT,
@@ -63,7 +63,7 @@ def smoke(java: str, load_generator: bool = False) -> dict[str, object]:
 
             status, body = get("/configuration")
             config = json.loads(body)
-            if status != 200 or config["maximumHeapBytes"] != 256 * 1024 * 1024 or config["trialId"] != "jar-smoke":
+            if status != 200 or config["maximumHeapBytes"] != 256 * 1024 * 1024 or not config["jvmRunId"].startswith("jar-smoke-"):
                 raise AssertionError(f"Observed JVM configuration differs from requested flags: {config}")
             if get("/actuator/health/readiness")[0] != 200:
                 raise AssertionError("Service is not ready")
@@ -86,6 +86,8 @@ def smoke(java: str, load_generator: bool = False) -> dict[str, object]:
             status, metrics = get("/actuator/prometheus")
             if status != 200 or "jvm_memory_used_bytes" not in metrics or "workload_duration_seconds_bucket" not in metrics:
                 raise AssertionError("Prometheus endpoint did not export required metrics")
+            if "jvm_gc_pause_seconds_bucket" not in metrics or f'jvm_run_id="{config["jvmRunId"]}"' not in metrics:
+                raise AssertionError("GC histogram or actual process identity is absent from JVM metrics")
             for profile in completed:
                 match = re.search(r'workload_requests_completed_total\{[^}]*profile="' + profile + r'"[^}]*\}\s+([0-9.Ee+-]+)', metrics)
                 if match is None or float(match.group(1)) != completed[profile]:
@@ -113,7 +115,7 @@ def smoke(java: str, load_generator: bool = False) -> dict[str, object]:
                 load_evidence = {"status": "PASS", "warmup": asdict(warmup), "measured": asdict(measured),
                                  "raw_log": str(raw_log.relative_to(ROOT)), "jvm_counter_verified": True,
                                  "scope": "Real local JVM workload; not an optimizer comparison"}
-                (ROOT / "docs/evidence/phase-4-jar-load.json").write_text(
+                (ROOT / "docs/evidence/phase-4-identity-jar-load.json").write_text(
                     json.dumps(load_evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             if get("/retained", "DELETE")[0] != 200:
                 raise AssertionError("Retained state could not be cleared")
@@ -140,6 +142,6 @@ if __name__ == "__main__":
     parser.add_argument("--load-generator", action="store_true")
     args = parser.parse_args()
     result = smoke(args.java, args.load_generator)
-    destination = ROOT / "docs/evidence/phase-3-jar-smoke.json"
+    destination = ROOT / "docs/evidence/phase-4-identity-jar.json"
     destination.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))

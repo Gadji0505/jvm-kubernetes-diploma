@@ -21,7 +21,7 @@ Invoke-WebRequest 'http://127.0.0.1:8080/actuator/prometheus'
 
 Профили: CPU (без payload allocation), ALLOCATION (без дополнительного CPU loop), MIXED, RETENTION (с ограниченным FIFO удержанием). retainKib разрешён только для RETENTION. По умолчанию FIFO ограничен 64 MiB; это bounded live-set, а не бесконечная утечка. Все величины payload — KiB, суммы в ответе — bytes. При недопустимых параметрах возвращается 400; при полном concurrency limit — 429.
 
-Здоровье: `/actuator/health/readiness` и `/actuator/health/liveness`. `TRIAL_ID` задаёт common metric tag процесса. `/configuration` показывает фактический heap, Java version и collectors. DELETE `/retained` очищает только искусственно удерживаемые объекты тестового приложения; запускать между испытаниями после drain.
+Здоровье: `/actuator/health/readiness` и `/actuator/health/liveness`. `JVM_RUN_ID` задаёт prefix; JvmIdentity добавляет UUID процесса. Итоговый common tag `jvm_run_id` совпадает с `/configuration.jvmRunId`. Он не меняется при in-place resize и отличается от controller trial ID. `/configuration` также показывает фактический heap, Java version и collectors. DELETE `/retained` очищает только искусственно удерживаемые объекты тестового приложения; запускать между испытаниями после drain.
 
 Проверка готового JAR: `python 'scripts/smoke_java.py'`. Она запускает собственный процесс на localhost со свободным портом, проверяет 32 запроса и метрики и завершает этот процесс.
 

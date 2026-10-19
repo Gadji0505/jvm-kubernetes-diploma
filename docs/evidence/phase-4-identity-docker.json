@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "image_id": "sha256:443833a234d5f29668dd0cd861cdc770f9cab2333662844986775ed5f290ed98",
+  "container_id": "601239cd97fa66589d7b91677d8f8bfd8b23349168dcb68011686d0fd275062b",
+  "non_root_uid": 999,
+  "memory_max_bytes": 536870912,
+  "cpu_quota": 100000,
+  "cpu_period": 100000,
+  "configuration": {
+    "jvmRunId": "docker-smoke-2dddcd44-641b-4c49-9452-aa0d41a4b02f",
+    "javaVersion": "21.0.11+10-LTS",
+    "initialHeapBytes": 67108864,
+    "maximumHeapBytes": 268435456,
+    "availableProcessors": 1,
+    "collectors": [
+      "G1 Young Generation",
+      "G1 Concurrent GC",
+      "G1 Old Generation"
+    ]
+  },
+  "successful_work_requests": 8,
+  "cgroups_version": 2,
+  "scope": "Real local Docker runtime; Kubernetes not yet verified"
+}

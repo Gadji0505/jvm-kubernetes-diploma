@@ -3,7 +3,7 @@
 Дата: 2026-10-19, Europe/Moscow.
 
 ## Current Phase & Step
-Фаза 4.3 завершена коммитом 3db9a26: protocol tests и live Prometheus/JVM smoke. Ближайший шаг 4.4 — telemetry window/coverage/attribution и сбор Measurement; код 4.4 ещё не начат. Полная цель остаётся активной.
+Фаза 4.4, identity substep завершён: Java/JAR/Docker/Prometheus проверки пройдены; checkpoint. Следующий substep — telemetry aggregation/coverage, ещё не начат.
 
 ## Completed
 Фаза 0: каталоги, сохранённое задание + SHA-256, ROADMAP, README, требования R01–R18, ADR, шесть заметок и валидатор навигации. Коммит `d3d78f4`.
@@ -15,6 +15,7 @@
 Фаза 4.3: typed Prometheus API, parser/retries/deadline, 76 unit + 10 HTTP integration и strict types; live Prometheus 3.15.0/JVM тест. Коммит `3db9a26`.
 
 ## Test Status
+Актуальный identity substep: Maven verify — BUILD SUCCESS, 16 tests, 0 failures/errors/skips (docs/evidence/phase-4-identity-java-tests.txt). JAR/Docker/Prometheus smoke PASS; новые evidence phase-4-identity-{jar,docker,prometheus}.json. JVM run = prefix + UUID; GC pause buckets проверены реальной аллокацией. Текущий JAR SHA-256 2b8ce1fe296e7f4788316edd9827c7b06c108cd7493c925486df9a968c71bf78; Docker ID sha256:443833a234d5f29668dd0cd861cdc770f9cab2333662844986775ed5f290ed98. Старые phase-3/phase-4 evidence ниже являются историческими результатами прежнего кода.
 Последний полный suite: `scripts/test.ps1 -PythonExecutable <bundled Python>`: `Ran 61 tests in 0.805s ... OK`. Лог: docs/evidence/phase-2-complete-tests.txt. Pyright 1.1.407 в strict mode: `0 errors, 0 warnings, 0 informations`; лог docs/evidence/phase-2-types.txt. Для Pyright требуется разрешённый запуск дочернего Python; в sandbox он не находит NumPy, хотя standalone Python работает.
 Фаза 4: финальный `scripts/test.ps1 -PythonExecutable <bundled Python> -TypeCheck` — 68 unit + 5 loopback HTTP integration tests, оба OK, strict Pyright `0 errors, 0 warnings, 0 informations`. Лог docs/evidence/phase-4-load-tests.txt. Тесты выявили coarse Windows time.monotonic/asyncio early wake и независимые wall-clock anchors; исправлено на perf_counter, повторную проверку deadline и одну timeline для warmup/measure. aiohttp 3.14.5 установлен в .tools/python; pip-created ACL недоступны из sandbox, проверки с зависимостями запускать require_escalated. Системные ACL не менялись.
 `scripts/smoke_java.py --load-generator`: PASS, 10/10 warmup и 80/80 measured arrivals, dropped=0, совпадение JVM counter. Доказательство docs/evidence/phase-4-jar-load.json и raw log docs/evidence/phase-4-jar-requests-1d05fb9f.jsonl. Это функциональная проверка, не экспериментальное сравнение BO.
@@ -23,11 +24,10 @@ Java: Maven 3.9.15 `-B -ntp -Dmaven.repo.local=<workspace>/.tools/m2 -f src/targ
 JAR: `python scripts/smoke_java.py --java <JDK21 java.exe>`: PASS, 32/32 запросов четырёх профилей; реальные counters, Xms=67108864, Xmx=268435456 и G1 GC подтверждены. JSON docs/evidence/phase-3-jar-smoke.json. JAR SHA-256 d81402db7453a87e2a4c67b423eb58c05cb6cc265919ad430babdd9d1252e81a.
 Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, cgroups v2 memory.max=536870912 и cpu.max=100000/100000, JVM видит 1 CPU, Xmx=268435456. JSON docs/evidence/phase-3-docker-smoke.json. Образ jvm-opt-target:0.1.0, ID sha256:478f394873fb390d8ce0c453abf4846b5ef42c01a89e600e8e3844e224f02b71. Тестовый контейнер удалён после проверки владения. Base JRE закреплён digest в Dockerfile. Kubernetes ещё не проверялся.
 Проверены реальные команды: `java -version` — Temurin 21.0.11; `kubectl version --client` — v1.36.1.
-`docker version` — FAIL: Docker Desktop Linux Engine pipe отсутствует. Контейнерные проверки не проводились.
-`git status --short --branch` — Git существует, master, коммитов нет; два исходных извлечённых текста не отслеживаются.
+Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
-Пятнадцать заметок; добавлена 13_Prometheus_API_и_качество_данных. MOC и библиография синхронизированы. В thesis рабочие 00,01,02,03,06; эмпирическая глава и итоговое заключение ещё не написаны.
+Шестнадцать заметок; добавлена 14_Процесс_JVM_и_испытание, ADR 0002, обновлены Java walkthrough/README/MOC. В thesis рабочие 00,01,02,03,06; эмпирическая глава и итоговое заключение ещё не написаны.
 
 ## Next Immediate Action
 1. Прочитать STATE/ROADMAP, выполнить git status. Последний функциональный checkpoint 3db9a26; незавершённых exec-сессий нет. Smoke-контейнеры/сети удалены, Docker Desktop остаётся запущенным для дальнейшей работы.

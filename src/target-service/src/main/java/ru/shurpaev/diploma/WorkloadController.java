@@ -1,6 +1,5 @@
 package ru.shurpaev.diploma;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -13,11 +12,11 @@ import java.util.Map;
 @RestController
 public final class WorkloadController {
     private final WorkloadService service;
-    private final String trialId;
+    private final String jvmRunId;
 
-    public WorkloadController(WorkloadService service, @Value("${TRIAL_ID:local}") String trialId) {
+    public WorkloadController(WorkloadService service, JvmIdentity identity) {
         this.service = service;
-        this.trialId = trialId;
+        this.jvmRunId = identity.value();
     }
 
     @GetMapping("/work")
@@ -41,10 +40,10 @@ public final class WorkloadController {
         var heap = ManagementFactory.getMemoryMXBean().getHeapMemoryUsage();
         List<String> collectors = ManagementFactory.getGarbageCollectorMXBeans().stream()
                 .map(bean -> bean.getName()).toList();
-        return new RuntimeConfiguration(trialId, Runtime.version().toString(), heap.getInit(), heap.getMax(),
+        return new RuntimeConfiguration(jvmRunId, Runtime.version().toString(), heap.getInit(), heap.getMax(),
                 Runtime.getRuntime().availableProcessors(), collectors);
     }
 
-    public record RuntimeConfiguration(String trialId, String javaVersion, long initialHeapBytes,
+    public record RuntimeConfiguration(String jvmRunId, String javaVersion, long initialHeapBytes,
                                        long maximumHeapBytes, int availableProcessors, List<String> collectors) { }
 }

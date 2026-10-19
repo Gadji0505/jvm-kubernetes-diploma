@@ -28,7 +28,7 @@ def smoke() -> dict[str, object]:
                         "--tmpfs", "/tmp:rw,noexec,nosuid,size=64m", "--cap-drop=ALL",
                         "--security-opt=no-new-privileges", "-p", "127.0.0.1::8080",
                         "-e", "JAVA_TOOL_OPTIONS=-Xms64m -Xmx256m -XX:+UseG1GC",
-                        "-e", "TRIAL_ID=docker-smoke", image)
+                        "-e", "JVM_RUN_ID=docker-smoke", image)
     if len(identifier) != 64 or any(c not in "0123456789abcdef" for c in identifier):
         raise RuntimeError("Unexpected Docker container identifier")
     try:
@@ -58,7 +58,7 @@ def smoke() -> dict[str, object]:
                 raise TimeoutError("Container readiness timed out: " + docker("logs", identifier)[-4000:])
             time.sleep(0.2)
         config = json.loads(get("/configuration")[1])
-        if config["maximumHeapBytes"] != 268435456 or config["trialId"] != "docker-smoke":
+        if config["maximumHeapBytes"] != 268435456 or not config["jvmRunId"].startswith("docker-smoke-"):
             raise AssertionError(f"Container JVM flags were not applied: {config}")
         uid = int(docker("exec", identifier, "id", "-u"))
         if uid == 0:
@@ -72,7 +72,7 @@ def smoke() -> dict[str, object]:
             if status != 200 or json.loads(body)["allocatedBytes"] != 1024 * 1024:
                 raise AssertionError("Constrained-container workload failed")
         status, metrics = get("/actuator/prometheus")
-        if status != 200 or 'trial_id="docker-smoke"' not in metrics or "jvm_memory_used_bytes" not in metrics:
+        if status != 200 or f'jvm_run_id="{config["jvmRunId"]}"' not in metrics or "jvm_memory_used_bytes" not in metrics:
             raise AssertionError("Container metrics are not attributed to the correct trial")
         return {"status": "PASS", "image_id": metadata["Image"], "container_id": identifier,
                 "non_root_uid": uid, "memory_max_bytes": memory_max, "cpu_quota": quota,
@@ -87,6 +87,6 @@ def smoke() -> dict[str, object]:
 
 if __name__ == "__main__":
     evidence = smoke()
-    (ROOT / "docs/evidence/phase-3-docker-smoke.json").write_text(
+    (ROOT / "docs/evidence/phase-4-identity-docker.json").write_text(
         json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(evidence, ensure_ascii=False, indent=2))

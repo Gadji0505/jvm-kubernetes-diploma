@@ -109,7 +109,7 @@ def main() -> None:
                         "--tmpfs", "/tmp:rw,noexec,nosuid,size=64m", "--cap-drop=ALL",
                         "--security-opt=no-new-privileges", "-p", "127.0.0.1::8080",
                         "-e", "JAVA_TOOL_OPTIONS=-Xms64m -Xmx256m -XX:+UseG1GC",
-                        "-e", "TRIAL_ID=prometheus-smoke", "jvm-opt-target:0.1.0")
+                        "-e", "JVM_RUN_ID=prometheus-smoke", "jvm-opt-target:0.1.0")
         created.append(target)
         prometheus = docker("run", "--detach", "--name", network + "-server", "--network", network,
                             "--label", "io.jvm-opt.owner=" + owner, "--memory=512m", "--cpus=0.5",
@@ -123,7 +123,7 @@ def main() -> None:
         raw = ROOT / "docs/evidence" / ("phase-4-prometheus-requests-" + suffix + ".jsonl")
         evidence = asyncio.run(verify(mapped_url(prometheus, "9090"), mapped_url(target, "8080"), raw))
         evidence["prometheus_image_id"] = json.loads(docker("inspect", prometheus))[0]["Image"]
-        (ROOT / "docs/evidence/phase-4-prometheus-live.json").write_text(
+        (ROOT / "docs/evidence/phase-4-identity-prometheus.json").write_text(
             json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(evidence, ensure_ascii=False, indent=2))
     finally:

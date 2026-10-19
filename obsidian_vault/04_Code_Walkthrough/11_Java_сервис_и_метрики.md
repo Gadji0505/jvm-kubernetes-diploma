@@ -36,7 +36,7 @@ created: 2026-10-19
 | http_server_requests_seconds_bucket | Histogram | Измерения HTTP внутри приложения |
 | jvm_memory_used_bytes | Gauge | Память JVM по area/pool, не память контейнера |
 
-Common tag trial_id задаётся процессу через TRIAL_ID. Prometheus labels создаются из ограниченного набора, а trial history сохраняется отдельно. Не следует помещать seed, полный URL и произвольные user inputs в labels: это раздувает cardinality.
+Common tag jvm_run_id создаётся JvmIdentity из prefix JVM_RUN_ID и UUID процесса; он совпадает с /configuration.jvmRunId и сохраняется между испытаниями без рестарта. Trial history привязывается к нему через точные окна и Kubernetes identities, см. [[14_Процесс_JVM_и_испытание]]. Не следует помещать seed, полный URL и произвольные user inputs в labels: это раздувает cardinality.
 
 > [!code]
 > 13 JUnit-тестов: RetentionStoreTest (3), WorkloadServiceTest (5), HttpIntegrationTest (5). HTTP-тест запускает настоящий встроенный Tomcat на random port; Mockito исключён из test dependencies. AutoConfigureObservability включён явно, поскольку Spring Boot tests по умолчанию отключали Prometheus export, что реальный тест обнаружил как 404. Отдельный JAR smoke подтвердил 32 завершения и соответствующие counters; доказательство — docs/evidence/phase-3-jar-smoke.json.
