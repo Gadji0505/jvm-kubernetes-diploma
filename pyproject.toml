@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=75,<82"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jvm-kubernetes-online-optimizer"
+version = "0.1.0"
+description = "Contextual online Bayesian optimization of JVM and Kubernetes resources"
+requires-python = ">=3.12"
+dependencies = ["numpy==2.3.5"]
+
+[tool.setuptools]
+package-dir = {"" = "src/optimizer-engine"}
+
+[tool.setuptools.packages.find]
+where = ["src/optimizer-engine"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+include = ["src/optimizer-engine/jvm_optimizer"]

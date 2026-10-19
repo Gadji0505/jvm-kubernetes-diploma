@@ -1,0 +1,28 @@
+test_axis_alignment (test_domain.DomainTests.test_axis_alignment) ... ok
+test_decoding_projects_coupled_constraints (test_domain.DomainTests.test_decoding_projects_coupled_constraints) ... ok
+test_discrete_space_roundtrip (test_domain.DomainTests.test_discrete_space_roundtrip) ... ok
+test_integer_units_and_relations (test_domain.DomainTests.test_integer_units_and_relations) ... ok
+test_invalid_normalized_vectors (test_domain.DomainTests.test_invalid_normalized_vectors) ... ok
+test_load_context (test_domain.DomainTests.test_load_context) ... ok
+test_native_reserve_is_explicit (test_domain.DomainTests.test_native_reserve_is_explicit) ... ok
+test_roundtrip_configuration (test_domain.DomainTests.test_roundtrip_configuration) ... ok
+test_unaligned_configuration_rejected (test_domain.DomainTests.test_unaligned_configuration_rejected) ... ok
+test_wrong_dictionary_schema (test_domain.DomainTests.test_wrong_dictionary_schema) ... ok
+test_dropped_arrivals_cannot_hide_overload (test_domain.ObjectiveTests.test_dropped_arrivals_cannot_hide_overload) ... ok
+test_exact_slo_boundary_is_feasible (test_domain.ObjectiveTests.test_exact_slo_boundary_is_feasible) ... ok
+test_hand_computed_scalarization (test_domain.ObjectiveTests.test_hand_computed_scalarization) ... ok
+test_input_validation (test_domain.ObjectiveTests.test_input_validation) ... ok
+test_latency_and_error_constraints (test_domain.ObjectiveTests.test_latency_and_error_constraints) ... ok
+test_missing_or_stale_data_blocks_acceptance (test_domain.ObjectiveTests.test_missing_or_stale_data_blocks_acceptance) ... ok
+test_pareto_front_independent_example (test_domain.ObjectiveTests.test_pareto_front_independent_example) ... ok
+test_resource_budget_uses_requests_not_usage (test_domain.ObjectiveTests.test_resource_budget_uses_requests_not_usage) ... ok
+test_restart_and_oom_are_not_feasible (test_domain.ObjectiveTests.test_restart_and_oom_are_not_feasible) ... ok
+test_slo_policy_validation (test_domain.ObjectiveTests.test_slo_policy_validation) ... ok
+test_ignore_does_not_hide_research_outputs (test_foundation.FoundationTests.test_ignore_does_not_hide_research_outputs) ... ok
+test_original_assignment_preserved (test_foundation.FoundationTests.test_original_assignment_preserved) ... ok
+test_required_structure_and_links (test_foundation.FoundationTests.test_required_structure_and_links) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.061s
+
+OK
