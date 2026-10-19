@@ -1,0 +1,28 @@
+# Целевой Java сервис
+
+Java 21, Spring Boot 3.5.16. Приложение создаёт воспроизводимую CPU/allocation/retention нагрузку на HTTP-запрос и экспортирует JVM/workload метрики через Micrometer Prometheus.
+
+Из корня проекта:
+
+```powershell
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$env:MAVEN_OPTS = '-Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8'
+mvn -B -ntp "-Dmaven.repo.local=$((Get-Location).Path)/.tools/m2" -f 'src/target-service/pom.xml' verify
+java '-Xms64m' '-Xmx256m' '-XX:+UseG1GC' -jar 'src/target-service/target/target-service-0.1.0.jar' '--server.address=127.0.0.1'
+```
+
+После старта:
+
+```powershell
+Invoke-RestMethod 'http://127.0.0.1:8080/work?profile=MIXED&allocationKib=1024&blockKib=64&cpuIterations=10000'
+Invoke-RestMethod 'http://127.0.0.1:8080/configuration'
+Invoke-WebRequest 'http://127.0.0.1:8080/actuator/prometheus'
+```
+
+Профили: CPU (без payload allocation), ALLOCATION (без дополнительного CPU loop), MIXED, RETENTION (с ограниченным FIFO удержанием). retainKib разрешён только для RETENTION. По умолчанию FIFO ограничен 64 MiB; это bounded live-set, а не бесконечная утечка. Все величины payload — KiB, суммы в ответе — bytes. При недопустимых параметрах возвращается 400; при полном concurrency limit — 429.
+
+Здоровье: `/actuator/health/readiness` и `/actuator/health/liveness`. `TRIAL_ID` задаёт common metric tag процесса. `/configuration` показывает фактический heap, Java version и collectors. DELETE `/retained` очищает только искусственно удерживаемые объекты тестового приложения; запускать между испытаниями после drain.
+
+Проверка готового JAR: `python 'scripts/smoke_java.py'`. Она запускает собственный процесс на localhost со свободным портом, проверяет 32 запроса и метрики и завершает этот процесс.
+
+Dockerfile использует JAVA_TOOL_OPTIONS для передачи startup JVM flags через стандартный механизм JVM. Команда ENTRYPOINT не применяет shell expansion. Образ и его digest проверяются отдельным контейнерным тестом; локальный JAR smoke не заменяет этот тест.

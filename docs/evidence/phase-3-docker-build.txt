@@ -1,0 +1,41 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 335B 0.0s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.11_10-jre@sha256:c8e00005c840f4e15a98dee36caf8b7be1e385350d63f4eb4a91e465bffa98a1
+#2 DONE 2.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 93B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 81B done
+#4 DONE 0.1s
+
+#5 [1/4] FROM docker.io/library/eclipse-temurin:21.0.11_10-jre@sha256:c8e00005c840f4e15a98dee36caf8b7be1e385350d63f4eb4a91e465bffa98a1
+#5 resolve docker.io/library/eclipse-temurin:21.0.11_10-jre@sha256:c8e00005c840f4e15a98dee36caf8b7be1e385350d63f4eb4a91e465bffa98a1
+#5 resolve docker.io/library/eclipse-temurin:21.0.11_10-jre@sha256:c8e00005c840f4e15a98dee36caf8b7be1e385350d63f4eb4a91e465bffa98a1 0.1s done
+#5 DONE 0.1s
+
+#6 [2/4] WORKDIR /app
+#6 CACHED
+
+#7 [3/4] RUN groupadd --system app && useradd --system --gid app app
+#7 CACHED
+
+#8 [4/4] COPY target/target-service-0.1.0.jar /app/app.jar
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:a3cf8a630870df29d4b01af26cc41fb827843ad2bb9d22eb316d922641e6037d 0.0s done
+#9 exporting config sha256:846e936717d899361eb18b6cd32e3961afd1912bfe54c2d5ac0e902d064d5cf2 done
+#9 exporting attestation manifest sha256:dd65ba30d9b6bd16ed506e4473b7e04af250468c159b97a67593adbeb932d1b4 0.1s done
+#9 exporting manifest list sha256:478f394873fb390d8ce0c453abf4846b5ef42c01a89e600e8e3844e224f02b71
+#9 exporting manifest list sha256:478f394873fb390d8ce0c453abf4846b5ef42c01a89e600e8e3844e224f02b71 0.0s done
+#9 naming to docker.io/library/jvm-opt-target:0.1.0 done
+#9 unpacking to docker.io/library/jvm-opt-target:0.1.0 0.0s done
+#9 DONE 0.3s

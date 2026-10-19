@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "jar_sha256": "d81402db7453a87e2a4c67b423eb58c05cb6cc265919ad430babdd9d1252e81a",
+  "configuration": {
+    "trialId": "jar-smoke",
+    "javaVersion": "21.0.11+10-LTS",
+    "initialHeapBytes": 67108864,
+    "maximumHeapBytes": 268435456,
+    "availableProcessors": 12,
+    "collectors": [
+      "G1 Young Generation",
+      "G1 Concurrent GC",
+      "G1 Old Generation"
+    ]
+  },
+  "completed_by_profile": {
+    "CPU": 8,
+    "ALLOCATION": 8,
+    "MIXED": 8,
+    "RETENTION": 8
+  },
+  "successful_work_requests": 32,
+  "invalid_request_status": 400,
+  "prometheus_counters_verified": true,
+  "gc_log_verified": true,
+  "scope": "Local JAR integration; no Kubernetes or optimization efficacy claim"
+}

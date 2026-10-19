@@ -14,7 +14,9 @@ $env:PYTHONUTF8 = '1'
 python -m unittest discover -s "tests/unit" -v
 ```
 
-Для Python требуется 3.12+ и NumPy; зависимости и способ запуска будут фиксироваться в `pyproject.toml`. Java-сервис требует JDK 21 и Maven. Контейнерные проверки требуют работающего Docker Engine и изолированного Kubernetes-кластера. Прохождение unit-тестов не подтверждает работу в Kubernetes.
+Для Python требуется 3.12+ и NumPy; зависимости зафиксированы в `pyproject.toml`. Java-сервис требует JDK 21 и Maven. Контейнерные проверки требуют работающего Docker Engine; кластерные проверки — изолированного Kubernetes-кластера. Прохождение unit-тестов не подтверждает работу в Kubernetes.
+
+Реализованы численное ядро с 61 тестом и Java target-service с 13 JUnit/HTTP-тестами. Проверка готового JAR: `python 'scripts/smoke_java.py'`. Инструкция сервиса: [src/target-service/README.md](src/target-service/README.md). Для запуска общего Python suite можно использовать `scripts/test.ps1 -PythonExecutable '<путь к Python>'`; флаг `-TypeCheck` включает strict Pyright.
 
 ## База знаний
 
