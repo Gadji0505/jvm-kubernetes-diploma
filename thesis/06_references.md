@@ -10,3 +10,5 @@
 6. Snoek J., Larochelle H., Adams R. P. Practical Bayesian Optimization of Machine Learning Algorithms. Advances in Neural Information Processing Systems 25, 2012. [Авторская версия](https://arxiv.org/abs/1206.2944).
 7. Spring Authors. Spring Boot System Requirements. [Официальная документация](https://docs.spring.io/spring-boot/system-requirements.html).
 8. Prometheus Operator Authors. Getting Started. [Официальная документация](https://prometheus-operator.dev/docs/developer/getting-started/).
+9. Prometheus Authors. HTTP API. [Официальная документация](https://prometheus.io/docs/prometheus/latest/querying/api/).
+10. aiohttp Authors. Client Reference. [Официальная документация](https://docs.aiohttp.org/en/stable/client_reference.html).
