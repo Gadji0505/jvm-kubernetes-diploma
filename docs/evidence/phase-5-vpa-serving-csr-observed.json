@@ -1,0 +1,99 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "certificates.k8s.io/v1",
+            "kind": "CertificateSigningRequest",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T18:02:40Z",
+                "generateName": "csr-",
+                "name": "csr-54tv6",
+                "resourceVersion": "32924",
+                "uid": "b5be42a8-1a79-4a14-a3b0-444d26e1b67e"
+            },
+            "spec": {
+                "extra": {
+                    "authentication.kubernetes.io/credential-id": [
+                        "X509SHA256=3cd13733c2f83a971b1b2223627128af12f12db387be86e0070659dd3367fad3"
+                    ]
+                },
+                "groups": [
+                    "system:nodes",
+                    "system:authenticated"
+                ],
+                "request": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURSBSRVFVRVNULS0tLS0KTUlJQkt6Q0IwZ0lCQURBOU1SVXdFd1lEVlFRS0V3eHplWE4wWlcwNmJtOWtaWE14SkRBaUJnTlZCQU1URzNONQpjM1JsYlRwdWIyUmxPbXAyYlMxdmNIUXRkMjl5YTJWeU1qQlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VICkEwSUFCQTlNUy94Nm9MMjBrWlJVSkVJTlVhU3BadnRzaWdVc2hXT2krYnlZek1MY2JRRjhUejdIbkNtaFVLSmMKMnlkSkpYRXhKU1VhSWcxVy85UjdnSmFqd1g2Z016QXhCZ2txaGtpRzl3MEJDUTR4SkRBaU1DQUdBMVVkRVFRWgpNQmVDRDJwMmJTMXZjSFF0ZDI5eWEyVnlNb2NFckJJQUJEQUtCZ2dxaGtqT1BRUURBZ05JQURCRkFpQWdvUzVpCmVSZFcwWVdFNm1IdmlsbFZOQVFBeWxKRmFaaDJhSm93a3NZeVBRSWhBT0RpL3V4M1MzK0NYdkZveHZZK3RCQWQKZ0gvS1pvOW5kb0tvMDdLZTJEZlMKLS0tLS1FTkQgQ0VSVElGSUNBVEUgUkVRVUVTVC0tLS0tCg==",
+                "signerName": "kubernetes.io/kubelet-serving",
+                "usages": [
+                    "digital signature",
+                    "server auth"
+                ],
+                "username": "system:node:jvm-opt-worker2"
+            },
+            "status": {}
+        },
+        {
+            "apiVersion": "certificates.k8s.io/v1",
+            "kind": "CertificateSigningRequest",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T18:02:37Z",
+                "generateName": "csr-",
+                "name": "csr-ls8qz",
+                "resourceVersion": "32894",
+                "uid": "dd9d3c70-9890-4beb-b0bb-def11a3e3287"
+            },
+            "spec": {
+                "extra": {
+                    "authentication.kubernetes.io/credential-id": [
+                        "X509SHA256=1d432eb4715fe03020867248c0a8a82099501f6dd90d9997a98497425512b950"
+                    ]
+                },
+                "groups": [
+                    "system:nodes",
+                    "system:authenticated"
+                ],
+                "request": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURSBSRVFVRVNULS0tLS0KTUlJQk5qQ0IzZ0lCQURCRE1SVXdFd1lEVlFRS0V3eHplWE4wWlcwNmJtOWtaWE14S2pBb0JnTlZCQU1USVhONQpjM1JsYlRwdWIyUmxPbXAyYlMxdmNIUXRZMjl1ZEhKdmJDMXdiR0Z1WlRCWk1CTUdCeXFHU000OUFnRUdDQ3FHClNNNDlBd0VIQTBJQUJDcGdTcUxWZGFIVG9NTStqdHJDeStCdW9RVXZoZ3NtU2toMnJ4eGdOMzU1cTdSRHJvcFoKM2ZIWXhhT3pwQ2VSbmIvY2tNcVF3azQ1RkM5NnVzWFlnaUdnT1RBM0Jna3Foa2lHOXcwQkNRNHhLakFvTUNZRwpBMVVkRVFRZk1CMkNGV3AyYlMxdmNIUXRZMjl1ZEhKdmJDMXdiR0Z1WlljRXJCSUFBakFLQmdncWhrak9QUVFECkFnTkhBREJFQWlBamJPaXFKNUdDNSsrV3V2SmdEVEpWcm9pbUpRWjhtNHZNcUd6S3FVOVhKd0lnYUl6SDNqL3kKZmw1S1B0dm0zQXd5QkNyWTlPNjloUUpkcEZQT1p4YTFFU0E9Ci0tLS0tRU5EIENFUlRJRklDQVRFIFJFUVVFU1QtLS0tLQo=",
+                "signerName": "kubernetes.io/kubelet-serving",
+                "usages": [
+                    "digital signature",
+                    "server auth"
+                ],
+                "username": "system:node:jvm-opt-control-plane"
+            },
+            "status": {}
+        },
+        {
+            "apiVersion": "certificates.k8s.io/v1",
+            "kind": "CertificateSigningRequest",
+            "metadata": {
+                "creationTimestamp": "2026-10-19T18:02:38Z",
+                "generateName": "csr-",
+                "name": "csr-xd256",
+                "resourceVersion": "32902",
+                "uid": "a876f443-d850-4cca-a199-ee0bb6c59a83"
+            },
+            "spec": {
+                "extra": {
+                    "authentication.kubernetes.io/credential-id": [
+                        "X509SHA256=27ceedcfe4b1bedbdfdd5d770700af824d0ef366cea2b841dde314bebc3ecb47"
+                    ]
+                },
+                "groups": [
+                    "system:nodes",
+                    "system:authenticated"
+                ],
+                "request": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURSBSRVFVRVNULS0tLS0KTUlJQktEQ0IwQUlCQURBOE1SVXdFd1lEVlFRS0V3eHplWE4wWlcwNmJtOWtaWE14SXpBaEJnTlZCQU1UR25ONQpjM1JsYlRwdWIyUmxPbXAyYlMxdmNIUXRkMjl5YTJWeU1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEClFnQUVwR2UwOEF0Qy9PTDRYVWIycVVjOGZSdTlaeERKbVZSdEF1dmZ5cVpuUittNnZVV0FBWjVJRVpxVVdNVk8KTURRTnpGVyt0dU1RTlBNelVZNmEwcVY3T0tBeU1EQUdDU3FHU0liM0RRRUpEakVqTUNFd0h3WURWUjBSQkJndwpGb0lPYW5adExXOXdkQzEzYjNKclpYS0hCS3dTQUFNd0NnWUlLb1pJemowRUF3SURSd0F3UkFJZ2RtbVN1b0VzClR0NkZHZGh0R1AvZmVRQVkwUXlYZERwamFYd3QrNkFzcFFrQ0lHeVAyb3BCSGVhdmt1R3dFRWJKeWtYclVmZTEKY25LR0hWS3k4blpsV01xdwotLS0tLUVORCBDRVJUSUZJQ0FURSBSRVFVRVNULS0tLS0K",
+                "signerName": "kubernetes.io/kubelet-serving",
+                "usages": [
+                    "digital signature",
+                    "server auth"
+                ],
+                "username": "system:node:jvm-opt-worker"
+            },
+            "status": {}
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

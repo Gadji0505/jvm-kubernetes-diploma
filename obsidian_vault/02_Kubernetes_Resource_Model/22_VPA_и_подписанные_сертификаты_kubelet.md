@@ -1,0 +1,68 @@
+---
+tags: [kubernetes, vpa, tls, baseline, code]
+aliases: [VPA baseline и TLS]
+status: infrastructure-implemented-baseline-pending
+created: 2026-10-19
+---
+
+# VPA и подписанные сертификаты kubelet
+
+Связи: [[02_Ресурсы_Kubernetes]], [[17_Helm_RBAC_и_наблюдаемость]], [[19_Lease_CAS_и_реальный_resize]], [[21_Rollout_JVM_и_закрепление_ресурсов]], [[15_Окно_телеметрии_и_полнота]].
+
+> [!theory]
+> VPA рекомендует container requests по истории потребления. Recommender вычисляет рекомендацию, updater решает, нужно ли менять работающие поды, admission controller изменяет ресурсы при admission. Наличие рекомендации ещё не означает, что pod получил её. Режим Off нужен для наблюдения. Initial применяется при создании, Recreate может инициировать eviction, InPlaceOrRecreate пытается resize и допускает пересоздание. Auto в API1.7.1 устарел; режим baseline задаём явно. Число реплик фиксировано отдельно.
+
+```mermaid
+flowchart LR
+    K[kubelet resource metrics] -->|TLS и cluster CA| M[Metrics Server]
+    M -->|CA проверяется aggregator| A[Metrics API]
+    A --> R[VPA recommender]
+    R --> S[VPA status recommendation]
+    S --> U[Updater]
+    U --> P[Pod resize или eviction]
+    S --> W[Admission webhook]
+    W --> N[Новый Pod с ресурсами]
+    O[Наш optimizer] --> G{VPA Off?}
+    G -->|да и Lease held| T[Собственный actuator]
+    G -->|нет| B[Запрет mutation]
+```
+
+Рекомендуемая память процесса не равна Xmx. Для исследования сохраняется ограничение
+
+$$X_{mx}+H\le M_{limit},\qquad M_{request}\le M_{limit}.$$
+
+VPA RequestsOnly меняет request, не Xmx и не limit. RequestsAndLimits дополнительно масштабирует limits пропорционально requests. При уменьшении памяти последнее может нарушить запас native memory; нельзя разрешать это без явной policy. В функциональном baseline heap512Mi, limit1024Mi и requests в640–768Mi — безопасная область выбранного теста, не научно доказанный optimum.
+
+## Проверяемая идентичность сертификата
+
+> [!theory]
+> TLS одновременно проверяет доверенную подпись и соответствие адреса серверу. Сертификат правильного CA с IP старого узла всё равно непригоден для нового IP. После перезапуска Docker control-plane и worker поменяли адреса; Metrics Server отверг их, сохранив данные третьего узла. Это реальная проверка ошибки атрибуции адреса, а не отказ, который следует маскировать insecure TLS.
+
+CSR — запрос на подпись публичного ключа; приватный ключ остаётся на узле. Одобрение разрешает cluster signer выпустить сертификат. Проверять только CommonName недостаточно: злоумышленный запрос может содержать чужие SAN. В нашем стенде одобрение требует:
+
+1. Docker label доказывает принадлежность узла кластеру jvm-opt.
+2. requester равен system:node:NAME, groups ограничены system:nodes/authenticated.
+3. signer равен kubernetes.io/kubelet-serving.
+4. CSR подпись действительна, subject содержит ожидаемые O/CN.
+5. SAN DNS/IP входят в актуальные Node.status.addresses; лишние типы/адреса запрещены.
+6. Для RSA разрешены digital signature/key encipherment/server auth; для ECDSA — digital signature/server auth. client auth запрещён.
+
+## Привязка к коду
+
+> [!code]
+> `scripts/vpa_environment.py::upstream` сверяет SHA перед YAML; `render` меняет только явно описанные инфраструктурные поля, namespace/role references/images/resources/TLS. `owned_cluster` связывает Docker и Kubernetes inventories. `deployment_ready` проверяет observed generation и все фактические counters; отсутствие available не превращает его в успешный ноль.
+
+`configure_kubelet_serving_tls.py::validate_csr` реализует проверки выше. `main` меняет ConfigMap и config собственных узлов, затем одобряет точный CSR UID/resourceVersion через approval subresource. Замена CSR между чтением и записью не должна пройти API CAS. Повторный запуск нужен при изменении адресов; произвольное автоматическое одобрение всех CSR запрещено.
+
+`install_vpa.py::certificate_secret` создаёт RSA CA и leaf, SAN service.namespace.svc, проверяет уже существующие материалы. Key/Secret не попадают в evidence. CA leaf живёт90дней, затем нужна явная ротация. `main` проверяет symlink serving certificate, устанавливает ресурсы и требует Metrics API data всех узлов. Только последний тест подтверждает, что сертификаты действительно используются при scraping.
+
+`tests/unit/test_vpa_infrastructure.py` строит настоящие RSA/ECDSA CSR и отвергает неверные subject/SAN/requester/groups/usages. Используется реальная криптография. Rendering тест читает настоящие vendored YAML, проверяет role links, pinned images и отсутствие insecure TLS.
+
+## Что ещё необходимо доказать
+
+Инфраструктурная готовность отдельно от функционального VPA baseline. Предстоит получить рекомендацию в Off; доказать, что активный VPA блокирует собственный actuator; применить явный update mode; связать рекомендацию с actual pod resources; измерить disruption и вернуть исходные ресурсы. Off после применения не восстанавливает старые pod requests. Для reset нужен maintenance rollout и архивирование прежних intents, иначе их spec fingerprint больше не соответствует новому template.
+
+> [!exam]
+> Почему одного скриншота VPA recommendation недостаточно? Потому что он показывает решение recommender, а не успешное применение updater/admission, фактическое выделение ресурсов kubelet и сохранение SLO приложения. У каждого утверждения требуется свой источник evidence.
+
+Источники: [VPA API1.7.1](https://github.com/kubernetes/autoscaler/blob/vertical-pod-autoscaler-1.7.1/vertical-pod-autoscaler/docs/api.md), [VPA installation](https://github.com/kubernetes/autoscaler/blob/vertical-pod-autoscaler-1.7.1/vertical-pod-autoscaler/docs/installation.md), [Kubernetes kubelet TLS](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/#enabling-signed-kubelet-serving-certificates).

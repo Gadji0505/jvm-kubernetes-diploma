@@ -1,0 +1,11 @@
+VPA webhook TLS Secret prepared; no private key written locally
+Waiting for metrics-server
+Waiting for vpa-recommender
+Waiting for vpa-updater
+Waiting for vpa-admission-controller
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\install_vpa.py", line 83, in <module>
+    main()
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\install_vpa.py", line 73, in main
+    raise RuntimeError('Metrics Server did not scrape all owned kubelets using verified TLS')
+RuntimeError: Metrics Server did not scrape all owned kubelets using verified TLS

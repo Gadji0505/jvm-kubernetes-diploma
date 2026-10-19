@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "vpa_version": "1.7.1",
+  "metrics_server_version": "0.8.1",
+  "sources": [
+    {
+      "file": "vpa-v1-crd-gen.yaml",
+      "url": "https://raw.githubusercontent.com/kubernetes/autoscaler/vertical-pod-autoscaler-1.7.1/vertical-pod-autoscaler/deploy/vpa-v1-crd-gen.yaml",
+      "sha256": "92240d0f43a78bc9d64ce70825e84e0cd32d2793b0b605df4772cdcfc36d3fca"
+    },
+    {
+      "file": "vpa-rbac.yaml",
+      "url": "https://raw.githubusercontent.com/kubernetes/autoscaler/vertical-pod-autoscaler-1.7.1/vertical-pod-autoscaler/deploy/vpa-rbac.yaml",
+      "sha256": "a5a1edd3221ca1e02bfb1bdb27eebb6897325cbb486b7b929df19894dd61749d"
+    },
+    {
+      "file": "recommender-deployment.yaml",
+      "url": "https://raw.githubusercontent.com/kubernetes/autoscaler/vertical-pod-autoscaler-1.7.1/vertical-pod-autoscaler/deploy/recommender-deployment.yaml",
+      "sha256": "86641c249e43ba790acc6a099b719623f8e0ec05f713dfcd0a19c1f5cc50039c"
+    },
+    {
+      "file": "updater-deployment.yaml",
+      "url": "https://raw.githubusercontent.com/kubernetes/autoscaler/vertical-pod-autoscaler-1.7.1/vertical-pod-autoscaler/deploy/updater-deployment.yaml",
+      "sha256": "046af55fb47f80062ab17b8faebcbc25ab60b76e0d8802eafd96cb9ce1ddb0a5"
+    },
+    {
+      "file": "admission-controller-deployment.yaml",
+      "url": "https://raw.githubusercontent.com/kubernetes/autoscaler/vertical-pod-autoscaler-1.7.1/vertical-pod-autoscaler/deploy/admission-controller-deployment.yaml",
+      "sha256": "5d086a728333a1003c6b385e0b93442a1ea6745d7cba372ccdf81c4c34661949"
+    },
+    {
+      "file": "admission-controller-service.yaml",
+      "url": "https://raw.githubusercontent.com/kubernetes/autoscaler/vertical-pod-autoscaler-1.7.1/vertical-pod-autoscaler/deploy/admission-controller-service.yaml",
+      "sha256": "1e1262ecb7faa2169946a26e50eacb9fa723fe21f39b26288f55e913c9e2fdff"
+    },
+    {
+      "file": "metrics-server.yaml",
+      "url": "https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.8.1/components.yaml",
+      "sha256": "4a672c4891902573a3ff753cece5de1bf1f55dd053403dfec39df9d1636b7ff1"
+    }
+  ],
+  "images": {
+    "vpa-recommender": "registry.k8s.io/autoscaling/vpa-recommender:1.7.1@sha256:89cea705535f9d8df6e62d5084916ec447e85d64369cfff2f7c6ac9d1cc5cd1e",
+    "vpa-updater": "registry.k8s.io/autoscaling/vpa-updater:1.7.1@sha256:feb42a5269708d065d5a43c5379d0e4700c3eca333231723d6a7c24f222ab446",
+    "vpa-admission-controller": "registry.k8s.io/autoscaling/vpa-admission-controller:1.7.1@sha256:be29624f7f12a0b6f7fe18e2e042195eb6e39ae37d4490000f2643a480873572",
+    "metrics-server": "registry.k8s.io/metrics-server/metrics-server:v0.8.1@sha256:b2d2efaf5ac3b366ed0f839d2412a2c4279d4fc2a2a733f12c52133faed36c41"
+  }
+}

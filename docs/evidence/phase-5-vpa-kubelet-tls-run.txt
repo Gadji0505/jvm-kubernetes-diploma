@@ -1,0 +1,12 @@
+jvm-opt-control-plane: serverTLSBootstrap=true
+jvm-opt-worker: serverTLSBootstrap=true
+jvm-opt-worker2: serverTLSBootstrap=true
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\configure_kubelet_serving_tls.py", line 95, in <module>
+    main()
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\configure_kubelet_serving_tls.py", line 69, in main
+    node = validate_csr(obj, nodes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\configure_kubelet_serving_tls.py", line 23, in validate_csr
+    raise ValueError('Unexpected CSR usages')
+ValueError: Unexpected CSR usages

@@ -1,0 +1,6 @@
+jvm-opt-control-plane: serverTLSBootstrap=true
+jvm-opt-worker: serverTLSBootstrap=true
+jvm-opt-worker2: serverTLSBootstrap=true
+Approved verified serving CSR for jvm-opt-control-plane
+Approved verified serving CSR for jvm-opt-worker
+PASS all owned kubelets installed serving certificates; Metrics Server must still prove TLS scraping

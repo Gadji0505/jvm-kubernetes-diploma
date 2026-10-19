@@ -1,0 +1,2 @@
+VPA webhook TLS Secret prepared; no private key written locally
+Waiting for metrics-server

@@ -1,0 +1,6 @@
+VPA webhook TLS Secret prepared; no private key written locally
+Waiting for metrics-server
+Waiting for vpa-recommender
+Waiting for vpa-updater
+Waiting for vpa-admission-controller
+PASS VPA components Ready; TLS-verified Metrics Server returns all node metrics

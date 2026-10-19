@@ -1,0 +1,24 @@
+{
+  "approved": [
+    {
+      "name": "csr-54tv6",
+      "uid": "b5be42a8-1a79-4a14-a3b0-444d26e1b67e",
+      "node": "jvm-opt-worker2"
+    },
+    {
+      "name": "csr-ls8qz",
+      "uid": "dd9d3c70-9890-4beb-b0bb-def11a3e3287",
+      "node": "jvm-opt-control-plane"
+    },
+    {
+      "name": "csr-xd256",
+      "uid": "a876f443-d850-4cca-a199-ee0bb6c59a83",
+      "node": "jvm-opt-worker"
+    }
+  ],
+  "nodes": [
+    "jvm-opt-control-plane",
+    "jvm-opt-worker",
+    "jvm-opt-worker2"
+  ]
+}

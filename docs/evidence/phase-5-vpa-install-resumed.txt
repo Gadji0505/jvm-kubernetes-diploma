@@ -1,0 +1,15 @@
+VPA webhook TLS Secret prepared; no private key written locally
+Waiting for metrics-server
+Waiting for vpa-recommender
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\install_vpa.py", line 83, in <module>
+    main()
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\install_vpa.py", line 68, in main
+    kubectl('rollout', 'status', 'deployment/' + component, '-n', NAMESPACE, '--timeout=180s', timeout=200)
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\vpa_environment.py", line 31, in kubectl
+    return command(KUBECTL + list(args), stdin, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\vpa_environment.py", line 26, in command
+    raise RuntimeError(f'{args[0]} {args[1:4]} failed ({result.returncode}): {result.stderr[:1500]}')
+RuntimeError: kubectl ['--request-timeout=20s', '--kubeconfig', 'C:\\Users\\User\\Documents\\ChatGPT\\Дипломная 2\\artifacts\\runtime\\kubeconfig-kind.yaml'] failed (1): error: deployment "vpa-recommender" exceeded its progress deadline
+

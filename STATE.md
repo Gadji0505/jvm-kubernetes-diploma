@@ -3,9 +3,11 @@
 Дата: 2026-10-19, Europe/Moscow.
 
 ## Current Phase & Step
-5.4c checkpoint START: пользователь прямо разрешил полную разработку по pasted-text, локальные коммиты и изменения тестового кластера. Прежняя блокировка полномочий снята этим сообщением. 83 unit + 60 HTTP integration PASS, strict types0; normal/quota/crash/QoS live PASS. Сохранить проверенный rollout и начать5.6 VPA.
+5.6a infrastructure завершена, готова к checkpoint: VPA1.7.1 + Metrics Server0.8.1 Ready, signed kubelet certificates, TLS на обоих metrics hops. Latest install9104 terminal PASS; tests9404 terminal PASS89unit+60HTTP, strict types0. Отдельный VPA workload baseline Off/update/interlock/reset ещё не проверен.
 
 ## Completed
+Фаза5.4c: checkpoint58f6c6f. 83 unit +60 HTTP, strict types0; live normal/quota/crash/QoS PASS, baseline restored,23 заметки, foundation0.
+
 Фаза 5.5 InPlaceActuator: checkpoint f269b8a. Реальные cohort CPU/memory apply/accept/rollback, accepted-intent reconciliation нового Pod, os._exit(23) recovery новым holder/Journal и quota403 partial rollback PASS. 80 unit + 50 HTTP integration, strict types 0 errors, foundation0, 22 заметки. Post-actuation collector3729ec391db5 PASS. Wrapper PIDs24752/24020/19460 отсутствуют, cleanup подтверждён; credentials удалены. Rollout/promotion ещё открыты.
 
 Фаза 5.4b primitives и обратимый single-Pod resize verifier: checkpoint af67207. 80 unit + 38 HTTP integration, strict types 0 errors, foundation 0 errors, 21 заметка. Live run 4950f2765e0a доказал TLS/SA rotation, Secrets deny, Lease exclusion, CAS reject, kernel quota/weight и полный возврат ресурсов без restart. Production cohort actuator ещё не реализован.
@@ -25,6 +27,8 @@
 Фаза 4.4 collector: alignment/freshness/cohort, GC quantile, 80 unit + 16 HTTP integration tests и strict types. Коммит `9c5c553`; live collector acceptance остаётся открытым до Kubernetes.
 
 ## Test Status
+Актуально5.6a: phase-5-vpa-infrastructure-tests-final.txt PASS89unit+60HTTP, Pyright0. phase-5-vpa-secure-aggregation.txt terminal PASS:4deploymentsReady,Metrics API всех3nodes. Исторические failed/aborted logs сохранены. Docker Desktop после остановки запущен hidden; existing kind не пересоздавался. Новые node IP вызвали TLS SAN mismatch; проверенные новые CSR одобрены, TLS не отключён. У target после Docker restart по1restart; прежние baseline restart0 исторические.
+
 Актуально 5.4c: scripts/test.ps1 -TypeCheck PASS: 83 unit + 60 HTTP integration, strict Pyright 0 errors (phase-5-rollout-tests.txt). Normal promotion18.41s/heap18.40s; quota FailedCreate и rollback; crash exit23 + новый holder/journal восстановили previous config за50.64s с TTL; Guaranteed на обоих Pod и возврат Burstable. Live telemetry95e03d873aa6 PASS: 800/800 requests, 9/9 steps, restart0/OOM0. Числовой Java21 probe phase-5-jvm-options-live.json подтвердил heap и сохранение NBSP в option.
 
 Актуально 5.5: scripts/test.ps1 -TypeCheck PASS: 80 unit + 50 HTTP integration, strict Pyright 0 errors; docs/evidence/phase-5-actuation-tests.txt. Реальный cohort run 589e10e7cde8 PASS: CPU500/1000->600/1100m, memory512/1024->576/1152MiB на обоих Pod, status+kernel checks; accepted replacement reconcile; whole-cohort rollback; child os._exit(23); новый holder/новый Journal восстановили previous config после observed TTL (recovery33.38s). Quota run9a2bdd7996d4 PASS: первый request2100m применён, второй отклонён403 (sum4200m>quota4000m), все resources возвращены безrestart. Исторический fail4f7d05ea016b и restore8a3c033bf625 сохранены. Post-actuation collector18121 terminal PASS: run3729ec391db5, 800/800 requests, 9/9 points, max age5.67s, restart0, OOM0; transport run12e108d4d0.
@@ -47,10 +51,10 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
-23 заметки. Добавлена 21_Rollout_JVM_и_закрепление_ресурсов; MOC/README/ADR0004 синхронизированы: promotion, actual-config rollback, durable recovery, server dry-run, ASCII JVM option parser, QoS live evidence. Главы04/05 и полный построчный walkthrough остаются открытыми.
+24 заметки. Добавлена 22_VPA_и_подписанные_сертификаты_kubelet и инфраструктурная инструкция; добавлена 21_Rollout_JVM_и_закрепление_ресурсов; MOC/README/ADR0004 синхронизированы: promotion, actual-config rollback, durable recovery, server dry-run, ASCII JVM option parser, QoS live evidence. Главы04/05 и полный построчный walkthrough остаются открытыми.
 
 ## Next Immediate Action
-Прямое разрешение пользователя получено. Сохранить checkpoint 5.4c, затем START5.6 VPA: изучить upstream release/CRDs и pin, проверить живой own kind-jvm-opt, установить отдельный VPA + необходимый metrics-server с ограниченными ресурсами; проверить recommendation и реальное update policy, interlock активного VPA/Off. Не считать recommendation-only доказательством Auto. Зафиксировать baseline до VPA и проверяемое восстановление после него: VPA меняет Pod resources без Deployment template, потому явный conditional maintenance rollout с архивированием intents требует проверки UID/spec, а не blind reset. Не пересоздавать кластер. После VPA — dashboards/OTel, full controller, эксперименты, главы, финальный аудит.
+Сохранить VPA infrastructure checkpoint; далее5.6b реализовать/прогнать smoke_vpa.py: Off recommendations с настоящего VPA, actual unchanged; Lease удерживать в benchmark, active VPA блокирует обаактора; явный Recreate updater и actualPodresources; finallyOff и conditional maintenance rollout исходного template с новым reset annotation, archive/remove толькоизвестныеcompletedintents, проверкаUID/spec. Сохранить raw/evidence и вернутьbaseline. Установкасуществует, не пересоздаватькластер. Затем OTel/Grafana/fullcontroller/эксперименты/главы/audit.
 
 ## Команды и ограничения среды
 

@@ -1,0 +1,19 @@
+{
+  "approved": [
+    {
+      "name": "csr-q7brg",
+      "uid": "84f57ede-fa4f-4ed2-b3c2-5fda8cb279c9",
+      "node": "jvm-opt-control-plane"
+    },
+    {
+      "name": "csr-tc5lr",
+      "uid": "18e26816-fc64-42de-a0f8-90e7fb88a2df",
+      "node": "jvm-opt-worker"
+    }
+  ],
+  "nodes": [
+    "jvm-opt-control-plane",
+    "jvm-opt-worker",
+    "jvm-opt-worker2"
+  ]
+}

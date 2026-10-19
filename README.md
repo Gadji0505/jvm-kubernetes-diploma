@@ -16,7 +16,7 @@ python -m unittest discover -s "tests/unit" -v
 
 Для Python требуется 3.12+ и NumPy; зависимости зафиксированы в `pyproject.toml`. Java-сервис требует JDK 21 и Maven. Контейнерные проверки требуют работающего Docker Engine; кластерные проверки — изолированного Kubernetes-кластера. Прохождение unit-тестов не подтверждает работу в Kubernetes.
 
-Последний полный Python suite: 83 unit + 60 HTTP integration tests, strict Pyright без ошибок; Java target-service — 16 JUnit/HTTP tests. Проверка готового JAR: `python 'scripts/smoke_java.py'`. Инструкция сервиса: [src/target-service/README.md](src/target-service/README.md). Для запуска общего Python suite можно использовать `scripts/test.ps1 -PythonExecutable '<путь к Python>'`; флаг `-TypeCheck` включает strict Pyright. Внешние protocol fixtures проверяют HTTP-контракты; настоящие Kubernetes-проверки выполняются отдельно.
+Последний полный Python suite: 89 unit + 60 HTTP integration tests, strict Pyright без ошибок; Java target-service — 16 JUnit/HTTP tests. Проверка готового JAR: `python 'scripts/smoke_java.py'`. Инструкция сервиса: [src/target-service/README.md](src/target-service/README.md). Для запуска общего Python suite можно использовать `scripts/test.ps1 -PythonExecutable '<путь к Python>'`; флаг `-TypeCheck` включает strict Pyright. Внешние protocol fixtures проверяют HTTP-контракты; настоящие Kubernetes-проверки выполняются отдельно.
 
 ## Живые проверки на собственном стенде
 
@@ -49,3 +49,5 @@ InPlaceActuator применяет CPU/память ко всей группе �
 ## Научная честность
 
 Численные тесты на аналитических функциях проверяют математику, но не доказывают ускорение JVM. Результаты курсовых используются как материал для анализа, а не как новые измерения. Производительность, стоимость ресурсов и качество сервиса — разные показатели. Неизмеренные результаты не публикуются как полученные.
+
+VPA infrastructure: pinned VPA1.7.1/Metrics Server0.8.1, отдельный namespace, подписанные kubelet serving certificates и CA проверка Metrics API. Инструкция: [infra/k8s/vpa/README.md](infra/k8s/vpa/README.md). Функциональный VPA baseline с применением ресурсов ещё проверяется.
