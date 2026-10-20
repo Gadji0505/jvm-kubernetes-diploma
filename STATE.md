@@ -3,10 +3,11 @@
 Дата: 2026-10-21, Europe/Moscow.
 
 ## Current Phase & Step
-6.4b VERIFIED: offline pinned Linux runner,11hash-locked wheels/native runtime identity, immutable Job/PVC renderer, real kind check Jobexit0; checkpoint pending. Next6.4c OOM accounting before actual online trial.
+6.4c target sensor VERIFIED:25JUnit/HTTP/OTLP PASS + actualchildOOMDockerPASS, exactkernel/Java/Prometheus kill0→1 withunchangedJVM/restart0. Pythoncontroller integration isnext6.4d; no cluster target image change yet. Commit pending.
 
 ## Completed
-6.4b tested:138unit+110HTTPstrict0,3packagingPASS,offlinecache/build/3node digest alias/realJobPASS,33заметки; commit pending.
+6.4c tested target-only: CgroupMemoryEvents/HTTP+Prometheus,25JavaPASS,actualchildOOMaedccfb06f14PASS(kernel/Java/Prom1,mainrestart0),34заметки; commit pending. Pythonintegration/liveclusterpending.
+6.4b tested:138unit+110HTTPstrict0,3packagingPASS,offlinecache/build/3node digest alias/realJobPASS,33заметки; checkpointd58d6fc.
 6.4a tested: CLI/runtime/failure reset, 137unit+110HTTP strict0, targeted final7+3PASS,32заметки; checkpointb7d1901.
 6.2c checkpointaf6864d: regionalChangeLimits/frozenAxes/realRemeasure/globalFeatures,130unit+106HTTPstrict0,31заметка.
 6.2b checkpointb7ee240: ServiceRoute proof,ledger descriptor schema3,118unit+103HTTP strict0,liveSAfa42fdca769dPASS,Helmrev4/22checks/norestartPASS,30заметок.
@@ -43,6 +44,7 @@
 Фаза 4.4 collector: alignment/freshness/cohort, GC quantile, 80 unit + 16 HTTP integration tests и strict types. Коммит `9c5c553`; live collector acceptance остаётся открытым до Kubernetes.
 
 ## Test Status
+6.4c: phase-6-oom-java-tests-verified.txt Mavenverify25tests0failures/errors/skips13.304sBUILD SUCCESS,terminal50860. InitialtestcompileFAIL SimpleMeterRegistry notAutoCloseable fixed explicitfinallyclose. Targetimage0.1.0-oom descriptor0d60df22...,JAR7d6964c3... . RealchildOOM runPASSaedccfb06f14 in phase-6-child-oom-aedccfb06f14.json: exit137,exactmemory.events.localoom_kill0→1,Java+Prom1,mainJVMsame/restart0; owncontainerremovedTrue,terminal76898. First7e29a6e871a1failedDockerCP readonlyrootfs,ownedcontainerremoved; correctedreadonlybindmountfixture. No privilege/rootfsrelaxation. Pythonengineunchanged; no cluster/image rollout yet.
 6.4b FINAL: phase-6-runner-regression.txt138unit3.523s+110HTTP186.672sPASS/strict0,terminal29664exit0. Then3packagingtests phase-6-runner-manifest-tests-final.txt0.006sPASS. Offlinewheelcachecheck/build --network=none PASS; actualRunnerJob jvm-optimizer-check-6-4b-alias exit0/restart0/UIDGID10001/projectedcredentials/PVCsameBound verified scripts/check_optimizer_job_evidence.py. phase-6-runner-job-acceptance.jsonPASS. Localdescriptor cb4d4212...,CRIalias docker.io/library/jvm-opt-optimizer@sha256:cb4d4212fb43d64ea13232637815ea3a43f76453b8e9c4fcf70b929fae2a4ac3; reportedimageID import-2026-10-20@sha256:168e2384... mapped all3nodes toconfig8af21b.../rootfs. Sourcebafa03fa...,dependencies2fde2a1b...,provenanceb1a6e189... . Initial missingfiletest/WindowsCRLFlockFAIL/PyPIbuildFAIL/twoErrImageNeverPull saved; fixed explicitRECORD,LF,offlinewheels,realdescriptoralias. StuckJobs deleted afterUIDcheck; ConfigMaps retained; successfulJob/PVCremain. No target mutation. Foundation0/diffcheck0. Allhandles terminal:13392,70678,35863,97242,29664,55207(failednetwork),32096,95974(timeout),68923,45467(timeout),68744; finalaliaswait command exit0 synchronous. Noactiveforwards/childprocess.
 OOM inventory phase-6-oom-counter-inventory.json has actualcadvisorzero counters for bothcurrentcontainers; availabilitydoesnotprovesensorfunctional. Need inspect cgroupv2 memory.events/kill counters and source semantics before using safetyzero.
 6.4a: phase-6-cli-regression.txt 137unit3.305s+110HTTP181.821s PASS,strict0,terminal46998. Final parser guard: phase-6-cli-parser-final.txt7tests0.918sPASSstrict0; phase-6-cli-process-final.txt3tests19.218sPASS,terminal3780. phase-6-cli-check-final.txt offlinePASS configSHAa153732c... runtimeSourceSHA82216e0b... . No running child/forwards. Java/cluster unchanged.
@@ -80,6 +82,7 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
+6.4c:34заметки;32_OOM_без_рестарта_JVM сkernelprimarysource,18_Runtime исправляет прежний неполный OOM0 inference; MOC/README/targetREADME/thesis03 обновлены. Pythonintegrationexplicitlypending.
 6.4b:33заметки,31_Linux_runner_и_идентичность_образа +ADR0010/CONTAINER.md/MOC/README/thesis03. Byteidentity/nativeRECORD/kindaliases/PVCnotHA/offlinechecksboundaries explained.
 6.4a:32заметки,30_CLI_конфигурация_и_возобновление,ADR0009,infra/optimizer guide,MOC/README/thesis03; signals/budget/recovery/default normalization/runtime bounds documented.
 6.2c:31заметка,29_Ограниченный_шаг_и_фиксированные_оси/ADR0008/MOC/README/thesis03. Объясненыgridceil/floor/coupled lowerbounds/GPglobalnormalization/frozenablation/repeatedphysicaltrials/selectionbudgetvsprovenexhaustion. FinalfullregressionPASS.
@@ -91,11 +94,11 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 26заметок: добавлены23_OTLP_и_единый_идентификатор_JVM и24_Grafana_и_проверка_данных; MOC, ADR0005, README, target-service/monitoring инструкции и thesis03/06 обновлены. Документированы protobuf/503, cumulative/units, jobseparation,actualPodUUID mapping, dashboardmath, SQLiteWAL и визуальнаяQA. Полный построчныйwalkthrough всехфайлов,04/05 иэксперименты ещё открыты.
 
 ## Next Immediate Action
-1. Commit verified6.4b runner/runtime/Job/docs. Then START6.4c actual OOM accounting: inspect Java CgroupReader/binder, runtime snapshot and telemetry. Existing window_to returns oom0 on stable main JVM, insufficient for child cgroup OOM. cAdvisor container_oom_events_total exists but need verify actual sensor, do not equate events with killed processes. Prefer exact cgroupv2 memory.events.local oom_kill and fresh identity-bound counters; missing sensor must invalidate measurement, not zero.
-2. Add meaningful Java/Python tests and real cgroup verification/fault evidence, update target image/provenance and runner source digest if changed. Existing old runtime fingerprints cannot be resumed after code change; no actualonline trial createdyet.
-3. Live online CLI new/resume/recover using samePVC, actualSA/TLS/directService/Prometheus. Preserve raw journals/requests, test full cycles/crash/Promfailure/OOM; no benchmark claims from offline checkJob. Current successfulJobcheck stilloncluster, PVCjvm-optimizer-stateBound; no sessiondata generated bycheck. Before resourcequota pressure, remove onlyownedcompletedJobs aftersavingUID/evidence, neverPVC.
-4. Equal-budget real direct-baseline executor, preregistered comparisons/ablations/seeds/stats, thesis04/05, full Obsidian walkthrough/export/auditR01–R18. Fixed TrafficProgram scales RPS only; broader contexts require explicit modeling.
-Lastcluster:existingkind-jvm-opt3Ready; target7f7fc9bd4-h6jlh/lnzzs Ready/restart1each,baseline128/512heap,500/1000m,512/1024Mi,VPAOff. Verifylive; noDockerrecreate. Runtime source edits require newbinding andimage; nevermutatecodewhilemulti-processCLItestsrun.
+1. Commit verified6.4c Java kernel sensor/docs. AllJava/faulttests terminal; noactivecontainers/forwards. Pythonengineunchanged. NewtargetJAR7d6964c3...,imagejvm-opt-target:0.1.0-oom/descriptor0d60df22... remainslocalonly; clusterstilloldOTLPimage.
+2. START6.4d Python integration: add exact CgroupMemoryEvents dataclass/parser (availablefalse/missing=>None keptforactuatorrollback, window_to mustrequirecounter). Dynamiccounterfields compare=False toavoidbreakingstaticresource equality. window_to sameidentity/path/monotoniccounts, oomkillsdelta exact over warmup+measure+drain. No Promincrease rounding, nozero fromrestartcount.
+3. Persist applied actual OOM counters/paths in TrialLedger schema4 (currentlyschema3); strictreplay/read_binding explicitmigration. Finalize beforelearning compare fresh currentcounters vsappliedbaseline, revokeaccept onOOM/missing/reset/pathchange evenaftercrash/reopen. Acceptmustnothappenwithoutdurableinitialcounterproof; safe rollback mustremainpossible whenOOMsensorunavailable. Update HTTP fixtures honestly, file/cancellation/finalizationtests, actualcontrollerrestart proof. Keepmodellearning onvalidSLOviolations vsinvaliddata explicit.
+4. Rebuild/pin runner and deploy newJavaimage withactualJARSHA/runtimechecks. Use samePVCbutnewempty session; noactualonline sessionexistsyet. Launch realnew/resume/recover/Service+SA+TLS+Prom/trials and faults. Then direct-baselineasyncexecutor/equalbudgetresearch/stats/thesis04/05/fullvault/export/audit. Fullgoalactive.
+Existingkindcluster last3Ready, target2Ready/restart1eachbaseline128/512heap500/1000m512/1024Mi,VPAOff; successfulcheckJobjvm-optimizer-check-6-4b-aliasandPVCjvm-optimizer-stateBoundremain. OnlyowncompletedJobscanberemovedafterUID/evidence; neverPVC. Runtime/sourceeditsrequirefreshbinding/image, nevereditwhilemultiprocessCLItestsrun.
 
 ## Команды и ограничения среды
 

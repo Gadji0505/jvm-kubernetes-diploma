@@ -13,10 +13,12 @@ import java.util.Map;
 public final class WorkloadController {
     private final WorkloadService service;
     private final String jvmRunId;
+    private final CgroupMemoryEvents memoryEvents;
 
-    public WorkloadController(WorkloadService service, JvmIdentity identity) {
+    public WorkloadController(WorkloadService service, JvmIdentity identity, CgroupMemoryEvents memoryEvents) {
         this.service = service;
         this.jvmRunId = identity.value();
+        this.memoryEvents = memoryEvents;
     }
 
     @GetMapping("/work")
@@ -41,9 +43,10 @@ public final class WorkloadController {
         List<String> collectors = ManagementFactory.getGarbageCollectorMXBeans().stream()
                 .map(bean -> bean.getName()).toList();
         return new RuntimeConfiguration(jvmRunId, Runtime.version().toString(), heap.getInit(), heap.getMax(),
-                Runtime.getRuntime().availableProcessors(), collectors);
+                Runtime.getRuntime().availableProcessors(), collectors, memoryEvents.snapshot());
     }
 
     public record RuntimeConfiguration(String jvmRunId, String javaVersion, long initialHeapBytes,
-                                       long maximumHeapBytes, int availableProcessors, List<String> collectors) { }
+                                       long maximumHeapBytes, int availableProcessors, List<String> collectors,
+                                       CgroupMemoryEvents.MemoryEvents memoryEvents) { }
 }

@@ -53,7 +53,7 @@ sequenceDiagram
 
 Строки 237–273: PodRuntime включает desired resources из spec и applied resources из containerStatuses.resources. Отсутствие status.resources выражено None: это неизвестное состояние, а не равенство spec. Raw Pod/config сохранены для аудита, но не сравниваются целиком: Kubernetes может обновить несущественные timestamps. RuntimeSnapshot хранит границы своего чтения, Deployment UID/generation и упорядоченные PodRuntime.
 
-`window_to` требует одинаковый Deployment, поколение, pod/container/JVM identity и runtime configuration. Restart count должен оставаться тем же. При любом различии окно отвергается. В допустимом окне restart/target-container OOM равны нулю по неизменному containerID и счётчику перезапусков; это результат проверки, а не default для отсутствующих полей. Аварийные окна должны сохраняться контроллером как failed trials, а не численные успешные observations.
+`window_to` требует одинаковый Deployment, поколение, pod/container/JVM identity и runtime configuration. Restart count должен оставаться тем же. При любом различии окно отвергается. Это подтверждает отсутствие перезапуска основной JVM, но НЕ отсутствие OOM kills дочерних процессов. Прежний вывод OOM0 по этим признакам был неполным; физическое опровержение и новый kernel sensor описаны в [[32_OOM_без_рестарта_JVM]]. На checkpoint Java sensor уже проверен, Python integration ещё предстоит. Исторические raw reports не переписываются и не выдаются за более сильное доказательство.
 
 Строки 277–282: `_controller_uid` требует единственного controller owner нужного kind. Простого наличия label приложения недостаточно.
 

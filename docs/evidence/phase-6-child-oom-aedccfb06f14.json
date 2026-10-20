@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "run_id": "aedccfb06f14",
+  "scope": "Local Docker child-process cgroup OOM, not Kubernetes controller recovery",
+  "started_at": 1792536186.8374085,
+  "before": {
+    "jvmRunId": "oom-smoke-d73f9041-0464-48d9-8ce4-a6ab9b1beb0d",
+    "javaVersion": "21.0.11+10-LTS",
+    "initialHeapBytes": 67108864,
+    "maximumHeapBytes": 268435456,
+    "availableProcessors": 1,
+    "collectors": [
+      "G1 Young Generation",
+      "G1 Concurrent GC",
+      "G1 Old Generation"
+    ],
+    "memoryEvents": {
+      "available": true,
+      "unavailableReason": null,
+      "cgroupPath": "/",
+      "eventsFile": "/sys/fs/cgroup/memory.events.local",
+      "scope": "cgroup_v2_local",
+      "oomEvents": 0,
+      "oomKills": 0,
+      "maxEvents": 0,
+      "observedAtEpochMillis": 1792536193894
+    }
+  },
+  "after": {
+    "jvmRunId": "oom-smoke-d73f9041-0464-48d9-8ce4-a6ab9b1beb0d",
+    "javaVersion": "21.0.11+10-LTS",
+    "initialHeapBytes": 67108864,
+    "maximumHeapBytes": 268435456,
+    "availableProcessors": 1,
+    "collectors": [
+      "G1 Young Generation",
+      "G1 Concurrent GC",
+      "G1 Old Generation"
+    ],
+    "memoryEvents": {
+      "available": true,
+      "unavailableReason": null,
+      "cgroupPath": "/",
+      "eventsFile": "/sys/fs/cgroup/memory.events.local",
+      "scope": "cgroup_v2_local",
+      "oomEvents": 1,
+      "oomKills": 1,
+      "maxEvents": 41,
+      "observedAtEpochMillis": 1792536195877
+    }
+  },
+  "raw_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+  "raw_after": "low 0\nhigh 0\nmax 41\noom 1\noom_kill 1\noom_group_kill 0",
+  "child_exit": 137,
+  "child_stdout": "touchedMiB=16\ntouchedMiB=32\ntouchedMiB=48\ntouchedMiB=64\ntouchedMiB=80\ntouchedMiB=96\ntouchedMiB=112\ntouchedMiB=128\ntouchedMiB=144\ntouchedMiB=160\ntouchedMiB=176\ntouchedMiB=192\ntouchedMiB=208\ntouchedMiB=224\ntouchedMiB=240\ntouchedMiB=256\ntouchedMiB=272\ntouchedMiB=288\ntouchedMiB=304\n",
+  "child_stderr": "Picked up JAVA_TOOL_OPTIONS: \n",
+  "main_running": true,
+  "main_restart_count": 0,
+  "oom_kill_delta": 1,
+  "container_id": "ad641b19bf1c7f7fe8177f488154ff6f8ca1a76eec7281d4f583c3549dc7febe",
+  "image_id": "sha256:0d60df22ce4eeb272af0ff5d66d539a6284e49347d854ebb2666caf9580047c3",
+  "jar_sha256": "7d6964c3e62e585d6f13e420704d324c2d5afcc980be3f99d3d70ac195ba4350",
+  "prometheus_counter": "workload_cgroup_memory_oom_kills_total{application=\"jvm-target-service\",jvm_run_id=\"oom-smoke-d73f9041-0464-48d9-8ce4-a6ab9b1beb0d\"} 1.0",
+  "container_removed": true,
+  "finished_at": 1792536197.0919013
+}

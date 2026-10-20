@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "run_id": "7e29a6e871a1",
+  "scope": "Local Docker child-process cgroup OOM, not Kubernetes controller recovery",
+  "started_at": 1792536135.7695892,
+  "error_type": "RuntimeError",
+  "error": "docker cp C:\\Users\\User\\Documents\\ChatGPT\\Дипломная 2\\artifacts\\test-runs\\oom-7e29a6e871a1\\CgroupMemoryHog.class failed: Error response from daemon: container rootfs is marked read-only\n",
+  "container_removed": true,
+  "finished_at": 1792536146.529851
+}

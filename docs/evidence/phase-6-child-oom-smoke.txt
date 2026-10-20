@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\smoke_cgroup_oom.py", line 105, in <module>
+    main()
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\smoke_cgroup_oom.py", line 67, in main
+    docker('cp', str(scratch / 'CgroupMemoryHog.class'), identifier + ':/tmp/CgroupMemoryHog.class')
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\smoke_docker.py", line 19, in docker
+    raise RuntimeError(f"docker {' '.join(args[:2])} failed: {result.stderr[-4000:]}")
+RuntimeError: docker cp C:\Users\User\Documents\ChatGPT\Дипломная 2\artifacts\test-runs\oom-7e29a6e871a1\CgroupMemoryHog.class failed: Error response from daemon: container rootfs is marked read-only
+
