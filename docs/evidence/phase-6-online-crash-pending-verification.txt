@@ -1,0 +1,1 @@
+PASS true measuring-stage crash gap: pending4, observations3/failures0, no decision/summary/interrupted marker, exact source bytes unchanged

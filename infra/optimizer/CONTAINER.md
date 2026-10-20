@@ -51,3 +51,9 @@ Runtime fingerprint теперь содержит действительные �
 Helper загрузки image теперь разрешает ровно2собственных artifacts: `--image jvm-opt-target:0.1.0-oom` либо default optimizer. Helmimage.digest имеет приоритет надtag; текущий chart закрепляет target0d60df22... . Пустой digest поддерживается только как явный development override, live run использует immutable reference.
 
 Продолжение выполнено: новый Job с режимом `resume` и общим бюджетом3 добавил ровно две пробы: начальное предложение откатилось, байесовское — принято. Всего получены3наблюдения без технических сбоев. Последующий `recover` не изменил bytes model/trials/request files. Независимая проверка target подтвердила Xms192/Xmx512, CPU450/1000m и memory512/1024MiB. Данные: phase-6-online-three-trials/ и phase-6-online-recovered-three/. Exporter дополнительно проверяет завершённость Jobs и использует read-only shared nonblocking journal locks; отказ при активном writer проверен на работавшем resume.
+
+## Проверка остановки процесса
+
+`scripts/fault_optimizer_process.py` работает только с attested собственным optimizer Job. После durable measuring и появления настоящих request records режим `--signal kill` останавливает главный CRI container timeout0; `--signal term` посылает SIGTERM главному Python PID1. Проверены реальные exit137/JobFailed и exit0/JobComplete соответственно. Нельзя заменить это `os._exit()` в exec child: основной процесс тогда остался бы жив. Для нового recover после crash требуется выдержать весь monotonic Lease observation interval60+5s; acquire timeout90s.
+
+Actual pending crash trial4 восстановлен новым Job без новых HTTP и fabricated score; данные phase-6-online-crash-pending/ и phase-6-online-crash-recovered/. Periodic remeasure trial5 остановлен SIGTERM с interrupted footer; конфигурация в этом случае совпадала с safe_before, что ограничивает вывод о resource rollback. Текущая сессия имеет3observations/2failure/5attempts; journal/file prefixes сохранены.

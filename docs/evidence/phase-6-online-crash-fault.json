@@ -1,0 +1,576 @@
+{
+  "status": "PASS",
+  "started_at": 1792539280.1682942,
+  "job": "jvm-optimizer-online-6-5c-crash",
+  "session": "online-6-5a",
+  "trial": 4,
+  "signal": "kill",
+  "fault_injected": true,
+  "job_uid": "8950411f-aca7-49c2-a0f0-20b022e8d7e3",
+  "pod": "jvm-optimizer-online-6-5c-crash-n5gpb",
+  "pod_uid": "f32c4aa9-12e0-4d00-83fc-a5ecd3edec65",
+  "node": "jvm-opt-worker",
+  "container_id": "containerd://f0d5498dd5037a2de8aadc88a55218721488ead37b4a4c396c33b22db10e04ca",
+  "observation_before_fault": {
+    "trial": 4,
+    "ready": true,
+    "operation_id": "7b8a3e2b-1cda-48d3-8c41-6f332f620925",
+    "safe_before": {
+      "cpu_limit_m": 1000,
+      "cpu_request_m": 450,
+      "memory_limit_mib": 1024,
+      "memory_request_mib": 512,
+      "xms_mib": 192,
+      "xmx_mib": 512
+    },
+    "proposal": {
+      "configuration": {
+        "cpu_limit_m": 1000,
+        "cpu_request_m": 450,
+        "memory_limit_mib": 768,
+        "memory_request_mib": 576,
+        "xms_mib": 256,
+        "xmx_mib": 576
+      },
+      "context": {
+        "allocation_kib": 1024.0,
+        "arrival_rps": 20.0,
+        "cpu_iterations": 10000
+      },
+      "epoch": 0,
+      "mode": "bayesian",
+      "predicted_mean": 0.4075955013274787,
+      "predicted_std": 0.04779148943889654,
+      "trial_id": 4
+    },
+    "route": "rollout",
+    "phase_event": "trial_measuring",
+    "started_request_records": 27,
+    "raw_terminal": false,
+    "last_request": {
+      "kind": "request",
+      "sequence": 26,
+      "phase": "warmup",
+      "stage": "warmup",
+      "scheduled_at": 1792539302.3010173,
+      "started_at": 1792539302.3018174,
+      "finished_at": 1792539302.3057203,
+      "status": 200,
+      "outcome": "success",
+      "latency_ms": 4.7030209996592465,
+      "scheduler_lag_ms": 0.7999689994904191
+    }
+  },
+  "lease_before_fault": {
+    "apiVersion": "coordination.k8s.io/v1",
+    "kind": "Lease",
+    "metadata": {
+      "creationTimestamp": "2026-10-19T13:38:16Z",
+      "labels": {
+        "research.jvm-opt/owner": "diploma"
+      },
+      "name": "jvm-optimizer",
+      "namespace": "jvm-opt",
+      "resourceVersion": "69190",
+      "uid": "8835de36-a6c2-4730-905b-9d31a3965e00"
+    },
+    "spec": {
+      "acquireTime": "2026-10-20T23:34:41.770106Z",
+      "holderIdentity": "optimizer-b23d8616bd33435fb44fee95e8450860",
+      "leaseDurationSeconds": 60,
+      "leaseTransitions": 26,
+      "renewTime": "2026-10-20T23:35:01.793716Z"
+    }
+  },
+  "injected_at": 1792539303.1459053,
+  "fault_requested": true,
+  "main_container_exit": {
+    "id": "f0d5498dd5037a2de8aadc88a55218721488ead37b4a4c396c33b22db10e04ca",
+    "state": "CONTAINER_EXITED",
+    "exitCode": 137,
+    "reason": "Error",
+    "startedAt": "2026-10-20T23:34:40.555241577Z",
+    "finishedAt": "2026-10-20T23:35:03.271023781Z"
+  },
+  "pod_after": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+      "creationTimestamp": "2026-10-20T23:34:39Z",
+      "generateName": "jvm-optimizer-online-6-5c-crash-",
+      "generation": 1,
+      "labels": {
+        "app.kubernetes.io/name": "jvm-optimizer",
+        "batch.kubernetes.io/controller-uid": "8950411f-aca7-49c2-a0f0-20b022e8d7e3",
+        "batch.kubernetes.io/job-name": "jvm-optimizer-online-6-5c-crash",
+        "controller-uid": "8950411f-aca7-49c2-a0f0-20b022e8d7e3",
+        "job-name": "jvm-optimizer-online-6-5c-crash",
+        "jvm-opt/session": "online-6-5a"
+      },
+      "name": "jvm-optimizer-online-6-5c-crash-n5gpb",
+      "namespace": "jvm-opt",
+      "ownerReferences": [
+        {
+          "apiVersion": "batch/v1",
+          "blockOwnerDeletion": true,
+          "controller": true,
+          "kind": "Job",
+          "name": "jvm-optimizer-online-6-5c-crash",
+          "uid": "8950411f-aca7-49c2-a0f0-20b022e8d7e3"
+        }
+      ],
+      "resourceVersion": "69207",
+      "uid": "f32c4aa9-12e0-4d00-83fc-a5ecd3edec65"
+    },
+    "spec": {
+      "automountServiceAccountToken": true,
+      "containers": [
+        {
+          "args": [
+            "resume",
+            "/config/run.json",
+            "--state-dir",
+            "/data/online-6-5a",
+            "--trials",
+            "4"
+          ],
+          "image": "docker.io/library/jvm-opt-optimizer@sha256:801a35225136223331e0e7d5a0b6165da0b6f793c8b0f0e7d77cc766cfe966eb",
+          "imagePullPolicy": "Never",
+          "name": "optimizer",
+          "resources": {
+            "limits": {
+              "cpu": "2",
+              "memory": "768Mi"
+            },
+            "requests": {
+              "cpu": "250m",
+              "memory": "256Mi"
+            }
+          },
+          "securityContext": {
+            "allowPrivilegeEscalation": false,
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            },
+            "readOnlyRootFilesystem": true
+          },
+          "terminationMessagePath": "/dev/termination-log",
+          "terminationMessagePolicy": "File",
+          "volumeMounts": [
+            {
+              "mountPath": "/data",
+              "name": "state"
+            },
+            {
+              "mountPath": "/config",
+              "name": "config",
+              "readOnly": true
+            },
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-st55b",
+              "readOnly": true
+            }
+          ]
+        }
+      ],
+      "dnsPolicy": "ClusterFirst",
+      "enableServiceLinks": true,
+      "nodeName": "jvm-opt-worker",
+      "nodeSelector": {
+        "kubernetes.io/arch": "amd64"
+      },
+      "preemptionPolicy": "PreemptLowerPriority",
+      "priority": 0,
+      "restartPolicy": "Never",
+      "schedulerName": "default-scheduler",
+      "securityContext": {
+        "fsGroup": 10001,
+        "runAsGroup": 10001,
+        "runAsNonRoot": true,
+        "runAsUser": 10001,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "serviceAccount": "jvm-optimizer",
+      "serviceAccountName": "jvm-optimizer",
+      "terminationGracePeriodSeconds": 300,
+      "tolerations": [
+        {
+          "effect": "NoExecute",
+          "key": "node.kubernetes.io/not-ready",
+          "operator": "Exists",
+          "tolerationSeconds": 300
+        },
+        {
+          "effect": "NoExecute",
+          "key": "node.kubernetes.io/unreachable",
+          "operator": "Exists",
+          "tolerationSeconds": 300
+        }
+      ],
+      "volumes": [
+        {
+          "name": "state",
+          "persistentVolumeClaim": {
+            "claimName": "jvm-optimizer-state"
+          }
+        },
+        {
+          "configMap": {
+            "defaultMode": 420,
+            "name": "jvm-optimizer-online-6-5c-crash-config"
+          },
+          "name": "config"
+        },
+        {
+          "name": "kube-api-access-st55b",
+          "projected": {
+            "defaultMode": 420,
+            "sources": [
+              {
+                "serviceAccountToken": {
+                  "expirationSeconds": 3607,
+                  "path": "token"
+                }
+              },
+              {
+                "configMap": {
+                  "items": [
+                    {
+                      "key": "ca.crt",
+                      "path": "ca.crt"
+                    }
+                  ],
+                  "name": "kube-root-ca.crt"
+                }
+              },
+              {
+                "downwardAPI": {
+                  "items": [
+                    {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.namespace"
+                      },
+                      "path": "namespace"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "status": {
+      "allocatedResources": {
+        "cpu": "250m",
+        "memory": "256Mi"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-10-20T23:35:05Z",
+          "observedGeneration": 1,
+          "status": "False",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-10-20T23:34:39Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-10-20T23:35:04Z",
+          "observedGeneration": 1,
+          "reason": "PodFailed",
+          "status": "False",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-10-20T23:35:04Z",
+          "observedGeneration": 1,
+          "reason": "PodFailed",
+          "status": "False",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-10-20T23:34:39Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "containerStatuses": [
+        {
+          "allocatedResources": {
+            "cpu": "250m",
+            "memory": "256Mi"
+          },
+          "containerID": "containerd://f0d5498dd5037a2de8aadc88a55218721488ead37b4a4c396c33b22db10e04ca",
+          "image": "docker.io/library/jvm-opt-optimizer:0.1.0-runner",
+          "imageID": "docker.io/library/import-2026-10-20@sha256:99886a3f89636850c94cff13816d224e3f330bef5770a8f91e304f23f2973f9f",
+          "lastState": {},
+          "name": "optimizer",
+          "ready": false,
+          "resources": {
+            "limits": {
+              "cpu": "2",
+              "memory": "768Mi"
+            },
+            "requests": {
+              "cpu": "250m",
+              "memory": "256Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": false,
+          "state": {
+            "terminated": {
+              "containerID": "containerd://f0d5498dd5037a2de8aadc88a55218721488ead37b4a4c396c33b22db10e04ca",
+              "exitCode": 137,
+              "finishedAt": "2026-10-20T23:35:03Z",
+              "reason": "Error",
+              "startedAt": "2026-10-20T23:34:40Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 10001,
+              "supplementalGroups": [
+                10001
+              ],
+              "uid": 10001
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/data",
+              "name": "state"
+            },
+            {
+              "mountPath": "/config",
+              "name": "config",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            },
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-st55b",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "hostIP": "172.18.0.3",
+      "hostIPs": [
+        {
+          "ip": "172.18.0.3"
+        }
+      ],
+      "observedGeneration": 1,
+      "phase": "Failed",
+      "podIP": "10.244.2.23",
+      "podIPs": [
+        {
+          "ip": "10.244.2.23"
+        }
+      ],
+      "qosClass": "Burstable",
+      "resources": {
+        "limits": {
+          "cpu": "2",
+          "memory": "768Mi"
+        },
+        "requests": {
+          "cpu": "232m",
+          "memory": "256Mi"
+        }
+      },
+      "startTime": "2026-10-20T23:34:39Z"
+    }
+  },
+  "job_after": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+      "creationTimestamp": "2026-10-20T23:34:39Z",
+      "generation": 1,
+      "labels": {
+        "app.kubernetes.io/name": "jvm-optimizer",
+        "jvm-opt/session": "online-6-5a"
+      },
+      "name": "jvm-optimizer-online-6-5c-crash",
+      "namespace": "jvm-opt",
+      "resourceVersion": "69208",
+      "uid": "8950411f-aca7-49c2-a0f0-20b022e8d7e3"
+    },
+    "spec": {
+      "activeDeadlineSeconds": 7200,
+      "backoffLimit": 0,
+      "completionMode": "NonIndexed",
+      "completions": 1,
+      "manualSelector": false,
+      "parallelism": 1,
+      "podReplacementPolicy": "TerminatingOrFailed",
+      "selector": {
+        "matchLabels": {
+          "batch.kubernetes.io/controller-uid": "8950411f-aca7-49c2-a0f0-20b022e8d7e3"
+        }
+      },
+      "suspend": false,
+      "template": {
+        "metadata": {
+          "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "batch.kubernetes.io/controller-uid": "8950411f-aca7-49c2-a0f0-20b022e8d7e3",
+            "batch.kubernetes.io/job-name": "jvm-optimizer-online-6-5c-crash",
+            "controller-uid": "8950411f-aca7-49c2-a0f0-20b022e8d7e3",
+            "job-name": "jvm-optimizer-online-6-5c-crash",
+            "jvm-opt/session": "online-6-5a"
+          }
+        },
+        "spec": {
+          "automountServiceAccountToken": true,
+          "containers": [
+            {
+              "args": [
+                "resume",
+                "/config/run.json",
+                "--state-dir",
+                "/data/online-6-5a",
+                "--trials",
+                "4"
+              ],
+              "image": "docker.io/library/jvm-opt-optimizer@sha256:801a35225136223331e0e7d5a0b6165da0b6f793c8b0f0e7d77cc766cfe966eb",
+              "imagePullPolicy": "Never",
+              "name": "optimizer",
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "768Mi"
+                },
+                "requests": {
+                  "cpu": "250m",
+                  "memory": "256Mi"
+                }
+              },
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "readOnlyRootFilesystem": true
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/data",
+                  "name": "state"
+                },
+                {
+                  "mountPath": "/config",
+                  "name": "config",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "nodeSelector": {
+            "kubernetes.io/arch": "amd64"
+          },
+          "restartPolicy": "Never",
+          "schedulerName": "default-scheduler",
+          "securityContext": {
+            "fsGroup": 10001,
+            "runAsGroup": 10001,
+            "runAsNonRoot": true,
+            "runAsUser": 10001,
+            "seccompProfile": {
+              "type": "RuntimeDefault"
+            }
+          },
+          "serviceAccount": "jvm-optimizer",
+          "serviceAccountName": "jvm-optimizer",
+          "terminationGracePeriodSeconds": 300,
+          "volumes": [
+            {
+              "name": "state",
+              "persistentVolumeClaim": {
+                "claimName": "jvm-optimizer-state"
+              }
+            },
+            {
+              "configMap": {
+                "defaultMode": 420,
+                "name": "jvm-optimizer-online-6-5c-crash-config"
+              },
+              "name": "config"
+            }
+          ]
+        }
+      }
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastProbeTime": "2026-10-20T23:35:06Z",
+          "lastTransitionTime": "2026-10-20T23:35:06Z",
+          "message": "Job has reached the specified backoff limit",
+          "reason": "BackoffLimitExceeded",
+          "status": "True",
+          "type": "FailureTarget"
+        },
+        {
+          "lastProbeTime": "2026-10-20T23:35:06Z",
+          "lastTransitionTime": "2026-10-20T23:35:06Z",
+          "message": "Job has reached the specified backoff limit",
+          "reason": "BackoffLimitExceeded",
+          "status": "True",
+          "type": "Failed"
+        }
+      ],
+      "failed": 1,
+      "ready": 0,
+      "startTime": "2026-10-20T23:34:39Z",
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    }
+  },
+  "lease_after_exit": {
+    "apiVersion": "coordination.k8s.io/v1",
+    "kind": "Lease",
+    "metadata": {
+      "creationTimestamp": "2026-10-19T13:38:16Z",
+      "labels": {
+        "research.jvm-opt/owner": "diploma"
+      },
+      "name": "jvm-optimizer",
+      "namespace": "jvm-opt",
+      "resourceVersion": "69190",
+      "uid": "8835de36-a6c2-4730-905b-9d31a3965e00"
+    },
+    "spec": {
+      "acquireTime": "2026-10-20T23:34:41.770106Z",
+      "holderIdentity": "optimizer-b23d8616bd33435fb44fee95e8450860",
+      "leaseDurationSeconds": 60,
+      "leaseTransitions": 26,
+      "renewTime": "2026-10-20T23:35:01.793716Z"
+    }
+  },
+  "finished_at": 1792539306.7268338
+}

@@ -1,0 +1,21 @@
+{
+    "apiVersion": "coordination.k8s.io/v1",
+    "kind": "Lease",
+    "metadata": {
+        "creationTimestamp": "2026-10-19T13:38:16Z",
+        "labels": {
+            "research.jvm-opt/owner": "diploma"
+        },
+        "name": "jvm-optimizer",
+        "namespace": "jvm-opt",
+        "resourceVersion": "69190",
+        "uid": "8835de36-a6c2-4730-905b-9d31a3965e00"
+    },
+    "spec": {
+        "acquireTime": "2026-10-20T23:34:41.770106Z",
+        "holderIdentity": "optimizer-b23d8616bd33435fb44fee95e8450860",
+        "leaseDurationSeconds": 60,
+        "leaseTransitions": 26,
+        "renewTime": "2026-10-20T23:35:01.793716Z"
+    }
+}

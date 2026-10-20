@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "session": "online-6-5a",
+  "files": [
+    {
+      "path": "configuration.json",
+      "bytes": 2917,
+      "sha256": "b5f983deea6c0fd6592b78c91aa9a2aa905b4824c3d18f1b4dd1f47948afc347"
+    },
+    {
+      "path": "model.jsonl",
+      "bytes": 4563,
+      "sha256": "7baddf0d8cd2ee08e98d659fd8ea59fc453a6e5b43b3d9fa7317a8bb9e8296b3"
+    },
+    {
+      "path": "model.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "operations.jsonl",
+      "bytes": 678343,
+      "sha256": "c3357419e94299c66c265956b4e40166f193b06d6048a67de7da924fdeecd0d5"
+    },
+    {
+      "path": "operations.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "requests/trial-1-3bcaca47-8b35-4520-babe-d6ed98a50f10.requests.jsonl",
+      "bytes": 582311,
+      "sha256": "73540b6db01072b49cde83a379408991e2ee4eb64d3661038fe844a34a9cb494"
+    },
+    {
+      "path": "requests/trial-2-4b8ae82e-63b3-461d-9819-dc3fd690e620.requests.jsonl",
+      "bytes": 582002,
+      "sha256": "e410fea60490ee3d411d3b4713e52f66a69aa3437dfabd6401dc116918af03e7"
+    },
+    {
+      "path": "requests/trial-3-96bcca36-2aec-40bb-8caa-5e80fbbc67c7.requests.jsonl",
+      "bytes": 581389,
+      "sha256": "7372fdc3b7800f879cc326cfd8b62125c652faf598e42b9e967e2ea9f490bf1a"
+    },
+    {
+      "path": "requests/trial-4-7b8a3e2b-1cda-48d3-8c41-6f332f620925.requests.jsonl",
+      "bytes": 8231,
+      "sha256": "27d3dc0d65e07daa8f85116c41708dcab4cbe871bac8d5c68e6694d2f157e5a6"
+    },
+    {
+      "path": "trials.jsonl",
+      "bytes": 16065,
+      "sha256": "fd1b048c4affacc02b03feae08956bd3a9469d2b114af01ee2e7634406deb36f"
+    },
+    {
+      "path": "trials.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    }
+  ],
+  "raw_bytes": 2455824,
+  "archive_sha256": "0410cb3eae1f85e9c792034d3a0cc057cc20df0bf45aae0010047a6152174efc",
+  "exporter_pod_uid": "966e40d2-debb-43a9-af67-ef2167e49d8d",
+  "pvc_uid": "38458d00-3285-4088-8437-e5c98d776e9c",
+  "journal_lock_mode": "shared_nonblocking_readonly",
+  "writer_jobs_terminal": true,
+  "scope": "Byte-exact terminal session export; does not validate optimizer measurements or hash-chain semantics",
+  "exporter_removed": true
+}
