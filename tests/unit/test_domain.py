@@ -40,7 +40,8 @@ class DomainTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Axis(1, 10, 2)
         with self.assertRaises(ValueError):
-            Axis(1, 1, 1)
+            Axis(2, 1, 1)
+        self.assertEqual(1, Axis(1, 1, 1).nearest(100))
         self.assertEqual(64, Axis(64, 256, 64).nearest(70))
 
     def test_discrete_space_roundtrip(self) -> None:

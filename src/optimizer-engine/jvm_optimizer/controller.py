@@ -15,7 +15,7 @@ from jvm_load.schedule import TrafficStage
 from .actuation import (ActuationError, InPlaceActuator, RecoveryRequired, ResizePolicy,
                         RolloutRequired, configuration_of)
 from .coordination import KubernetesLease, LeasePolicy, check_capabilities
-from .domain import Configuration, LoadContext, finite, integer
+from .domain import ChangeLimits, Configuration, LoadContext, finite, integer
 from .journal import Journal, mapping
 from .kubernetes import KubernetesClient, KubernetesError, RuntimeReader, RuntimeSnapshot, WorkloadRef, object_identity
 from .objective import assess
@@ -77,6 +77,7 @@ class ControllerPolicy:
     shutdown_timeout_s: float = 240
     route_timeout_s: float = 10
     route_poll_s: float = 0.25
+    change_limits: ChangeLimits = ChangeLimits()
     resize: ResizePolicy = ResizePolicy()
     rollout: RolloutPolicy = RolloutPolicy()
     lease: LeasePolicy = LeasePolicy()
@@ -325,8 +326,15 @@ class OnlineController:
     async def _measure(self, lease: KubernetesLease, resize: InPlaceActuator, rollout: RolloutActuator,
                        record: TrialRecord, scale: float) -> TrialRecord:
         await self._guard(lease)
+        region = self.policy.change_limits.region(self.model.space, record.safe_before)
+        self.operations.append({"kind": "controller_change_region", "operation_id": record.operation_id,
+                                "safe_before": record.safe_before.to_dict(), "region": asdict(region)})
+        self.policy.change_limits.validate_change(self.model.space, record.safe_before, record.proposal.configuration)
+        current = await self.reader.snapshot()
+        if configuration_of(current) != record.safe_before:
+            raise RecoveryRequired("Actual configuration changed before the bounded trial apply")
         if record.route == "baseline":
-            before = await self.reader.snapshot()
+            before = current
         else:
             actor = resize if record.route == "in_place" else rollout
             applied = await actor.apply(record.proposal.configuration, record.proposal.trial_id, operation_id=record.operation_id)
@@ -419,7 +427,8 @@ class OnlineController:
                         timeout_s=self.policy.route_timeout_s, poll_s=self.policy.route_poll_s)
                     context = self.program.context(scale)
                     reference = self._reference(context, actual)
-                    proposal = self.model.ask(context, baseline=actual if reference is None else None)
+                    region = self.policy.change_limits.region(self.model.space, actual)
+                    proposal = self.model.ask(context, baseline=actual if reference is None else None, region=region)
                     try:
                         route = await self._route(resize, before)
                         record = self.ledger.begin(proposal, actual, route, operation_id=str(uuid4()),

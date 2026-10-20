@@ -1,0 +1,69 @@
+test_discrete_enumeration_matches_an_independent_coupling_oracle (test_change_limits.ChangeLimitsTests.test_discrete_enumeration_matches_an_independent_coupling_oracle) ... ok
+test_floor_ceil_respect_aligned_and_frozen_boundaries (test_change_limits.ChangeLimitsTests.test_floor_ceil_respect_aligned_and_frozen_boundaries) ... ok
+test_frozen_axes_roundtrip_with_no_division_by_zero (test_change_limits.ChangeLimitsTests.test_frozen_axes_roundtrip_with_no_division_by_zero) ... ok
+test_invalid_caps_regions_and_outside_candidate_are_rejected (test_change_limits.ChangeLimitsTests.test_invalid_caps_regions_and_outside_candidate_are_rejected) ... ERROR
+test_regions_contain_exactly_the_feasible_points_inside_each_step_box (test_change_limits.ChangeLimitsTests.test_regions_contain_exactly_the_feasible_points_inside_each_step_box) ... ok
+test_step_box_repairs_only_impossible_coupled_lower_endpoints (test_change_limits.ChangeLimitsTests.test_step_box_repairs_only_impossible_coupled_lower_endpoints) ... ok
+test_frozen_direct_baselines_still_perform_every_declared_evaluation (test_online_region.OnlineRegionTests.test_frozen_direct_baselines_still_perform_every_declared_evaluation) ... ok
+test_invalid_or_incompatible_pending_region_does_not_mutate_the_journal (test_online_region.OnlineRegionTests.test_invalid_or_incompatible_pending_region_does_not_mutate_the_journal) ... ok
+test_local_search_retains_global_features_and_remeasures_after_exhaustion (test_online_region.OnlineRegionTests.test_local_search_retains_global_features_and_remeasures_after_exhaustion) ... ok
+test_periodic_repeat_cannot_escape_the_current_region (test_online_region.OnlineRegionTests.test_periodic_repeat_cannot_escape_the_current_region) ... ok
+test_region_pending_and_future_sampling_survive_actual_file_reopen (test_online_region.OnlineRegionTests.test_region_pending_and_future_sampling_survive_actual_file_reopen) ... ok
+test_singleton_design_retries_failed_measurements_and_eventually_fits_a_real_gp (test_online_region.OnlineRegionTests.test_singleton_design_retries_failed_measurements_and_eventually_fits_a_real_gp) ... ok
+test_small_stationary_noise_does_not_trigger (test_online.DriftTests.test_small_stationary_noise_does_not_trigger) ... ok
+test_stationary_then_positive_or_negative_shift (test_online.DriftTests.test_stationary_then_positive_or_negative_shift) ... ok
+test_real_file_chain_and_detached_events (test_online.JournalTests.test_real_file_chain_and_detached_events) ... ok
+test_single_writer_real_lock (test_online.JournalTests.test_single_writer_real_lock) ... ok
+test_tamper_and_truncation_rejected (test_online.JournalTests.test_tamper_and_truncation_rejected) ... ok
+test_baseline_is_physical_pending_trial_and_replays (test_online.OnlineTests.test_baseline_is_physical_pending_trial_and_replays) ... ok
+test_closed_engine_cannot_return_pending_or_accept_results (test_online.OnlineTests.test_closed_engine_cannot_return_pending_or_accept_results) ... ok
+test_initial_design_to_real_model_update (test_online.OnlineTests.test_initial_design_to_real_model_update) ... ok
+test_invalid_baseline_does_not_change_journal_or_pending (test_online.OnlineTests.test_invalid_baseline_does_not_change_journal_or_pending) ... ok
+test_large_context_change_starts_new_epoch (test_online.OnlineTests.test_large_context_change_starts_new_epoch) ... ok
+test_lcb_mode_and_window_bound (test_online.OnlineTests.test_lcb_mode_and_window_bound) ... ok
+test_missing_telemetry_is_recorded_but_excluded_from_training (test_online.OnlineTests.test_missing_telemetry_is_recorded_but_excluded_from_training) ... ok
+test_pending_ask_is_idempotent_and_context_bound (test_online.OnlineTests.test_pending_ask_is_idempotent_and_context_bound) ... ok
+test_pending_trial_and_future_seed_survive_restart (test_online.OnlineTests.test_pending_trial_and_future_seed_survive_restart) ... ok
+test_policy_fingerprint_and_failure_recovery (test_online.OnlineTests.test_policy_fingerprint_and_failure_recovery) ... ok
+test_remeasurement_is_new_observation_not_cache (test_online.OnlineTests.test_remeasurement_is_new_observation_not_cache) ... ok
+test_axis_alignment (test_domain.DomainTests.test_axis_alignment) ... ok
+test_decoding_projects_coupled_constraints (test_domain.DomainTests.test_decoding_projects_coupled_constraints) ... ok
+test_discrete_space_roundtrip (test_domain.DomainTests.test_discrete_space_roundtrip) ... ok
+test_integer_units_and_relations (test_domain.DomainTests.test_integer_units_and_relations) ... ok
+test_invalid_normalized_vectors (test_domain.DomainTests.test_invalid_normalized_vectors) ... ok
+test_load_context (test_domain.DomainTests.test_load_context) ... ok
+test_native_reserve_is_explicit (test_domain.DomainTests.test_native_reserve_is_explicit) ... ok
+test_roundtrip_configuration (test_domain.DomainTests.test_roundtrip_configuration) ... ok
+test_unaligned_configuration_rejected (test_domain.DomainTests.test_unaligned_configuration_rejected) ... ok
+test_wrong_dictionary_schema (test_domain.DomainTests.test_wrong_dictionary_schema) ... ok
+test_dropped_arrivals_cannot_hide_overload (test_domain.ObjectiveTests.test_dropped_arrivals_cannot_hide_overload) ... ok
+test_exact_slo_boundary_is_feasible (test_domain.ObjectiveTests.test_exact_slo_boundary_is_feasible) ... ok
+test_hand_computed_scalarization (test_domain.ObjectiveTests.test_hand_computed_scalarization) ... ok
+test_input_validation (test_domain.ObjectiveTests.test_input_validation) ... ok
+test_latency_and_error_constraints (test_domain.ObjectiveTests.test_latency_and_error_constraints) ... ok
+test_measurement_serialization_requires_exact_schema (test_domain.ObjectiveTests.test_measurement_serialization_requires_exact_schema) ... ok
+test_missing_or_stale_data_blocks_acceptance (test_domain.ObjectiveTests.test_missing_or_stale_data_blocks_acceptance) ... ok
+test_pareto_front_independent_example (test_domain.ObjectiveTests.test_pareto_front_independent_example) ... ok
+test_resource_budget_uses_requests_not_usage (test_domain.ObjectiveTests.test_resource_budget_uses_requests_not_usage) ... ok
+test_restart_and_oom_are_not_feasible (test_domain.ObjectiveTests.test_restart_and_oom_are_not_feasible) ... ok
+test_slo_policy_validation (test_domain.ObjectiveTests.test_slo_policy_validation) ... ok
+
+======================================================================
+ERROR: test_invalid_caps_regions_and_outside_candidate_are_rejected (test_change_limits.ChangeLimitsTests.test_invalid_caps_regions_and_outside_candidate_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_change_limits.py", line 80, in test_invalid_caps_regions_and_outside_candidate_are_rejected
+    for region in (SearchSpace(native_reserve_mib=256), replace(space, axes=space.axes[:2] + (Axis(501, 551, 50),) + space.axes[3:])):
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\dataclasses.py", line 1588, in replace
+    return obj.__class__(**changes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 5, in __init__
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\domain.py", line 109, in __post_init__
+    raise ValueError("Lower endpoints must form a feasible configuration")
+ValueError: Lower endpoints must form a feasible configuration
+
+----------------------------------------------------------------------
+Ran 49 tests in 0.929s
+
+FAILED (errors=1)

@@ -50,6 +50,8 @@ InPlaceActuator применяет CPU/память ко всей группе �
 
 Service attribution добавлена21окт: controller требует ServiceRef, pinned Service UID/spec и точный EndpointSlice→Pod UID/IP/port proof по границам окна. Удалённый/изменённый Service не мешает безопасному rollback; публичный descriptor сохраняется в ledger schema3 для reopen. Live read-only `scripts/smoke_service_route.py` с TLS/optimizer SA прошёл fa42fdca769d,22clusterchecks PASS; Helm revision4 добавила только scoped чтение и сохранила процессы target. Это control-plane proof, а не in-cluster HTTP benchmark; CLI/Linux runner/полный live online E2E ещё предстоят.
 
+`ControllerPolicy.change_limits` ограничивает шаг шести параметров. Предложения сразу генерируются внутри допустимого региона, а GP сохраняет глобальные координаты. Нулевая delta фиксирует ось для абляций. При исчерпании небольшого региона выполняются новые физические remeasurements с новыми trial ID и нагрузкой; старые метрики не копируются. Default caps — объявленная лабораторная политика, а не гарантия выполнения SLO. Numerical/file/HTTP regression:130unit+106HTTP, strict0.
+
 ## База знаний
 
 Открыть `obsidian_vault` как хранилище Obsidian и начать с `00_MOC/00_Главная_Карта_Диплома.md`. Ссылки между заметками локальные; база не зависит от облачных аккаунтов.

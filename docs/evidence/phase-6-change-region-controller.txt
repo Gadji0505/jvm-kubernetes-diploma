@@ -1,0 +1,8 @@
+test_frozen_search_runs_new_http_measurements_instead_of_stalling_or_caching (test_controller_http.ControllerHttpTests.test_frozen_search_runs_new_http_measurements_instead_of_stalling_or_caching) ... ok
+test_resources_only_region_preserves_real_jvm_identities_and_bounds (test_controller_http.ControllerHttpTests.test_resources_only_region_preserves_real_jvm_identities_and_bounds) ... ok
+test_apply_preflight_rejects_a_caller_proposal_outside_the_bound_region (test_controller_http.ControllerHttpTests.test_apply_preflight_rejects_a_caller_proposal_outside_the_bound_region) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 20.574s
+
+OK

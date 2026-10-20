@@ -17,11 +17,11 @@ from aiohttp import web
 import test_actuation_http as protocol
 from jvm_load.runner import RunnerOptions, run_load
 from jvm_load.schedule import TrafficStage
-from jvm_optimizer.actuation import RecoveryRequired, ResizePolicy, configuration_of
+from jvm_optimizer.actuation import InPlaceActuator, RecoveryRequired, ResizePolicy, configuration_of
 from jvm_optimizer.controller import (BaselineRejected, ControllerPolicy, OnlineController,
     TrafficProgram, controller_binding)
 from jvm_optimizer.coordination import KubernetesLease
-from jvm_optimizer.domain import Axis, SearchSpace
+from jvm_optimizer.domain import Axis, ChangeLimits, SearchSpace
 from jvm_optimizer.objective import SLO
 from jvm_optimizer.online import OnlineOptimizer, OnlineOptions
 from jvm_optimizer.prometheus import ClientOptions, PrometheusClient
@@ -121,7 +121,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
         await self.extra.cleanup()
         await super().asyncTearDown()
 
-    async def make_controller(self, route='auto', seed=17):
+    async def make_controller(self, route='auto', seed=17, limits=None):
         self.space = SearchSpace((Axis(64, 128, 64), Axis(448, 512, 64), Axis(400, 500, 100),
             Axis(900, 1000, 100), Axis(448, 512, 64), Axis(960, 1024, 64)))
         self.slo = SLO(latency_p95_ms=500, min_duration_s=0.2, min_started=4)
@@ -132,6 +132,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
             runner=RunnerOptions(max_scheduler_lag_s=0.3, timeout_s=0.5))
         self.policy = ControllerPolicy(self.baseline, route=route, cooldown_s=0,
             route_timeout_s=0.3, route_poll_s=0.01,
+            change_limits=limits if limits is not None else ChangeLimits(),
             resize=ResizePolicy(timeout_s=1, poll_s=0.01), rollout=RolloutPolicy(timeout_s=1, poll_s=0.01))
         binding = await controller_binding(self.client, self.ref, self.model, self.collector, self.service, self.program, self.policy, traffic_service=self.traffic_service)
         self.ledger = TrialLedger(self.scratch / 'trials.jsonl', binding, space=self.space, slo=self.slo)
@@ -401,6 +402,46 @@ class ControllerHttpTests(protocol.ActuationFixture):
 
     async def test_nonmanaged_spec_change_prevents_any_trial_write(self):
         await self.check_changed_binding('spec')
+
+    async def test_frozen_search_runs_new_http_measurements_instead_of_stalling_or_caching(self):
+        controller = await self.make_controller(limits=ChangeLimits((0,) * 6))
+        records = await controller.run([1, 1, 1])
+        self.assertEqual(['baseline', 'remeasure', 'remeasure'], [r.proposal.mode for r in records])
+        self.assertTrue(all(r.proposal.configuration == self.baseline for r in records))
+        self.assertEqual(3, len(self.model.observations))
+        self.assertEqual(3, len({o.measurement.started_at for o in self.model.observations}))
+        self.assertGreater(self.work_requests, 80)
+        self.assertEqual(self.baseline, await self.current())
+
+    async def test_resources_only_region_preserves_real_jvm_identities_and_bounds(self):
+        limits = ChangeLimits((0, 0, 100, 100, 64, 64))
+        controller = await self.make_controller(limits=limits)
+        before = (await controller.reader.snapshot()).identities
+        records = await controller.run([1, 1, 1])
+        for record in records:
+            limits.validate_change(self.space, record.safe_before, record.proposal.configuration)
+            self.assertEqual((128, 512), record.proposal.configuration.values()[:2])
+        self.assertTrue(all(r.route == 'in_place' for r in records[1:]))
+        self.assertEqual(before, (await controller.reader.snapshot()).identities)
+
+    async def test_apply_preflight_rejects_a_caller_proposal_outside_the_bound_region(self):
+        controller = await self.make_controller(limits=ChangeLimits((0,) * 6))
+        await controller.run([1])
+        proposal = self.model.ask(self.program.context(1))  # Deliberately bypass caller-side regional sampling.
+        self.assertNotEqual(self.baseline, proposal.configuration)
+        record = self.ledger.begin(proposal, self.baseline, 'rollout', operation_id=str(uuid.uuid4()),
+            reference_objective=self.model.observations[0].assessment.objective)
+        writes_before = copy.deepcopy(self.target_writes())
+        async with KubernetesLease(self.client, 'jvm-opt') as lease:
+            resize = InPlaceActuator(self.client, self.ref, lease, self.journal, self.policy.resize)
+            rollout = RolloutActuator(self.client, self.ref, lease, self.journal, self.policy.rollout)
+            with self.assertRaises(ValueError):
+                await controller._measure(lease, resize, rollout, record, 1)
+            self.assertEqual(writes_before, self.target_writes())
+            await controller._recover(lease, resize, rollout, 'change_policy_rejected')
+        self.assertEqual(writes_before, self.target_writes())
+        self.assertEqual(self.baseline, await self.current())
+        self.assertEqual('change_policy_rejected', self.model.failed_trials[-1][1])
 
     async def check_route_change_rolls_back(self, change):
         controller = await self.make_controller(seed=14)

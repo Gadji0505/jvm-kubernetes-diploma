@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import asdict, dataclass, field
+from itertools import product
 from typing import Mapping, Sequence, cast
 
 
@@ -63,11 +64,11 @@ class Axis:
     def __post_init__(self) -> None:
         for name in ("low", "high", "step"):
             integer(name, getattr(self, name))
-        if self.low >= self.high or (self.high - self.low) % self.step:
-            raise ValueError("Axis must have at least two aligned endpoints")
+        if self.low > self.high or (self.high - self.low) % self.step:
+            raise ValueError("Axis requires ordered, aligned endpoints (equal freezes the axis)")
 
     def contains(self, value: int) -> bool:
-        return self.low <= value <= self.high and (value - self.low) % self.step == 0
+        return type(value) is int and self.low <= value <= self.high and (value - self.low) % self.step == 0
 
     def nearest(self, value: float) -> int:
         finite("axis value", value, -math.inf)
@@ -79,6 +80,13 @@ class Axis:
         result = self.low + math.floor((min(value, self.high) - self.low) / self.step) * self.step
         if result < self.low:
             raise ValueError("No axis value satisfies this upper bound")
+        return result
+
+    def ceil(self, value: float) -> int:
+        finite("axis value", value, -math.inf)
+        result = self.low + math.ceil((max(value, self.low) - self.low) / self.step) * self.step
+        if result > self.high:
+            raise ValueError("No axis value satisfies this lower bound")
         return result
 
 
@@ -109,8 +117,42 @@ class SearchSpace:
 
     def encode(self, config: Configuration) -> tuple[float, ...]:
         self.validate(config)
-        return tuple((value - axis.low) / (axis.high - axis.low)
+        return tuple((value - axis.low) / (axis.high - axis.low) if axis.high != axis.low else 0.0
                      for axis, value in zip(self.axes, config.values(), strict=True))
+
+    def contains(self, config: Configuration) -> bool:
+        try:
+            self.validate(config)
+        except ValueError:
+            return False
+        return True
+
+    def validate_region(self, region: SearchSpace) -> None:
+        if region.native_reserve_mib != self.native_reserve_mib:
+            raise ValueError("A local region cannot change the global native reserve policy")
+        for parent, local in zip(self.axes, region.axes, strict=True):
+            if local.step != parent.step or not parent.contains(local.low) or not parent.contains(local.high):
+                raise ValueError("Local region must be an aligned subset of the global lattice")
+
+    @property
+    def lattice_size(self) -> int:
+        """Upper bound before coupling constraints, used only to bound enumeration."""
+        return math.prod((axis.high - axis.low) // axis.step + 1 for axis in self.axes)
+
+    def configurations(self, max_lattice_size: int) -> tuple[Configuration, ...]:
+        integer("enumeration budget", max_lattice_size)
+        if self.lattice_size > max_lattice_size:
+            raise ValueError("Discrete lattice exceeds the declared enumeration budget")
+        configs: list[Configuration] = []
+        grids = [range(axis.low, axis.high + 1, axis.step) for axis in self.axes]
+        for values in product(*grids):
+            try:
+                config = Configuration(*values)
+                self.validate(config)
+            except ValueError:
+                continue
+            configs.append(config)
+        return tuple(configs)
 
     def decode(self, unit: Sequence[float]) -> Configuration:
         if len(unit) != 6:
@@ -128,6 +170,38 @@ class SearchSpace:
         config = Configuration(*values)
         self.validate(config)
         return config
+
+
+@dataclass(frozen=True, slots=True)
+class ChangeLimits:
+    """Maximum absolute change per physical trial, in the six configuration units.
+
+    Zero freezes an axis, supporting genuine JVM-only/resources-only ablations.
+    Coupled lower bounds remove only configurations that were already invalid.
+    """
+    max_delta: tuple[int, ...] = (256, 512, 500, 1000, 512, 1024)
+
+    def __post_init__(self) -> None:
+        if len(self.max_delta) != 6:
+            raise ValueError("Change limits require six explicit deltas")
+        for delta in self.max_delta:
+            integer("maximum configuration delta", delta, 0)
+
+    def region(self, space: SearchSpace, current: Configuration) -> SearchSpace:
+        space.validate(current)
+        axes = [Axis(axis.ceil(max(axis.low, value - delta)), axis.floor(min(axis.high, value + delta)), axis.step)
+                for axis, value, delta in zip(space.axes, current.values(), self.max_delta, strict=True)]
+        xms, xmx, cr, cl, mr, ml = axes
+        axes[1] = Axis(xmx.ceil(max(xmx.low, xms.low)), xmx.high, xmx.step)
+        axes[3] = Axis(cl.ceil(max(cl.low, cr.low)), cl.high, cl.step)
+        axes[5] = Axis(ml.ceil(max(ml.low, mr.low, axes[1].low + space.native_reserve_mib)), ml.high, ml.step)
+        region = SearchSpace(tuple(axes), space.native_reserve_mib)
+        space.validate_region(region)
+        region.validate(current)
+        return region
+
+    def validate_change(self, space: SearchSpace, current: Configuration, candidate: Configuration) -> None:
+        self.region(space, current).validate(candidate)
 
 
 @dataclass(frozen=True, slots=True)

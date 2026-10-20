@@ -29,10 +29,14 @@ class OnlineOptions:
     acquisition: Literal["ei", "lcb"] = "ei"
     exploration: float = 0.01
     kappa: float = 2.0
+    unique_attempts: int = 2000
+    enumeration_limit: int = 4096
     search: SearchOptions = SearchOptions()
 
     def __post_init__(self) -> None:
         integer("seed", self.seed, 0)
+        integer("candidate sampling budget", self.unique_attempts)
+        integer("finite lattice enumeration budget", self.enumeration_limit)
         for name in ("initial_points", "history_size", "repeat_every", "tune_every"):
             integer(name, getattr(self, name), 2)
         if self.history_size < self.initial_points:
@@ -174,27 +178,63 @@ class OnlineOptimizer:
                   for j in range(constraints.shape[1])]
         self._objective_model, self._constraint_models = objective, models
 
-    def _propose(self, context: LoadContext, epoch: int) -> Proposal:
+    def _propose(self, context: LoadContext, epoch: int, region: SearchSpace) -> Proposal:
         data = self._recent(epoch)
         seed = self.options.seed + self._next_trial * 1009
         rng = np.random.default_rng(seed)
         same_context = [o for o in data if self._context_distance(o.proposal.context, context) < 0.2]
         feasible = [o for o in same_context if o.assessment.feasible]
-        if feasible and self._next_trial % self.options.repeat_every == 0:
-            selected = min(feasible, key=lambda o: o.assessment.objective)
-            return Proposal(self._next_trial, selected.proposal.configuration, context, epoch, "remeasure")
+        eligible_feasible = [o for o in feasible if region.contains(o.proposal.configuration)]
+
+        def repeated(config: Configuration) -> Proposal:
+            if len(data) >= self.options.initial_points:
+                self._fit(data)
+                model = self._objective_model
+                if model is None:
+                    raise RuntimeError("Objective model unavailable for repeated measurement")
+                prediction = model.predict([self._features(config, context)])
+                return Proposal(self._next_trial, config, context, epoch, "remeasure",
+                                float(prediction.mean[0]), float(prediction.std[0]))
+            return Proposal(self._next_trial, config, context, epoch, "remeasure")
+
+        if eligible_feasible and self._next_trial % self.options.repeat_every == 0:
+            return repeated(min(eligible_feasible, key=lambda o: o.assessment.objective).proposal.configuration)
         seen = {o.proposal.configuration for o in data}
         seen.update(p.configuration for p, _ in self.failed_trials if p.epoch == epoch)
 
-        def random_unique() -> Configuration:
-            for _ in range(2000):
-                config = self.space.decode(rng.random(6).tolist())
+        catalog = (region.configurations(self.options.enumeration_limit)
+                   if region.lattice_size <= self.options.enumeration_limit else None)
+
+        def random_unique() -> Configuration | None:
+            unseen = [c for c in catalog if c not in seen] if catalog is not None else None
+            if unseen == []:
+                return None
+            for _ in range(self.options.unique_attempts):
+                config = region.decode(rng.random(6).tolist())
                 if config not in seen:
                     return config
-            raise RuntimeError("Cannot find an unmeasured configuration within the search budget")
+            if unseen:
+                return unseen[int(rng.integers(len(unseen)))]
+            return None  # Bounded selection effort, not proof that a large lattice is exhausted.
+
+        def repeat_available() -> Proposal:
+            if eligible_feasible:
+                return repeated(min(eligible_feasible, key=lambda o: o.assessment.objective).proposal.configuration)
+            eligible = [o for o in data if region.contains(o.proposal.configuration)]
+            if eligible:
+                return repeated(eligible[-1].proposal.configuration)
+            failed = [p for p, _ in self.failed_trials if p.epoch == epoch and region.contains(p.configuration)]
+            if failed:
+                return repeated(failed[-1].configuration)
+            raise RuntimeError("Candidate selection budget exhausted without a prior eligible configuration")
+
+        if catalog is not None and all(c in seen for c in catalog):
+            return repeat_available()
 
         if len(data) < self.options.initial_points:
-            return Proposal(self._next_trial, random_unique(), context, epoch, "initial")
+            config = random_unique()
+            return (repeat_available() if config is None else
+                    Proposal(self._next_trial, config, context, epoch, "initial"))
         self._fit(data)
         model = self._objective_model
         if model is None:
@@ -202,7 +242,7 @@ class OnlineOptimizer:
         incumbent = min((o.assessment.objective for o in feasible), default=None)
 
         def score(points: FloatArray) -> FloatArray:
-            configs = [self.space.decode(p.tolist()) for p in points]
+            configs = [region.decode(p.tolist()) for p in points]
             features = np.asarray([self._features(c, context) for c in configs])
             objective = model.predict(features)
             constraints = [m.predict(features) for m in self._constraint_models]
@@ -217,15 +257,18 @@ class OnlineOptimizer:
             return np.where(np.asarray([c in seen for c in configs]), -1e100, scores)
 
         def project(point: FloatArray) -> FloatArray:
-            return np.asarray(self.space.encode(self.space.decode(point.tolist())))
+            return np.asarray(region.encode(region.decode(point.tolist())))
 
         result = maximize(score, 6, replace(self.options.search, seed=seed), project)
-        config = self.space.decode(result.position.tolist()) if result.score > -1e99 else random_unique()
+        config = region.decode(result.position.tolist()) if result.score > -1e99 else random_unique()
+        if config is None:
+            return repeat_available()
         prediction = model.predict([self._features(config, context)])
         return Proposal(self._next_trial, config, context, epoch, "bayesian",
                         float(prediction.mean[0]), float(prediction.std[0]))
 
-    def ask(self, context: LoadContext, *, baseline: Configuration | None = None) -> Proposal:
+    def ask(self, context: LoadContext, *, baseline: Configuration | None = None,
+            region: SearchSpace | None = None) -> Proposal:
         """Persist a physical trial, optionally calibrating a declared baseline first.
 
         A baseline is measured by the caller like any other proposal; it carries
@@ -234,17 +277,21 @@ class OnlineOptimizer:
         """
         if self._closed:
             raise RuntimeError("Optimizer is closed")
+        active_region = self.space if region is None else region
+        self.space.validate_region(active_region)
         if baseline is not None:
             self.space.validate(baseline)
+            active_region.validate(baseline)
         if self.pending is not None:
             if context != self.pending.context:
                 raise ValueError("A pending trial must be resolved before changing context")
             if baseline is not None and (self.pending.mode != "baseline"
                     or baseline != self.pending.configuration):
                 raise ValueError("A pending trial cannot be replaced by a different baseline")
+            active_region.validate(self.pending.configuration)
             return self.pending
         epoch = self.epoch_for(context)
-        proposal = (self._propose(context, epoch) if baseline is None else
+        proposal = (self._propose(context, epoch, active_region) if baseline is None else
                     Proposal(self._next_trial, baseline, context, epoch, "baseline"))
         self._journal.append({"kind": "proposal", "proposal": asdict(proposal)})
         if epoch > self.epoch:
