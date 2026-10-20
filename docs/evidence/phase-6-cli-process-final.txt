@@ -1,0 +1,8 @@
+test_check_new_resume_and_recover_are_real_cli_operations (test_cli_http.CliHttpTests.test_check_new_resume_and_recover_are_real_cli_operations) ... ok
+test_cli_hard_process_exit_recovers_under_a_new_lease_without_repeating_old_traffic (test_cli_http.CliHttpTests.test_cli_hard_process_exit_recovers_under_a_new_lease_without_repeating_old_traffic) ... ok
+test_cli_sigterm_during_actual_warmup_is_graceful_and_not_a_fake_observation (test_cli_http.CliHttpTests.test_cli_sigterm_during_actual_warmup_is_graceful_and_not_a_fake_observation) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 19.218s
+
+OK

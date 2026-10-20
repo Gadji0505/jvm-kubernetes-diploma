@@ -3,9 +3,11 @@
 Дата: 2026-10-21, Europe/Moscow.
 
 ## Current Phase & Step
-6.2c PASS, готов checkpoint: ChangeLimits/Axis frozen/region-aware BO, global GP coordinates, bounded enumeration/real remeasure, повторный before-apply guard.130unit+106HTTP strict0;31заметка. Source130/106tests и локальная строгаяпроверка завершены; liveclosedloop ещё открыт.
+6.4a VERIFIED: strict JSON CLI new/resume/recover, runtime identity, graceful signals и persistent failure-budget reset. 137unit+110HTTP strict0; после final JSON guard targeted7+3PASS. Документация синхронизирована; checkpoint pending.
 
 ## Completed
+6.4a tested: CLI/runtime/failure reset, 137unit+110HTTP strict0, targeted final7+3PASS,32заметки; commit pending.
+6.2c checkpointaf6864d: regionalChangeLimits/frozenAxes/realRemeasure/globalFeatures,130unit+106HTTPstrict0,31заметка.
 6.2b checkpointb7ee240: ServiceRoute proof,ledger descriptor schema3,118unit+103HTTP strict0,liveSAfa42fdca769dPASS,Helmrev4/22checks/norestartPASS,30заметок.
 6.1c checkpoint59584c5: concretecontroller protocol,114unit+83HTTPstrict0.
 6.2a: existingclusterrestored безпересоздания,3newCSRapproved,actualcertificateproof/liveMetricsAPI;116unit+targeted8crypto tests,strict0.
@@ -40,6 +42,7 @@
 Фаза 4.4 collector: alignment/freshness/cohort, GC quantile, 80 unit + 16 HTTP integration tests и strict types. Коммит `9c5c553`; live collector acceptance остаётся открытым до Kubernetes.
 
 ## Test Status
+6.4a: phase-6-cli-regression.txt 137unit3.305s+110HTTP181.821s PASS,strict0,terminal46998. Final parser guard: phase-6-cli-parser-final.txt7tests0.918sPASSstrict0; phase-6-cli-process-final.txt3tests19.218sPASS,terminal3780. phase-6-cli-check-final.txt offlinePASS configSHAa153732c... runtimeSourceSHA82216e0b... . No running child/forwards. Java/cluster unchanged.
 6.2c FINAL: docs/evidence/phase-6-change-region-regression.txt Ran130tests2.249sOK;Ran106tests145.737sOK;strict0,terminal28038exit0. Targeted49numerical/file+strict0,3controllerHTTP20.574sPASS. Independentcouplingoracle/30centers×3delta patterns/globalfeatures/finiteregion/replay/directbaselinescallbackbudget проверены. Initial49testFAIL: невалиднаяfixturemisalignedCPUграница нарушилаlowerendpointconstraintдоassert; замененанаmisalignedXms,productionкоднеослаблен. HistoricalFAILсохранён. SourceJava/infraнеизменены, liveclusterне менялся. Foundation0,gitdiffcheck0.
 6.2b FINAL: phase-6-service-route-final-regression.txt Ran118tests1.644sOK;Ran103tests129.323sOK;strict0,terminal22348exit0. Earlier31HTTP/2ServiceDeletedRecovery/100HTTP/102HTTP/wire15HTTP PASS; nilconditionscorrectedпоAPI иlistitemTypeMetaпореальномуwire. Livefa42fdca769dPASS TLS+SA/exactcohort/negativeUID+origin+Secrets+unrelatedService;credentials_removedTrue. Firstlive43c9bdb6c9a9FAIL(TypeMetaomitted)сохранён,поправленобезослабленияownership/UID/IP. Helmrev4,22clusterchecksPASS,norestartJSONподтверждаетunchangedgeneration/cohort/image/restarts. Foundation0,gitdiffcheck0. Liveproofcontrol-planeonly,неHTTPServicebenchmark.
 6.2a: phase-6-cluster-unit-regression.txt Ran116tests1.685s OK,strict0; phase-6-installed-certificate-tests-verified.txt8testsPASS; phase-6-installed-certificate-live.txtPASS actualinstalledcertificate; phase-6-cluster-restored.jsonPASS 3freshnodes/7deployments/heap128/512Mi,targetrestart[1,1]. ПервыйcryptotestFAIL выявил InvalidSignature (неValueError), helper теперьоборачиваетвявныйValueError;historicalFAIL сохранён. Engine/loadgenпосле59584c5 неизменены,83HTTPнеперезапускались дляTLS-onlyscriptfix. Earlierphase-6-cluster-kubelet-tls.txt с symlink-onlycheck слабее новогоcertificate/liveevidence. НовыеCSR6fvcj/9p2h7/l5xnx Approved,Issued.
@@ -74,6 +77,7 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
+6.4a:32заметки,30_CLI_конфигурация_и_возобновление,ADR0009,infra/optimizer guide,MOC/README/thesis03; signals/budget/recovery/default normalization/runtime bounds documented.
 6.2c:31заметка,29_Ограниченный_шаг_и_фиксированные_оси/ADR0008/MOC/README/thesis03. Объясненыgridceil/floor/coupled lowerbounds/GPglobalnormalization/frozenablation/repeatedphysicaltrials/selectionbudgetvsprovenexhaustion. FinalfullregressionPASS.
 6.2b:30заметок,28_Service_и_причинность_измерения,ADR0007,MOC/26/27/README/thesis03обновлены. ФормулаточногоEndpointset,nullabledefaults/multi-address/dedup/dualstack,wireTypeMeta,SArights,descriptorreopen3иограниченияbrackets документированы. Fullvault/exps/exportостаётсяopen.
 6.2a:22_VPA... обновлена actualcertificatevsCSRvsliveTLS,валидность/SAN/CA/EKU,privatekeyневыводится,асинхроннаяротация;VPA READMEupdated.29заметок,foundation0.
@@ -83,14 +87,11 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 26заметок: добавлены23_OTLP_и_единый_идентификатор_JVM и24_Grafana_и_проверка_данных; MOC, ADR0005, README, target-service/monitoring инструкции и thesis03/06 обновлены. Документированы protobuf/503, cumulative/units, jobseparation,actualPodUUID mapping, dashboardmath, SQLiteWAL и визуальнаяQA. Полный построчныйwalkthrough всехфайлов,04/05 иэксперименты ещё открыты.
 
 ## Next Immediate Action
-После checkpoint6.2b продолжить6.2c/6.4:
-1. Добавить реальные ограничения величины изменения шести осей и генерировать предложения в разрешённом текущем регионе (не тратить весь budget на постфактум rejected samples). Рассмотреть support frozen axes для абляций и конечного пространства с обязательными новыми remeasurements, без cached metrics. Сохранить global GP features, policy fingerprints/replay и прямые baselines. Написать meaningful numerical/controller tests и заметки.
-   Design6.2c: Axis разрешаетlow==high приpositive step;encode frozen→0,decode→fixedvalue. Нужен Axis.ceil для выравнивания current±delta. ChangeLimits.max_delta —6неотрицательныхцелых (0freeze);region пересекается сglobalgrid, затем повышает dependent lowerbounds xmx>=xms.low,cpuLimit>=cpuRequest.low,memoryLimit>=max(memoryRequest.low,xmx.low+reserve), не исключая допустимых решений и сохраняя actualcenter. GlobalSearchSpace.validate(actual) перед вычислением. OnlineOptimizer.ask(region=...) проверяет subset/alignment/reserve и pending point; acquisition/random/project работают вlocalregion,но GP._features остаётсяglobal. Periodic remeasure также обязан принадлежатьregion. Для малой конечной решётки можно bounded enumeration неизмеренных feasibleconfigs; для exhausted/selectionbudgetfallback требуется явная новая физическая remeasure, не RuntimeErrorбесконечногоinitialdesign и не cachedscore. Не утверждать доказанное exhaustion для большой решётки после случайных2000попыток. Если GP уже обучен, сохранять predicted moments дляrepeatedtrial, чтоб drift имел реальные residuals. Связатьpolicy вcontrollerbinding,повторноvalidate_changeпередapply,actualsafe/WALдостаточныдлявосстановленияregion. Все эти изменения покаdesign,код6.2cнеwritten.
-2. Typed JSON CLI с new/resume/recover, явным budget/load context и graceful SIGTERM. При resume сначала TrialLedger.read_binding под file lock, не rediscover исчезнувший Service; затем открыть все policy-verified journals. Зафиксировать engine/dependency versions в environment descriptor. No actual online run before CLI/container checks.
-3. Pinned Linux Python runner image (NumPy2.3.5/aiohttp3.14.5 и hashes транзитивных зависимостей), engine+loadgen внутриkind, SA projected token+CA и прямой Service origin. Port-forward/loopback нельзя выдавать за Service benchmark.
-4. Actual online cycles, hard process crash, Prometheus failure, OOM/restarts; затем preregistered equal-budget comparative experiments/static/random/PSO/BFO/hybrid BO/VPA, seeds/ablations/stats, thesis04/05, полный Obsidian line walkthrough/export/auditR01–R18. Fullgoalактивен.
-Текущий стенд: Docker29.8.2 жив, kindjvm-opt existing3Ready, kubeconfigartifacts/runtime/kubeconfig-kind.yaml/contextkind-jvm-opt. Target7f7fc9bd4-h6jlh/lnzzs Ready/restart1each, baseline128/512heap и500/1000m,512/1024Mi; VPAOff. Не пересоздавать/не перезапускать Docker по сохранённым словам: проверять актуальное состояние. ПослеIP-changingrestart helper теперь проверяетactualcert CA/EKU/expiry/SAN, а затем отдельноMetricsAPI.
-Все handles этогошага terminal:29939(31HTTP),83231(2recovery),67708(100HTTP pre-defaults),85821(102HTTP pre-wire),22348(final103HTTP+strict0). Tokens/CA route verifier удалены; forwards/дочерниеjobsне создавались. Live newcontroller ещё не менял workload; Service reader proofread-only.
+1. Commit verified6.4a CLI/runtime/docs after foundation/diff check. No active process handles. Do not rerun completed suites without source changes.
+2. START6.4b: pinned Linux Python runner, hash-locked Linux wheels, OPENBLAS_NUM_THREADS=1 before interpreter, immutable source + native dependency/image provenance. Read actual Docker availability, inventory own cluster only. Use actual SA token+CA/direct target Service and Prometheus origin; no loopback benchmark claims. Build/check image offline configuration first, then launch controlled own Job/PVC.
+3. Audit OOM measurement before fault claims: current unchanged main-process/restart count does not prove absence of child cgroup OOM events. Inspect actual cAdvisor container_oom_events_total or add reliable cgroup memory.events; missing counters never default zero. Real OOM/Prometheus/optimizer crash E2E remain open.
+4. Actual online cycles then equal-budget real direct-baseline executor (currently direct evaluator sync vs controller async), preregistered comparisons/ablations/seeds/stats, thesis04/05, full Obsidian walkthrough/export/auditR01–R18. Fixed TrafficProgram supports uniform RPS scale, not arbitrary allocation/CPU context changes.
+Cluster last verified existing kind-jvm-opt3Ready, baseline target128/512heap,500/1000m,512/1024Mi,2replicas/restart1each, VPAOff; verify live, never recreate based on stale state. No active forwards/tokens. Runtime hash changes require new run; do not edit production sources while multi-process CLI tests run.
 
 ## Команды и ограничения среды
 
@@ -105,7 +106,7 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 
 ## Ещё не выполнено
 
-Сравнительные VPA эксперименты; замкнутый safety controller и живой online E2E, реальные Prometheus/OOM fault scenarios; сравнительные эксперименты и статистика; финальные главы 04/05; полный построчный Obsidian walkthrough и итоговый аудит R01–R18. Telemetry, RBAC/QoS, cooperative Lease и низкоуровневый CPU resize/restore уже имеют live evidence, но это не завершает весь контур. Наличие готового ядра не означает завершение системы. Не маркировать goal complete до доказательства всех требований.
+Сравнительные VPA эксперименты; Linux runner и живой online E2E замкнутого safety controller, реальные Prometheus/OOM fault scenarios; сравнительные эксперименты и статистика; финальные главы 04/05; полный построчный Obsidian walkthrough и итоговый аудит R01–R18. Telemetry, RBAC/QoS, cooperative Lease и низкоуровневый CPU resize/restore уже имеют live evidence, но это не завершает весь контур. Наличие готового ядра не означает завершение системы. Не маркировать goal complete до доказательства всех требований.
 
 ## Объём обязательств
 Полное задание: `C:/Users/User/.codex/attachments/92f4ebbd-b94e-4873-8a5c-e915ba693418/pasted-text-1.txt`.

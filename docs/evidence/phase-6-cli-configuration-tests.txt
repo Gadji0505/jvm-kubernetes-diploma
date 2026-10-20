@@ -1,0 +1,20 @@
+test_cross_component_protocol_validation_happens_without_a_cluster (test_configuration.ConfigurationTests.test_cross_component_protocol_validation_happens_without_a_cluster) ... ok
+test_example_fills_typed_defaults_and_roundtrips_canonically (test_configuration.ConfigurationTests.test_example_fills_typed_defaults_and_roundtrips_canonically) ... FAIL
+test_no_bool_string_float_or_enum_coercion (test_configuration.ConfigurationTests.test_no_bool_string_float_or_enum_coercion) ... ok
+test_nonfinite_oversized_and_nonarray_tuple_inputs_are_rejected (test_configuration.ConfigurationTests.test_nonfinite_oversized_and_nonarray_tuple_inputs_are_rejected) ... ok
+test_unknown_duplicate_and_missing_fields_are_rejected (test_configuration.ConfigurationTests.test_unknown_duplicate_and_missing_fields_are_rejected) ... ok
+test_relocated_source_has_same_digest_and_changed_source_does_not (test_configuration.RuntimeIdentityTests.test_relocated_source_has_same_digest_and_changed_source_does_not) ... ok
+test_startup_identity_is_immutable_and_uses_actual_versions (test_configuration.RuntimeIdentityTests.test_startup_identity_is_immutable_and_uses_actual_versions) ... ok
+
+======================================================================
+FAIL: test_example_fills_typed_defaults_and_roundtrips_canonically (test_configuration.ConfigurationTests.test_example_fills_typed_defaults_and_roundtrips_canonically)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_configuration.py", line 34, in test_example_fills_typed_defaults_and_roundtrips_canonically
+    self.assertEqual(config.canonical_bytes, parse_configuration(config.canonical_bytes).canonical_bytes)
+AssertionError: b'{"c[246 chars]_s":1,"renew_interval_s":10,"safety_margin_s":[2574 chars]t"}}' != b'{"c[246 chars]_s":1.0,"renew_interval_s":10.0,"safety_margin[2588 chars]t"}}'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.879s
+
+FAILED (failures=1)

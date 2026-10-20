@@ -18,7 +18,7 @@ import test_actuation_http as protocol
 from jvm_load.runner import RunnerOptions, run_load
 from jvm_load.schedule import TrafficStage
 from jvm_optimizer.actuation import InPlaceActuator, RecoveryRequired, ResizePolicy, configuration_of
-from jvm_optimizer.controller import (BaselineRejected, ControllerPolicy, OnlineController,
+from jvm_optimizer.controller import (BaselineRejected, ControllerPolicy, OnlineController, TrialFailureLimit,
     TrafficProgram, controller_binding)
 from jvm_optimizer.coordination import KubernetesLease
 from jvm_optimizer.domain import Axis, ChangeLimits, SearchSpace
@@ -32,7 +32,7 @@ from jvm_optimizer.telemetry import MetricScope, PodIdentity, TelemetryCollector
 from jvm_optimizer.trials import TrialLedger
 
 
-class ControllerHttpTests(protocol.ActuationFixture):
+class ControllerFixture(protocol.ActuationFixture):
     """Real HTTP adapters/state machine, with explicitly synthetic protocol metrics."""
 
     async def asyncSetUp(self):
@@ -121,7 +121,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
         await self.extra.cleanup()
         await super().asyncTearDown()
 
-    async def make_controller(self, route='auto', seed=17, limits=None):
+    async def make_controller(self, route='auto', seed=17, limits=None, max_failures=3):
         self.space = SearchSpace((Axis(64, 128, 64), Axis(448, 512, 64), Axis(400, 500, 100),
             Axis(900, 1000, 100), Axis(448, 512, 64), Axis(960, 1024, 64)))
         self.slo = SLO(latency_p95_ms=500, min_duration_s=0.2, min_started=4)
@@ -131,6 +131,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.program = TrafficProgram((TrafficStage('steady', 0.3, 24, 24),), warmup_s=1.1,
             runner=RunnerOptions(max_scheduler_lag_s=0.3, timeout_s=0.5))
         self.policy = ControllerPolicy(self.baseline, route=route, cooldown_s=0,
+            max_consecutive_failures=max_failures,
             route_timeout_s=0.3, route_poll_s=0.01,
             change_limits=limits if limits is not None else ChangeLimits(),
             resize=ResizePolicy(timeout_s=1, poll_s=0.01), rollout=RolloutPolicy(timeout_s=1, poll_s=0.01))
@@ -158,6 +159,61 @@ class ControllerHttpTests(protocol.ActuationFixture):
             while self.ledger.pending is None or self.ledger.pending.phase != 'measuring':
                 await asyncio.sleep(0.01)
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    async def check_changed_binding(self, change):
+        controller = await self.make_controller()
+        before = copy.deepcopy(self.target_writes())
+        if change == 'image':
+            for pod in self.pods.values():
+                pod['status']['containerStatuses'][0]['imageID'] = 'containerd://sha256:' + 'b' * 64
+        else:
+            self.deployment['spec']['template']['spec']['containers'][0]['env'].append({'name': 'EXTERNAL', 'value': 'changed'})
+        with self.assertRaises(RecoveryRequired):
+            await controller.run([1])
+        self.assertEqual(before, self.target_writes())
+        self.assertEqual((), self.ledger.records)
+
+
+
+
+
+
+
+    async def check_route_change_rolls_back(self, change):
+        controller = await self.make_controller(seed=14)
+        await controller.run([1])
+        self.route_change_on_gc = change
+        records = await controller.run([1])
+        self.assertTrue(records[-1].decision.accept)
+        self.assertFalse(records[-1].keep_candidate)
+        self.assertIn('route_verification_failed', records[-1].revocation)
+        self.assertEqual(self.baseline, await self.current())
+        self.assertEqual(2, len(self.model.observations))
+        self.assertIsNone(self.ledger.pending)
+
+
+
+
+
+
+class ControllerHttpTests(ControllerFixture):
     async def test_baseline_initial_and_bayesian_trials_use_real_http_and_new_measurements(self):
         controller = await self.make_controller()
         records = await controller.run([1, 1, 1])
@@ -175,12 +231,14 @@ class ControllerHttpTests(protocol.ActuationFixture):
             self.assertEqual('summary', items[-1]['kind'])
         self.assertEqual(self.controller._expected_safe(), await self.current())
 
+
     async def test_changed_context_requires_new_baseline_before_exploration(self):
         controller = await self.make_controller()
         records = await controller.run([1, 2])
         self.assertEqual(['baseline', 'baseline'], [r.proposal.mode for r in records])
         self.assertEqual([24, 48], [r.proposal.context.arrival_rps for r in records])
         self.assertEqual(self.baseline, await self.current())
+
 
     async def test_prometheus_failure_rolls_back_and_does_not_invent_an_observation(self):
         controller = await self.make_controller()
@@ -194,6 +252,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.assertEqual(1, len(self.model.failed_trials))
         self.assertEqual(self.baseline, await self.current())
 
+
     async def test_valid_http_errors_are_learned_as_infeasible_after_rollback(self):
         controller = await self.make_controller()
         await controller.run([1])
@@ -205,6 +264,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.assertFalse(self.model.observations[-1].assessment.feasible)
         self.assertEqual(self.baseline, await self.current())
 
+
     async def test_bad_baseline_disables_exploration(self):
         controller = await self.make_controller()
         self.work_status = 500
@@ -214,6 +274,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.assertIsNone(self.model.pending)
         self.assertEqual(self.baseline, await self.current())
 
+
     async def test_baseline_process_change_after_window_disables_exploration(self):
         controller = await self.make_controller()
         self.restart_on_gc = True
@@ -222,6 +283,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.assertIsNotNone(self.ledger.records[0].revocation)
         self.assertEqual(1, len(self.model.observations))
         self.assertIsNone(self.ledger.pending)
+
 
     async def test_stop_during_warmup_rolls_back_and_fsyncs_interrupted_log(self):
         controller = await self.make_controller()
@@ -240,6 +302,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.assertEqual('interrupted', json.loads(raw.read_text(encoding='utf-8').splitlines()[-1])['kind'])
         self.assertIsNone(self.model.pending)
 
+
     async def test_task_cancellation_finishes_rollback_before_propagating(self):
         controller = await self.make_controller()
         await controller.run([1])
@@ -252,6 +315,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.assertIsNone(self.model.pending)
         self.assertIsNone(self.ledger.pending)
 
+
     async def test_post_measurement_restart_revokes_accept_and_restores_safe_configuration(self):
         controller = await self.make_controller(seed=14)
         await controller.run([1])
@@ -263,6 +327,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.assertEqual(self.baseline, await self.current())
         self.assertEqual(2, len(self.model.observations))
 
+
     async def test_auto_selects_real_inplace_route_when_heap_and_qos_stay_fixed(self):
         controller = await self.make_controller(seed=14)
         identities = (await controller.reader.snapshot()).identities
@@ -272,6 +337,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.assertEqual(identities, (await controller.reader.snapshot()).identities)
         self.assertEqual(400, (await self.current()).cpu_request_m)
 
+
     async def test_explicit_rollout_resources_route_records_replaced_processes(self):
         controller = await self.make_controller(route='rollout', seed=14)
         identities = (await controller.reader.snapshot()).identities
@@ -279,6 +345,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.assertEqual('rollout', records[-1].route)
         self.assertTrue(records[-1].keep_candidate)
         self.assertFalse({p.uid for p in identities} & {p.uid for p in (await controller.reader.snapshot()).identities})
+
 
     async def test_new_session_finalizes_durable_accept_without_repeating_the_measurement(self):
         controller = await self.make_controller(seed=14)
@@ -306,6 +373,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.assertEqual(traffic_before, self.work_requests)
         self.assertEqual(2, len(self.model.observations))
 
+
     async def test_active_vpa_blocks_before_any_target_write(self):
         controller = await self.make_controller()
         self.vpa_active = True
@@ -315,6 +383,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
             await controller.run([1])
         self.assertEqual(before, self.target_writes())
         self.assertEqual((), self.ledger.records)
+
 
     async def test_new_session_rolls_back_interrupted_applied_trial(self):
         controller = await self.make_controller()
@@ -336,6 +405,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.assertEqual(self.baseline, await self.current())
         self.assertEqual(1, len(self.model.failed_trials))
 
+
     async def test_deleted_service_is_not_required_to_reopen_and_recover_an_interrupted_trial(self):
         controller = await self.make_controller(seed=14)
         await controller.run([1])
@@ -354,6 +424,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.assertEqual(self.baseline, await self.current())
         self.assertIsNone(self.model.pending)
 
+
     async def test_orphan_model_proposal_is_preserved_as_unapplied_failure(self):
         controller = await self.make_controller()
         await controller.run([1])
@@ -366,12 +437,14 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.assertEqual(before, self.target_writes())
         self.assertEqual(self.baseline, await self.current())
 
+
     async def test_program_shape_cannot_change_under_the_same_history(self):
         controller = await self.make_controller()
         controller.program = replace(self.program, stages=(replace(self.program.stages[0], profile='CPU'),))
         with self.assertRaises(RecoveryRequired):
             await controller.run([1])
         self.assertEqual((), self.ledger.records)
+
 
     async def test_unexpected_initial_actual_config_is_rejected_without_overwriting_it(self):
         controller = await self.make_controller()
@@ -384,24 +457,14 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.assertEqual(before, self.target_writes())
         self.assertEqual(400, (await self.current()).cpu_request_m)
 
-    async def check_changed_binding(self, change):
-        controller = await self.make_controller()
-        before = copy.deepcopy(self.target_writes())
-        if change == 'image':
-            for pod in self.pods.values():
-                pod['status']['containerStatuses'][0]['imageID'] = 'containerd://sha256:' + 'b' * 64
-        else:
-            self.deployment['spec']['template']['spec']['containers'][0]['env'].append({'name': 'EXTERNAL', 'value': 'changed'})
-        with self.assertRaises(RecoveryRequired):
-            await controller.run([1])
-        self.assertEqual(before, self.target_writes())
-        self.assertEqual((), self.ledger.records)
 
     async def test_external_image_change_prevents_any_trial_write(self):
         await self.check_changed_binding('image')
 
+
     async def test_nonmanaged_spec_change_prevents_any_trial_write(self):
         await self.check_changed_binding('spec')
+
 
     async def test_frozen_search_runs_new_http_measurements_instead_of_stalling_or_caching(self):
         controller = await self.make_controller(limits=ChangeLimits((0,) * 6))
@@ -413,6 +476,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.assertGreater(self.work_requests, 80)
         self.assertEqual(self.baseline, await self.current())
 
+
     async def test_resources_only_region_preserves_real_jvm_identities_and_bounds(self):
         limits = ChangeLimits((0, 0, 100, 100, 64, 64))
         controller = await self.make_controller(limits=limits)
@@ -423,6 +487,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
             self.assertEqual((128, 512), record.proposal.configuration.values()[:2])
         self.assertTrue(all(r.route == 'in_place' for r in records[1:]))
         self.assertEqual(before, (await controller.reader.snapshot()).identities)
+
 
     async def test_apply_preflight_rejects_a_caller_proposal_outside_the_bound_region(self):
         controller = await self.make_controller(limits=ChangeLimits((0,) * 6))
@@ -443,26 +508,39 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.assertEqual(self.baseline, await self.current())
         self.assertEqual('change_policy_rejected', self.model.failed_trials[-1][1])
 
-    async def check_route_change_rolls_back(self, change):
-        controller = await self.make_controller(seed=14)
+
+    async def test_failure_stop_allows_recovery_but_new_learning_needs_explicit_recalibration_reset(self):
+        controller = await self.make_controller(max_failures=1)
         await controller.run([1])
-        self.route_change_on_gc = change
-        records = await controller.run([1])
-        self.assertTrue(records[-1].decision.accept)
-        self.assertFalse(records[-1].keep_candidate)
-        self.assertIn('route_verification_failed', records[-1].revocation)
+        self.prom_mode = 'unavailable'
+        with self.assertRaises(TrialFailureLimit):
+            await controller.run([1])
         self.assertEqual(self.baseline, await self.current())
+        self.assertEqual((), await controller.run([]))
+        requests_before = self.work_requests
+        with self.assertRaises(TrialFailureLimit):
+            await controller.run([1])
+        self.assertEqual(requests_before, self.work_requests)
+        self.prom_mode = 'normal'
+        records = await controller.run([1], reset_failure_budget=True)
+        self.assertEqual('baseline', records[-1].proposal.mode)
         self.assertEqual(2, len(self.model.observations))
-        self.assertIsNone(self.ledger.pending)
+        controller = await self.reopen_controller()
+        records = await controller.run([1])
+        self.assertEqual('bayesian', records[-1].proposal.mode)
+
 
     async def test_deleted_service_does_not_prevent_safe_workload_rollback(self):
         await self.check_route_change_rolls_back('delete')
 
+
     async def test_recreated_service_does_not_prevent_safe_workload_rollback(self):
         await self.check_route_change_rolls_back('recreate')
 
+
     async def test_changed_service_selector_does_not_prevent_safe_workload_rollback(self):
         await self.check_route_change_rolls_back('spec')
+
 
     async def test_foreign_endpoint_after_measurement_revokes_accept(self):
         await self.check_route_change_rolls_back('endpoint')

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "workload": {
+    "namespace": "jvm-opt",
+    "deployment": "jvm-platform-target",
+    "container": "target",
+    "selector": "app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target"
+  },
+  "service": {"namespace": "jvm-opt", "name": "jvm-platform-target"},
+  "service_url": "http://jvm-platform-target.jvm-opt.svc:8080",
+  "prometheus_url": "http://jvm-monitoring-prometheus.monitoring.svc:9090",
+  "space": {
+    "axes": [
+      {"low": 64, "high": 256, "step": 64},
+      {"low": 256, "high": 768, "step": 64},
+      {"low": 250, "high": 750, "step": 50},
+      {"low": 500, "high": 1500, "step": 100},
+      {"low": 384, "high": 896, "step": 64},
+      {"low": 768, "high": 1792, "step": 128}
+    ],
+    "native_reserve_mib": 128
+  },
+  "controller": {
+    "baseline": {"xms_mib": 128, "xmx_mib": 512, "cpu_request_m": 500, "cpu_limit_m": 1000,
+      "memory_request_mib": 512, "memory_limit_mib": 1024},
+    "change_limits": {"max_delta": [256, 512, 500, 1000, 512, 1024]},
+    "cooldown_s": 5
+  },
+  "traffic": {
+    "stages": [{"name": "steady", "duration_s": 60, "start_rps": 20, "end_rps": 20,
+      "profile": "MIXED", "allocation_kib": 1024, "block_kib": 64, "cpu_iterations": 10000}],
+    "warmup_s": 40,
+    "runner": {"seed": 17, "concurrency": 32, "timeout_s": 5}
+  },
+  "online": {"seed": 17, "initial_points": 6, "history_size": 64,
+    "search": {"method": "hybrid", "budget": 384, "population": 16}}
+}

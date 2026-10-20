@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import re
+import time
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from typing import Literal, Sequence, cast
@@ -21,6 +22,7 @@ from .kubernetes import KubernetesClient, KubernetesError, RuntimeReader, Runtim
 from .objective import assess
 from .online import OnlineOptimizer
 from .rollout import RolloutActuator, RolloutPolicy, configured_spec, spec_hash
+from .runtime import EngineRuntime
 from .service_route import ServiceIdentity, ServiceRef, ServiceRouteReader
 from .telemetry import MetricScope, TelemetryCollector
 from .trials import Route, TrialLedger, TrialRecord
@@ -75,6 +77,7 @@ class ControllerPolicy:
     cooldown_s: float = 5
     max_consecutive_failures: int = 3
     shutdown_timeout_s: float = 240
+    lease_acquire_timeout_s: float = 90
     route_timeout_s: float = 10
     route_poll_s: float = 0.25
     change_limits: ChangeLimits = ChangeLimits()
@@ -87,6 +90,7 @@ class ControllerPolicy:
             raise ValueError("Unknown controller actuation policy")
         finite("cooldown", self.cooldown_s)
         finite("shutdown timeout", self.shutdown_timeout_s, 1e-6)
+        finite("Lease acquisition timeout", self.lease_acquire_timeout_s)
         finite("route timeout", self.route_timeout_s, 1e-6)
         finite("route poll", self.route_poll_s, 1e-6)
         integer("consecutive failures", self.max_consecutive_failures)
@@ -107,7 +111,7 @@ def _owner(obj: dict[str, object], kind: str) -> str:
 
 async def _workload_binding(client: KubernetesClient, workload: WorkloadRef, model: OnlineOptimizer,
                              collector: TelemetryCollector, service_url: str, program: TrafficProgram,
-                             policy: ControllerPolicy, traffic_service: ServiceRef) -> dict[str, object]:
+                             policy: ControllerPolicy, traffic_service: ServiceRef, engine_runtime: EngineRuntime) -> dict[str, object]:
     """Normalize ONLY six managed fields; bind the rest plus actual image identities.
 
     List the owned cohort directly so a surge/terminating Pod during recovery does
@@ -159,13 +163,15 @@ async def _workload_binding(client: KubernetesClient, workload: WorkloadRef, mod
         "kubernetes_origin": client.base_url, "prometheus_origin": collector.client.base_url,
         "service_origin": service_url.rstrip("/"), "program": asdict(program), "controller_policy": asdict(policy),
         "window_policy": asdict(collector.policy), "online_options": asdict(model.options), "gp": asdict(model.gp_parameters),
-        "traffic_service_ref": asdict(traffic_service)}
+        "traffic_service_ref": asdict(traffic_service), "engine_runtime": asdict(engine_runtime)}
 
 
 async def controller_binding(client: KubernetesClient, workload: WorkloadRef, model: OnlineOptimizer,
                              collector: TelemetryCollector, service_url: str, program: TrafficProgram,
-                             policy: ControllerPolicy, *, traffic_service: ServiceRef) -> dict[str, object]:
-    binding = await _workload_binding(client, workload, model, collector, service_url, program, policy, traffic_service)
+                             policy: ControllerPolicy, *, traffic_service: ServiceRef,
+                             engine_runtime: EngineRuntime | None = None) -> dict[str, object]:
+    runtime = EngineRuntime.discover() if engine_runtime is None else engine_runtime
+    binding = await _workload_binding(client, workload, model, collector, service_url, program, policy, traffic_service, runtime)
     identity = await ServiceRouteReader(client, workload, traffic_service, service_url).identity()
     binding["traffic_service_identity"] = asdict(identity)
     return binding
@@ -177,7 +183,7 @@ class OnlineController:
     def __init__(self, client: KubernetesClient, workload: WorkloadRef, model: OnlineOptimizer,
                  ledger: TrialLedger, operations: Journal, collector: TelemetryCollector,
                  service_url: str, program: TrafficProgram, policy: ControllerPolicy, raw_directory: Path, *,
-                 traffic_service: ServiceRef) -> None:
+                 traffic_service: ServiceRef, engine_runtime: EngineRuntime | None = None) -> None:
         self.client, self.workload, self.model, self.ledger = client, workload, model, ledger
         self.operations, self.collector = operations, collector
         self.service_url, self.program, self.policy, self.raw_directory = service_url, program, policy, raw_directory
@@ -185,6 +191,20 @@ class OnlineController:
         self.traffic_service = traffic_service
         self.route_reader = ServiceRouteReader(client, workload, traffic_service, service_url)
         self.service_identity = ServiceIdentity.from_dict(mapping(ledger.binding["traffic_service_identity"], "pinned Service"))
+        self.engine_runtime = EngineRuntime.discover() if engine_runtime is None else engine_runtime
+        self._failure_reset_after = 0
+        for event in operations.events:
+            if event.get("kind") != "controller_failure_budget_reset":
+                continue
+            if (set(event) != {"kind", "schema", "after_trial", "holder", "at"}
+                    or type(event["schema"]) is not int or event["schema"] != 1
+                    or type(event["after_trial"]) is not int or not isinstance(event["holder"], str) or not event["holder"]):
+                raise ValueError("Malformed durable failure-budget reset")
+            after_trial = event["after_trial"]
+            if not self._failure_reset_after <= after_trial <= len(ledger.records):
+                raise ValueError("Failure-budget reset disagrees with trial history")
+            finite("failure-budget reset time", event["at"])
+            self._failure_reset_after = after_trial
         self._running = False
 
     async def _guard(self, lease: KubernetesLease) -> None:
@@ -193,7 +213,7 @@ class OnlineController:
         # A failed/recreated traffic Service must not prevent a safe workload rollback.
         # Its live identity and endpoints are checked before traffic and before learning.
         binding = await _workload_binding(self.client, self.workload, self.model, self.collector,
-                                           self.service_url, self.program, self.policy, self.traffic_service)
+                                           self.service_url, self.program, self.policy, self.traffic_service, self.engine_runtime)
         binding["traffic_service_identity"] = asdict(self.service_identity)
         try:
             self.ledger.verify_binding(binding)
@@ -298,6 +318,8 @@ class OnlineController:
     def _reference(self, context: LoadContext, actual: Configuration) -> float | None:
         epoch = self.model.epoch_for(context)
         for record in reversed(self.ledger.records):
+            if record.proposal.trial_id <= self._failure_reset_after:
+                break
             if (record.phase == "complete" and record.keep_candidate and record.proposal.configuration == actual
                     and record.proposal.context == context and record.proposal.epoch == epoch
                     and record.decision is not None and record.decision.measurement is not None):
@@ -389,7 +411,8 @@ class OnlineController:
         async with asyncio.timeout(self.policy.shutdown_timeout_s):
             return await self._recover(lease, resize, rollout, reason)
 
-    async def run(self, scales: Sequence[float], *, stop: asyncio.Event | None = None) -> tuple[TrialRecord, ...]:
+    async def run(self, scales: Sequence[float], *, stop: asyncio.Event | None = None,
+                  reset_failure_budget: bool = False) -> tuple[TrialRecord, ...]:
         """Each scale consumes one physical trial, including required calibration.
 
         A fixed normalized traffic shape is bound to history. Only its overall
@@ -397,23 +420,32 @@ class OnlineController:
         """
         if self._running:
             raise RuntimeError("Controller is already running")
+        if type(reset_failure_budget) is not bool:
+            raise ValueError("Failure-budget reset must be an explicit boolean")
         for scale in scales:
             self.program.scaled(scale)
         self._running = True
         initial_count = len(self.ledger.records) - int(self.ledger.pending is not None)
         try:
-            async with KubernetesLease(self.client, self.workload.namespace, policy=self.policy.lease) as lease:
+            async with KubernetesLease(self.client, self.workload.namespace, policy=self.policy.lease,
+                                       acquire_timeout_s=self.policy.lease_acquire_timeout_s) as lease:
                 resize = InPlaceActuator(self.client, self.workload, lease, self.operations, self.policy.resize)
                 rollout = RolloutActuator(self.client, self.workload, lease, self.operations, self.policy.rollout)
                 await self._recover(lease, resize, rollout)
                 if configuration_of(await rollout.recover()) != self._expected_safe():
                     raise RecoveryRequired("Startup actual configuration differs from durable safe state")
+                if reset_failure_budget:
+                    self.operations.append({"kind": "controller_failure_budget_reset", "schema": 1,
+                        "after_trial": len(self.ledger.records), "holder": lease.holder, "at": time.time()})
+                    self._failure_reset_after = len(self.ledger.records)
                 failures = 0
                 for previous in reversed(self.ledger.records):
+                    if previous.proposal.trial_id <= self._failure_reset_after:
+                        break
                     if previous.decision is not None and previous.decision.failure is None and previous.revocation is None:
                         break
                     failures += 1
-                if failures >= self.policy.max_consecutive_failures:
+                if failures >= self.policy.max_consecutive_failures and scales:
                     raise TrialFailureLimit("Persisted consecutive failure budget exhausted")
                 for scale in scales:
                     if stop is not None and stop.is_set():
