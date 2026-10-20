@@ -1,0 +1,49 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.88kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.14-slim-bookworm@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a
+#2 DONE 1.5s
+
+#3 [stage-0 1/8] FROM docker.io/library/python:3.12.14-slim-bookworm@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a
+#3 resolve docker.io/library/python:3.12.14-slim-bookworm@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a 0.0s done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 86.42kB 0.0s done
+#4 DONE 0.1s
+
+#5 [stage-0 2/8] WORKDIR /opt/jvm-optimizer
+#5 CACHED
+
+#6 [stage-0 3/8] COPY infra/optimizer/requirements-linux-amd64.txt ./requirements.txt
+#6 CACHED
+
+#7 [stage-0 4/8] COPY infra/optimizer/build-provenance.json ./build-provenance.json
+#7 CACHED
+
+#8 [stage-0 5/8] RUN --mount=type=bind,source=.tools/optimizer-wheels,target=/wheels,readonly --network=none     python -c "import hashlib,json,pathlib; p=pathlib.Path; assert hashlib.sha256(p('requirements.txt').read_bytes()).hexdigest()==json.loads(p('build-provenance.json').read_bytes())['requirements_sha256']"     && python -m pip install --no-cache-dir --disable-pip-version-check     --no-index --find-links=/wheels --only-binary=:all: --require-hashes -r requirements.txt     && python -m pip check     && install -d -m 0750 -o 10001 -g 10001 /data
+#8 CACHED
+
+#9 [stage-0 6/8] COPY src/optimizer-engine/jvm_optimizer ./engine/jvm_optimizer
+#9 DONE 0.1s
+
+#10 [stage-0 7/8] COPY src/load-generator/jvm_load ./load/jvm_load
+#10 DONE 0.1s
+
+#11 [stage-0 8/8] COPY infra/optimizer/example.json ./example.json
+#11 DONE 0.1s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.4s done
+#12 exporting manifest sha256:4696cc676eb4d6d78b4feba96fd62021cb9ae5d7db775c10544cae2ec7b045e6 0.0s done
+#12 exporting config sha256:8f5f3f0a4704016452de6fbaf0e0dd49cd44c1729d0a326a7a316b1e1660774b 0.0s done
+#12 exporting attestation manifest sha256:1f345368666767ee3a9610d404084f2bb2d075e870677625efb1ecd0703a6208
+#12 exporting attestation manifest sha256:1f345368666767ee3a9610d404084f2bb2d075e870677625efb1ecd0703a6208 0.1s done
+#12 exporting manifest list sha256:801a35225136223331e0e7d5a0b6165da0b6f793c8b0f0e7d77cc766cfe966eb 0.0s done
+#12 naming to docker.io/library/jvm-opt-optimizer:0.1.0-runner done
+#12 unpacking to docker.io/library/jvm-opt-optimizer:0.1.0-runner 0.1s done
+#12 DONE 0.8s

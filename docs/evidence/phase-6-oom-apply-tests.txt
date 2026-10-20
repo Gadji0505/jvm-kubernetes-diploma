@@ -1,0 +1,10 @@
+test_child_oom_during_resize_rolls_back_before_sending_new_traffic (test_controller_http.ControllerHttpTests.test_child_oom_during_resize_rolls_back_before_sending_new_traffic) ... Executing <Task pending name='Task-6' coro=<ControllerHttpTests.test_child_oom_during_resize_rolls_back_before_sending_new_traffic() running at C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\integration\test_controller_http.py:238> wait_for=<_OverlappedFuture pending cb=[Task.task_wakeup()] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\windows_events.py:605> cb=[_run_until_complete_cb() at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:181] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:100> took 0.235 seconds
+ok
+test_oom_in_new_rollout_container_is_not_treated_as_an_old_historical_event (test_controller_http.ControllerHttpTests.test_oom_in_new_rollout_container_is_not_treated_as_an_old_historical_event) ... ok
+test_schema3_without_durable_kernel_counters_requires_explicit_migration (test_trials.TrialLedgerTests.test_schema3_without_durable_kernel_counters_requires_explicit_migration) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 8.074s
+
+OK
+0 errors, 0 warnings, 0 informations

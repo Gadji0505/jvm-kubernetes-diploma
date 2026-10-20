@@ -43,6 +43,7 @@ class ControllerFixture(protocol.ActuationFixture):
             pod['status']['containerStatuses'][0]['imageID'] = 'containerd://sha256:' + 'a' * 64
         self.prom_mode, self.work_status = 'normal', 200
         self.restart_on_gc = False
+        self.memory_fault_on_work = self.memory_fault_on_gc = None
         self.route_change_on_gc = None
         self.work_requests = 0
         self.prom_queries = []
@@ -51,6 +52,9 @@ class ControllerFixture(protocol.ActuationFixture):
 
         async def work(request):
             self.work_requests += 1
+            if self.memory_fault_on_work is not None:
+                fault, self.memory_fault_on_work = self.memory_fault_on_work, None
+                self.inject_memory_fault(fault)
             return web.json_response({'profile': request.query['profile']}, status=self.work_status)
 
         async def prometheus(request):
@@ -84,6 +88,9 @@ class ControllerFixture(protocol.ActuationFixture):
                     status['restartCount'] += 1
                     status['containerID'] = 'containerd://' + 'f' * 64
                     self.configs[name]['jvmRunId'] += '-restarted'
+                if self.memory_fault_on_gc is not None:
+                    fault, self.memory_fault_on_gc = self.memory_fault_on_gc, None
+                    self.inject_memory_fault(fault)
                 if self.route_change_on_gc is not None:
                     change, self.route_change_on_gc = self.route_change_on_gc, None
                     if change == 'delete':
@@ -159,6 +166,19 @@ class ControllerFixture(protocol.ActuationFixture):
             while self.ledger.pending is None or self.ledger.pending.phase != 'measuring':
                 await asyncio.sleep(0.01)
 
+    def inject_memory_fault(self, fault):
+        memory = self.configs[next(iter(self.configs))]['memoryEvents']
+        if fault == 'kill':
+            memory['oomKills'] += 1
+            memory['oomEvents'] += 1
+            memory['maxEvents'] += 1
+        elif fault == 'missing':
+            self.configs[next(iter(self.configs))]['memoryEvents'] = None
+        elif fault == 'path':
+            memory['cgroupPath'] += 'moved'
+        else:
+            raise ValueError('Unknown declared memory fault fixture')
+
 
 
 
@@ -214,6 +234,112 @@ class ControllerFixture(protocol.ActuationFixture):
 
 
 class ControllerHttpTests(ControllerFixture):
+    async def test_child_oom_during_resize_rolls_back_before_sending_new_traffic(self):
+        controller = await self.make_controller(seed=14)
+        await controller.run([1])
+        offered = self.work_requests
+        self.oom_on_resource_write = True
+        records = await controller.run([1])
+        self.assertFalse(records[-1].keep_candidate)
+        self.assertIsNone(records[-1].decision.measurement)
+        self.assertEqual(offered, self.work_requests)
+        self.assertEqual(self.baseline, await self.current())
+
+    async def test_oom_in_new_rollout_container_is_not_treated_as_an_old_historical_event(self):
+        controller = await self.make_controller(seed=14, route='rollout')
+        await controller.run([1])
+        offered = self.work_requests
+        self.oom_in_new_cohort = True
+        records = await controller.run([1])
+        self.assertFalse(records[-1].keep_candidate)
+        self.assertIsNone(records[-1].decision.measurement)
+        self.assertEqual(offered, self.work_requests)
+        self.assertEqual(self.baseline, await self.current())
+
+    async def test_child_oom_during_traffic_is_an_infeasible_observation_without_a_restart(self):
+        controller = await self.make_controller(seed=14)
+        await controller.run([1])
+        identities = (await controller.reader.snapshot()).identities
+        self.memory_fault_on_work = 'kill'
+        records = await controller.run([1])
+        self.assertFalse(records[-1].keep_candidate)
+        self.assertEqual(1, self.model.observations[-1].measurement.oom_kills)
+        self.assertEqual(0, self.model.observations[-1].measurement.restarts)
+        self.assertFalse(self.model.observations[-1].assessment.feasible)
+        self.assertEqual(identities, (await controller.reader.snapshot()).identities)
+        self.assertEqual(self.baseline, await self.current())
+
+    async def test_sensor_loss_during_traffic_rolls_back_without_a_numeric_observation(self):
+        controller = await self.make_controller(seed=14)
+        await controller.run([1])
+        self.memory_fault_on_work = 'missing'
+        records = await controller.run([1])
+        self.assertFalse(records[-1].keep_candidate)
+        self.assertIsNone(records[-1].decision.measurement)
+        self.assertEqual(1, len(self.model.observations))
+        self.assertEqual(1, len(self.model.failed_trials))
+        self.assertEqual(self.baseline, await self.current())
+
+    async def test_missing_sensor_rejects_new_trial_before_any_target_write(self):
+        controller = await self.make_controller(seed=14)
+        await controller.run([1])
+        self.inject_memory_fault('missing')
+        writes = copy.deepcopy(self.target_writes())
+        await controller.run([1])
+        self.assertEqual(writes, self.target_writes())
+        self.assertEqual(1, len(self.model.observations))
+
+    async def test_oom_after_window_vetoes_accept_but_preserves_actual_window_result(self):
+        controller = await self.make_controller(seed=14)
+        await controller.run([1])
+        self.memory_fault_on_gc = 'kill'
+        records = await controller.run([1])
+        self.assertTrue(records[-1].decision.accept)
+        self.assertFalse(records[-1].keep_candidate)
+        self.assertTrue(records[-1].revocation.startswith('memory_event_safety_veto:'))
+        # This kill happened after the bracketed window, so its performance
+        # observation is retained verbatim; the independent acceptance is vetoed.
+        self.assertEqual(0, self.model.observations[-1].measurement.oom_kills)
+        self.assertEqual(self.baseline, await self.current())
+
+    async def test_sensor_loss_after_window_vetoes_accept_and_still_restores_resources(self):
+        controller = await self.make_controller(seed=14)
+        await controller.run([1])
+        self.memory_fault_on_gc = 'missing'
+        records = await controller.run([1])
+        self.assertTrue(records[-1].decision.accept)
+        self.assertFalse(records[-1].keep_candidate)
+        self.assertTrue(records[-1].revocation.startswith('memory_event_safety_veto:'))
+        self.assertEqual(self.baseline, await self.current())
+
+    async def test_reopened_durable_accept_uses_persisted_initial_kernel_counters(self):
+        controller = await self.make_controller(seed=14)
+        await controller.run([1])
+        proposal = self.model.ask(self.program.context(1))
+        op = str(uuid.uuid4())
+        self.ledger.begin(proposal, self.baseline, 'rollout', operation_id=op,
+            reference_objective=self.model.observations[0].assessment.objective)
+        async with KubernetesLease(self.client, 'jvm-opt') as lease:
+            actor = RolloutActuator(self.client, self.ref, lease, self.journal, self.policy.rollout)
+            applied = await actor.apply(proposal.configuration, proposal.trial_id, operation_id=op)
+            self.ledger.applied(op, applied.after.identities, tuple(p.restarts for p in applied.after.pods), applied.after.memory_events)
+            self.ledger.measuring(op)
+            _, load = await run_load(self.service, self.program.stages, self.program.runner,
+                self.scratch / 'before-oom-crash.jsonl', warmup_s=self.program.warmup_s)
+            after = await controller.reader.snapshot()
+            scope = MetricScope('jvm-opt', 'target', applied.after.identities, proposal.trial_id)
+            report = await self.collector.collect(scope, load, applied.after.window_to(after))
+            self.assertTrue(self.ledger.decide(op, report.measurement).accept)
+        self.inject_memory_fault('kill')
+        offered = self.work_requests
+        controller = await self.reopen_controller()
+        records = await controller.run([])
+        self.assertFalse(records[-1].keep_candidate)
+        self.assertTrue(records[-1].revocation.startswith('memory_event_safety_veto:'))
+        self.assertEqual(offered, self.work_requests)
+        self.assertEqual(self.baseline, await self.current())
+        self.assertEqual(2, len(self.model.observations))
+
     async def test_baseline_initial_and_bayesian_trials_use_real_http_and_new_measurements(self):
         controller = await self.make_controller()
         records = await controller.run([1, 1, 1])
@@ -357,7 +483,7 @@ class ControllerHttpTests(ControllerFixture):
         async with KubernetesLease(self.client, 'jvm-opt') as lease:
             actor = RolloutActuator(self.client, self.ref, lease, self.journal, self.policy.rollout)
             applied = await actor.apply(proposal.configuration, proposal.trial_id, operation_id=op)
-            self.ledger.applied(op, applied.after.identities, tuple(p.restarts for p in applied.after.pods))
+            self.ledger.applied(op, applied.after.identities, tuple(p.restarts for p in applied.after.pods), applied.after.memory_events)
             self.ledger.measuring(op)
             _, load = await run_load(self.service, self.program.stages, self.program.runner,
                 self.scratch / 'pre-crash-traffic.jsonl', warmup_s=self.program.warmup_s)
@@ -396,7 +522,7 @@ class ControllerHttpTests(ControllerFixture):
         async with KubernetesLease(self.client, 'jvm-opt') as lease:
             actor = RolloutActuator(self.client, self.ref, lease, self.journal, self.policy.rollout)
             result = await actor.apply(proposal.configuration, proposal.trial_id, operation_id=op)
-            self.ledger.applied(op, result.after.identities, tuple(p.restarts for p in result.after.pods))
+            self.ledger.applied(op, result.after.identities, tuple(p.restarts for p in result.after.pods), result.after.memory_events)
             self.ledger.measuring(op)
         controller = await self.reopen_controller()
         recovered = await controller.run([])
@@ -416,7 +542,7 @@ class ControllerHttpTests(ControllerFixture):
         async with KubernetesLease(self.client, 'jvm-opt') as lease:
             actor = RolloutActuator(self.client, self.ref, lease, self.journal, self.policy.rollout)
             applied = await actor.apply(proposal.configuration, proposal.trial_id, operation_id=op)
-            self.ledger.applied(op, applied.after.identities, tuple(p.restarts for p in applied.after.pods))
+            self.ledger.applied(op, applied.after.identities, tuple(p.restarts for p in applied.after.pods), applied.after.memory_events)
         self.service_api = None
         controller = await self.reopen_controller()
         records = await controller.run([])

@@ -39,7 +39,10 @@ class KubernetesHttpTests(unittest.IsolatedAsyncioTestCase):
             'ready': True, 'restartCount': 0, 'lastState': {}, 'containerID': 'containerd://' + 'a' * 64,
             'resources': copy.deepcopy(self.resources)}]}}
         self.config = {'jvmRunId': 'test-jvm-uuid', 'initialHeapBytes': 128 * 1024 ** 2,
-                       'maximumHeapBytes': 512 * 1024 ** 2, 'availableProcessors': 1}
+                       'maximumHeapBytes': 512 * 1024 ** 2, 'availableProcessors': 1,
+                       'memoryEvents': {'available': True, 'unavailableReason': None, 'cgroupPath': '/',
+                         'eventsFile': '/sys/fs/cgroup/memory.events.local', 'scope': 'cgroup_v2_local',
+                         'oomEvents': 0, 'oomKills': 0, 'maxEvents': 0, 'observedAtEpochMillis': int(time.time() * 1000)}}
 
         async def handler(request: web.Request) -> web.Response:
             self.calls.append((request.path, dict(request.query)))
@@ -69,6 +72,8 @@ class KubernetesHttpTests(unittest.IsolatedAsyncioTestCase):
                     pod['status']['containerStatuses'][0]['containerID'] = 'containerd://' + 'b' * 64
                 return web.json_response({'metadata': {'resourceVersion': str(10 + self.pod_lists)}, 'items': [pod]})
             if request.path.endswith('/configuration'):
+                if self.config.get('memoryEvents') is not None:
+                    self.config['memoryEvents']['observedAtEpochMillis'] = int(time.time() * 1000)
                 return web.json_response(self.config)
             if request.path.endswith('/pages'):
                 continuation = request.query.get('continue', '')
@@ -127,6 +132,42 @@ class KubernetesHttpTests(unittest.IsolatedAsyncioTestCase):
         async with self.client() as client:
             with self.assertRaisesRegex(KubernetesDataError, 'restart count'):
                 await RuntimeReader(client, self.ref).snapshot()
+
+    async def test_child_oom_changes_counter_without_a_container_restart(self) -> None:
+        async with self.client() as client:
+            reader = RuntimeReader(client, self.ref)
+            before = await reader.snapshot()
+            self.config['memoryEvents'].update({'oomKills': 1, 'oomEvents': 2, 'maxEvents': 4})
+            after = await reader.snapshot()
+        window = before.window_to(after)
+        self.assertEqual(before.identities, after.identities)
+        self.assertEqual(0, window.restarts)
+        self.assertEqual(1, window.oom_kills)
+
+    async def test_missing_sensor_still_allows_resource_snapshot_but_not_measurement(self) -> None:
+        async with self.client() as client:
+            reader = RuntimeReader(client, self.ref)
+            before = await reader.snapshot()
+            self.config.pop('memoryEvents')
+            after = await reader.snapshot()
+        self.assertEqual(before.pods[0].desired_resources, after.pods[0].desired_resources)
+        with self.assertRaisesRegex(KubernetesDataError, 'memory event'):
+            before.window_to(after)
+
+    async def test_memory_counter_reset_and_source_change_invalidate_window(self) -> None:
+        async with self.client() as client:
+            reader = RuntimeReader(client, self.ref)
+            self.config['memoryEvents']['oomKills'] = 1
+            before = await reader.snapshot()
+            self.config['memoryEvents']['oomKills'] = 0
+            after = await reader.snapshot()
+            with self.assertRaisesRegex(KubernetesDataError, 'backwards'):
+                before.window_to(after)
+            self.config['memoryEvents']['oomKills'] = 1
+            self.config['memoryEvents']['cgroupPath'] = '/moved'
+            after = await reader.snapshot()
+            with self.assertRaisesRegex(KubernetesDataError, 'source changed'):
+                before.window_to(after)
 
     async def test_rollout_and_restart_during_snapshot_are_rejected(self) -> None:
         self.deployment['status']['updatedReplicas'] = 0

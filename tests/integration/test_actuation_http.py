@@ -6,6 +6,7 @@ import json
 import re
 import shutil
 import sys
+import time
 import unittest
 import uuid
 from dataclasses import replace
@@ -22,6 +23,13 @@ from jvm_optimizer.coordination import KubernetesLease
 from jvm_optimizer.domain import Configuration
 from jvm_optimizer.journal import Journal
 from jvm_optimizer.kubernetes import KubernetesClient, KubernetesOptions, KubernetesStatusError, WorkloadRef
+
+
+def memory_events_fixture():
+    """Declared synthetic kernel contract data, never benchmark evidence."""
+    return {'available': True, 'unavailableReason': None, 'cgroupPath': '/',
+        'eventsFile': '/sys/fs/cgroup/memory.events.local', 'scope': 'cgroup_v2_local',
+        'oomEvents': 0, 'oomKills': 0, 'maxEvents': 0, 'observedAtEpochMillis': int(time.time() * 1000)}
 
 
 def patched(document, operations):
@@ -54,6 +62,7 @@ class ActuationFixture(unittest.IsolatedAsyncioTestCase):
         self.rollout_controller = False
         self.rollout_fault = None
         self.rollout_pending = False
+        self.oom_on_resource_write = self.oom_in_new_cohort = False
         self.writes = []
         self.lease = None
         self.service_api = {'apiVersion': 'v1', 'kind': 'Service', 'metadata': {
@@ -87,7 +96,7 @@ class ActuationFixture(unittest.IsolatedAsyncioTestCase):
                     'containerStatuses': [{'name': 'target', 'state': {'running': {}}, 'lastState': {}, 'ready': True,
                     'restartCount': 0, 'containerID': 'containerd://' + str(i) * 64, 'resources': copy.deepcopy(resources)}]}}
             self.configs[name] = {'jvmRunId': f'jvm-process-{i}', 'initialHeapBytes': 128 * 1024 ** 2,
-                                 'maximumHeapBytes': 512 * 1024 ** 2, 'availableProcessors': 1}
+                                 'maximumHeapBytes': 512 * 1024 ** 2, 'availableProcessors': 1, 'memoryEvents': memory_events_fixture()}
         template = copy.deepcopy(self.pods['target-a']['spec'])
         template.pop('nodeName')
         template['containers'][0].update({'image': 'target:fixture', 'env': [
@@ -114,6 +123,8 @@ class ActuationFixture(unittest.IsolatedAsyncioTestCase):
                 return web.json_response({'metadata': {'resourceVersion': str(self.version)}, 'items': list(self.pods.values())})
             if path.endswith('/proxy/configuration'):
                 name = path.split('/pods/')[1].split(':')[0]
+                if self.configs[name].get('memoryEvents') is not None:
+                    self.configs[name]['memoryEvents']['observedAtEpochMillis'] = int(time.time() * 1000)
                 return web.json_response(self.configs[name])
             if '/leases' in path:
                 if request.method == 'GET':
@@ -157,6 +168,11 @@ class ActuationFixture(unittest.IsolatedAsyncioTestCase):
                 return web.json_response(changed)
             self.writes.append((kind, name, copy.deepcopy(operations)))
             if kind == 'pod':
+                if self.oom_on_resource_write:
+                    self.oom_on_resource_write = False
+                    memory = self.configs[name]['memoryEvents']
+                    for field in ('oomKills', 'oomEvents', 'maxEvents'):
+                        memory[field] += 1
                 cpu = changed['spec']['containers'][0]['resources']['requests']['cpu']
                 candidate = cpu == '600m'
                 if self.mode == 'fail_second' and name == 'target-b' and candidate:
@@ -276,7 +292,11 @@ class ActuationFixture(unittest.IsolatedAsyncioTestCase):
                            'resources': copy.deepcopy(container['resources'])})
             self.pods[name] = pod
             self.configs[name] = {'jvmRunId': 'jvm-rollout-' + uuid.uuid4().hex, 'initialHeapBytes': initial,
-                                  'maximumHeapBytes': maximum, 'availableProcessors': 1}
+                                  'maximumHeapBytes': maximum, 'availableProcessors': 1, 'memoryEvents': memory_events_fixture()}
+            if self.oom_in_new_cohort:
+                self.oom_in_new_cohort = False
+                for field in ('oomKills', 'oomEvents', 'maxEvents'):
+                    self.configs[name]['memoryEvents'][field] = 1
         status.update({'replicas': len(self.pods), 'updatedReplicas': len(self.pods),
                        'readyReplicas': len(self.pods), 'availableReplicas': len(self.pods)})
 

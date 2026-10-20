@@ -18,6 +18,7 @@ import aiohttp
 
 from .domain import finite, integer
 from .journal import mapping
+from .memory_events import MemoryEvents
 from .telemetry import PodIdentity, RuntimeWindow, validate_dns
 
 
@@ -330,6 +331,7 @@ class PodRuntime:
     applied_resources: ContainerResources | None
     node: str
     qos_class: str
+    memory_events: MemoryEvents | None = field(compare=False)
     # Raw API/config data is retained for audit, excluded from equality of snapshots.
     raw_pod: dict[str, object] = field(compare=False, repr=False)
     raw_configuration: dict[str, object] = field(compare=False, repr=False)
@@ -347,6 +349,15 @@ class RuntimeSnapshot:
     def identities(self) -> tuple[PodIdentity, ...]:
         return tuple(p.identity for p in self.pods)
 
+    @property
+    def memory_events(self) -> tuple[MemoryEvents, ...]:
+        result: list[MemoryEvents] = []
+        for pod in self.pods:
+            if pod.memory_events is None:
+                raise KubernetesDataError('Missing or invalid exact cgroup memory event counters')
+            result.append(pod.memory_events)
+        return tuple(result)
+
     def window_to(self, after: RuntimeSnapshot) -> RuntimeWindow:
         if (self.deployment_uid != after.deployment_uid or self.deployment_generation != after.deployment_generation
                 or self.completed_at > after.started_at or self.identities != after.identities):
@@ -354,9 +365,12 @@ class RuntimeSnapshot:
         if self.pods != after.pods:
             # A ready cohort alone is insufficient: heap/resources/restart count must also stay fixed.
             raise KubernetesDataError("Runtime configuration changed within measurement window")
-        # Equal live container identities and equal cumulative restart counts prove no target
-        # container termination between snapshots. Restarted trials fail above, not zero-filled.
-        return RuntimeWindow(self.completed_at, after.started_at, self.identities, after.identities, 0, 0)
+        # A killed child can leave the main JVM/container/restart counter unchanged.
+        try:
+            kills = sum(before.delta(later) for before, later in zip(self.memory_events, after.memory_events, strict=True))
+        except ValueError as exc:
+            raise KubernetesDataError(str(exc)) from exc
+        return RuntimeWindow(self.completed_at, after.started_at, self.identities, after.identities, 0, kills)
 
 
 def _controller_uid(obj: dict[str, object], kind: str) -> str:
@@ -427,7 +441,8 @@ class RuntimeReader:
                           _int(config.get("availableProcessors"), "available processors", 1),
                           ContainerResources.parse(containers[0].get("resources")),
                           ContainerResources.parse(container["resources"]) if "resources" in container else None,
-                          _text(spec.get("nodeName"), "node name"), _text(status.get("qosClass"), "QoS class"), pod, config)
+                          _text(spec.get("nodeName"), "node name"), _text(status.get("qosClass"), "QoS class"),
+                          MemoryEvents.from_target(config.get('memoryEvents')), pod, config)
 
     def pod_proxy_path(self, pod: str, endpoint: str = "configuration") -> str:
         validate_dns(pod, subdomain=True)

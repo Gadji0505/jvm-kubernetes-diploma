@@ -4,7 +4,7 @@
 
 CLI использует RunConfiguration schema1 и закрытый registry локальных dataclasses. JSON не может выбрать модуль, executable или класс. Field hints проверяются рекурсивно, неизвестные/повторные ключи и implicit string/bool/integer coercion запрещены. Dataclass defaults нормализуются тем же decoder, обеспечивая стабильный canonical JSON. Конфигурация ограничена1MiB, numeric overflow/nonfinite и excessive nesting считаются validation error.
 
-Новая campaign требует пустой state directory и сохраняет normalized configuration через exclusive write/flush/fsync. Затем открываются real hash-chain/process-lock journals. Resume сверяет исходную policy; исходный public binding берётся из ledger schema3 до чтения потенциально исчезнувшего Service. Потеря controller/model history после начатых попыток не заменяется новым пустым состоянием. Допустим только bootstrap prefix, в котором ещё не было model proposal или actor событий.
+Новая campaign требует пустой state directory и сохраняет normalized configuration через exclusive write/flush/fsync. Затем открываются real hash-chain/process-lock journals. Resume сверяет исходную policy; исходный public binding берётся из ledger descriptor (schema4 после ADR0011) до чтения потенциально исчезнувшего Service. Потеря controller/model history после начатых попыток не заменяется новым пустым состоянием. Допустим только bootstrap prefix, в котором ещё не было model proposal или actor событий.
 
 Бюджет CLI — общее число записанных попыток, включая calibration/interrupted/unapplied. Pending recovery выполняется прежде расчёта остатка. Already-recorded prefix load contexts должен совпасть с schedule; resume без аргументов использует сохранённый schedule. Recovery-only не создаёт новых измерений.
 

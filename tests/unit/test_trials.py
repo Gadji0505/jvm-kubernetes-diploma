@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src/optimizer-engine"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src/load-generator"))
+from jvm_optimizer.memory_events import MemoryEvents
 from jvm_optimizer.journal import Journal
 from jvm_optimizer.online import OnlineOptimizer, Proposal
 from jvm_optimizer.telemetry import PodIdentity
@@ -18,6 +19,7 @@ from test_online import CONTEXT, OPTIONS, scratch_directory
 BINDING = {"deployment_uid": "owned-deployment", "image_digest": "fixed-test-image", "traffic_shape": "constant"}
 COHORT = (PodIdentity("target-a", "00000000-0000-0000-0000-000000000001", "process-1", "containerd://" + "1" * 64),)
 
+MEMORY = (MemoryEvents('/', '/sys/fs/cgroup/memory.events.local', 0, 0, 0, 1),)
 
 class TrialLedgerTests(unittest.TestCase):
     def test_binding_is_durable_detached_and_read_under_the_real_lock(self):
@@ -49,6 +51,16 @@ class TrialLedgerTests(unittest.TestCase):
                 journal.append({'kind': 'trial_header', 'schema': 2, 'fingerprint': 'older-policy'})
             original = path.read_bytes()
             with self.assertRaises(ValueError):
+                TrialLedger.read_binding(path)
+            self.assertEqual(original, path.read_bytes())
+
+    def test_schema3_without_durable_kernel_counters_requires_explicit_migration(self):
+        with scratch_directory() as directory:
+            path = Path(directory) / 'trials'
+            with Journal(path) as journal:
+                journal.append({'kind': 'trial_header', 'schema': 3, 'binding': BINDING, 'fingerprint': 'a' * 64})
+            original = path.read_bytes()
+            with self.assertRaisesRegex(ValueError, 'migration'):
                 TrialLedger.read_binding(path)
             self.assertEqual(original, path.read_bytes())
 
@@ -85,7 +97,7 @@ class TrialLedgerTests(unittest.TestCase):
         return record.operation_id
 
     def measure(self, ledger, operation_id):
-        ledger.applied(operation_id, COHORT, (0,))
+        ledger.applied(operation_id, COHORT, (0,), MEMORY)
         ledger.measuring(operation_id)
 
     def test_real_files_reopen_at_each_stage_and_learn_only_at_completion(self):
@@ -97,9 +109,10 @@ class TrialLedgerTests(unittest.TestCase):
                     self.assertEqual("begun", ledger.pending.phase)
                 with TrialLedger(path, BINDING) as ledger:
                     ledger.verify_model(model)
-                    ledger.applied(op, COHORT, (0,))
+                    ledger.applied(op, COHORT, (0,), MEMORY)
                 with TrialLedger(path, BINDING) as ledger:
                     self.assertEqual(COHORT, ledger.pending.cohort)
+                    self.assertEqual(MEMORY, ledger.pending.memory_events)
                     ledger.measuring(op)
                     decision = ledger.decide(op, MEASUREMENT)
                     self.assertTrue(decision.accept)
@@ -164,7 +177,7 @@ class TrialLedgerTests(unittest.TestCase):
             op = str(uuid.uuid4())
             ledger.begin(orphan, CONFIG, "unapplied", operation_id=op)
             with self.assertRaises(ValueError):
-                ledger.applied(op, COHORT, (0,))
+                ledger.applied(op, COHORT, (0,), MEMORY)
             ledger.decide(op, failure="interrupted_before_begin")
             ledger.complete(op, model, CONFIG)
             op = self.baseline(ledger, model)
@@ -221,9 +234,10 @@ class TrialLedgerTests(unittest.TestCase):
             actions = (
                 lambda: ledger.measuring(op), lambda: ledger.decide(op, MEASUREMENT),
                 lambda: ledger.decide(op), lambda: ledger.decide(op, failure=""),
-                lambda: ledger.applied(str(uuid.uuid4()), COHORT, (0,)), lambda: ledger.applied(op, (), ()),
-                lambda: ledger.applied(op, COHORT, ()), lambda: ledger.applied(op, COHORT, (True,)),
-                lambda: ledger.applied(op, COHORT + COHORT, (0, 0)), lambda: ledger.complete(op, model, CONFIG),
+                lambda: ledger.applied(str(uuid.uuid4()), COHORT, (0,), MEMORY), lambda: ledger.applied(op, (), (), ()),
+                lambda: ledger.applied(op, COHORT, (), MEMORY), lambda: ledger.applied(op, COHORT, (True,), MEMORY),
+                lambda: ledger.applied(op, COHORT, (0,), ()),
+                lambda: ledger.applied(op, COHORT + COHORT, (0, 0), MEMORY + MEMORY), lambda: ledger.complete(op, model, CONFIG),
                 lambda: ledger.begin(model.pending, CONFIG, "baseline", operation_id=str(uuid.uuid4())),
             )
             for action in actions:

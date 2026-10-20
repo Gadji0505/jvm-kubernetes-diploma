@@ -282,6 +282,17 @@ class OnlineController:
             if record.route not in ("baseline", "unapplied"):
                 actor = resize if record.route == "in_place" else rollout
                 after = await actor.rollback(record.operation_id)
+        pending = self.ledger.pending
+        if pending is not None and pending.keep_candidate and self.model.pending == pending.proposal:
+            try:
+                kills = sum(before.delta(later) for before, later in zip(pending.memory_events, after.memory_events, strict=True))
+                if kills:
+                    raise ValueError('Kernel OOM kills increased after applied readiness')
+            except (KubernetesError, ValueError) as exc:
+                self.ledger.revoke(record.operation_id, 'memory_event_safety_veto:' + type(exc).__name__, self.model)
+                if record.route not in ('baseline', 'unapplied'):
+                    actor = resize if record.route == 'in_place' else rollout
+                    after = await actor.rollback(record.operation_id)
         actual = configuration_of(after)
         completed = self.ledger.complete(record.operation_id, self.model, actual)
         self.operations.append({"kind": "controller_trial_finalized", "operation_id": record.operation_id,
@@ -355,6 +366,9 @@ class OnlineController:
         current = await self.reader.snapshot()
         if configuration_of(current) != record.safe_before:
             raise RecoveryRequired("Actual configuration changed before the bounded trial apply")
+        _ = current.memory_events  # Require the sensor before any new resource mutation.
+        self.operations.append({'kind': 'controller_pre_apply_runtime', 'operation_id': record.operation_id,
+                                'runtime': asdict(current)})
         if record.route == "baseline":
             before = current
         else:
@@ -363,10 +377,18 @@ class OnlineController:
             before = applied.after
         if configuration_of(before) != record.proposal.configuration:
             raise RecoveryRequired("Actual configuration differs before measurement")
+        prior = {pod.identity: (pod.restarts, events) for pod, events in zip(current.pods, current.memory_events, strict=True)}
+        for pod, events in zip(before.pods, before.memory_events, strict=True):
+            previous = prior.get(pod.identity)
+            if previous is not None:
+                if pod.restarts != previous[0] or previous[1].delta(events):
+                    raise RecoveryRequired('Kernel OOM kill or restart occurred while applying the candidate')
+            elif record.route != 'rollout' or pod.restarts or events.oom_kills:
+                raise RecoveryRequired('New trial container already restarted or suffered a kernel OOM kill')
         route_before = await self.route_reader.wait_ready(before, self.service_identity,
             timeout_s=self.policy.route_timeout_s, poll_s=self.policy.route_poll_s)
         self.operations.append({"kind": "controller_route_before", "operation_id": record.operation_id, "proof": asdict(route_before)})
-        self.ledger.applied(record.operation_id, before.identities, tuple(p.restarts for p in before.pods))
+        self.ledger.applied(record.operation_id, before.identities, tuple(p.restarts for p in before.pods), before.memory_events)
         self.ledger.measuring(record.operation_id)
         raw_log = self.raw_directory / f"trial-{record.proposal.trial_id}-{record.operation_id}.requests.jsonl"
         warmup, load = await run_load(self.service_url, self.program.scaled(scale), self.program.runner,
@@ -380,7 +402,8 @@ class OnlineController:
         # Retain raw telemetry and traffic provenance before recording the decision.
         self.operations.append({"kind": "controller_measurement", "operation_id": record.operation_id,
             "raw_log": str(raw_log.resolve()), "warmup": asdict(warmup) if warmup is not None else None,
-            "load": asdict(load), "report": asdict(report), "route_before": asdict(route_before), "route_after": asdict(route_after)})
+            "load": asdict(load), "report": asdict(report), "runtime_before": asdict(before), "runtime_after": asdict(after),
+            "route_before": asdict(route_before), "route_after": asdict(route_after)})
         await self._guard(lease)
         self.ledger.decide(record.operation_id, report.measurement)
         return await self._finalize(lease, resize, rollout)

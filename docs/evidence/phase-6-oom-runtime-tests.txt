@@ -1,0 +1,48 @@
+test_exact_integer_schema_and_paths_are_required (test_memory_events.MemoryEventsTests.test_exact_integer_schema_and_paths_are_required) ... ok
+test_monotonic_counters_allow_zero_only_after_actual_source_comparison (test_memory_events.MemoryEventsTests.test_monotonic_counters_allow_zero_only_after_actual_source_comparison) ... ok
+test_reset_moved_source_and_backwards_source_clock_are_not_zero (test_memory_events.MemoryEventsTests.test_reset_moved_source_and_backwards_source_clock_are_not_zero) ... ok
+test_roundtrip_preserves_initial_counter_for_a_real_file_journal (test_memory_events.MemoryEventsTests.test_roundtrip_preserves_initial_counter_for_a_real_file_journal) ... ok
+test_saved_genuine_child_oom_is_one_kill_despite_unchanged_jvm (test_memory_events.MemoryEventsTests.test_saved_genuine_child_oom_is_one_kill_despite_unchanged_jvm) ... ok
+test_unavailable_or_malformed_target_data_never_invents_zero (test_memory_events.MemoryEventsTests.test_unavailable_or_malformed_target_data_never_invents_zero) ... ok
+test_accept_cannot_be_revoked_after_learning (test_trials.TrialLedgerTests.test_accept_cannot_be_revoked_after_learning) ... ok
+test_binding_is_durable_detached_and_read_under_the_real_lock (test_trials.TrialLedgerTests.test_binding_is_durable_detached_and_read_under_the_real_lock) ... ok
+test_divergent_or_premature_model_resolution_blocks_recovery (test_trials.TrialLedgerTests.test_divergent_or_premature_model_resolution_blocks_recovery) ... ok
+test_illegal_transitions_preserve_file_and_state (test_trials.TrialLedgerTests.test_illegal_transitions_preserve_file_and_state) ... ok
+test_incomplete_metrics_are_retained_but_not_numeric_model_observations (test_trials.TrialLedgerTests.test_incomplete_metrics_are_retained_but_not_numeric_model_observations) ... ok
+test_interrupted_begin_and_orphan_ask_have_explicit_failure_records (test_trials.TrialLedgerTests.test_interrupted_begin_and_orphan_ask_have_explicit_failure_records) ... ok
+test_missing_and_older_descriptor_do_not_get_silently_migrated (test_trials.TrialLedgerTests.test_missing_and_older_descriptor_do_not_get_silently_migrated) ... ok
+test_model_failure_gap_is_recovered_without_duplicate_failure (test_trials.TrialLedgerTests.test_model_failure_gap_is_recovered_without_duplicate_failure) ... ok
+test_model_tell_gap_is_recovered_without_duplicate_learning (test_trials.TrialLedgerTests.test_model_tell_gap_is_recovered_without_duplicate_learning) ... ok
+test_real_files_reopen_at_each_stage_and_learn_only_at_completion (test_trials.TrialLedgerTests.test_real_files_reopen_at_each_stage_and_learn_only_at_completion) ... ok
+test_reference_mode_sequence_and_uuid_invariants (test_trials.TrialLedgerTests.test_reference_mode_sequence_and_uuid_invariants) ... ok
+test_revoked_accept_rolls_back_but_keeps_the_valid_observation (test_trials.TrialLedgerTests.test_revoked_accept_rolls_back_but_keeps_the_valid_observation) ... ok
+test_same_policy_and_environment_required_and_lock_released_on_rejection (test_trials.TrialLedgerTests.test_same_policy_and_environment_required_and_lock_released_on_rejection) ... ok
+test_valid_hash_chain_cannot_hide_forged_accept_decision (test_trials.TrialLedgerTests.test_valid_hash_chain_cannot_hide_forged_accept_decision) ... ok
+test_valid_slo_breach_and_worse_objective_are_observations_after_rollback (test_trials.TrialLedgerTests.test_valid_slo_breach_and_worse_objective_are_observations_after_rollback) ... ok
+test_wrong_actual_state_cannot_train_or_complete (test_trials.TrialLedgerTests.test_wrong_actual_state_cannot_train_or_complete) ... ok
+test_absent_restart_count_is_never_zero (test_kubernetes_http.KubernetesHttpTests.test_absent_restart_count_is_never_zero) ... ok
+test_child_oom_changes_counter_without_a_container_restart (test_kubernetes_http.KubernetesHttpTests.test_child_oom_changes_counter_without_a_container_restart) ... ok
+test_complete_snapshot_and_window_are_attributed (test_kubernetes_http.KubernetesHttpTests.test_complete_snapshot_and_window_are_attributed) ... ok
+test_deadline_body_size_json_and_retry_limits (test_kubernetes_http.KubernetesHttpTests.test_deadline_body_size_json_and_retry_limits) ... ok
+test_lifecycle_and_path_validation (test_kubernetes_http.KubernetesHttpTests.test_lifecycle_and_path_validation) ... ok
+test_memory_counter_reset_and_source_change_invalidate_window (test_kubernetes_http.KubernetesHttpTests.test_memory_counter_reset_and_source_change_invalidate_window) ... ok
+test_missing_applied_resources_are_explicit_and_not_spec (test_kubernetes_http.KubernetesHttpTests.test_missing_applied_resources_are_explicit_and_not_spec) ... ok
+test_missing_sensor_still_allows_resource_snapshot_but_not_measurement (test_kubernetes_http.KubernetesHttpTests.test_missing_sensor_still_allows_resource_snapshot_but_not_measurement) ... ok
+test_pagination_preserves_snapshot_and_detects_bad_tokens (test_kubernetes_http.KubernetesHttpTests.test_pagination_preserves_snapshot_and_detects_bad_tokens) ... ok
+test_quantities_and_unsafe_origins (test_kubernetes_http.KubernetesHttpTests.test_quantities_and_unsafe_origins) ... ok
+test_rollout_and_restart_during_snapshot_are_rejected (test_kubernetes_http.KubernetesHttpTests.test_rollout_and_restart_during_snapshot_are_rejected) ... ok
+test_transient_retries_and_permanent_status_no_retry (test_kubernetes_http.KubernetesHttpTests.test_transient_retries_and_permanent_status_no_retry) ... ok
+test_unready_and_foreign_owned_workloads_fail_closed (test_kubernetes_http.KubernetesHttpTests.test_unready_and_foreign_owned_workloads_fail_closed) ... ok
+test_windows_reject_restart_and_changed_configuration (test_kubernetes_http.KubernetesHttpTests.test_windows_reject_restart_and_changed_configuration) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 2.275s
+
+OK
+c:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\memory_events.py
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\memory_events.py:24:21 - error: Unnecessary isinstance call; "str" is always an instance of "str" (reportUnnecessaryIsInstance)
+c:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\trials.py
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\trials.py:205:60 - error: Argument type is partially unknown
+    Argument corresponds to parameter "obj" in function "len"
+    Argument type is "list[Unknown]" (reportUnknownArgumentType)
+2 errors, 0 warnings, 0 informations

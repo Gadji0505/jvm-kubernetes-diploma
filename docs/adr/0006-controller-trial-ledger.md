@@ -11,3 +11,5 @@
 После durable decision controller должен подтвердить удалённое принятие либо откат и фактическую конфигурацию. Затем `complete` выполняет model tell/fail, а после его fsync — terminal fsync. При аварии между двумя последними записями существующий результат сравнивается целиком и не добавляется второй раз. Расхождение результатов блокирует восстановление.
 
 Proposal, сохранённый перед аварией до controller BEGIN, получает запись unapplied и failure после проверки отсутствия незавершённой remote operation. Параметры окружения, программы нагрузки, модели и протокола должны быть частью binding. Journal не заменяет Lease, server CAS, проверку образа/Deployment и состояние Kubernetes. Гарантия ограничена cooperative writer и наблюдаемыми remote invariants; распределённой атомарности между Kubernetes и локальными файлами нет.
+
+Дополнение2026-10-21: schema4 сохраняет actual initial MemoryEvents на applied-stage; exact kernel counters участвуют в window/final safety veto/recovery. Schema3 требует явной миграции; подробности ADR0011.

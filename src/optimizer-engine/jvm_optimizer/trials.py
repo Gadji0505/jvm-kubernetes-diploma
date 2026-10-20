@@ -16,6 +16,7 @@ from typing import Literal, cast
 from .actuation import planned_operation_id
 from .domain import Configuration, Measurement, SearchSpace, finite, integer
 from .journal import Journal, canonical, mapping
+from .memory_events import MemoryEvents
 from .objective import ObjectivePolicy, SLO, assess
 from .online import OnlineOptimizer, Proposal
 from .telemetry import PodIdentity
@@ -48,6 +49,7 @@ class TrialRecord:
     phase: Phase = "begun"
     cohort: tuple[PodIdentity, ...] = ()
     restarts: tuple[int, ...] = ()
+    memory_events: tuple[MemoryEvents, ...] = ()
     decision: TrialDecision | None = None
     completed_at: float | None = None
     revocation: str | None = None
@@ -72,7 +74,7 @@ class TrialLedger:
         self._records: list[TrialRecord] = []
         self._closed = False
         self._journal = Journal(path)
-        header: dict[str, object] = {"kind": "trial_header", "schema": 3, "binding": self.binding, "fingerprint": hashlib.sha256(canonical({
+        header: dict[str, object] = {"kind": "trial_header", "schema": 4, "binding": self.binding, "fingerprint": hashlib.sha256(canonical({
             "binding": binding, "space": asdict(space), "slo": asdict(slo), "objective": asdict(policy),
             "acceptance_tolerance": acceptance_tolerance})).hexdigest()}
         try:
@@ -113,7 +115,7 @@ class TrialLedger:
                 raise ValueError("A controller binding has not been persisted")
             header = events[0]
             if (set(header) != {"kind", "schema", "binding", "fingerprint"} or header.get("kind") != "trial_header"
-                    or type(header.get("schema")) is not int or header.get("schema") != 3):
+                    or type(header.get("schema")) is not int or header.get("schema") != 4):
                 raise ValueError("Unsupported controller descriptor schema; explicit migration required")
             return mapping(header["binding"], "persisted controller binding")
 
@@ -177,7 +179,7 @@ class TrialLedger:
             records.append(TrialRecord(proposal, operation_id, route, safe, reference, at))
         else:
             record = self._active(cast(str, event.get("operation_id")))
-            if kind == "trial_applied" and set(event) == {"kind", "operation_id", "cohort", "restarts"}:
+            if kind == "trial_applied" and set(event) == {"kind", "operation_id", "cohort", "restarts", "memory_events"}:
                 if record.phase != "begun" or record.route == "unapplied":
                     raise ValueError("Applied stage does not follow an applicable begin")
                 raw = event["cohort"]
@@ -199,7 +201,11 @@ class TrialLedger:
                     raise ValueError("Applied cohort requires actual restart counts")
                 for count in counts:
                     integer("applied restart count", count, 0)
-                records[-1] = replace(record, phase="applied", cohort=tuple(pods), restarts=counts)
+                raw_memory = event['memory_events']
+                if not isinstance(raw_memory, list) or len(cast(list[object], raw_memory)) != len(pods):
+                    raise ValueError('Applied cohort requires exact initial memory event counters')
+                memory = tuple(MemoryEvents.from_dict(value) for value in cast(list[object], raw_memory))
+                records[-1] = replace(record, phase="applied", cohort=tuple(pods), restarts=counts, memory_events=memory)
             elif kind == "trial_measuring" and set(event) == {"kind", "operation_id"}:
                 if record.phase != "applied":
                     raise ValueError("Measurement must follow readiness")
@@ -254,9 +260,11 @@ class TrialLedger:
                       "route": route, "safe_before": safe_before.to_dict(), "reference_objective": reference_objective, "at": time.time()})
         return self._active(operation_id)
 
-    def applied(self, operation_id: str, cohort: tuple[PodIdentity, ...], restarts: tuple[int, ...]) -> None:
+    def applied(self, operation_id: str, cohort: tuple[PodIdentity, ...], restarts: tuple[int, ...],
+                memory_events: tuple[MemoryEvents, ...]) -> None:
         self._append({"kind": "trial_applied", "operation_id": operation_id,
-                      "cohort": [asdict(p) for p in cohort], "restarts": list(restarts)})
+                      "cohort": [asdict(p) for p in cohort], "restarts": list(restarts),
+                      "memory_events": [value.to_dict() for value in memory_events]})
 
     def measuring(self, operation_id: str) -> None:
         self._append({"kind": "trial_measuring", "operation_id": operation_id})
