@@ -1,0 +1,2 @@
+configmap/jvm-optimizer-online-6-5a-new-config
+job.batch/jvm-optimizer-online-6-5a-new

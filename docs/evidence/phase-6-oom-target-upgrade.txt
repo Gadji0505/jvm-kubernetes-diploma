@@ -1,0 +1,7 @@
+Release "jvm-platform" has been upgraded. Happy Helming!
+NAME: jvm-platform
+LAST DEPLOYED: Wed Oct 21 02:00:49 2026
+NAMESPACE: jvm-opt
+STATUS: deployed
+REVISION: 5
+TEST SUITE: None

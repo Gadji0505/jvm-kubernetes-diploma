@@ -1,7 +1,8 @@
 replicaCount: 2
 image:
   repository: jvm-opt-target
-  tag: "0.1.0-otel"
+  tag: "0.1.0-oom"
+  digest: "sha256:0d60df22ce4eeb272af0ff5d66d539a6284e49347d854ebb2666caf9580047c3"
   pullPolicy: Never
 jvm:
   xmsMiB: 128

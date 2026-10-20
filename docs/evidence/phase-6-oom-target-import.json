@@ -1,0 +1,151 @@
+{
+  "cluster_config_digest": "sha256:fb504e26b0e27a396bb61ca0db78004d3952d0e9050b468104940e844233da03",
+  "cluster_reference": "docker.io/library/jvm-opt-target@sha256:0d60df22ce4eeb272af0ff5d66d539a6284e49347d854ebb2666caf9580047c3",
+  "local_descriptor_id": "sha256:0d60df22ce4eeb272af0ff5d66d539a6284e49347d854ebb2666caf9580047c3",
+  "local_image": "jvm-opt-target:0.1.0-oom",
+  "nodes": {
+    "jvm-opt-control-plane": {
+      "config": {
+        "Entrypoint": [
+          "java",
+          "-jar",
+          "/app/app.jar"
+        ],
+        "Env": [
+          "PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "JAVA_HOME=/opt/java/openjdk",
+          "LANG=en_US.UTF-8",
+          "LANGUAGE=en_US:en",
+          "LC_ALL=en_US.UTF-8",
+          "JAVA_VERSION=jdk-21.0.11+10"
+        ],
+        "ExposedPorts": {
+          "8080/tcp": {}
+        },
+        "Labels": {
+          "org.opencontainers.image.created": "2026-08-17T09:02:45.677319+00:00",
+          "org.opencontainers.image.description": "The Ubuntu container image maintained by Canonical\n\nUbuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.\nIt is the world's most popular operating system across public clouds and OpenStack clouds.\nIt is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.\nFast, secure and simple, Ubuntu powers millions of PCs worldwide.\n",
+          "org.opencontainers.image.title": "ubuntu",
+          "org.opencontainers.image.version": "26.04"
+        },
+        "User": "app",
+        "WorkingDir": "/app"
+      },
+      "id": "sha256:fb504e26b0e27a396bb61ca0db78004d3952d0e9050b468104940e844233da03",
+      "repo_digests": [
+        "docker.io/library/import-2026-10-20@sha256:9b5605cc36e9556ae9d1cd8e45dfecc8528310578254470deccdf4433cf9eeb6",
+        "docker.io/library/jvm-opt-target@sha256:0d60df22ce4eeb272af0ff5d66d539a6284e49347d854ebb2666caf9580047c3"
+      ],
+      "repo_tags": [
+        "docker.io/library/jvm-opt-target:0.1.0-oom"
+      ],
+      "rootfs_diff_ids": [
+        "sha256:b577adbc0b589bb7c1d3be98cc4b703e8228ab4413156754445e8b20a001c5d3",
+        "sha256:168f4b64baaa0d1f3b8a1a27acfa9cd0f29527ebda716df024dfa0e9e8f24ef9",
+        "sha256:353a4db6dd24319665adbc7189d5c19a850f03d31a678c99210fbc65a027551a",
+        "sha256:bf4f473e433a9d3248b4c5299f4015026df2ab9cc345cde418077ba08b49539d",
+        "sha256:0a712b2fe35118a111ccff449305c573bae92f7658c114daa89744f9374a3100",
+        "sha256:e7a7f8c7234fc28cf770e3cab7485a803e2d27175b5054d70f3a86ad7c94cf30",
+        "sha256:2e31ca49108604576cf7976b55938a639b49bb7097033018ce1f88c5e5f61086",
+        "sha256:48b26b680602e67fe2ba0e434981ab61df4ce7b2374bec8a4c98d2a1d8bc4a40",
+        "sha256:ac36a09fdd9f48408ac1537fa77da067eb00f774bd7d072f3e4bc5bb61284ffe"
+      ]
+    },
+    "jvm-opt-worker": {
+      "config": {
+        "Entrypoint": [
+          "java",
+          "-jar",
+          "/app/app.jar"
+        ],
+        "Env": [
+          "PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "JAVA_HOME=/opt/java/openjdk",
+          "LANG=en_US.UTF-8",
+          "LANGUAGE=en_US:en",
+          "LC_ALL=en_US.UTF-8",
+          "JAVA_VERSION=jdk-21.0.11+10"
+        ],
+        "ExposedPorts": {
+          "8080/tcp": {}
+        },
+        "Labels": {
+          "org.opencontainers.image.created": "2026-08-17T09:02:45.677319+00:00",
+          "org.opencontainers.image.description": "The Ubuntu container image maintained by Canonical\n\nUbuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.\nIt is the world's most popular operating system across public clouds and OpenStack clouds.\nIt is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.\nFast, secure and simple, Ubuntu powers millions of PCs worldwide.\n",
+          "org.opencontainers.image.title": "ubuntu",
+          "org.opencontainers.image.version": "26.04"
+        },
+        "User": "app",
+        "WorkingDir": "/app"
+      },
+      "id": "sha256:fb504e26b0e27a396bb61ca0db78004d3952d0e9050b468104940e844233da03",
+      "repo_digests": [
+        "docker.io/library/import-2026-10-20@sha256:9b5605cc36e9556ae9d1cd8e45dfecc8528310578254470deccdf4433cf9eeb6",
+        "docker.io/library/jvm-opt-target@sha256:0d60df22ce4eeb272af0ff5d66d539a6284e49347d854ebb2666caf9580047c3"
+      ],
+      "repo_tags": [
+        "docker.io/library/jvm-opt-target:0.1.0-oom"
+      ],
+      "rootfs_diff_ids": [
+        "sha256:b577adbc0b589bb7c1d3be98cc4b703e8228ab4413156754445e8b20a001c5d3",
+        "sha256:168f4b64baaa0d1f3b8a1a27acfa9cd0f29527ebda716df024dfa0e9e8f24ef9",
+        "sha256:353a4db6dd24319665adbc7189d5c19a850f03d31a678c99210fbc65a027551a",
+        "sha256:bf4f473e433a9d3248b4c5299f4015026df2ab9cc345cde418077ba08b49539d",
+        "sha256:0a712b2fe35118a111ccff449305c573bae92f7658c114daa89744f9374a3100",
+        "sha256:e7a7f8c7234fc28cf770e3cab7485a803e2d27175b5054d70f3a86ad7c94cf30",
+        "sha256:2e31ca49108604576cf7976b55938a639b49bb7097033018ce1f88c5e5f61086",
+        "sha256:48b26b680602e67fe2ba0e434981ab61df4ce7b2374bec8a4c98d2a1d8bc4a40",
+        "sha256:ac36a09fdd9f48408ac1537fa77da067eb00f774bd7d072f3e4bc5bb61284ffe"
+      ]
+    },
+    "jvm-opt-worker2": {
+      "config": {
+        "Entrypoint": [
+          "java",
+          "-jar",
+          "/app/app.jar"
+        ],
+        "Env": [
+          "PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "JAVA_HOME=/opt/java/openjdk",
+          "LANG=en_US.UTF-8",
+          "LANGUAGE=en_US:en",
+          "LC_ALL=en_US.UTF-8",
+          "JAVA_VERSION=jdk-21.0.11+10"
+        ],
+        "ExposedPorts": {
+          "8080/tcp": {}
+        },
+        "Labels": {
+          "org.opencontainers.image.created": "2026-08-17T09:02:45.677319+00:00",
+          "org.opencontainers.image.description": "The Ubuntu container image maintained by Canonical\n\nUbuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.\nIt is the world's most popular operating system across public clouds and OpenStack clouds.\nIt is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.\nFast, secure and simple, Ubuntu powers millions of PCs worldwide.\n",
+          "org.opencontainers.image.title": "ubuntu",
+          "org.opencontainers.image.version": "26.04"
+        },
+        "User": "app",
+        "WorkingDir": "/app"
+      },
+      "id": "sha256:fb504e26b0e27a396bb61ca0db78004d3952d0e9050b468104940e844233da03",
+      "repo_digests": [
+        "docker.io/library/import-2026-10-20@sha256:9b5605cc36e9556ae9d1cd8e45dfecc8528310578254470deccdf4433cf9eeb6",
+        "docker.io/library/jvm-opt-target@sha256:0d60df22ce4eeb272af0ff5d66d539a6284e49347d854ebb2666caf9580047c3"
+      ],
+      "repo_tags": [
+        "docker.io/library/jvm-opt-target:0.1.0-oom"
+      ],
+      "rootfs_diff_ids": [
+        "sha256:b577adbc0b589bb7c1d3be98cc4b703e8228ab4413156754445e8b20a001c5d3",
+        "sha256:168f4b64baaa0d1f3b8a1a27acfa9cd0f29527ebda716df024dfa0e9e8f24ef9",
+        "sha256:353a4db6dd24319665adbc7189d5c19a850f03d31a678c99210fbc65a027551a",
+        "sha256:bf4f473e433a9d3248b4c5299f4015026df2ab9cc345cde418077ba08b49539d",
+        "sha256:0a712b2fe35118a111ccff449305c573bae92f7658c114daa89744f9374a3100",
+        "sha256:e7a7f8c7234fc28cf770e3cab7485a803e2d27175b5054d70f3a86ad7c94cf30",
+        "sha256:2e31ca49108604576cf7976b55938a639b49bb7097033018ce1f88c5e5f61086",
+        "sha256:48b26b680602e67fe2ba0e434981ab61df4ce7b2374bec8a4c98d2a1d8bc4a40",
+        "sha256:ac36a09fdd9f48408ac1537fa77da067eb00f774bd7d072f3e4bc5bb61284ffe"
+      ]
+    }
+  },
+  "scope": "Actual local build rootfs/config/platform equals imported CRI image on all three owned nodes; not a publisher signature",
+  "status": "PASS"
+}

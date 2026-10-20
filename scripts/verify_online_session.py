@@ -1,0 +1,127 @@
+"""Replay exported real journals and independently audit raw request/counter evidence."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import sys
+from dataclasses import asdict
+from pathlib import Path, PurePosixPath
+
+ROOT = Path(__file__).resolve().parents[1]
+for directory in ('.tools/python', 'src/optimizer-engine', 'src/load-generator'):
+    sys.path.insert(0, str(ROOT / directory))
+
+from jvm_optimizer.configuration import load_configuration
+from jvm_optimizer.journal import Journal
+from jvm_optimizer.memory_events import MemoryEvents
+from jvm_optimizer.online import OnlineOptimizer
+from jvm_optimizer.trials import TrialLedger
+
+
+def quantile(values: list[float], probability: float) -> float:
+    ordered = sorted(values)
+    position = probability * (len(ordered) - 1)
+    lower, upper = math.floor(position), math.ceil(position)
+    return ordered[lower] + (ordered[upper] - ordered[lower]) * (position - lower)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('directory', type=Path)
+    parser.add_argument('--attempts', type=int, required=True)
+    parser.add_argument('--require-modes', nargs='+', default=['baseline'])
+    args = parser.parse_args()
+    directory = args.directory.resolve()
+    exported = json.loads((directory / 'export-manifest.json').read_bytes())
+    assert exported['status'] == 'PASS' and exported['exporter_removed'] is True
+    hashes: dict[str, str] = {}
+    for row in exported['files']:
+        path = directory / row['path']
+        assert path.resolve().is_relative_to(directory)
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        assert digest == row['sha256'] and path.stat().st_size == row['bytes']
+        hashes[row['path']] = digest
+    for required in ('configuration.json', 'model.jsonl', 'trials.jsonl', 'operations.jsonl'):
+        assert required in hashes
+    config = load_configuration(directory / 'configuration.json')
+    binding = TrialLedger.read_binding(directory / 'trials.jsonl')
+    expected_runtime = json.loads((ROOT / 'docs/evidence/phase-6-oom-runner-image-check.txt').read_bytes())['runtime']
+    assert binding['engine_runtime'] == expected_runtime
+    with Journal(directory / 'operations.jsonl') as operations, OnlineOptimizer(directory / 'model.jsonl',
+        config.space, config.slo, config.objective, config.online, config.gp) as model, TrialLedger(directory / 'trials.jsonl',
+        binding, space=config.space, slo=config.slo, policy=config.objective) as ledger:
+        ledger.verify_model(model)
+        assert len(ledger.records) == args.attempts and ledger.pending is model.pending is None
+        measured = {event['operation_id']: event for event in operations.events if event.get('kind') == 'controller_measurement'}
+        finalized = {event['operation_id']: event for event in operations.events if event.get('kind') == 'controller_trial_finalized'}
+        rows: list[dict[str, object]] = []
+        for record in ledger.records:
+            assert record.phase == 'complete' and record.decision is not None
+            assert record.operation_id in finalized
+            item: dict[str, object] = {'trial': record.proposal.trial_id, 'mode': record.proposal.mode,
+                'route': record.route, 'configuration': record.proposal.configuration.to_dict(),
+                'keep_candidate': record.keep_candidate, 'failure': record.decision.failure, 'revocation': record.revocation}
+            if record.operation_id in measured:
+                event = measured[record.operation_id]
+                measurement = event['report']['measurement']
+                assert measurement == asdict(record.decision.measurement)
+                raw_path = PurePosixPath(event['raw_log']).relative_to('/data/' + exported['session'])
+                assert str(raw_path) in hashes
+                raw = [json.loads(line) for line in (directory / str(raw_path)).read_text(encoding='utf-8').splitlines()]
+                assert raw[0]['kind'] == 'header' and raw[-1]['kind'] == 'summary'
+                phases: dict[str, object] = {}
+                for phase, summary in (('warmup', raw[-1]['warmup']), ('measure', raw[-1]['measured'])):
+                    if summary is None:
+                        continue
+                    requests = [value for value in raw if value['kind'] == 'request' and value['phase'] == phase]
+                    counts = {'scheduled': len(requests), 'started': sum(value['started_at'] is not None for value in requests),
+                              'succeeded': sum(value['outcome'] == 'success' for value in requests),
+                              'dropped': sum(value['started_at'] is None for value in requests)}
+                    counts['failed'] = counts['started'] - counts['succeeded']
+                    assert all(summary[name] == value for name, value in counts.items())
+                    assert sorted(value['sequence'] for value in requests) == list(range(len(requests)))
+                    latencies = [value['latency_ms'] for value in requests if value['started_at'] is not None]
+                    for value in requests:
+                        if value['started_at'] is not None:
+                            assert abs((value['finished_at'] - value['scheduled_at']) * 1000 - value['latency_ms']) < 0.01
+                        if value['outcome'] == 'success':
+                            assert 200 <= value['status'] < 300
+                    for probability, key in ((0.95, 'p95_ms'), (0.99, 'p99_ms')):
+                        assert math.isclose(quantile(latencies, probability), summary[key], rel_tol=1e-10, abs_tol=1e-10)
+                    phases[phase] = counts | {'p95_ms': summary['p95_ms'], 'p99_ms': summary['p99_ms']}
+                assert raw[-1]['measured'] == event['load']
+                assert measurement['latency_p95_ms'] == event['load']['p95_ms']
+                before, after = event['runtime_before'], event['runtime_after']
+                assert before['completed_at'] <= event['load']['started_at']
+                assert after['started_at'] >= event['load']['drain_end_at']
+                assert [value['identity'] for value in before['pods']] == [value['identity'] for value in after['pods']]
+                kills = sum(MemoryEvents.from_dict(old['memory_events']).delta(MemoryEvents.from_dict(new['memory_events']))
+                            for old, new in zip(before['pods'], after['pods'], strict=True))
+                assert kills == measurement['oom_kills']
+                assert record.memory_events == tuple(MemoryEvents.from_dict(value['memory_events']) for value in before['pods'])
+                route_before, route_after = event['route_before'], event['route_after']
+                assert set(route_before) == set(route_after) == {'service', 'slices', 'endpoints', 'loopback_proxy', 'observed_at'}
+                assert all(route_before[key] == route_after[key] for key in route_before if key != 'observed_at')
+                assert route_before['observed_at'] <= event['load']['started_at']
+                assert route_after['observed_at'] >= event['load']['drain_end_at']
+                assert route_before['loopback_proxy'] is False
+                item.update({'measurement': measurement, 'traffic': phases,
+                    'complete_steps': event['report']['complete_steps'], 'expected_steps': event['report']['expected_steps']})
+            else:
+                assert record.decision.measurement is None
+            rows.append(item)
+        assert set(args.require_modes).issubset({row['mode'] for row in rows})
+        report = {'status': 'PASS', 'scope': 'Functional real-cluster trace audit; not an algorithm comparison or uniform per-Pod traffic proof',
+            'session': exported['session'], 'binding': binding, 'attempts': len(ledger.records),
+            'observations': len(model.observations), 'failed_trials': len(model.failed_trials), 'trials': rows}
+    assert all(hashlib.sha256((directory / name).read_bytes()).hexdigest() == digest for name, digest in hashes.items())
+    (directory / 'verification.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')
+    print('PASS three real journal hash chains/replay, independent raw traffic counts/quantiles, exact kernel delta, route bracket; source files unchanged')
+    print(json.dumps({'attempts': report['attempts'], 'observations': report['observations'], 'failed_trials': report['failed_trials'],
+                      'trials': [{key: row[key] for key in ('trial', 'mode', 'route', 'keep_candidate')} for row in rows]}))
+
+
+if __name__ == '__main__':
+    main()

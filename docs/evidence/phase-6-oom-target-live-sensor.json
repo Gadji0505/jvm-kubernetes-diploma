@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "at": 1792537415.0235002,
+  "jar_sha256": "7d6964c3e62e585d6f13e420704d324c2d5afcc980be3f99d3d70ac195ba4350",
+  "pods": [
+    {
+      "pod": "jvm-platform-target-85dc6b7bc-nkmbr",
+      "uid": "22d22157-248e-49c6-9b97-60366bb091ad",
+      "node": "jvm-opt-worker",
+      "image_id": "docker.io/library/import-2026-10-20@sha256:9b5605cc36e9556ae9d1cd8e45dfecc8528310578254470deccdf4433cf9eeb6",
+      "configuration": {
+        "jvmRunId": "22d22157-248e-49c6-9b97-60366bb091ad-c4847eef-d1c5-4265-afb3-8b5dd2eb5e51",
+        "javaVersion": "21.0.11+10-LTS",
+        "initialHeapBytes": 134217728,
+        "maximumHeapBytes": 536870912,
+        "availableProcessors": 1,
+        "collectors": [
+          "G1 Young Generation",
+          "G1 Concurrent GC",
+          "G1 Old Generation"
+        ],
+        "memoryEvents": {
+          "available": true,
+          "unavailableReason": null,
+          "cgroupPath": "/",
+          "eventsFile": "/sys/fs/cgroup/memory.events.local",
+          "scope": "cgroup_v2_local",
+          "oomEvents": 0,
+          "oomKills": 0,
+          "maxEvents": 0,
+          "observedAtEpochMillis": 1792537414300
+        }
+      },
+      "kernel_memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "jar_sha256": "7d6964c3e62e585d6f13e420704d324c2d5afcc980be3f99d3d70ac195ba4350",
+      "restarts": 0
+    },
+    {
+      "pod": "jvm-platform-target-85dc6b7bc-q9pqz",
+      "uid": "d54a0f04-444c-4777-85c1-548ffc1ed664",
+      "node": "jvm-opt-worker2",
+      "image_id": "docker.io/library/import-2026-10-20@sha256:9b5605cc36e9556ae9d1cd8e45dfecc8528310578254470deccdf4433cf9eeb6",
+      "configuration": {
+        "jvmRunId": "d54a0f04-444c-4777-85c1-548ffc1ed664-a6703f70-16d9-4b39-84f1-007dc82a8de6",
+        "javaVersion": "21.0.11+10-LTS",
+        "initialHeapBytes": 134217728,
+        "maximumHeapBytes": 536870912,
+        "availableProcessors": 1,
+        "collectors": [
+          "G1 Young Generation",
+          "G1 Concurrent GC",
+          "G1 Old Generation"
+        ],
+        "memoryEvents": {
+          "available": true,
+          "unavailableReason": null,
+          "cgroupPath": "/",
+          "eventsFile": "/sys/fs/cgroup/memory.events.local",
+          "scope": "cgroup_v2_local",
+          "oomEvents": 0,
+          "oomKills": 0,
+          "maxEvents": 0,
+          "observedAtEpochMillis": 1792537414841
+        }
+      },
+      "kernel_memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "jar_sha256": "7d6964c3e62e585d6f13e420704d324c2d5afcc980be3f99d3d70ac195ba4350",
+      "restarts": 0
+    }
+  ],
+  "scope": "Operator read-only target/JAR/kernel sensor baseline; online SA/TLS/traffic/learning verified separately"
+}

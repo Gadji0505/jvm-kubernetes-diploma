@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "session": "online-6-5a",
+  "files": [
+    {
+      "path": "configuration.json",
+      "bytes": 2917,
+      "sha256": "b5f983deea6c0fd6592b78c91aa9a2aa905b4824c3d18f1b4dd1f47948afc347"
+    },
+    {
+      "path": "model.jsonl",
+      "bytes": 1508,
+      "sha256": "7050f294fb1ca1d6a040027422152cc121867bd34caf6beb2b7fd0f050b5c921"
+    },
+    {
+      "path": "model.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "operations.jsonl",
+      "bytes": 141311,
+      "sha256": "3713b574adf03d11a59447e102e6c1b63f0a7a88247c6f86da1486ed76f1f7e8"
+    },
+    {
+      "path": "operations.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "requests/trial-1-3bcaca47-8b35-4520-babe-d6ed98a50f10.requests.jsonl",
+      "bytes": 582311,
+      "sha256": "73540b6db01072b49cde83a379408991e2ee4eb64d3661038fe844a34a9cb494"
+    },
+    {
+      "path": "trials.jsonl",
+      "bytes": 6733,
+      "sha256": "b8e3a2888fdf7669d2d58c8e954a72cd93f6d205b6a57a53a81a3cfbf0c56075"
+    },
+    {
+      "path": "trials.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    }
+  ],
+  "raw_bytes": 734783,
+  "archive_sha256": "cec6972add41dd89630fa7abaff6d3d4c24877e938baa156ae41946c1e7e14cf",
+  "exporter_pod_uid": "095624f9-903a-4385-8a8a-8ba2ad232970",
+  "pvc_uid": "38458d00-3285-4088-8437-e5c98d776e9c",
+  "scope": "Byte-exact terminal session export; does not validate optimizer measurements or hash-chain semantics",
+  "exporter_removed": true
+}

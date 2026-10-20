@@ -1,0 +1,1 @@
+docker.io/library/jvm-opt-optimizer@sha256:801a35225136223331e0e7d5a0b6165da0b6f793c8b0f0e7d77cc766cfe966eb

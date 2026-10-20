@@ -1,4 +1,4 @@
-"""Load local runner and attest kind's actual CRI digest after archive import."""
+"""Load dedicated local target/runner and attest kind's actual image identity."""
 from __future__ import annotations
 
 import argparse
@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 NODES = {'jvm-opt-control-plane', 'jvm-opt-worker', 'jvm-opt-worker2'}
+IMAGES = {'jvm-opt-optimizer:0.1.0-runner', 'jvm-opt-target:0.1.0-oom'}
 
 
 def command(*args: str) -> str:
@@ -17,11 +18,9 @@ def command(*args: str) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--image', default='jvm-opt-optimizer:0.1.0-runner')
+    parser.add_argument('--image', choices=sorted(IMAGES), default='jvm-opt-optimizer:0.1.0-runner')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    if args.image != 'jvm-opt-optimizer:0.1.0-runner':
-        raise ValueError('This verifier only loads the dedicated laboratory runner')
     kind = str(ROOT / '.tools/bin/kind.exe')
     nodes = set(command(kind, 'get', 'nodes', '--name', 'jvm-opt').splitlines())
     if nodes != NODES:
@@ -29,7 +28,7 @@ def main() -> None:
     original = json.loads(command('docker', 'image', 'inspect', args.image))[0]
     command(kind, 'load', 'docker-image', args.image, '--name', 'jvm-opt')
     tag = 'docker.io/library/' + args.image
-    pinned = 'docker.io/library/jvm-opt-optimizer@' + original['Id']
+    pinned = 'docker.io/library/' + args.image.rsplit(':', 1)[0] + '@' + original['Id']
     reports: dict[str, object] = {}
     references: set[str] = set()
     config_digests: set[str] = set()

@@ -41,3 +41,11 @@ Job имеет backoffLimit0 и restartPolicyNever: сбой не вызывае
 `phase-6-runner-job-alias-*`: Pod завершился0, restart0, фактический UID/GID10001, bound PVC и полный runtime fingerprint совпали с Docker check. `check` не обращается к API/Prometheus и не пишет state, поэтому этот запуск подтверждает упаковку/планирование/security context, а не живой online цикл или PVC recovery. SA/TLS primitives ранее проверены отдельно; новый полный контур требует собственной проверки.
 
 Runtime fingerprint теперь содержит действительные версии, source SHA, libc, OPENBLAS_NUM_THREADS, SHA установленного Python/native dependency tree (включая NumPy BLAS) и build-provenance SHA. RECORD читается явно: Python metadata API может скрывать отсутствующие файлы. `.pyc`, сам RECORD и внешние console scripts исключены; все учтённые importable файлы обязательны. Это идентификатор startup snapshot, не непрерывный integrity monitor и не доказательство одинакового hardware/noisy-neighbor поведения.
+
+## Первый actual online run
+
+`functional.json` сохраняет20RPS/40swarmup/60smeasure, но задаётinitial_points2/searchbudget64 для короткой проверки пути к Bayesian mode. Это не сравнительный протокол. Job `jvm-optimizer-online-6-5a-new`, session `online-6-5a`, totalbudget1 выполнил baseline и завершился0; данные находятся в docs/evidence/phase-6-online-baseline. Новый process должен использовать `resume`, тот жеsession/config/image/PVC и TOTALbudget3; не `new` и не additionalbudget3.
+
+`export_optimizer_session.py --session online-6-5a --output <новый workspace directory>` отказывается читать active writer, создаёт собственный tokenless readonly exporter Pod, сохраняет файлы с byte hashes и удаляет только этого exporter после проверки UID. `verify_online_session.py <export directory> --attempts 1` проверяет реальные hash chains/replay, raw requests, quantiles, kernel delta и route brackets без изменения исходных bytes. Экспорт не заменяет controller recovery.
+
+Helper загрузки image теперь разрешает ровно2собственных artifacts: `--image jvm-opt-target:0.1.0-oom` либо default optimizer. Helmimage.digest имеет приоритет надtag; текущий chart закрепляет target0d60df22... . Пустой digest поддерживается только как явный development override, live run использует immutable reference.
