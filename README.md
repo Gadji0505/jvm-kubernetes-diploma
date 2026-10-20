@@ -46,7 +46,9 @@ InPlaceActuator применяет CPU/память ко всей группе �
 
 `src/optimizer-engine/jvm_optimizer/controller.py` связывает настоящие HTTP clients, Lease, оба actuator, open-loop load generator, TelemetryCollector и OnlineOptimizer. `TrialLedger` сохраняет decision перед accept/rollback и сшивает model journal после сбоя. При новом контексте/эпохе нужна измеренная baseline; её неуспех запрещает exploration. Валидный SLO violation обучает constraints после отката; отсутствие метрик разрешает pending как failure без выдуманного score. Stop/cancel выполняют bounded recovery до release Lease; частичный raw load log сохраняется с interrupted и fsync.
 
-Реализация проверена HTTP state-machine tests, включая повторное открытие журналов, in-place/rollout, отказ Prometheus, VPA interlock, image/spec/program fingerprint и safety revoke при смене процесса. Данные метрик этих тестов — объявленные протокольные fixtures. CLI, pinned Linux runner, подтверждение Service endpoints и живой online E2E остаются следующими этапами; сравнительные результаты BO ещё не получены.
+Реализация проверена HTTP state-machine tests, включая повторное открытие журналов, in-place/rollout, отказ Prometheus, VPA interlock, image/spec/program fingerprint и safety revoke при смене процесса. Данные метрик этих тестов — объявленные протокольные fixtures. CLI, pinned Linux runner и живой online E2E остаются следующими этапами; сравнительные результаты BO ещё не получены.
+
+Service attribution добавлена21окт: controller требует ServiceRef, pinned Service UID/spec и точный EndpointSlice→Pod UID/IP/port proof по границам окна. Удалённый/изменённый Service не мешает безопасному rollback; публичный descriptor сохраняется в ledger schema3 для reopen. Live read-only `scripts/smoke_service_route.py` с TLS/optimizer SA прошёл fa42fdca769d,22clusterchecks PASS; Helm revision4 добавила только scoped чтение и сохранила процессы target. Это control-plane proof, а не in-cluster HTTP benchmark; CLI/Linux runner/полный live online E2E ещё предстоят.
 
 ## База знаний
 

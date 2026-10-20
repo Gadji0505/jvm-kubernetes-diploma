@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Helm strict lint",
+    "Rejected invalid configuration: jvm.xmsMiB=1024",
+    "Rejected invalid configuration: jvm.xmxMiB=1024",
+    "Rejected invalid configuration: resources.requests.cpuMillicores=2000",
+    "Rejected invalid configuration: qosClass=Guaranteed",
+    "Rejected invalid configuration: resources.requests.cpuMillicores=1000,resources.requests.memoryMiB=1024",
+    "Guaranteed server dry-run; live target unchanged",
+    "RBAC get services/jvm-platform-target jvm-opt allowed=True",
+    "RBAC get services/unrelated jvm-opt allowed=False",
+    "RBAC list services jvm-opt allowed=False",
+    "RBAC list endpointslices.discovery.k8s.io jvm-opt allowed=True",
+    "RBAC patch endpointslices.discovery.k8s.io jvm-opt allowed=False",
+    "RBAC list endpointslices.discovery.k8s.io kube-system allowed=False",
+    "RBAC patch deployments.apps/jvm-platform-target jvm-opt allowed=True",
+    "RBAC list pods jvm-opt allowed=True",
+    "RBAC patch pods jvm-opt allowed=True",
+    "RBAC get secrets jvm-opt allowed=False",
+    "RBAC delete pods jvm-opt allowed=False",
+    "RBAC list pods kube-system allowed=False",
+    "RBAC patch deployments.apps/unrelated jvm-opt allowed=False",
+    "Two Ready Burstable targets on distinct workers",
+    "Live Prometheus promtool: six alert rules"
+  ],
+  "pods": [
+    {
+      "name": "jvm-platform-target-7f7fc9bd4-h6jlh",
+      "node": "jvm-opt-worker2",
+      "uid": "5977074b-8f75-4c4f-bb1e-e987138de849",
+      "qos": "Burstable"
+    },
+    {
+      "name": "jvm-platform-target-7f7fc9bd4-lnzzs",
+      "node": "jvm-opt-worker",
+      "uid": "1bfed990-e84e-422c-8321-ff75b286b071",
+      "qos": "Burstable"
+    }
+  ],
+  "checkedAt": "2026-10-20T21:13:42.1315172Z"
+}

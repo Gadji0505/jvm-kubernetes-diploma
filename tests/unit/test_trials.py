@@ -20,6 +20,38 @@ COHORT = (PodIdentity("target-a", "00000000-0000-0000-0000-000000000001", "proce
 
 
 class TrialLedgerTests(unittest.TestCase):
+    def test_binding_is_durable_detached_and_read_under_the_real_lock(self):
+        with scratch_directory() as directory:
+            path = Path(directory) / 'trials'
+            with TrialLedger(path, BINDING) as ledger:
+                copy = ledger.binding
+                copy['image_digest'] = 'changed-outside'
+                self.assertEqual(BINDING, ledger.binding)
+                with self.assertRaises(OSError):
+                    TrialLedger.read_binding(path)
+            recovered = TrialLedger.read_binding(path)
+            self.assertEqual(BINDING, recovered)
+            recovered['image_digest'] = 'changed-outside'
+            with TrialLedger(path, BINDING) as ledger:
+                self.assertEqual(BINDING, ledger.binding)
+            data = path.read_bytes()
+            path.write_bytes(data[:-1])
+            with self.assertRaises(ValueError):
+                TrialLedger.read_binding(path)
+
+    def test_missing_and_older_descriptor_do_not_get_silently_migrated(self):
+        with scratch_directory() as directory:
+            path = Path(directory) / 'trials'
+            with self.assertRaises(ValueError):
+                TrialLedger.read_binding(path)
+            self.assertFalse(path.exists())
+            with Journal(path) as journal:
+                journal.append({'kind': 'trial_header', 'schema': 2, 'fingerprint': 'older-policy'})
+            original = path.read_bytes()
+            with self.assertRaises(ValueError):
+                TrialLedger.read_binding(path)
+            self.assertEqual(original, path.read_bytes())
+
     def test_revoked_accept_rolls_back_but_keeps_the_valid_observation(self):
         with scratch_directory() as directory, OnlineOptimizer(Path(directory) / "model", options=OPTIONS) as model:
             path = Path(directory) / "trials"

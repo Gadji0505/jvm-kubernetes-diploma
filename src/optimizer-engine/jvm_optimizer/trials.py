@@ -7,6 +7,7 @@ The model journal and the actuator journal remain independent strict streams.
 from __future__ import annotations
 
 import hashlib
+import json
 import time
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
@@ -71,7 +72,7 @@ class TrialLedger:
         self._records: list[TrialRecord] = []
         self._closed = False
         self._journal = Journal(path)
-        header: dict[str, object] = {"kind": "trial_header", "schema": 2, "fingerprint": hashlib.sha256(canonical({
+        header: dict[str, object] = {"kind": "trial_header", "schema": 3, "binding": self.binding, "fingerprint": hashlib.sha256(canonical({
             "binding": binding, "space": asdict(space), "slo": asdict(slo), "objective": asdict(policy),
             "acceptance_tolerance": acceptance_tolerance})).hexdigest()}
         try:
@@ -90,6 +91,31 @@ class TrialLedger:
     @property
     def records(self) -> tuple[TrialRecord, ...]:
         return tuple(self._records)
+
+    @property
+    def binding(self) -> dict[str, object]:
+        """Detached environment descriptor for safe recovery and attestation."""
+        return mapping(json.loads(self._binding), "controller binding")
+
+    @staticmethod
+    def read_binding(path: Path) -> dict[str, object]:
+        """Read the pinned public descriptor under the real Journal lock/chain check.
+
+        Reopening must not rediscover a deleted/recreated traffic Service before
+        recovery has had a chance to roll back an interrupted workload trial.
+        The normal constructor still verifies all policy fingerprints afterwards.
+        """
+        if not path.is_file():
+            raise ValueError("A controller binding has not been persisted")
+        with Journal(path) as journal:
+            events = journal.events
+            if not events:
+                raise ValueError("A controller binding has not been persisted")
+            header = events[0]
+            if (set(header) != {"kind", "schema", "binding", "fingerprint"} or header.get("kind") != "trial_header"
+                    or type(header.get("schema")) is not int or header.get("schema") != 3):
+                raise ValueError("Unsupported controller descriptor schema; explicit migration required")
+            return mapping(header["binding"], "persisted controller binding")
 
     @property
     def pending(self) -> TrialRecord | None:

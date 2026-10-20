@@ -1,0 +1,27 @@
+Evidence: docs\evidence\phase-6-service-route-live-43c9bdb6c9a9.json
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\smoke_service_route.py", line 95, in <module>
+    main()
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\smoke_service_route.py", line 78, in main
+    asyncio.run(verify(cluster['server'], ca, token, report))
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\smoke_service_route.py", line 33, in verify
+    first = await routes.prove(before, pinned)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\service_route.py", line 261, in prove
+    proof = self.validate(before, slices, runtime, expected)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\service_route.py", line 167, in validate
+    return self._validate(obj, slices, runtime, expected)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\service_route.py", line 221, in _validate
+    raise ServiceRouteError("EndpointSlice is not managed by the pinned Service")
+jvm_optimizer.service_route.ServiceRouteError: EndpointSlice is not managed by the pinned Service

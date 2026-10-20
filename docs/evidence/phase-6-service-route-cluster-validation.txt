@@ -1,0 +1,33 @@
+==> Linting C:\Users\User\Documents\ChatGPT\Дипломная 2\infra\k8s\charts\jvm-platform
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+PASS rejected jvm.xmsMiB=1024
+PASS rejected jvm.xmxMiB=1024
+PASS rejected resources.requests.cpuMillicores=2000
+PASS rejected qosClass=Guaranteed
+PASS rejected resources.requests.cpuMillicores=1000,resources.requests.memoryMiB=1024
+Warning: resource resourcequotas/jvm-research-budget is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+resourcequota/jvm-research-budget configured (server dry run)
+Warning: resource poddisruptionbudgets/jvm-platform-target is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+poddisruptionbudget.policy/jvm-platform-target configured (server dry run)
+Warning: resource serviceaccounts/jvm-platform-target is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+serviceaccount/jvm-platform-target configured (server dry run)
+Warning: resource serviceaccounts/jvm-optimizer is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+serviceaccount/jvm-optimizer configured (server dry run)
+Warning: resource roles/jvm-optimizer is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+role.rbac.authorization.k8s.io/jvm-optimizer configured (server dry run)
+Warning: resource rolebindings/jvm-optimizer is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+rolebinding.rbac.authorization.k8s.io/jvm-optimizer configured (server dry run)
+Warning: resource services/jvm-platform-target is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+service/jvm-platform-target configured (server dry run)
+Warning: resource deployments/jvm-platform-target is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+deployment.apps/jvm-platform-target configured (server dry run)
+Warning: resource prometheusrules/jvm-platform-target is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+prometheusrule.monitoring.coreos.com/jvm-platform-target configured (server dry run)
+Warning: resource servicemonitors/jvm-platform-target is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+servicemonitor.monitoring.coreos.com/jvm-platform-target configured (server dry run)
+Checking /dev/stdin
+  SUCCESS: 6 rules found
+
+PASS 22 cluster checks

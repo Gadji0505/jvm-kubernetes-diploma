@@ -27,6 +27,7 @@ from jvm_optimizer.online import OnlineOptimizer, OnlineOptions
 from jvm_optimizer.prometheus import ClientOptions, PrometheusClient
 from jvm_optimizer.rollout import RolloutActuator, RolloutPolicy
 from jvm_optimizer.search import SearchOptions
+from jvm_optimizer.service_route import ServiceRef
 from jvm_optimizer.telemetry import MetricScope, PodIdentity, TelemetryCollector, WindowPolicy
 from jvm_optimizer.trials import TrialLedger
 
@@ -42,6 +43,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
             pod['status']['containerStatuses'][0]['imageID'] = 'containerd://sha256:' + 'a' * 64
         self.prom_mode, self.work_status = 'normal', 200
         self.restart_on_gc = False
+        self.route_change_on_gc = None
         self.work_requests = 0
         self.prom_queries = []
         self.window = WindowPolicy(step_s=0.1, rate_window_s=1, max_sample_age_s=1)
@@ -82,6 +84,19 @@ class ControllerHttpTests(protocol.ActuationFixture):
                     status['restartCount'] += 1
                     status['containerID'] = 'containerd://' + 'f' * 64
                     self.configs[name]['jvmRunId'] += '-restarted'
+                if self.route_change_on_gc is not None:
+                    change, self.route_change_on_gc = self.route_change_on_gc, None
+                    if change == 'delete':
+                        self.service_api = None
+                    elif change == 'recreate':
+                        self.service_api['metadata']['uid'] = '00000000-0000-0000-0000-000000000094'
+                    elif change == 'spec':
+                        self.service_api['spec']['selector'] = {'app': 'foreign'}
+                    elif change == 'endpoint':
+                        self.endpoint_slices_override = self.render_endpoint_slices()
+                        self.endpoint_slices_override[0]['endpoints'][0]['targetRef']['uid'] = 'foreign'
+                    else:
+                        raise ValueError('Unknown route fault in explicit protocol fixture')
             return web.json_response({'status': 'success', 'data': data})
 
         app = web.Application()
@@ -92,6 +107,7 @@ class ControllerHttpTests(protocol.ActuationFixture):
         await self.extra.setup()
         await web.TCPSite(self.extra, '127.0.0.1', 0).start()
         self.service = 'http://127.0.0.1:' + str(self.extra.addresses[0][1])
+        self.traffic_service = ServiceRef('jvm-opt', 'target', allow_loopback_proxy=True)
         self.prom = PrometheusClient(self.service, ClientOptions(request_timeout_s=0.5, total_timeout_s=1, attempts=1))
         await self.prom.__aenter__()
         self.collector = TelemetryCollector(self.prom, self.window)
@@ -115,11 +131,12 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.program = TrafficProgram((TrafficStage('steady', 0.3, 24, 24),), warmup_s=1.1,
             runner=RunnerOptions(max_scheduler_lag_s=0.3, timeout_s=0.5))
         self.policy = ControllerPolicy(self.baseline, route=route, cooldown_s=0,
+            route_timeout_s=0.3, route_poll_s=0.01,
             resize=ResizePolicy(timeout_s=1, poll_s=0.01), rollout=RolloutPolicy(timeout_s=1, poll_s=0.01))
-        binding = await controller_binding(self.client, self.ref, self.model, self.collector, self.service, self.program, self.policy)
+        binding = await controller_binding(self.client, self.ref, self.model, self.collector, self.service, self.program, self.policy, traffic_service=self.traffic_service)
         self.ledger = TrialLedger(self.scratch / 'trials.jsonl', binding, space=self.space, slo=self.slo)
         self.controller = OnlineController(self.client, self.ref, self.model, self.ledger, self.journal,
-            self.collector, self.service, self.program, self.policy, self.scratch / 'requests')
+            self.collector, self.service, self.program, self.policy, self.scratch / 'requests', traffic_service=self.traffic_service)
         return self.controller
 
     async def current(self):
@@ -129,10 +146,10 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.ledger.close()
         self.model.close()
         self.model = OnlineOptimizer(self.scratch / 'model.jsonl', self.space, self.slo, options=self.options)
-        binding = await controller_binding(self.client, self.ref, self.model, self.collector, self.service, self.program, self.policy)
+        binding = TrialLedger.read_binding(self.scratch / 'trials.jsonl')
         self.ledger = TrialLedger(self.scratch / 'trials.jsonl', binding, space=self.space, slo=self.slo)
         self.controller = OnlineController(self.client, self.ref, self.model, self.ledger, self.journal,
-            self.collector, self.service, self.program, self.policy, self.scratch / 'requests')
+            self.collector, self.service, self.program, self.policy, self.scratch / 'requests', traffic_service=self.traffic_service)
         return self.controller
 
     async def wait_measuring(self):
@@ -318,6 +335,24 @@ class ControllerHttpTests(protocol.ActuationFixture):
         self.assertEqual(self.baseline, await self.current())
         self.assertEqual(1, len(self.model.failed_trials))
 
+    async def test_deleted_service_is_not_required_to_reopen_and_recover_an_interrupted_trial(self):
+        controller = await self.make_controller(seed=14)
+        await controller.run([1])
+        proposal = self.model.ask(self.program.context(1))
+        op = str(uuid.uuid4())
+        self.ledger.begin(proposal, self.baseline, 'rollout', operation_id=op,
+            reference_objective=self.model.observations[0].assessment.objective)
+        async with KubernetesLease(self.client, 'jvm-opt') as lease:
+            actor = RolloutActuator(self.client, self.ref, lease, self.journal, self.policy.rollout)
+            applied = await actor.apply(proposal.configuration, proposal.trial_id, operation_id=op)
+            self.ledger.applied(op, applied.after.identities, tuple(p.restarts for p in applied.after.pods))
+        self.service_api = None
+        controller = await self.reopen_controller()
+        records = await controller.run([])
+        self.assertFalse(records[-1].keep_candidate)
+        self.assertEqual(self.baseline, await self.current())
+        self.assertIsNone(self.model.pending)
+
     async def test_orphan_model_proposal_is_preserved_as_unapplied_failure(self):
         controller = await self.make_controller()
         await controller.run([1])
@@ -366,3 +401,27 @@ class ControllerHttpTests(protocol.ActuationFixture):
 
     async def test_nonmanaged_spec_change_prevents_any_trial_write(self):
         await self.check_changed_binding('spec')
+
+    async def check_route_change_rolls_back(self, change):
+        controller = await self.make_controller(seed=14)
+        await controller.run([1])
+        self.route_change_on_gc = change
+        records = await controller.run([1])
+        self.assertTrue(records[-1].decision.accept)
+        self.assertFalse(records[-1].keep_candidate)
+        self.assertIn('route_verification_failed', records[-1].revocation)
+        self.assertEqual(self.baseline, await self.current())
+        self.assertEqual(2, len(self.model.observations))
+        self.assertIsNone(self.ledger.pending)
+
+    async def test_deleted_service_does_not_prevent_safe_workload_rollback(self):
+        await self.check_route_change_rolls_back('delete')
+
+    async def test_recreated_service_does_not_prevent_safe_workload_rollback(self):
+        await self.check_route_change_rolls_back('recreate')
+
+    async def test_changed_service_selector_does_not_prevent_safe_workload_rollback(self):
+        await self.check_route_change_rolls_back('spec')
+
+    async def test_foreign_endpoint_after_measurement_revokes_accept(self):
+        await self.check_route_change_rolls_back('endpoint')

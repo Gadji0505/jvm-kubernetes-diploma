@@ -1,0 +1,2 @@
+PASS exact real Service/EndpointSlice cohort with TLS and limited ServiceAccount
+Evidence: docs\evidence\phase-6-service-route-live-fa42fdca769d.json

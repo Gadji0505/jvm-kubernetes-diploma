@@ -56,6 +56,12 @@ class ActuationFixture(unittest.IsolatedAsyncioTestCase):
         self.rollout_pending = False
         self.writes = []
         self.lease = None
+        self.service_api = {'apiVersion': 'v1', 'kind': 'Service', 'metadata': {
+            'name': 'target', 'namespace': 'jvm-opt', 'uid': '00000000-0000-0000-0000-000000000099', 'resourceVersion': '1'},
+            'spec': {'type': 'ClusterIP', 'clusterIP': '10.96.0.10', 'clusterIPs': ['10.96.0.10'],
+                'selector': {'app': 'target'}, 'ports': [{'name': 'http', 'port': 8080, 'protocol': 'TCP', 'targetPort': 'http'}]}}
+        self.endpoint_slices_override = None
+        self.route_revision, self.previous_route = 1, None
         self.baseline = Configuration(128, 512, 500, 1000, 512, 1024)
         self.candidate = replace(self.baseline, cpu_request_m=600, cpu_limit_m=1100)
         self.ref = WorkloadRef('jvm-opt', 'target', 'target', 'app=target')
@@ -70,12 +76,14 @@ class ActuationFixture(unittest.IsolatedAsyncioTestCase):
             resources = {'requests': {'cpu': '500m', 'memory': '512Mi', 'ephemeral-storage': '16Mi'},
                          'limits': {'cpu': '1', 'memory': '1Gi', 'ephemeral-storage': '64Mi'}}
             self.pods[name] = {'metadata': {'name': name, 'namespace': 'jvm-opt', 'uid': f'12345678-1234-1234-1234-{i:012d}',
-                'generation': 1, 'resourceVersion': str(i), 'labels': {'research.jvm-opt/owner': 'diploma'},
+                'generation': 1, 'resourceVersion': str(i), 'labels': {'research.jvm-opt/owner': 'diploma', 'app': 'target'},
                 'ownerReferences': [{'controller': True, 'kind': 'ReplicaSet', 'uid': 'rs-uid'}]},
                 'spec': {'nodeName': f'worker-{i}', 'containers': [{'name': 'target', 'resources': copy.deepcopy(resources),
+                    'ports': [{'name': 'http', 'containerPort': 8080, 'protocol': 'TCP'}],
                     'resizePolicy': [{'resourceName': 'cpu', 'restartPolicy': 'NotRequired'},
                                      {'resourceName': 'memory', 'restartPolicy': 'NotRequired'}]}]},
                 'status': {'phase': 'Running', 'qosClass': 'Burstable', 'conditions': [{'type': 'Ready', 'status': 'True'}],
+                    'podIPs': [{'ip': f'10.244.0.{i}'}], 'podIP': f'10.244.0.{i}',
                     'containerStatuses': [{'name': 'target', 'state': {'running': {}}, 'lastState': {}, 'ready': True,
                     'restartCount': 0, 'containerID': 'containerd://' + str(i) * 64, 'resources': copy.deepcopy(resources)}]}}
             self.configs[name] = {'jvmRunId': f'jvm-process-{i}', 'initialHeapBytes': 128 * 1024 ** 2,
@@ -89,6 +97,11 @@ class ActuationFixture(unittest.IsolatedAsyncioTestCase):
 
         async def handler(request: web.Request) -> web.Response:
             path = request.path
+            if path.endswith('/services/target'):
+                return web.json_response(self.service_api) if self.service_api is not None else web.Response(status=404)
+            if path.endswith('/endpointslices'):
+                return web.json_response({'metadata': {'resourceVersion': str(self.route_revision)},
+                    'items': self.endpoint_slices_override if self.endpoint_slices_override is not None else self.render_endpoint_slices()})
             if path == '/api/v1':
                 return web.json_response({'resources': [{'name': 'pods/resize', 'namespaced': True, 'verbs': ['patch']}] if self.resize_available else []})
             if path == '/apis/autoscaling.k8s.io/v1':
@@ -215,6 +228,21 @@ class ActuationFixture(unittest.IsolatedAsyncioTestCase):
 
     def target_writes(self):
         return [w for w in self.writes if w[0] != 'lease']
+
+    def render_endpoint_slices(self):
+        endpoints = [{'addresses': [p['status']['podIP']], 'conditions': {'ready': True, 'serving': True, 'terminating': False},
+            'targetRef': {'kind': 'Pod', 'namespace': 'jvm-opt', 'name': name, 'uid': p['metadata']['uid']}}
+            for name, p in sorted(self.pods.items())]
+        signature = json.dumps(endpoints, sort_keys=True)
+        if signature != self.previous_route:
+            self.previous_route = signature
+            self.route_revision += 1
+        return [{'addressType': 'IPv4',
+            'metadata': {'name': 'target-slice', 'namespace': 'jvm-opt', 'uid': '00000000-0000-0000-0000-000000000098',
+                'resourceVersion': str(self.route_revision), 'labels': {'kubernetes.io/service-name': 'target',
+                    'endpointslice.kubernetes.io/managed-by': 'endpointslice-controller.k8s.io'},
+                'ownerReferences': [{'controller': True, 'kind': 'Service', 'name': 'target', 'uid': self.service_api['metadata']['uid']}]},
+            'ports': [{'name': 'http', 'port': 8080, 'protocol': 'TCP'}], 'endpoints': endpoints}]
 
     def render_rollout(self):
         """Explicit protocol controller fixture, independently checked by live Deployment tests."""

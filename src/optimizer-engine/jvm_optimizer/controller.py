@@ -17,10 +17,11 @@ from .actuation import (ActuationError, InPlaceActuator, RecoveryRequired, Resiz
 from .coordination import KubernetesLease, LeasePolicy, check_capabilities
 from .domain import Configuration, LoadContext, finite, integer
 from .journal import Journal, mapping
-from .kubernetes import KubernetesClient, RuntimeReader, RuntimeSnapshot, WorkloadRef, object_identity
+from .kubernetes import KubernetesClient, KubernetesError, RuntimeReader, RuntimeSnapshot, WorkloadRef, object_identity
 from .objective import assess
 from .online import OnlineOptimizer
 from .rollout import RolloutActuator, RolloutPolicy, configured_spec, spec_hash
+from .service_route import ServiceIdentity, ServiceRef, ServiceRouteReader
 from .telemetry import MetricScope, TelemetryCollector
 from .trials import Route, TrialLedger, TrialRecord
 
@@ -74,6 +75,8 @@ class ControllerPolicy:
     cooldown_s: float = 5
     max_consecutive_failures: int = 3
     shutdown_timeout_s: float = 240
+    route_timeout_s: float = 10
+    route_poll_s: float = 0.25
     resize: ResizePolicy = ResizePolicy()
     rollout: RolloutPolicy = RolloutPolicy()
     lease: LeasePolicy = LeasePolicy()
@@ -83,6 +86,8 @@ class ControllerPolicy:
             raise ValueError("Unknown controller actuation policy")
         finite("cooldown", self.cooldown_s)
         finite("shutdown timeout", self.shutdown_timeout_s, 1e-6)
+        finite("route timeout", self.route_timeout_s, 1e-6)
+        finite("route poll", self.route_poll_s, 1e-6)
         integer("consecutive failures", self.max_consecutive_failures)
 
 
@@ -99,9 +104,9 @@ def _owner(obj: dict[str, object], kind: str) -> str:
     return cast(str, owners[0]["uid"])
 
 
-async def controller_binding(client: KubernetesClient, workload: WorkloadRef, model: OnlineOptimizer,
+async def _workload_binding(client: KubernetesClient, workload: WorkloadRef, model: OnlineOptimizer,
                              collector: TelemetryCollector, service_url: str, program: TrafficProgram,
-                             policy: ControllerPolicy) -> dict[str, object]:
+                             policy: ControllerPolicy, traffic_service: ServiceRef) -> dict[str, object]:
     """Normalize ONLY six managed fields; bind the rest plus actual image identities.
 
     List the owned cohort directly so a surge/terminating Pod during recovery does
@@ -152,7 +157,17 @@ async def controller_binding(client: KubernetesClient, workload: WorkloadRef, mo
         "normalized_spec": spec_hash(configured_spec(spec, workload.container, policy.baseline)), "image_ids": sorted(images),
         "kubernetes_origin": client.base_url, "prometheus_origin": collector.client.base_url,
         "service_origin": service_url.rstrip("/"), "program": asdict(program), "controller_policy": asdict(policy),
-        "window_policy": asdict(collector.policy), "online_options": asdict(model.options), "gp": asdict(model.gp_parameters)}
+        "window_policy": asdict(collector.policy), "online_options": asdict(model.options), "gp": asdict(model.gp_parameters),
+        "traffic_service_ref": asdict(traffic_service)}
+
+
+async def controller_binding(client: KubernetesClient, workload: WorkloadRef, model: OnlineOptimizer,
+                             collector: TelemetryCollector, service_url: str, program: TrafficProgram,
+                             policy: ControllerPolicy, *, traffic_service: ServiceRef) -> dict[str, object]:
+    binding = await _workload_binding(client, workload, model, collector, service_url, program, policy, traffic_service)
+    identity = await ServiceRouteReader(client, workload, traffic_service, service_url).identity()
+    binding["traffic_service_identity"] = asdict(identity)
+    return binding
 
 
 class OnlineController:
@@ -160,18 +175,25 @@ class OnlineController:
 
     def __init__(self, client: KubernetesClient, workload: WorkloadRef, model: OnlineOptimizer,
                  ledger: TrialLedger, operations: Journal, collector: TelemetryCollector,
-                 service_url: str, program: TrafficProgram, policy: ControllerPolicy, raw_directory: Path) -> None:
+                 service_url: str, program: TrafficProgram, policy: ControllerPolicy, raw_directory: Path, *,
+                 traffic_service: ServiceRef) -> None:
         self.client, self.workload, self.model, self.ledger = client, workload, model, ledger
         self.operations, self.collector = operations, collector
         self.service_url, self.program, self.policy, self.raw_directory = service_url, program, policy, raw_directory
         self.reader = RuntimeReader(client, workload)
+        self.traffic_service = traffic_service
+        self.route_reader = ServiceRouteReader(client, workload, traffic_service, service_url)
+        self.service_identity = ServiceIdentity.from_dict(mapping(ledger.binding["traffic_service_identity"], "pinned Service"))
         self._running = False
 
     async def _guard(self, lease: KubernetesLease) -> None:
         await lease.ensure_held()
         await check_capabilities(self.client, self.workload)
-        binding = await controller_binding(self.client, self.workload, self.model, self.collector,
-                                           self.service_url, self.program, self.policy)
+        # A failed/recreated traffic Service must not prevent a safe workload rollback.
+        # Its live identity and endpoints are checked before traffic and before learning.
+        binding = await _workload_binding(self.client, self.workload, self.model, self.collector,
+                                           self.service_url, self.program, self.policy, self.traffic_service)
+        binding["traffic_service_identity"] = asdict(self.service_identity)
         try:
             self.ledger.verify_binding(binding)
         except ValueError as exc:
@@ -223,6 +245,16 @@ class OnlineController:
         await self._guard(lease)
         after = await self.reader.snapshot()
         pending = self.ledger.pending
+        if pending is not None and pending.keep_candidate and self.model.pending == pending.proposal:
+            try:
+                await self.route_reader.wait_ready(after, self.service_identity,
+                    timeout_s=self.policy.route_timeout_s, poll_s=self.policy.route_poll_s)
+            except KubernetesError as exc:
+                self.ledger.revoke(record.operation_id, "route_verification_failed:" + type(exc).__name__, self.model)
+                if record.route not in ("baseline", "unapplied"):
+                    actor = resize if record.route == "in_place" else rollout
+                    after = await actor.rollback(record.operation_id)
+                pending = self.ledger.pending
         if (pending is not None and pending.keep_candidate and self.model.pending == pending.proposal
                 and (after.identities != pending.cohort or tuple(p.restarts for p in after.pods) != pending.restarts)):
             self.ledger.revoke(record.operation_id, "cohort_changed_before_learning", self.model)
@@ -301,18 +333,24 @@ class OnlineController:
             before = applied.after
         if configuration_of(before) != record.proposal.configuration:
             raise RecoveryRequired("Actual configuration differs before measurement")
+        route_before = await self.route_reader.wait_ready(before, self.service_identity,
+            timeout_s=self.policy.route_timeout_s, poll_s=self.policy.route_poll_s)
+        self.operations.append({"kind": "controller_route_before", "operation_id": record.operation_id, "proof": asdict(route_before)})
         self.ledger.applied(record.operation_id, before.identities, tuple(p.restarts for p in before.pods))
         self.ledger.measuring(record.operation_id)
         raw_log = self.raw_directory / f"trial-{record.proposal.trial_id}-{record.operation_id}.requests.jsonl"
         warmup, load = await run_load(self.service_url, self.program.scaled(scale), self.program.runner,
                                      raw_log, warmup_s=self.program.warmup_s)
         after = await self.reader.snapshot()
+        route_after = await self.route_reader.prove(after, self.service_identity)
+        self.operations.append({"kind": "controller_route_after", "operation_id": record.operation_id, "proof": asdict(route_after)})
+        route_before.verify_bracket(route_after)
         scope = MetricScope(self.workload.namespace, self.workload.container, before.identities, record.proposal.trial_id)
         report = await self.collector.collect(scope, load, before.window_to(after))
         # Retain raw telemetry and traffic provenance before recording the decision.
         self.operations.append({"kind": "controller_measurement", "operation_id": record.operation_id,
             "raw_log": str(raw_log.resolve()), "warmup": asdict(warmup) if warmup is not None else None,
-            "load": asdict(load), "report": asdict(report)})
+            "load": asdict(load), "report": asdict(report), "route_before": asdict(route_before), "route_after": asdict(route_after)})
         await self._guard(lease)
         self.ledger.decide(record.operation_id, report.measurement)
         return await self._finalize(lease, resize, rollout)
@@ -377,6 +415,8 @@ class OnlineController:
                     actual = configuration_of(before)
                     if actual != self._expected_safe():
                         raise RecoveryRequired("Actual configuration differs from the last completed trial")
+                    await self.route_reader.wait_ready(before, self.service_identity,
+                        timeout_s=self.policy.route_timeout_s, poll_s=self.policy.route_poll_s)
                     context = self.program.context(scale)
                     reference = self._reference(context, actual)
                     proposal = self.model.ask(context, baseline=actual if reference is None else None)
@@ -394,7 +434,7 @@ class OnlineController:
                         raise
                     except Exception as exc:
                         self.operations.append({"kind": "controller_trial_error", "trial_id": proposal.trial_id,
-                                                "error_type": type(exc).__name__})
+                                                "error_type": type(exc).__name__, "error": str(exc)[:2048]})
                         recovered = await self._bounded_recovery(lease, resize, rollout, "trial_error:" + type(exc).__name__)
                         if isinstance(exc, StopRequested):
                             break

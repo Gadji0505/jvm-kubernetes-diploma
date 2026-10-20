@@ -1,4 +1,7 @@
-param()
+param(
+    [ValidatePattern('^[a-zA-Z0-9_-]+$')]
+    [string]$EvidencePrefix = 'phase-5-cluster-validation'
+)
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 . "$PSScriptRoot/helm_environment.ps1"
@@ -33,6 +36,12 @@ if ($LASTEXITCODE -ne 0) { throw 'Guaranteed server validation failed' }
 $checks.Add('Guaranteed server dry-run; live target unchanged')
 $account = 'system:serviceaccount:jvm-opt:jvm-optimizer'
 $permissions = @(
+    @{ Verb='get'; Resource='services/jvm-platform-target'; Namespace='jvm-opt'; Allowed=$true },
+    @{ Verb='get'; Resource='services/unrelated'; Namespace='jvm-opt'; Allowed=$false },
+    @{ Verb='list'; Resource='services'; Namespace='jvm-opt'; Allowed=$false },
+    @{ Verb='list'; Resource='endpointslices.discovery.k8s.io'; Namespace='jvm-opt'; Allowed=$true },
+    @{ Verb='patch'; Resource='endpointslices.discovery.k8s.io'; Namespace='jvm-opt'; Allowed=$false },
+    @{ Verb='list'; Resource='endpointslices.discovery.k8s.io'; Namespace='kube-system'; Allowed=$false },
     @{ Verb='patch'; Resource='deployments.apps/jvm-platform-target'; Namespace='jvm-opt'; Allowed=$true },
     @{ Verb='list'; Resource='pods'; Namespace='jvm-opt'; Allowed=$true },
     @{ Verb='patch'; Resource='pods'; Subresource='resize'; Namespace='jvm-opt'; Allowed=$true },
@@ -68,5 +77,5 @@ $rulesText | & kubectl @common exec -i -n 'monitoring' 'prometheus-jvm-monitorin
 if ($LASTEXITCODE -ne 0) { throw 'Live promtool rejected target rules' }
 $checks.Add('Live Prometheus promtool: six alert rules')
 $evidence = @{ status='PASS'; checkedAt=[DateTime]::UtcNow.ToString('o'); checks=$checks; pods=@($pods.items | ForEach-Object { @{ name=$_.metadata.name; uid=$_.metadata.uid; node=$_.spec.nodeName; qos=$_.status.qosClass } }) }
-$evidence | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path "$root" 'docs/evidence/phase-5-cluster-validation.json') -Encoding utf8
+$evidence | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path "$root" "docs/evidence/$EvidencePrefix.json") -Encoding utf8
 Write-Output "PASS $($checks.Count) cluster checks"

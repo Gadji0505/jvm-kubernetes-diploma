@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "deploymentUid": "e54c279e-5c1e-4399-ba01-fec94cab87f3",
+  "before": [
+    {
+      "restarts": 1,
+      "image": "docker.io/library/import-2026-10-19@sha256:703292c0aa34f7cc150ad0477954c31d36c7954d2228d59f736c4628abc9e4a2",
+      "uid": "5977074b-8f75-4c4f-bb1e-e987138de849",
+      "name": "jvm-platform-target-7f7fc9bd4-h6jlh"
+    },
+    {
+      "restarts": 1,
+      "image": "docker.io/library/import-2026-10-19@sha256:703292c0aa34f7cc150ad0477954c31d36c7954d2228d59f736c4628abc9e4a2",
+      "uid": "1bfed990-e84e-422c-8321-ff75b286b071",
+      "name": "jvm-platform-target-7f7fc9bd4-lnzzs"
+    }
+  ],
+  "generation": 44,
+  "after": [
+    {
+      "restarts": 1,
+      "image": "docker.io/library/import-2026-10-19@sha256:703292c0aa34f7cc150ad0477954c31d36c7954d2228d59f736c4628abc9e4a2",
+      "uid": "5977074b-8f75-4c4f-bb1e-e987138de849",
+      "name": "jvm-platform-target-7f7fc9bd4-h6jlh"
+    },
+    {
+      "restarts": 1,
+      "image": "docker.io/library/import-2026-10-19@sha256:703292c0aa34f7cc150ad0477954c31d36c7954d2228d59f736c4628abc9e4a2",
+      "uid": "1bfed990-e84e-422c-8321-ff75b286b071",
+      "name": "jvm-platform-target-7f7fc9bd4-lnzzs"
+    }
+  ]
+}
