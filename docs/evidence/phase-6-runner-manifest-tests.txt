@@ -1,0 +1,19 @@
+test_bad_image_names_and_recovery_traffic_are_rejected_before_rendering (test_optimizer_runner.OptimizerRunnerTests.test_bad_image_names_and_recovery_traffic_are_rejected_before_rendering) ... ok
+test_closed_dependency_lock_matches_actual_provenance (test_optimizer_runner.OptimizerRunnerTests.test_closed_dependency_lock_matches_actual_provenance) ... FAIL
+test_resume_preserves_volume_and_credentials_are_projected_not_embedded (test_optimizer_runner.OptimizerRunnerTests.test_resume_preserves_volume_and_credentials_are_projected_not_embedded) ... ok
+
+======================================================================
+FAIL: test_closed_dependency_lock_matches_actual_provenance (test_optimizer_runner.OptimizerRunnerTests.test_closed_dependency_lock_matches_actual_provenance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_optimizer_runner.py", line 23, in test_closed_dependency_lock_matches_actual_provenance
+    self.assertEqual(provenance['requirements_sha256'], hashlib.sha256(lock).hexdigest())
+AssertionError: '1620b417d71b9cd81efa0ccca1b23f4fa1410776d906f245d7d1f73fc193d23e' != '141656066dd89e9dd55b8937991a167cdfa90d3f84d2ca4eb149a0aec7873c6d'
+- 1620b417d71b9cd81efa0ccca1b23f4fa1410776d906f245d7d1f73fc193d23e
++ 141656066dd89e9dd55b8937991a167cdfa90d3f84d2ca4eb149a0aec7873c6d
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.007s
+
+FAILED (failures=1)

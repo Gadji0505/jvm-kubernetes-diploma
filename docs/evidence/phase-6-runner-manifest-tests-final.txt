@@ -1,0 +1,8 @@
+test_bad_image_names_and_recovery_traffic_are_rejected_before_rendering (test_optimizer_runner.OptimizerRunnerTests.test_bad_image_names_and_recovery_traffic_are_rejected_before_rendering) ... ok
+test_closed_dependency_lock_matches_actual_provenance (test_optimizer_runner.OptimizerRunnerTests.test_closed_dependency_lock_matches_actual_provenance) ... ok
+test_resume_preserves_volume_and_credentials_are_projected_not_embedded (test_optimizer_runner.OptimizerRunnerTests.test_resume_preserves_volume_and_credentials_are_projected_not_embedded) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.006s
+
+OK

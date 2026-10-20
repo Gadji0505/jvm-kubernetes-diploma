@@ -1,0 +1,114 @@
+"""Render an isolated optimizer Job/config/PVC; never mutate Kubernetes here."""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+for directory in ('.tools/python', 'src/optimizer-engine', 'src/load-generator'):
+    sys.path.insert(0, str(ROOT / directory))
+
+from jvm_optimizer.configuration import RunConfiguration, load_configuration
+from jvm_optimizer.telemetry import validate_dns
+
+
+def render(config: RunConfiguration, *, image: str, job: str, session: str,
+           mode: str, claim: str = 'jvm-optimizer-state', create_claim: bool = False,
+           trials: int | None = None, scales: tuple[float, ...] | None = None,
+           reset_failure_budget: bool = False) -> dict[str, object]:
+    """Each Job is a single attempt, never an automatic destructive retry.
+
+    A session identifies the same durable subdirectory across new/resume/recover;
+    job names identify individual processes. PVC and config objects are explicit.
+    """
+    for name in (job, session, claim):
+        validate_dns(name)
+    if len(job) > 52:
+        raise ValueError('Job name must leave room for controller-generated Pod names')
+    if not re.fullmatch(r'[a-z0-9][a-z0-9./:_-]*@sha256:[a-f0-9]{64}', image):
+        raise ValueError('Runner image must use an immutable manifest digest')
+    if mode not in ('check', 'new', 'resume', 'recover'):
+        raise ValueError('Unknown execution mode')
+    if mode in ('check', 'recover') and (trials is not None or scales is not None):
+        raise ValueError('check/recover cannot schedule traffic')
+    if mode == 'check' and reset_failure_budget:
+        raise ValueError('check cannot reset a failure budget')
+    if trials is not None and (type(trials) is not int or trials < 1):
+        raise ValueError('Positive total trial budget required')
+    if scales is not None:
+        if not scales or (trials is not None and trials != len(scales)):
+            raise ValueError('Scale schedule must match the total budget')
+        for scale in scales:
+            config.traffic.scaled(scale)
+    namespace = config.workload.namespace
+    labels = {'app.kubernetes.io/name': 'jvm-optimizer', 'jvm-opt/session': session}
+    metadata: dict[str, object] = {'name': job, 'namespace': namespace, 'labels': labels}
+    config_name = job + '-config'
+    args = [mode, '/config/run.json']
+    if mode != 'check':
+        args += ['--state-dir', '/data/' + session]
+    if trials is not None:
+        args += ['--trials', str(trials)]
+    if scales is not None:
+        args += ['--scales', *(str(scale) for scale in scales)]
+    if reset_failure_budget:
+        args += ['--reset-failure-budget']
+    items: list[dict[str, object]] = []
+    if create_claim:
+        items.append({'apiVersion': 'v1', 'kind': 'PersistentVolumeClaim',
+            'metadata': {'name': claim, 'namespace': namespace, 'labels': {'app.kubernetes.io/name': 'jvm-optimizer'}},
+            'spec': {'accessModes': ['ReadWriteOnce'], 'storageClassName': 'standard',
+                     'resources': {'requests': {'storage': '1Gi'}}}})
+    items += [
+        {'apiVersion': 'v1', 'kind': 'ConfigMap',
+         'metadata': {'name': config_name, 'namespace': namespace, 'labels': labels}, 'immutable': True,
+         'data': {'run.json': config.canonical_bytes.decode('utf-8')}},
+        {'apiVersion': 'batch/v1', 'kind': 'Job', 'metadata': metadata,
+         'spec': {'backoffLimit': 0, 'activeDeadlineSeconds': 7200,
+            'template': {'metadata': {'labels': labels}, 'spec': {
+                'serviceAccountName': 'jvm-optimizer', 'automountServiceAccountToken': True,
+                'nodeSelector': {'kubernetes.io/arch': 'amd64'},
+                'restartPolicy': 'Never', 'terminationGracePeriodSeconds': 300,
+                'securityContext': {'runAsNonRoot': True, 'runAsUser': 10001, 'runAsGroup': 10001,
+                                    'fsGroup': 10001, 'seccompProfile': {'type': 'RuntimeDefault'}},
+                'containers': [{'name': 'optimizer', 'image': image, 'imagePullPolicy': 'Never', 'args': args,
+                    'securityContext': {'allowPrivilegeEscalation': False, 'readOnlyRootFilesystem': True,
+                                        'capabilities': {'drop': ['ALL']}},
+                    'resources': {'requests': {'cpu': '250m', 'memory': '256Mi'},
+                                  'limits': {'cpu': '2', 'memory': '768Mi'}},
+                    'volumeMounts': [{'name': 'state', 'mountPath': '/data'},
+                                     {'name': 'config', 'mountPath': '/config', 'readOnly': True}]}],
+                'volumes': [{'name': 'state', 'persistentVolumeClaim': {'claimName': claim}},
+                            {'name': 'config', 'configMap': {'name': config_name}}]}}}}]
+    return {'apiVersion': 'v1', 'kind': 'List', 'items': items}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('mode', choices=('check', 'new', 'resume', 'recover'))
+    parser.add_argument('--config', type=Path, default=ROOT / 'infra/optimizer/example.json')
+    parser.add_argument('--image', required=True)
+    parser.add_argument('--job', required=True)
+    parser.add_argument('--session', required=True)
+    parser.add_argument('--claim', default='jvm-optimizer-state')
+    parser.add_argument('--create-claim', action='store_true')
+    parser.add_argument('--trials', type=int)
+    parser.add_argument('--scales', type=float, nargs='+')
+    parser.add_argument('--reset-failure-budget', action='store_true')
+    parser.add_argument('--output', type=Path)
+    args = parser.parse_args()
+    manifest = render(load_configuration(args.config), image=args.image, job=args.job, session=args.session,
+        mode=args.mode, claim=args.claim, create_claim=args.create_claim, trials=args.trials,
+        scales=tuple(args.scales) if args.scales is not None else None, reset_failure_budget=args.reset_failure_budget)
+    content = json.dumps(manifest, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+    if args.output is None:
+        print(content, end='')
+    else:
+        args.output.write_text(content, encoding='utf-8')
+
+
+if __name__ == '__main__':
+    main()

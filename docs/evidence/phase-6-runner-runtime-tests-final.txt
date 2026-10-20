@@ -1,0 +1,25 @@
+test_cross_component_protocol_validation_happens_without_a_cluster (test_configuration.ConfigurationTests.test_cross_component_protocol_validation_happens_without_a_cluster) ... ok
+test_example_fills_typed_defaults_and_roundtrips_canonically (test_configuration.ConfigurationTests.test_example_fills_typed_defaults_and_roundtrips_canonically) ... ok
+test_no_bool_string_float_or_enum_coercion (test_configuration.ConfigurationTests.test_no_bool_string_float_or_enum_coercion) ... ok
+test_nonfinite_oversized_and_nonarray_tuple_inputs_are_rejected (test_configuration.ConfigurationTests.test_nonfinite_oversized_and_nonarray_tuple_inputs_are_rejected) ... ok
+test_unknown_duplicate_and_missing_fields_are_rejected (test_configuration.ConfigurationTests.test_unknown_duplicate_and_missing_fields_are_rejected) ... ok
+test_installed_distribution_content_is_attested_and_missing_bytes_fail (test_configuration.RuntimeIdentityTests.test_installed_distribution_content_is_attested_and_missing_bytes_fail) ... ok
+test_relocated_source_has_same_digest_and_changed_source_does_not (test_configuration.RuntimeIdentityTests.test_relocated_source_has_same_digest_and_changed_source_does_not) ... ok
+test_startup_identity_is_immutable_and_uses_actual_versions (test_configuration.RuntimeIdentityTests.test_startup_identity_is_immutable_and_uses_actual_versions) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.494s
+
+OK
+c:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\runtime.py
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\runtime.py:52:28 - error: Argument of type "_SimplePath" cannot be assigned to parameter "args" of type "StrPath" in function "__new__"
+    Type "_SimplePath" is not assignable to type "StrPath"
+      "SimplePath[Any]" is not assignable to "str"
+      "SimplePath[Any]" is incompatible with protocol "PathLike[str]"
+        "__fspath__" is not present (reportArgumentType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\runtime.py:52:28 - error: Argument of type "_SimplePath" cannot be assigned to parameter "args" of type "StrPath" in function "__init__"
+    Type "_SimplePath" is not assignable to type "StrPath"
+      "SimplePath[Any]" is not assignable to "str"
+      "SimplePath[Any]" is incompatible with protocol "PathLike[str]"
+        "__fspath__" is not present (reportArgumentType)
+2 errors, 0 warnings, 0 informations

@@ -1,0 +1,67 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.88kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.14-slim-bookworm@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a
+#2 DONE 0.0s
+
+#3 [stage-0 1/8] FROM docker.io/library/python:3.12.14-slim-bookworm@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a
+#3 resolve docker.io/library/python:3.12.14-slim-bookworm@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a 0.0s done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 26B
+#4 transferring context: 19.83MB 0.9s done
+#4 DONE 1.0s
+
+#5 [stage-0 2/8] WORKDIR /opt/jvm-optimizer
+#5 CACHED
+
+#6 [stage-0 3/8] COPY infra/optimizer/requirements-linux-amd64.txt ./requirements.txt
+#6 CACHED
+
+#7 [stage-0 4/8] COPY infra/optimizer/build-provenance.json ./build-provenance.json
+#7 CACHED
+
+#8 [stage-0 5/8] RUN --mount=type=bind,source=.tools/optimizer-wheels,target=/wheels,readonly --network=none     python -c "import hashlib,json,pathlib; p=pathlib.Path; assert hashlib.sha256(p('requirements.txt').read_bytes()).hexdigest()==json.loads(p('build-provenance.json').read_bytes())['requirements_sha256']"     && python -m pip install --no-cache-dir --disable-pip-version-check     --no-index --find-links=/wheels --only-binary=:all: --require-hashes -r requirements.txt     && python -m pip check     && install -d -m 0750 -o 10001 -g 10001 /data
+#8 1.414 Looking in links: /wheels
+#8 1.423 Processing /wheels/aiohappyeyeballs-2.7.1-py3-none-any.whl (from -r requirements.txt (line 1))
+#8 1.428 Processing /wheels/aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r requirements.txt (line 2))
+#8 1.438 Processing /wheels/aiosignal-1.4.0-py3-none-any.whl (from -r requirements.txt (line 3))
+#8 1.441 Processing /wheels/attrs-26.1.0-py3-none-any.whl (from -r requirements.txt (line 4))
+#8 1.444 Processing /wheels/frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (from -r requirements.txt (line 5))
+#8 1.449 Processing /wheels/idna-3.20-py3-none-any.whl (from -r requirements.txt (line 6))
+#8 1.452 Processing /wheels/multidict-7.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r requirements.txt (line 7))
+#8 1.456 Processing /wheels/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r requirements.txt (line 8))
+#8 1.493 Processing /wheels/propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r requirements.txt (line 9))
+#8 1.496 Processing /wheels/typing_extensions-4.16.0-py3-none-any.whl (from -r requirements.txt (line 10))
+#8 1.498 Processing /wheels/yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r requirements.txt (line 11))
+#8 1.540 Installing collected packages: typing_extensions, propcache, numpy, multidict, idna, frozenlist, attrs, aiohappyeyeballs, yarl, aiosignal, aiohttp
+#8 4.247 Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 attrs-26.1.0 frozenlist-1.8.0 idna-3.20 multidict-7.1.0 numpy-2.3.5 propcache-0.5.4 typing_extensions-4.16.0 yarl-1.25.1
+#8 4.247 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 5.117 No broken requirements found.
+#8 DONE 5.3s
+
+#9 [stage-0 6/8] COPY src/optimizer-engine/jvm_optimizer ./engine/jvm_optimizer
+#9 DONE 0.1s
+
+#10 [stage-0 7/8] COPY src/load-generator/jvm_load ./load/jvm_load
+#10 DONE 0.1s
+
+#11 [stage-0 8/8] COPY infra/optimizer/example.json ./example.json
+#11 DONE 0.1s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 2.9s done
+#12 exporting manifest sha256:761b0f8d971c081367776f89c010e56d15a101251dde8dd59259d4cd946dd3a4 0.1s done
+#12 exporting config sha256:8af21b43367d95f313226d92ac3ed316059df01187ae4273c80481971f921d27 0.0s done
+#12 exporting attestation manifest sha256:d979b29457d7b66b58fe6f24836019c6fb7148313c45a1f654c0d0b906d2c8be 0.1s done
+#12 exporting manifest list sha256:cb4d4212fb43d64ea13232637815ea3a43f76453b8e9c4fcf70b929fae2a4ac3
+#12 exporting manifest list sha256:cb4d4212fb43d64ea13232637815ea3a43f76453b8e9c4fcf70b929fae2a4ac3 0.0s done
+#12 naming to docker.io/library/jvm-opt-optimizer:0.1.0-runner 0.0s done
+#12 unpacking to docker.io/library/jvm-opt-optimizer:0.1.0-runner
+#12 unpacking to docker.io/library/jvm-opt-optimizer:0.1.0-runner 1.1s done
+#12 DONE 4.3s

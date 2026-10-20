@@ -1,0 +1,1 @@
+Error from server (BadRequest): container "optimizer" in pod "jvm-optimizer-check-6-4b-sgp69" is waiting to start: ErrImageNeverPull

@@ -1,0 +1,63 @@
+test_cross_component_protocol_validation_happens_without_a_cluster (test_configuration.ConfigurationTests.test_cross_component_protocol_validation_happens_without_a_cluster) ... ok
+test_example_fills_typed_defaults_and_roundtrips_canonically (test_configuration.ConfigurationTests.test_example_fills_typed_defaults_and_roundtrips_canonically) ... ok
+test_no_bool_string_float_or_enum_coercion (test_configuration.ConfigurationTests.test_no_bool_string_float_or_enum_coercion) ... ok
+test_nonfinite_oversized_and_nonarray_tuple_inputs_are_rejected (test_configuration.ConfigurationTests.test_nonfinite_oversized_and_nonarray_tuple_inputs_are_rejected) ... ok
+test_unknown_duplicate_and_missing_fields_are_rejected (test_configuration.ConfigurationTests.test_unknown_duplicate_and_missing_fields_are_rejected) ... ok
+test_installed_distribution_content_is_attested_and_missing_bytes_fail (test_configuration.RuntimeIdentityTests.test_installed_distribution_content_is_attested_and_missing_bytes_fail) ... ERROR
+test_relocated_source_has_same_digest_and_changed_source_does_not (test_configuration.RuntimeIdentityTests.test_relocated_source_has_same_digest_and_changed_source_does_not) ... ERROR
+test_startup_identity_is_immutable_and_uses_actual_versions (test_configuration.RuntimeIdentityTests.test_startup_identity_is_immutable_and_uses_actual_versions) ... ERROR
+
+======================================================================
+ERROR: test_installed_distribution_content_is_attested_and_missing_bytes_fail (test_configuration.RuntimeIdentityTests.test_installed_distribution_content_is_attested_and_missing_bytes_fail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_configuration.py", line 128, in test_installed_distribution_content_is_attested_and_missing_bytes_fail
+    before = distribution_digest([copied])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\runtime.py", line 48, in distribution_digest
+    content = Path(package.locate_file(relative)).read_bytes()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\User\\Documents\\ChatGPT\\Дипломная 2\\artifacts\\test-runs\\2afe41ea-7657-475c-be39-4a504168c7bf\\..\\..\\bin\\idna.exe'
+
+======================================================================
+ERROR: test_relocated_source_has_same_digest_and_changed_source_does_not (test_configuration.RuntimeIdentityTests.test_relocated_source_has_same_digest_and_changed_source_does_not)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_configuration.py", line 146, in test_relocated_source_has_same_digest_and_changed_source_does_not
+    first = subprocess.run(command, env=env, cwd=packages, capture_output=True, text=True, encoding='utf-8', check=True).stdout.strip()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\User\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-c', 'from jvm_optimizer.runtime import EngineRuntime; print(EngineRuntime.discover().source_sha256)']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_startup_identity_is_immutable_and_uses_actual_versions (test_configuration.RuntimeIdentityTests.test_startup_identity_is_immutable_and_uses_actual_versions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_configuration.py", line 107, in test_startup_identity_is_immutable_and_uses_actual_versions
+    identity = EngineRuntime.discover()
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\runtime.py", line 92, in discover
+    distribution_digest([distribution(name) for name in DEPENDENCIES]),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\runtime.py", line 48, in distribution_digest
+    content = Path(package.locate_file(relative)).read_bytes()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\User\\Documents\\ChatGPT\\Дипломная 2\\.tools\\python\\..\\..\\bin\\idna.exe'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.571s
+
+FAILED (errors=3)

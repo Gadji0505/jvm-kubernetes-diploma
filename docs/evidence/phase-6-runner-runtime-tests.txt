@@ -1,0 +1,22 @@
+test_cross_component_protocol_validation_happens_without_a_cluster (test_configuration.ConfigurationTests.test_cross_component_protocol_validation_happens_without_a_cluster) ... ok
+test_example_fills_typed_defaults_and_roundtrips_canonically (test_configuration.ConfigurationTests.test_example_fills_typed_defaults_and_roundtrips_canonically) ... ok
+test_no_bool_string_float_or_enum_coercion (test_configuration.ConfigurationTests.test_no_bool_string_float_or_enum_coercion) ... ok
+test_nonfinite_oversized_and_nonarray_tuple_inputs_are_rejected (test_configuration.ConfigurationTests.test_nonfinite_oversized_and_nonarray_tuple_inputs_are_rejected) ... ok
+test_unknown_duplicate_and_missing_fields_are_rejected (test_configuration.ConfigurationTests.test_unknown_duplicate_and_missing_fields_are_rejected) ... ok
+test_installed_distribution_content_is_attested_and_missing_bytes_fail (test_configuration.RuntimeIdentityTests.test_installed_distribution_content_is_attested_and_missing_bytes_fail) ... FAIL
+test_relocated_source_has_same_digest_and_changed_source_does_not (test_configuration.RuntimeIdentityTests.test_relocated_source_has_same_digest_and_changed_source_does_not) ... ok
+test_startup_identity_is_immutable_and_uses_actual_versions (test_configuration.RuntimeIdentityTests.test_startup_identity_is_immutable_and_uses_actual_versions) ... ok
+
+======================================================================
+FAIL: test_installed_distribution_content_is_attested_and_missing_bytes_fail (test_configuration.RuntimeIdentityTests.test_installed_distribution_content_is_attested_and_missing_bytes_fail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_configuration.py", line 134, in test_installed_distribution_content_is_attested_and_missing_bytes_fail
+    with self.assertRaises(FileNotFoundError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: FileNotFoundError not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.603s
+
+FAILED (failures=1)

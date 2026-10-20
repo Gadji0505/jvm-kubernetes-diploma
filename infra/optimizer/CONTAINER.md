@@ -1,0 +1,43 @@
+# Linux runner в kind
+
+Dockerfile собирается из корня репозитория. Профиль рассчитан на собственный `kind-jvm-opt`, Linux/amd64 и StorageClass `standard`; он не является универсальным production deployment.
+
+```powershell
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$env:PYTHONUTF8 = '1'
+& './scripts/fetch_optimizer_wheels.ps1'
+docker build --platform linux/amd64 -f './infra/optimizer/Dockerfile' -t jvm-opt-optimizer:0.1.0-runner .
+```
+
+Для проверки уже заполненного cache применяется `fetch_optimizer_wheels.ps1 -Offline`. Сборка устанавливает только бинарные wheels при `--network=none`, `--no-index` и `--require-hashes`. Все11 прямых/транзитивных зависимостей закреплены; wheel binaries лежат в игнорируемом `.tools/optimizer-wheels`, их имена/SHA-256 — в `build-provenance.json`. Сам lockfile должен сохраняться с LF; Dockerfile проверяет его байтовый хеш перед pip. Hash pinning проверяет идентичность выбранных артефактов; подпись издателя он не заменяет. Основание: [pip secure installs](https://pip.pypa.io/en/stable/topics/secure-installs/).
+
+Базовый [официальный Python image](https://hub.docker.com/_/python) закреплён конкретным amd64 manifest digest. Контейнер работает от UID/GID10001, с одним потоком BLAS до запуска Python и прямым exec entrypoint, принимающим SIGTERM. Исходники engine/loadgen включены в image, не монтируются с host.
+
+## Регистрация неизменяемого образа
+
+```powershell
+& '<Python 3.12>' './scripts/load_optimizer_kind.py' --output './docs/evidence/runner-import.json'
+$provenance = Get-Content -LiteralPath './docs/evidence/runner-import.json' -Raw | ConvertFrom-Json
+```
+
+Скрипт ограничен своим кластером/образом. После `kind load` он сверяет containerd descriptor с Docker ID, rootfs diffIDs, config и platform на всех3узлах. Затем регистрирует реальную digest alias и проверяет её через CRI. Это необходимо: synthetic `import-date@digest` в `repoDigests` после archive import может присутствовать в отчёте, но не разрешаться через CRI ImageStatus. Изначальный Docker digest также может не разрешаться без image record с этим именем. Переход к mutable tag не используется. В evidence отдельно сохранены два таких ErrImageNeverPull и успешный alias Job.
+
+## Job и постоянное состояние
+
+```powershell
+& '<Python 3.12>' './scripts/render_optimizer_job.py' check --job jvm-optimizer-check-demo --session demo --image "$($provenance.cluster_reference)" --create-claim --output './artifacts/runtime/runner-check.json'
+kubectl --request-timeout=15s --kubeconfig './artifacts/runtime/kubeconfig-kind.yaml' --context kind-jvm-opt create --dry-run=server -f './artifacts/runtime/runner-check.json'
+kubectl --request-timeout=15s --kubeconfig './artifacts/runtime/kubeconfig-kind.yaml' --context kind-jvm-opt create -f './artifacts/runtime/runner-check.json'
+```
+
+`--create-claim` нужен один раз для PVC `jvm-optimizer-state`. Существующий том не удаляется и не пересоздаётся. Для последующего запуска выберите новый `--job`, тот же `--session` и не передавайте `--create-claim`. Режимы `new/resume/recover`, `--trials`, `--scales`, `--reset-failure-budget` соответствуют [CLI](README.md). Сессия сохраняется в `/data/<session>`, config — в immutable ConfigMap. `new` отказывается перезаписывать существующий каталог.
+
+Job имеет backoffLimit0 и restartPolicyNever: сбой не вызывает повторный новый запуск с пустой историей. Безопасное продолжение выполняется явным `resume/recover` из того же image/runtime/config, после recovery под Lease. Для изменения engine/runtime нужна новая сессия; уже применённый pending intent сначала восстанавливается прежним совместимым image.
+
+Включены readOnlyRootFilesystem, ALL capabilities drop, seccomp RuntimeDefault, projected SA credentials и300s termination grace. Приложение перечитывает обновляемый token, Kubernetes CA проверяется; Secrets в manifest отсутствуют. Запросы runner250m/256Mi и limits2CPU/768Mi учитываются общей квотой; target selector его Pod не включает. PVC local-path переживает перезапуск Pod, но не потерю kind node/диска: это не HA storage. Файловый lock и Lease остаются обязательными, RWO не заменяет writer exclusion.
+
+## Что подтверждено
+
+`phase-6-runner-job-alias-*`: Pod завершился0, restart0, фактический UID/GID10001, bound PVC и полный runtime fingerprint совпали с Docker check. `check` не обращается к API/Prometheus и не пишет state, поэтому этот запуск подтверждает упаковку/планирование/security context, а не живой online цикл или PVC recovery. SA/TLS primitives ранее проверены отдельно; новый полный контур требует собственной проверки.
+
+Runtime fingerprint теперь содержит действительные версии, source SHA, libc, OPENBLAS_NUM_THREADS, SHA установленного Python/native dependency tree (включая NumPy BLAS) и build-provenance SHA. RECORD читается явно: Python metadata API может скрывать отсутствующие файлы. `.pyc`, сам RECORD и внешние console scripts исключены; все учтённые importable файлы обязательны. Это идентификатор startup snapshot, не непрерывный integrity monitor и не доказательство одинакового hardware/noisy-neighbor поведения.

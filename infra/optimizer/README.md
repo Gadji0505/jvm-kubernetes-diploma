@@ -1,6 +1,6 @@
 # Запуск optimizer CLI
 
-`example.json` — конфигурация собственного исследовательского стенда. `check` проверяет JSON без сети и без создания state. Реальные `new/resume/recover` требуют Kubernetes API, Prometheus и доступного напрямую Service; example предназначен для запуска внутри кластера. Упаковка Linux runner и его live online E2E выполняются следующим этапом.
+`example.json` — конфигурация собственного исследовательского стенда. `check` проверяет JSON без сети и без создания state. Реальные `new/resume/recover` требуют Kubernetes API, Prometheus и доступного напрямую Service; example предназначен для запуска внутри кластера. Linux runner собран и проверен настоящим Kubernetes Job; live online E2E выполняется отдельно.
 
 Локальная проверка из корня проекта в PowerShell:
 

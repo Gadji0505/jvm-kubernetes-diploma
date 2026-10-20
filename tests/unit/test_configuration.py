@@ -109,6 +109,30 @@ class RuntimeIdentityTests(unittest.TestCase):
         self.assertEqual(numpy.__version__, identity.numpy)
         self.assertEqual(aiohttp.__version__, identity.aiohttp)
         self.assertRegex(identity.source_sha256, r'^[a-f0-9]{64}$')
+        self.assertRegex(identity.dependencies_sha256, r'^[a-f0-9]{64}$')
+
+    def test_installed_distribution_content_is_attested_and_missing_bytes_fail(self):
+        from importlib.metadata import Distribution, distribution
+        from jvm_optimizer.runtime import distribution_digest
+        original = distribution('idna')
+        with scratch_directory() as directory:
+            root = Path(directory)
+            for relative in original.files:
+                if relative.suffix == '.pyc':
+                    continue
+                target = root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(Path(original.locate_file(relative)).read_bytes())
+            metadata = next(root.glob('*.dist-info'))
+            copied = Distribution.at(metadata)
+            before = distribution_digest([copied])
+            self.assertEqual(distribution_digest([original]), before)
+            payload = root / 'idna/idnadata.py'
+            payload.write_bytes(payload.read_bytes() + b'\n# Changed dependency bytes.\n')
+            self.assertNotEqual(before, distribution_digest([copied]))
+            payload.unlink()
+            with self.assertRaises(FileNotFoundError):
+                distribution_digest([copied])
 
     def test_relocated_source_has_same_digest_and_changed_source_does_not(self):
         with scratch_directory() as directory:

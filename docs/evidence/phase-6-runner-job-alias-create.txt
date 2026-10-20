@@ -1,0 +1,2 @@
+configmap/jvm-optimizer-check-6-4b-alias-config created
+job.batch/jvm-optimizer-check-6-4b-alias created

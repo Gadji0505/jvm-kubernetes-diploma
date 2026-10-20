@@ -1,0 +1,3 @@
+persistentvolumeclaim/jvm-optimizer-state created
+configmap/jvm-optimizer-check-6-4b-config created
+job.batch/jvm-optimizer-check-6-4b created

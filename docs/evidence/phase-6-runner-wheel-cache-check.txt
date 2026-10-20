@@ -1,0 +1,24 @@
+Looking in links: /wheels
+Processing /wheels/aiohappyeyeballs-2.7.1-py3-none-any.whl (from -r /requirements.txt (line 1))
+  File was already downloaded /wheels/aiohappyeyeballs-2.7.1-py3-none-any.whl
+Processing /wheels/aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r /requirements.txt (line 2))
+  File was already downloaded /wheels/aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Processing /wheels/aiosignal-1.4.0-py3-none-any.whl (from -r /requirements.txt (line 3))
+  File was already downloaded /wheels/aiosignal-1.4.0-py3-none-any.whl
+Processing /wheels/attrs-26.1.0-py3-none-any.whl (from -r /requirements.txt (line 4))
+  File was already downloaded /wheels/attrs-26.1.0-py3-none-any.whl
+Processing /wheels/frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (from -r /requirements.txt (line 5))
+  File was already downloaded /wheels/frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+Processing /wheels/idna-3.20-py3-none-any.whl (from -r /requirements.txt (line 6))
+  File was already downloaded /wheels/idna-3.20-py3-none-any.whl
+Processing /wheels/multidict-7.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r /requirements.txt (line 7))
+  File was already downloaded /wheels/multidict-7.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Processing /wheels/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r /requirements.txt (line 8))
+  File was already downloaded /wheels/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Processing /wheels/propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r /requirements.txt (line 9))
+  File was already downloaded /wheels/propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Processing /wheels/typing_extensions-4.16.0-py3-none-any.whl (from -r /requirements.txt (line 10))
+  File was already downloaded /wheels/typing_extensions-4.16.0-py3-none-any.whl
+Processing /wheels/yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r /requirements.txt (line 11))
+  File was already downloaded /wheels/yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Successfully downloaded aiohappyeyeballs aiohttp aiosignal attrs frozenlist idna multidict numpy propcache typing_extensions yarl

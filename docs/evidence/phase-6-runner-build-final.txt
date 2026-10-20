@@ -1,0 +1,79 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.52kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.14-slim-bookworm@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 6.34kB done
+#3 DONE 0.0s
+
+#4 [1/8] FROM docker.io/library/python:3.12.14-slim-bookworm@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a
+#4 resolve docker.io/library/python:3.12.14-slim-bookworm@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a
+#4 resolve docker.io/library/python:3.12.14-slim-bookworm@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a 0.0s done
+#4 DONE 0.0s
+
+#5 [2/8] WORKDIR /opt/jvm-optimizer
+#5 CACHED
+
+#6 [3/8] COPY infra/optimizer/requirements-linux-amd64.txt ./requirements.txt
+#6 CACHED
+
+#7 [4/8] RUN python -m pip install --no-cache-dir --disable-pip-version-check     --index-url https://pypi.org/simple --only-binary=:all: --require-hashes -r requirements.txt     && python -m pip check     && install -d -m 0750 -o 10001 -g 10001 /data
+#7 2.270 Collecting aiohappyeyeballs==2.7.1 (from -r requirements.txt (line 1))
+#7 2.910   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+#7 4.240 Collecting aiohttp==3.14.5 (from -r requirements.txt (line 2))
+#7 4.338   Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+#7 5.034      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 4.3 MB/s eta 0:00:00
+#7 5.148 Collecting aiosignal==1.4.0 (from -r requirements.txt (line 3))
+#7 5.246   Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+#7 5.345 Collecting attrs==26.1.0 (from -r requirements.txt (line 4))
+#7 5.443   Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#7 6.212 Collecting frozenlist==1.8.0 (from -r requirements.txt (line 5))
+#7 6.315   Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (242 kB)
+#7 6.715 Collecting idna==3.20 (from -r requirements.txt (line 6))
+#7 6.812   Downloading idna-3.20-py3-none-any.whl (69 kB)
+#7 7.179 Collecting multidict==7.1.0 (from -r requirements.txt (line 7))
+#7 7.277   Downloading multidict-7.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (483 kB)
+#7 7.659 Collecting numpy==2.3.5 (from -r requirements.txt (line 8))
+#7 7.757   Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+#7 9.627      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 8.9 MB/s eta 0:00:00
+#7 9.803 Collecting propcache==0.5.4 (from -r requirements.txt (line 9))
+#7 9.924   Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (250 kB)
+#7 10.17 Collecting typing_extensions==4.16.0 (from -r requirements.txt (line 10))
+#7 10.27   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#7 10.63 Collecting yarl==1.25.1 (from -r requirements.txt (line 11))
+#7 10.72   Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+#7 10.80 Installing collected packages: typing_extensions, propcache, numpy, multidict, idna, frozenlist, attrs, aiohappyeyeballs, yarl, aiosignal, aiohttp
+#7 13.86 Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 attrs-26.1.0 frozenlist-1.8.0 idna-3.20 multidict-7.1.0 numpy-2.3.5 propcache-0.5.4 typing_extensions-4.16.0 yarl-1.25.1
+#7 13.86 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#7 14.79 No broken requirements found.
+#7 DONE 14.9s
+
+#8 [5/8] COPY infra/optimizer/build-provenance.json ./build-provenance.json
+#8 DONE 0.1s
+
+#9 [6/8] COPY src/optimizer-engine/jvm_optimizer ./engine/jvm_optimizer
+#9 DONE 0.1s
+
+#10 [7/8] COPY src/load-generator/jvm_load ./load/jvm_load
+#10 DONE 0.1s
+
+#11 [8/8] COPY infra/optimizer/example.json ./example.json
+#11 DONE 0.1s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 2.6s done
+#12 exporting manifest sha256:42c3e3795c1dfde8f0da8e3da3173f990db3491c9b1c62fdc3f145feabb6685b 0.0s done
+#12 exporting config sha256:44f8ac58cacee008b7f32ef13ac99e8b5ca8025ade7da3a3ba54b2c3139a474d 0.0s done
+#12 exporting attestation manifest sha256:4729da36b39d325c7c62711242f4b6ac8bc22e1f969d3934d0f0477b6af7056d 0.0s done
+#12 exporting manifest list sha256:fc51f4dbe58503b7e969aee2be198bffd44125b336620f18b44e414da5100e40 0.0s done
+#12 naming to docker.io/library/jvm-opt-optimizer:0.1.0-cli
+#12 naming to docker.io/library/jvm-opt-optimizer:0.1.0-cli done
+#12 unpacking to docker.io/library/jvm-opt-optimizer:0.1.0-cli
+#12 unpacking to docker.io/library/jvm-opt-optimizer:0.1.0-cli 0.9s done
+#12 DONE 3.7s
