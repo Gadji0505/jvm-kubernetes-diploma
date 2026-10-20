@@ -1,0 +1,24 @@
+test_existing_but_stale_expired_foreign_or_client_certificate_is_rejected (test_vpa_infrastructure.VpaInfrastructureTests.test_existing_but_stale_expired_foreign_or_client_certificate_is_rejected) ... 
+  test_existing_but_stale_expired_foreign_or_client_certificate_is_rejected (test_vpa_infrastructure.VpaInfrastructureTests.test_existing_but_stale_expired_foreign_or_client_certificate_is_rejected) (arguments={'foreign_signer': True}) ... ERROR
+test_foreign_subject_or_sans_rejected (test_vpa_infrastructure.VpaInfrastructureTests.test_foreign_subject_or_sans_rejected) ... ok
+test_installed_certificate_proves_current_ip_and_ca_signature (test_vpa_infrastructure.VpaInfrastructureTests.test_installed_certificate_proves_current_ip_and_ca_signature) ... ok
+test_namespace_role_references_and_aggregation_binding (test_vpa_infrastructure.VpaInfrastructureTests.test_namespace_role_references_and_aggregation_binding) ... ok
+test_ready_requires_observed_generation_and_all_actual_counters (test_vpa_infrastructure.VpaInfrastructureTests.test_ready_requires_observed_generation_and_all_actual_counters) ... ok
+test_upstream_pins_and_verified_render (test_vpa_infrastructure.VpaInfrastructureTests.test_upstream_pins_and_verified_render) ... ok
+test_valid_signed_request_binds_actual_node_addresses (test_vpa_infrastructure.VpaInfrastructureTests.test_valid_signed_request_binds_actual_node_addresses) ... ok
+test_wrong_requester_signer_groups_or_usages_rejected (test_vpa_infrastructure.VpaInfrastructureTests.test_wrong_requester_signer_groups_or_usages_rejected) ... ok
+
+======================================================================
+ERROR: test_existing_but_stale_expired_foreign_or_client_certificate_is_rejected (test_vpa_infrastructure.VpaInfrastructureTests.test_existing_but_stale_expired_foreign_or_client_certificate_is_rejected) (arguments={'foreign_signer': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_vpa_infrastructure.py", line 55, in test_existing_but_stale_expired_foreign_or_client_certificate_is_rejected
+    verify_installed_certificate(cert, 'jvm-opt-worker', self.nodes['jvm-opt-worker']['status']['addresses'], ca)
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\configure_kubelet_serving_tls.py", line 58, in verify_installed_certificate
+    certificate.verify_directly_issued_by(ca)
+cryptography.exceptions.InvalidSignature
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.519s
+
+FAILED (errors=1)

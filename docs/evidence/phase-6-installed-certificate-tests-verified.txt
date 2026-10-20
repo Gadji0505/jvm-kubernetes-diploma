@@ -1,0 +1,13 @@
+test_existing_but_stale_expired_foreign_or_client_certificate_is_rejected (test_vpa_infrastructure.VpaInfrastructureTests.test_existing_but_stale_expired_foreign_or_client_certificate_is_rejected) ... ok
+test_foreign_subject_or_sans_rejected (test_vpa_infrastructure.VpaInfrastructureTests.test_foreign_subject_or_sans_rejected) ... ok
+test_installed_certificate_proves_current_ip_and_ca_signature (test_vpa_infrastructure.VpaInfrastructureTests.test_installed_certificate_proves_current_ip_and_ca_signature) ... ok
+test_namespace_role_references_and_aggregation_binding (test_vpa_infrastructure.VpaInfrastructureTests.test_namespace_role_references_and_aggregation_binding) ... ok
+test_ready_requires_observed_generation_and_all_actual_counters (test_vpa_infrastructure.VpaInfrastructureTests.test_ready_requires_observed_generation_and_all_actual_counters) ... ok
+test_upstream_pins_and_verified_render (test_vpa_infrastructure.VpaInfrastructureTests.test_upstream_pins_and_verified_render) ... ok
+test_valid_signed_request_binds_actual_node_addresses (test_vpa_infrastructure.VpaInfrastructureTests.test_valid_signed_request_binds_actual_node_addresses) ... ok
+test_wrong_requester_signer_groups_or_usages_rejected (test_vpa_infrastructure.VpaInfrastructureTests.test_wrong_requester_signer_groups_or_usages_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.454s
+
+OK

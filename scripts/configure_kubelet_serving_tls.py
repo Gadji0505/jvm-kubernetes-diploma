@@ -5,10 +5,13 @@ import base64
 import ipaddress
 import json
 import time
+from datetime import datetime, timezone
 
 from cryptography import x509
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec, rsa
-from cryptography.x509.oid import NameOID
+from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
 
 from vpa_environment import NODES, ROOT, command, kubectl, owned_cluster, yaml
 
@@ -48,9 +51,52 @@ def validate_csr(obj: dict, nodes: dict[str, dict]) -> str:
     return node
 
 
+def verify_installed_certificate(pem: bytes, node: str, addresses: list[dict[str, str]],
+                                 ca_pem: bytes) -> dict[str, object]:
+    """Attest the public certificate, not a symlink left by a previous boot."""
+    certificate = x509.load_pem_x509_certificate(pem)
+    ca = x509.load_pem_x509_certificate(ca_pem)
+    try:
+        certificate.verify_directly_issued_by(ca)
+    except InvalidSignature as exc:
+        raise ValueError('Serving certificate signature does not match the owned cluster CA') from exc
+    now = datetime.now(timezone.utc)
+    if not (certificate.not_valid_before_utc <= now < certificate.not_valid_after_utc
+            and ca.not_valid_before_utc <= now < ca.not_valid_after_utc):
+        raise ValueError('Serving certificate or cluster CA is outside its validity period')
+    expected = x509.Name([x509.NameAttribute(NameOID.ORGANIZATION_NAME, 'system:nodes'),
+                          x509.NameAttribute(NameOID.COMMON_NAME, 'system:node:' + node)])
+    if certificate.subject != expected:
+        raise ValueError('Installed serving certificate belongs to another node')
+    try:
+        if not ca.extensions.get_extension_for_class(x509.BasicConstraints).value.ca:
+            raise ValueError('Issuer is not a certificate authority')
+        usages = certificate.extensions.get_extension_for_class(x509.ExtendedKeyUsage).value
+        if set(usages) != {ExtendedKeyUsageOID.SERVER_AUTH}:
+            raise ValueError('Installed certificate is not restricted to server authentication')
+        san = certificate.extensions.get_extension_for_class(x509.SubjectAlternativeName).value
+    except x509.ExtensionNotFound as exc:
+        raise ValueError('Missing required serving/CA certificate extensions') from exc
+    constraints = [e.value for e in certificate.extensions if isinstance(e.value, x509.BasicConstraints)]
+    if any(value.ca for value in constraints):
+        raise ValueError('A serving certificate must not be a CA')
+    dns = set(san.get_values_for_type(x509.DNSName))
+    ips = {str(v) for v in san.get_values_for_type(x509.IPAddress)}
+    allowed_dns = {node} | {a['address'] for a in addresses if a['type'] in ('Hostname', 'InternalDNS', 'ExternalDNS')}
+    allowed_ips = {str(ipaddress.ip_address(a['address'])) for a in addresses if a['type'] in ('InternalIP', 'ExternalIP')}
+    required_ips = {str(ipaddress.ip_address(a['address'])) for a in addresses if a['type'] == 'InternalIP'}
+    if (not dns or not ips or not required_ips or not required_ips <= ips or not ips <= allowed_ips
+            or not dns <= allowed_dns or len(san) != len(dns) + len(ips)):
+        raise ValueError('Installed serving certificate SANs do not cover current node addresses')
+    return {'node': node, 'dns': sorted(dns), 'ips': sorted(ips),
+            'fingerprint_sha256': certificate.fingerprint(hashes.SHA256()).hex(),
+            'not_after': certificate.not_valid_after_utc.isoformat()}
+
+
 def main() -> None:
     owned_cluster()
-    report = {'approved': [], 'nodes': list(NODES)}
+    report = {'approved': [], 'nodes': list(NODES), 'installed_certificates': [], 'pending_certificate_errors': {}}
+    ca_pem = command(['docker', 'exec', NODES[0], 'cat', '/etc/kubernetes/pki/ca.crt']).encode('ascii')
     configmap = json.loads(kubectl('get', 'configmap', 'kubelet-config', '-n', 'kube-system', '-o', 'json'))
     config = yaml.safe_load(configmap['data']['kubelet'])
     config['serverTLSBootstrap'] = True
@@ -83,12 +129,20 @@ def main() -> None:
             report['approved'].append({'name': obj['metadata']['name'], 'uid': obj['metadata']['uid'], 'node': node})
             print('Approved verified serving CSR for ' + node, flush=True)
         ready = []
+        installed = []
         for node in NODES:
             result = command(['docker', 'exec', node, 'sh', '-c',
-                'if test -L /var/lib/kubelet/pki/kubelet-server-current.pem; then readlink /var/lib/kubelet/pki/kubelet-server-current.pem; fi'])
-            if result.strip():
+                "if test -r /var/lib/kubelet/pki/kubelet-server-current.pem; then sed -n '/-----BEGIN CERTIFICATE-----/,/-----END CERTIFICATE-----/p' /var/lib/kubelet/pki/kubelet-server-current.pem; fi"])
+            try:
+                proof = verify_installed_certificate(result.encode('ascii'), node, nodes[node]['status']['addresses'], ca_pem)
+            except (ValueError, TypeError) as exc:
+                report['pending_certificate_errors'][node] = str(exc)
+            else:
                 ready.append(node)
+                installed.append(proof)
+                report['pending_certificate_errors'].pop(node, None)
         if set(ready) == set(NODES):
+            report['installed_certificates'] = installed
             break
         if time.monotonic() >= deadline:
             raise TimeoutError('Not all owned nodes installed their signed serving certificate')

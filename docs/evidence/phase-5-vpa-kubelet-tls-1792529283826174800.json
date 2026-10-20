@@ -1,0 +1,44 @@
+{
+  "approved": [],
+  "nodes": [
+    "jvm-opt-control-plane",
+    "jvm-opt-worker",
+    "jvm-opt-worker2"
+  ],
+  "installed_certificates": [
+    {
+      "node": "jvm-opt-control-plane",
+      "dns": [
+        "jvm-opt-control-plane"
+      ],
+      "ips": [
+        "172.18.0.4"
+      ],
+      "fingerprint_sha256": "7938bfad66540ef63ad6ef4fa1f362a584d109ac967783d3b5dfde77ae968c04",
+      "not_after": "2027-10-20T20:40:02+00:00"
+    },
+    {
+      "node": "jvm-opt-worker",
+      "dns": [
+        "jvm-opt-worker"
+      ],
+      "ips": [
+        "172.18.0.3"
+      ],
+      "fingerprint_sha256": "5cf619f39277b8bab2c864d3676bc167c98e286d9742669ddebb936ecee75eba",
+      "not_after": "2027-10-20T20:40:02+00:00"
+    },
+    {
+      "node": "jvm-opt-worker2",
+      "dns": [
+        "jvm-opt-worker2"
+      ],
+      "ips": [
+        "172.18.0.2"
+      ],
+      "fingerprint_sha256": "767c0fb365d1a331d2df6fb59e939dc90ff8dafcf38c15c6352dd6d012ccfd21",
+      "not_after": "2027-10-20T20:40:02+00:00"
+    }
+  ],
+  "pending_certificate_errors": {}
+}

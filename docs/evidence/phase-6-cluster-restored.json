@@ -1,0 +1,307 @@
+{
+  "status": "PASS",
+  "verified_at": "2026-10-20T20:48:50.422005+00:00",
+  "metrics": {
+    "kind": "NodeMetricsList",
+    "apiVersion": "metrics.k8s.io/v1beta1",
+    "metadata": {},
+    "items": [
+      {
+        "metadata": {
+          "name": "jvm-opt-control-plane",
+          "creationTimestamp": "2026-10-20T20:48:49Z",
+          "labels": {
+            "beta.kubernetes.io/arch": "amd64",
+            "beta.kubernetes.io/os": "linux",
+            "kubernetes.io/arch": "amd64",
+            "kubernetes.io/hostname": "jvm-opt-control-plane",
+            "kubernetes.io/os": "linux",
+            "node-role.kubernetes.io/control-plane": "",
+            "node.kubernetes.io/exclude-from-external-load-balancers": ""
+          }
+        },
+        "timestamp": "2026-10-20T20:48:45Z",
+        "window": "15.298s",
+        "usage": {
+          "cpu": "180816381n",
+          "memory": "877656Ki"
+        }
+      },
+      {
+        "metadata": {
+          "name": "jvm-opt-worker",
+          "creationTimestamp": "2026-10-20T20:48:49Z",
+          "labels": {
+            "beta.kubernetes.io/arch": "amd64",
+            "beta.kubernetes.io/os": "linux",
+            "kubernetes.io/arch": "amd64",
+            "kubernetes.io/hostname": "jvm-opt-worker",
+            "kubernetes.io/os": "linux"
+          }
+        },
+        "timestamp": "2026-10-20T20:48:45Z",
+        "window": "16.595s",
+        "usage": {
+          "cpu": "112418680n",
+          "memory": "1203088Ki"
+        }
+      },
+      {
+        "metadata": {
+          "name": "jvm-opt-worker2",
+          "creationTimestamp": "2026-10-20T20:48:49Z",
+          "labels": {
+            "beta.kubernetes.io/arch": "amd64",
+            "beta.kubernetes.io/os": "linux",
+            "kubernetes.io/arch": "amd64",
+            "kubernetes.io/hostname": "jvm-opt-worker2",
+            "kubernetes.io/os": "linux"
+          }
+        },
+        "timestamp": "2026-10-20T20:48:45Z",
+        "window": "15.86s",
+        "usage": {
+          "cpu": "123670302n",
+          "memory": "850488Ki"
+        }
+      }
+    ]
+  },
+  "metrics_age_s": {
+    "jvm-opt-control-plane": 4.447963,
+    "jvm-opt-worker": 4.447963,
+    "jvm-opt-worker2": 4.447963
+  },
+  "metrics_server_args": [
+    "--cert-dir=/tmp",
+    "--secure-port=10250",
+    "--kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname",
+    "--kubelet-use-node-status-port",
+    "--metric-resolution=15s",
+    "--kubelet-certificate-authority=/var/run/secrets/kubernetes.io/serviceaccount/ca.crt",
+    "--tls-cert-file=/etc/metrics-tls/serverCert.pem",
+    "--tls-private-key-file=/etc/metrics-tls/serverKey.pem"
+  ],
+  "deployments": {
+    "jvm-opt/jvm-platform-target": {
+      "availableReplicas": 2,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-19T13:03:54Z",
+          "lastUpdateTime": "2026-10-19T13:03:54Z",
+          "message": "Deployment has minimum availability.",
+          "reason": "MinimumReplicasAvailable",
+          "status": "True",
+          "type": "Available"
+        },
+        {
+          "lastTransitionTime": "2026-10-19T13:03:43Z",
+          "lastUpdateTime": "2026-10-19T19:23:12Z",
+          "message": "ReplicaSet \"jvm-platform-target-7f7fc9bd4\" has successfully progressed.",
+          "reason": "NewReplicaSetAvailable",
+          "status": "True",
+          "type": "Progressing"
+        }
+      ],
+      "observedGeneration": 44,
+      "readyReplicas": 2,
+      "replicas": 2,
+      "terminatingReplicas": 0,
+      "updatedReplicas": 2
+    },
+    "vpa-system/metrics-server": {
+      "availableReplicas": 1,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-19T18:56:20Z",
+          "lastUpdateTime": "2026-10-19T19:00:19Z",
+          "message": "ReplicaSet \"metrics-server-7d4d57bcbd\" has successfully progressed.",
+          "reason": "NewReplicaSetAvailable",
+          "status": "True",
+          "type": "Progressing"
+        },
+        {
+          "lastTransitionTime": "2026-10-20T20:45:32Z",
+          "lastUpdateTime": "2026-10-20T20:45:32Z",
+          "message": "Deployment has minimum availability.",
+          "reason": "MinimumReplicasAvailable",
+          "status": "True",
+          "type": "Available"
+        }
+      ],
+      "observedGeneration": 2,
+      "readyReplicas": 1,
+      "replicas": 1,
+      "terminatingReplicas": 0,
+      "updatedReplicas": 1
+    },
+    "vpa-system/vpa-recommender": {
+      "availableReplicas": 1,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-19T18:56:57Z",
+          "lastUpdateTime": "2026-10-19T18:56:57Z",
+          "message": "Deployment has minimum availability.",
+          "reason": "MinimumReplicasAvailable",
+          "status": "True",
+          "type": "Available"
+        },
+        {
+          "lastTransitionTime": "2026-10-19T18:56:57Z",
+          "lastUpdateTime": "2026-10-19T18:56:57Z",
+          "message": "ReplicaSet \"vpa-recommender-779c4bc974\" has successfully progressed.",
+          "reason": "NewReplicaSetAvailable",
+          "status": "True",
+          "type": "Progressing"
+        }
+      ],
+      "observedGeneration": 1,
+      "readyReplicas": 1,
+      "replicas": 1,
+      "terminatingReplicas": 0,
+      "updatedReplicas": 1
+    },
+    "vpa-system/vpa-updater": {
+      "availableReplicas": 1,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-19T18:04:18Z",
+          "lastUpdateTime": "2026-10-19T18:04:18Z",
+          "message": "Deployment has minimum availability.",
+          "reason": "MinimumReplicasAvailable",
+          "status": "True",
+          "type": "Available"
+        },
+        {
+          "lastTransitionTime": "2026-10-19T18:03:41Z",
+          "lastUpdateTime": "2026-10-19T18:04:18Z",
+          "message": "ReplicaSet \"vpa-updater-cfb79585c\" has successfully progressed.",
+          "reason": "NewReplicaSetAvailable",
+          "status": "True",
+          "type": "Progressing"
+        }
+      ],
+      "observedGeneration": 1,
+      "readyReplicas": 1,
+      "replicas": 1,
+      "terminatingReplicas": 0,
+      "updatedReplicas": 1
+    },
+    "vpa-system/vpa-admission-controller": {
+      "availableReplicas": 1,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-19T18:55:44Z",
+          "lastUpdateTime": "2026-10-19T18:55:44Z",
+          "message": "Deployment has minimum availability.",
+          "reason": "MinimumReplicasAvailable",
+          "status": "True",
+          "type": "Available"
+        },
+        {
+          "lastTransitionTime": "2026-10-19T18:55:44Z",
+          "lastUpdateTime": "2026-10-19T18:55:44Z",
+          "message": "ReplicaSet \"vpa-admission-controller-6686554698\" has successfully progressed.",
+          "reason": "NewReplicaSetAvailable",
+          "status": "True",
+          "type": "Progressing"
+        }
+      ],
+      "observedGeneration": 1,
+      "readyReplicas": 1,
+      "replicas": 1,
+      "terminatingReplicas": 0,
+      "updatedReplicas": 1
+    },
+    "monitoring/jvm-monitoring-grafana": {
+      "availableReplicas": 1,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-19T12:53:59Z",
+          "lastUpdateTime": "2026-10-19T19:41:18Z",
+          "message": "ReplicaSet \"jvm-monitoring-grafana-5f7c96bb88\" has successfully progressed.",
+          "reason": "NewReplicaSetAvailable",
+          "status": "True",
+          "type": "Progressing"
+        },
+        {
+          "lastTransitionTime": "2026-10-20T20:44:47Z",
+          "lastUpdateTime": "2026-10-20T20:44:47Z",
+          "message": "Deployment has minimum availability.",
+          "reason": "MinimumReplicasAvailable",
+          "status": "True",
+          "type": "Available"
+        }
+      ],
+      "observedGeneration": 3,
+      "readyReplicas": 1,
+      "replicas": 1,
+      "terminatingReplicas": 0,
+      "updatedReplicas": 1
+    },
+    "monitoring/jvm-otel-collector": {
+      "availableReplicas": 1,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-19T19:21:33Z",
+          "lastUpdateTime": "2026-10-19T19:21:33Z",
+          "message": "Deployment has minimum availability.",
+          "reason": "MinimumReplicasAvailable",
+          "status": "True",
+          "type": "Available"
+        },
+        {
+          "lastTransitionTime": "2026-10-19T19:20:24Z",
+          "lastUpdateTime": "2026-10-19T19:21:33Z",
+          "message": "ReplicaSet \"jvm-otel-collector-79485b6578\" has successfully progressed.",
+          "reason": "NewReplicaSetAvailable",
+          "status": "True",
+          "type": "Progressing"
+        }
+      ],
+      "observedGeneration": 1,
+      "readyReplicas": 1,
+      "replicas": 1,
+      "terminatingReplicas": 0,
+      "updatedReplicas": 1
+    }
+  },
+  "target": [
+    {
+      "pod": "jvm-platform-target-7f7fc9bd4-h6jlh",
+      "uid": "5977074b-8f75-4c4f-bb1e-e987138de849",
+      "restarts": 1,
+      "image_id": "docker.io/library/import-2026-10-19@sha256:703292c0aa34f7cc150ad0477954c31d36c7954d2228d59f736c4628abc9e4a2",
+      "configuration": {
+        "jvmRunId": "5977074b-8f75-4c4f-bb1e-e987138de849-728737f1-f243-40b3-b839-63a63453235f",
+        "javaVersion": "21.0.11+10-LTS",
+        "initialHeapBytes": 134217728,
+        "maximumHeapBytes": 536870912,
+        "availableProcessors": 1,
+        "collectors": [
+          "G1 Young Generation",
+          "G1 Concurrent GC",
+          "G1 Old Generation"
+        ]
+      }
+    },
+    {
+      "pod": "jvm-platform-target-7f7fc9bd4-lnzzs",
+      "uid": "1bfed990-e84e-422c-8321-ff75b286b071",
+      "restarts": 1,
+      "image_id": "docker.io/library/import-2026-10-19@sha256:703292c0aa34f7cc150ad0477954c31d36c7954d2228d59f736c4628abc9e4a2",
+      "configuration": {
+        "jvmRunId": "1bfed990-e84e-422c-8321-ff75b286b071-2e29d15e-7fa1-4df8-9740-8ce4aae4bfe0",
+        "javaVersion": "21.0.11+10-LTS",
+        "initialHeapBytes": 134217728,
+        "maximumHeapBytes": 536870912,
+        "availableProcessors": 1,
+        "collectors": [
+          "G1 Young Generation",
+          "G1 Concurrent GC",
+          "G1 Old Generation"
+        ]
+      }
+    }
+  ]
+}

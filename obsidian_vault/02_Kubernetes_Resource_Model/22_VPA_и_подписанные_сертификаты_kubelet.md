@@ -68,3 +68,22 @@ Run462add50d8ba PASS: Off выдал настоящую рекомендацию
 Источники: [VPA API1.7.1](https://github.com/kubernetes/autoscaler/blob/vertical-pod-autoscaler-1.7.1/vertical-pod-autoscaler/docs/api.md), [VPA installation](https://github.com/kubernetes/autoscaler/blob/vertical-pod-autoscaler-1.7.1/vertical-pod-autoscaler/docs/installation.md), [Kubernetes kubelet TLS](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/#enabling-signed-kubelet-serving-certificates).
 
 `smoke_vpa.py::reset_patch` требует тот же Deployment UID, неизменный spec и прежние intent annotations; UID/RV tests атомарно защищают PATCH. Прежние intents сначала записываются в fsynced journal, затем убираются вместе со сменой template. Посторонние env/replicas/image/strategy сохраняются. Три независимых reset tests проверяют сохранение полей и отказ при внешнем UID/spec/intent. После теста известный VPA оставлен Off; повторный verifier намеренно отказывается молча захватывать существующий объект.
+
+## Проверка реально установленного сертификата после перезапуска Docker
+
+20 октября Docker был остановлен, после запуска существующий kind сохранился, но IP узлов поменялись. Kubelet создали новые serving CSR. Их одобрение прошло проверки identity/подписи/SAN, однако Metrics Server некоторое время продолжал видеть старые сертификаты: выпуск, сохранение файла и переключение TLS-сервера происходят асинхронно.
+
+> [!theory]
+> Наличие symlink `kubelet-server-current.pem` доказывает только наличие ссылки. Она могла существовать до смены IP. Даже Approved,Issued у CSR не доказывает, что kubelet уже обслуживает клиентов новым сертификатом.
+
+> [!code]
+> `configure_kubelet_serving_tls.py::verify_installed_certificate` проверяет подпись сертификата публичным ключом собственного cluster CA, сроки leaf/CA, точный subject system:node, serverAuth EKU и SAN для текущих InternalIP. CA leaf запрещён. Публичная PEM-часть извлекается через sed; private key из объединённого kubelet PEM не читается в вывод команды. Проверка возвращает fingerprint, DNS/IP и not_after для audit.
+
+Цикл ожидания теперь завершается только после проверки actual installed certificates всех трёх узлов. Затем отдельно проверяется живой Metrics API: он подтверждает, что TLS-сервер kubelet, Metrics Server и aggregator действительно взаимодействуют. Это два разных evidence, и одно не заменяет другое.
+
+`test_vpa_infrastructure.py` создаёт настоящие EC CA/leaf и проверяет корректный сертификат, старый IP, чужой node subject, истёкший срок, CA leaf, client-only EKU и чужую подпись. InvalidSignature преобразуется в явную ValueError с причиной; криптографический отказ не считается готовностью.
+
+Live `docs/evidence/phase-6-cluster-restored.json` подтвердил свежие метрики всех трёх узлов, семь Ready deployments и heap128/512Mi обоих целевых Pod. После Docker restart у них по одному restart; прежние restart0 относятся к историческому run. TLS insecure flags не добавлялись.
+
+> [!exam]
+> Почему после выпуска нового сертификата старые TLS ошибки могут остаться в tail логов? Логи содержат исторические попытки. Текущую готовность подтверждают новые успешные данные с допустимым возрастом и актуальное состояние сервиса; отсутствие старых сообщений не является критерием восстановления.
