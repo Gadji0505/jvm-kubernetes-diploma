@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "active_writer_refused": true,
+  "output_absent": true,
+  "exporter_not_created": true,
+  "error": "Refusing to export an active writer session"
+}

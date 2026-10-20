@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "scope": "Resume appended to all original journal bytes, kept original raw baseline/config/lock bytes; exactly2newattempts",
+  "files": [
+    {
+      "path": "configuration.json",
+      "old_bytes": 2917,
+      "current_bytes": 2917,
+      "old_sha256": "b5f983deea6c0fd6592b78c91aa9a2aa905b4824c3d18f1b4dd1f47948afc347",
+      "prefix_unchanged": true
+    },
+    {
+      "path": "model.jsonl",
+      "old_bytes": 1508,
+      "current_bytes": 4019,
+      "old_sha256": "7050f294fb1ca1d6a040027422152cc121867bd34caf6beb2b7fd0f050b5c921",
+      "prefix_unchanged": true
+    },
+    {
+      "path": "model.jsonl.lock",
+      "old_bytes": 1,
+      "current_bytes": 1,
+      "old_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "prefix_unchanged": true
+    },
+    {
+      "path": "operations.jsonl",
+      "old_bytes": 141311,
+      "current_bytes": 595961,
+      "old_sha256": "3713b574adf03d11a59447e102e6c1b63f0a7a88247c6f86da1486ed76f1f7e8",
+      "prefix_unchanged": true
+    },
+    {
+      "path": "operations.jsonl.lock",
+      "old_bytes": 1,
+      "current_bytes": 1,
+      "old_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "prefix_unchanged": true
+    },
+    {
+      "path": "requests/trial-1-3bcaca47-8b35-4520-babe-d6ed98a50f10.requests.jsonl",
+      "old_bytes": 582311,
+      "current_bytes": 582311,
+      "old_sha256": "73540b6db01072b49cde83a379408991e2ee4eb64d3661038fe844a34a9cb494",
+      "prefix_unchanged": true
+    },
+    {
+      "path": "trials.jsonl",
+      "old_bytes": 6733,
+      "current_bytes": 13748,
+      "old_sha256": "b8e3a2888fdf7669d2d58c8e954a72cd93f6d205b6a57a53a81a3cfbf0c56075",
+      "prefix_unchanged": true
+    },
+    {
+      "path": "trials.jsonl.lock",
+      "old_bytes": 1,
+      "current_bytes": 1,
+      "old_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "prefix_unchanged": true
+    }
+  ],
+  "old_attempts": 1,
+  "new_total_attempts": 3
+}

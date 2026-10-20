@@ -18,22 +18,29 @@ KUBE = ['kubectl', '--request-timeout=15s', '--kubeconfig', str(ROOT / 'artifact
         '--context', 'kind-jvm-opt', '-n', 'jvm-opt']
 
 EXPORT = r'''
-import base64,gzip,hashlib,io,json,os,tarfile
+import base64,fcntl,gzip,hashlib,io,json,os,tarfile
+from contextlib import ExitStack
 from pathlib import Path
 root=Path('/data')/os.environ['SESSION']
 if root.is_symlink() or not root.is_dir(): raise ValueError('Missing real session directory')
 buffer=io.BytesIO(); files=[]; total=0
-with gzip.GzipFile(fileobj=buffer,mode='wb',mtime=0) as compressed:
- with tarfile.open(fileobj=compressed,mode='w') as archive:
-  for path in sorted(root.rglob('*')):
-   if path.is_symlink(): raise ValueError('Symlink in durable session')
-   if path.is_dir(): continue
-   content=path.read_bytes(); total+=len(content)
-   if total>64*1024**2: raise ValueError('Session exceeds 64MiB export budget')
-   name=path.relative_to(root).as_posix()
-   item=tarfile.TarInfo(name); item.size=len(content); item.mode=0o640
-   archive.addfile(item,io.BytesIO(content))
-   files.append({'path':name,'bytes':len(content),'sha256':hashlib.sha256(content).hexdigest()})
+with ExitStack() as locks:
+ for name in ('operations.jsonl.lock','model.jsonl.lock','trials.jsonl.lock'):
+  path=root/name
+  if path.exists():
+   handle=locks.enter_context(path.open('rb'))
+   fcntl.flock(handle.fileno(),fcntl.LOCK_SH|fcntl.LOCK_NB)
+ with gzip.GzipFile(fileobj=buffer,mode='wb',mtime=0) as compressed:
+  with tarfile.open(fileobj=compressed,mode='w') as archive:
+   for path in sorted(root.rglob('*')):
+    if path.is_symlink(): raise ValueError('Symlink in durable session')
+    if path.is_dir(): continue
+    content=path.read_bytes(); total+=len(content)
+    if total>64*1024**2: raise ValueError('Session exceeds 64MiB export budget')
+    name=path.relative_to(root).as_posix()
+    item=tarfile.TarInfo(name); item.size=len(content); item.mode=0o640
+    archive.addfile(item,io.BytesIO(content))
+    files.append({'path':name,'bytes':len(content),'sha256':hashlib.sha256(content).hexdigest()})
 content=buffer.getvalue()
 if len(content)>6*1024**2: raise ValueError('Compressed export exceeds log transport budget')
 print(json.dumps({'schema':1,'session':os.environ['SESSION'],'sha256':hashlib.sha256(content).hexdigest(),
@@ -67,6 +74,10 @@ def main() -> None:
     writers = json.loads(kubectl('get', 'pods', '-l', 'app.kubernetes.io/name=jvm-optimizer,jvm-opt/session=' + args.session, '-o', 'json'))['items']
     if any(p['status']['phase'] not in ('Succeeded', 'Failed') for p in writers):
         raise ValueError('Refusing to export an active writer session')
+    jobs = json.loads(kubectl('get', 'jobs', '-l', 'app.kubernetes.io/name=jvm-optimizer,jvm-opt/session=' + args.session, '-o', 'json'))['items']
+    if any(not any(c.get('type') in ('Complete', 'Failed') and c.get('status') == 'True'
+                   for c in job.get('status', {}).get('conditions', [])) for job in jobs):
+        raise ValueError('Refusing to export a nonterminal writer Job')
     pvc = json.loads(kubectl('get', 'pvc', 'jvm-optimizer-state', '-o', 'json'))
     assert pvc['status']['phase'] == 'Bound'
     name = 'jvm-optimizer-export-' + uuid.uuid4().hex[:12]
@@ -130,6 +141,7 @@ def main() -> None:
         assert seen == set(expected)
         report = {'status': 'PASS', 'session': args.session, 'files': payload['files'], 'raw_bytes': total,
             'archive_sha256': payload['sha256'], 'exporter_pod_uid': uid, 'pvc_uid': pvc['metadata']['uid'],
+            'journal_lock_mode': 'shared_nonblocking_readonly', 'writer_jobs_terminal': True,
             'scope': 'Byte-exact terminal session export; does not validate optimizer measurements or hash-chain semantics'}
     finally:
         current = json.loads(kubectl('get', 'pod', name, '-o', 'json'))

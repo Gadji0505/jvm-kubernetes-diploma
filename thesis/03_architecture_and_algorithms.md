@@ -71,3 +71,5 @@ OOM-счётчики не входят в статическое равенст�
 После OOM integration полный Python regression:148unit+121HTTP/strict0, включая отдельные CLI процессы и file reopen. Новый Java25test build и Docker child fault прошли; новый runner image прошёл offline check. Эти результаты ещё не заменяют live Kubernetes online цикл и сравнительные эксперименты.
 
 Первая интегральная baseline исполнена в настоящем Kubernetes Job через SA/TLS/direct Service/Prometheus:1trial,1observation,0failures, полный durable terminal и независимый replay/raw audit. Подробности и ограничения приведены в главе4. Baseline пока не подтверждает Bayesian exploration или поведение при аварии нового controller.
+
+Следующий live этап подтвердил продолжение тем же runtime/PVC новым процессом: initial и Bayesian предложения действительно измерены, выполнены rollout/rollback/accept, GP получил3реальных observations. Отдельный recover-only не создал новой нагрузки; actual kernel/JVM/resources совпали с durable accepted configuration. Pending-operation recovery после физического crash остаётся отдельным требованием.

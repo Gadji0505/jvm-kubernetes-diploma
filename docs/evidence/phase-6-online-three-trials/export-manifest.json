@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "session": "online-6-5a",
+  "files": [
+    {
+      "path": "configuration.json",
+      "bytes": 2917,
+      "sha256": "b5f983deea6c0fd6592b78c91aa9a2aa905b4824c3d18f1b4dd1f47948afc347"
+    },
+    {
+      "path": "model.jsonl",
+      "bytes": 4019,
+      "sha256": "a6b7a04591ce0daff58509d425a3cbb6b61dcb3f1475d0765190bf2862aaebbb"
+    },
+    {
+      "path": "model.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "operations.jsonl",
+      "bytes": 595961,
+      "sha256": "7bdebdf2028190d50132153f611e29fcd279d18029271048425b6b40a1a76205"
+    },
+    {
+      "path": "operations.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "requests/trial-1-3bcaca47-8b35-4520-babe-d6ed98a50f10.requests.jsonl",
+      "bytes": 582311,
+      "sha256": "73540b6db01072b49cde83a379408991e2ee4eb64d3661038fe844a34a9cb494"
+    },
+    {
+      "path": "requests/trial-2-4b8ae82e-63b3-461d-9819-dc3fd690e620.requests.jsonl",
+      "bytes": 582002,
+      "sha256": "e410fea60490ee3d411d3b4713e52f66a69aa3437dfabd6401dc116918af03e7"
+    },
+    {
+      "path": "requests/trial-3-96bcca36-2aec-40bb-8caa-5e80fbbc67c7.requests.jsonl",
+      "bytes": 581389,
+      "sha256": "7372fdc3b7800f879cc326cfd8b62125c652faf598e42b9e967e2ea9f490bf1a"
+    },
+    {
+      "path": "trials.jsonl",
+      "bytes": 13748,
+      "sha256": "87f46589578b885a54b45b267a5e708a9e835c3483bd46c55a132c6d89d22419"
+    },
+    {
+      "path": "trials.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    }
+  ],
+  "raw_bytes": 2362350,
+  "archive_sha256": "e810395b78047f166779b75c6db819ca4049de636acad6b26a4af26d634b7bb8",
+  "exporter_pod_uid": "929fca87-1c5b-4551-be53-7260860f365d",
+  "pvc_uid": "38458d00-3285-4088-8437-e5c98d776e9c",
+  "journal_lock_mode": "shared_nonblocking_readonly",
+  "writer_jobs_terminal": true,
+  "scope": "Byte-exact terminal session export; does not validate optimizer measurements or hash-chain semantics",
+  "exporter_removed": true
+}

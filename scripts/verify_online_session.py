@@ -62,11 +62,26 @@ def main() -> None:
             assert record.operation_id in finalized
             item: dict[str, object] = {'trial': record.proposal.trial_id, 'mode': record.proposal.mode,
                 'route': record.route, 'configuration': record.proposal.configuration.to_dict(),
-                'keep_candidate': record.keep_candidate, 'failure': record.decision.failure, 'revocation': record.revocation}
+                'keep_candidate': record.keep_candidate, 'failure': record.decision.failure, 'revocation': record.revocation,
+                'predicted_mean': record.proposal.predicted_mean, 'predicted_std': record.proposal.predicted_std,
+                'reference_objective': record.reference_objective}
+            if record.proposal.mode == 'bayesian':
+                assert record.proposal.predicted_mean is not None and math.isfinite(record.proposal.predicted_mean)
+                assert record.proposal.predicted_std is not None and math.isfinite(record.proposal.predicted_std)
+                assert record.proposal.predicted_std >= 0
             if record.operation_id in measured:
                 event = measured[record.operation_id]
                 measurement = event['report']['measurement']
                 assert measurement == asdict(record.decision.measurement)
+                cpu = config.objective.cpu_weight * record.proposal.configuration.cpu_request_m / config.objective.cpu_baseline_m
+                memory = config.objective.memory_weight * record.proposal.configuration.memory_request_mib / config.objective.memory_baseline_mib
+                latency = config.objective.latency_weight * measurement['latency_p95_ms'] / config.objective.latency_baseline_ms
+                objective = cpu + memory + latency
+                observation = next((value for value in model.observations if value.proposal.trial_id == record.proposal.trial_id), None)
+                if record.decision.failure is None:
+                    assert observation is not None
+                    assert math.isclose(objective, observation.assessment.objective, rel_tol=1e-12, abs_tol=1e-12)
+                item['objective'] = objective
                 raw_path = PurePosixPath(event['raw_log']).relative_to('/data/' + exported['session'])
                 assert str(raw_path) in hashes
                 raw = [json.loads(line) for line in (directory / str(raw_path)).read_text(encoding='utf-8').splitlines()]

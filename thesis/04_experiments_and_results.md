@@ -2,7 +2,7 @@
 
 ## 4.1. Среда и границы представленных данных
 
-На данном этапе получены функциональные результаты настоящего стенда, включая первую online baseline-пробу. Сравнительные серии алгоритмов и статистическое доказательство преимущества пока не выполнены. Функциональную работоспособность нельзя отождествлять с эффективностью выбранной стратегии поиска.
+На данном этапе получены функциональные результаты настоящего стенда, включая baseline, initial и Bayesian online-пробы и recovery-only новым процессом. Сравнительные серии алгоритмов и статистическое доказательство преимущества пока не выполнены. Функциональную работоспособность нельзя отождествлять с эффективностью выбранной стратегии поиска.
 
 Стенд использует Docker Desktop и собственный kind-кластер jvm-opt: один control-plane и два worker, Kubernetes1.36.4. Два экземпляра Java21/Spring Boot3.5.16 target размещены на разных worker. Мониторинг содержит Prometheus3.15.0, Grafana13.2.4 и OpenTelemetry Collector0.163.1. VPA оставлен в режиме Off, исключая конкурирующее изменение ресурсов. После обновления target Helm release имеет revision5.
 
@@ -49,8 +49,26 @@ Quantiles end-to-end рассчитаны по latency от намеченног
 
 Основные evidence: docs/evidence/phase-6-online-baseline/, phase-6-online-new-result.txt, phase-6-online-new-pod.json, phase-6-oom-target-live-sensor.json, phase-6-oom-cluster-validation.json. Дополнительно прошли22cluster/RBAC/Helm checks. Python regression до этой пробы:148unit+121HTTP/strict0; Java25tests без failures/errors/skips.
 
-## 4.5. Интерпретация и ограничения
+## 4.5. Продолжение сессии и реальное Bayesian предложение
 
-Проверка подтверждает совместное исполнение CLI, real Service traffic, SA/TLS Kubernetes access, свежей JVM/cgroups telemetry, durable ledger и принятия baseline. Она не подтверждает улучшение ресурсов, качество posterior GP, способность справляться с нестационарной нагрузкой, восстановление нового controller после физической аварии в Kubernetes или превосходство над static/random/direct/VPA baselines. Для этих утверждений необходимы самостоятельные измерения.
+Новый Job jvm-optimizer-online-6-5b-resume загрузил прежнюю сессию из того же PVC и получил общий budget3. За4m40s он добавил ровно2пробы: initial и bayesian; исходная baseline не повторялась. Итого3observations,0technical failures, pending отсутствует. Старые bytes всех трёх journals сохранились как точный prefix; configuration и первоначальный request log не изменились.
+
+| Trial/mode | Xms/XmxMiB | CPU request/limitm | Memory request/limitMiB | p95ms | Objective | Принятие |
+|---|---|---|---|---:|---:|---|
+|1baseline|128/512|500/1000|512/1024|3.391|0.403391|да|
+|2initial|128/640|600/600|704/1280|4.241|0.519241|нет, rollback|
+|3bayesian|192/512|450/1000|512/1024|3.835|0.383835|да|
+
+Каждая новая проба содержала собственные800warmup и1200measured successful requests,13/13freshtelemetry points и kernel killdelta/restarts0. Trial2 нарушений SLO не имел, но objective оказался хуже incumbent; его валидное наблюдение осталось в модели. Trial3 использовал GP, обученный на двух реальных observations, с persisted predicted mean0.4564343661/std0.0577171824; actual objective получен0.3838353245. Все measurements, raw requests и objective независимо сверены.
+
+Принятие trial3 обусловлено определением objective: уменьшение CPU request500→450m перевесило рост p95. Это не улучшение latency: p95 увеличился3.391→3.835ms; также нельзя считать CPU requests измеренным usage. Третий trial действительно применён: independent API/JVM/kernel verifier подтвердил Xms192/Xmx512, CPU450/1000m иmemory512/1024MiB на обоих Pod. Новые JVM запускались через реальные rollouts; trial2 был откатан до выбора trial3.
+
+Отдельный новый Job recover завершился0 и не добавил trials, observations или request data. Model/trial/config/request bytes сохранились; operations только дополнился lifecycle events. Это подтверждает продолжение завершённой истории и actual safe state, но ещё не pending-operation recovery после физической аварии.
+
+Экспорт защищён проверкой terminal writer Jobs/Pods и read-only shared journal locks. Попытка export при активном writer реально отклонена без создания helper/output; locked baseline export оказался byte-identical исходному архиву. Полный resumed export содержит10файлов/2362350bytes; exporter удалён, PVC сохранён. Источники: phase-6-online-three-trials/, phase-6-online-resume-prefix-proof.json и phase-6-online-recover-no-traffic-proof.json.
+
+## 4.6. Интерпретация и ограничения
+
+Проверка подтверждает совместное исполнение CLI, real Service traffic, SA/TLS Kubernetes access, свежей JVM/cgroups telemetry, durable ledger, реального initial/Bayesian поиска, rollback и принятия новой конфигурации с меньшим CPU request. Она не подтверждает устойчивую экономию, качество калибровки posterior GP, способность справляться с нестационарной нагрузкой, восстановление нового controller после физической аварии в Kubernetes или превосходство над static/random/direct/VPA baselines. Для этих утверждений необходимы самостоятельные измерения.
 
 Один короткий trial при20RPS не даёт доверительного интервала превосходства. Оба worker разделяют Docker VM и физический host; фоновые процессы и cache/JIT/GC состояния могут влиять на результат. Service proof не измеряет баланс backend. Warmup40s выбран как функциональный протокол, а не доказанная для всех нагрузок граница стационарности. Сравнительный эксперимент должен заранее определить бюджеты/контексты/seeds/reset protocol, одинаковые физические пробы и независимую validation load, после чего учитывать все успешные и неуспешные попытки.
