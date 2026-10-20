@@ -20,13 +20,40 @@ COHORT = (PodIdentity("target-a", "00000000-0000-0000-0000-000000000001", "proce
 
 
 class TrialLedgerTests(unittest.TestCase):
+    def test_revoked_accept_rolls_back_but_keeps_the_valid_observation(self):
+        with scratch_directory() as directory, OnlineOptimizer(Path(directory) / "model", options=OPTIONS) as model:
+            path = Path(directory) / "trials"
+            with TrialLedger(path, BINDING) as ledger:
+                proposal = model.ask(CONTEXT)
+                op = str(uuid.uuid4())
+                ledger.begin(proposal, CONFIG, "rollout", operation_id=op, reference_objective=1000)
+                self.measure(ledger, op)
+                self.assertTrue(ledger.decide(op, MEASUREMENT).accept)
+                ledger.revoke(op, "cohort_changed_before_accept", model)
+            with TrialLedger(path, BINDING) as ledger:
+                self.assertFalse(ledger.pending.keep_candidate)
+                self.assertTrue(ledger.pending.decision.accept)
+                ledger.complete(op, model, CONFIG)
+                self.assertEqual(MEASUREMENT, model.observations[0].measurement)
+                self.assertEqual([], model.failed_trials)
+
+    def test_accept_cannot_be_revoked_after_learning(self):
+        with scratch_directory() as directory, OnlineOptimizer(Path(directory) / "model", options=OPTIONS) as model, TrialLedger(Path(directory) / "trials", BINDING) as ledger:
+            op = self.baseline(ledger, model)
+            self.measure(ledger, op)
+            ledger.decide(op, MEASUREMENT)
+            model.tell(ledger.pending.proposal.trial_id, MEASUREMENT)
+            with self.assertRaises(ValueError):
+                ledger.revoke(op, "too_late", model)
+            ledger.complete(op, model, CONFIG)
+
     def baseline(self, ledger, model):
         proposal = model.ask(CONTEXT, baseline=CONFIG)
         record = ledger.begin(proposal, CONFIG, "baseline", operation_id=str(uuid.uuid4()))
         return record.operation_id
 
     def measure(self, ledger, operation_id):
-        ledger.applied(operation_id, COHORT)
+        ledger.applied(operation_id, COHORT, (0,))
         ledger.measuring(operation_id)
 
     def test_real_files_reopen_at_each_stage_and_learn_only_at_completion(self):
@@ -38,7 +65,7 @@ class TrialLedgerTests(unittest.TestCase):
                     self.assertEqual("begun", ledger.pending.phase)
                 with TrialLedger(path, BINDING) as ledger:
                     ledger.verify_model(model)
-                    ledger.applied(op, COHORT)
+                    ledger.applied(op, COHORT, (0,))
                 with TrialLedger(path, BINDING) as ledger:
                     self.assertEqual(COHORT, ledger.pending.cohort)
                     ledger.measuring(op)
@@ -105,7 +132,7 @@ class TrialLedgerTests(unittest.TestCase):
             op = str(uuid.uuid4())
             ledger.begin(orphan, CONFIG, "unapplied", operation_id=op)
             with self.assertRaises(ValueError):
-                ledger.applied(op, COHORT)
+                ledger.applied(op, COHORT, (0,))
             ledger.decide(op, failure="interrupted_before_begin")
             ledger.complete(op, model, CONFIG)
             op = self.baseline(ledger, model)
@@ -162,8 +189,9 @@ class TrialLedgerTests(unittest.TestCase):
             actions = (
                 lambda: ledger.measuring(op), lambda: ledger.decide(op, MEASUREMENT),
                 lambda: ledger.decide(op), lambda: ledger.decide(op, failure=""),
-                lambda: ledger.applied(str(uuid.uuid4()), COHORT), lambda: ledger.applied(op, ()),
-                lambda: ledger.applied(op, COHORT + COHORT), lambda: ledger.complete(op, model, CONFIG),
+                lambda: ledger.applied(str(uuid.uuid4()), COHORT, (0,)), lambda: ledger.applied(op, (), ()),
+                lambda: ledger.applied(op, COHORT, ()), lambda: ledger.applied(op, COHORT, (True,)),
+                lambda: ledger.applied(op, COHORT + COHORT, (0, 0)), lambda: ledger.complete(op, model, CONFIG),
                 lambda: ledger.begin(model.pending, CONFIG, "baseline", operation_id=str(uuid.uuid4())),
             )
             for action in actions:

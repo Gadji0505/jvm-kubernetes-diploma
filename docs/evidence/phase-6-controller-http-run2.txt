@@ -1,0 +1,32 @@
+test_bad_baseline_disables_exploration (test_controller_http.ControllerHttpTests.test_bad_baseline_disables_exploration) ... ok
+test_baseline_initial_and_bayesian_trials_use_real_http_and_new_measurements (test_controller_http.ControllerHttpTests.test_baseline_initial_and_bayesian_trials_use_real_http_and_new_measurements) ... ok
+test_changed_context_requires_new_baseline_before_exploration (test_controller_http.ControllerHttpTests.test_changed_context_requires_new_baseline_before_exploration) ... ok
+test_external_image_change_prevents_any_trial_write (test_controller_http.ControllerHttpTests.test_external_image_change_prevents_any_trial_write) ... ok
+test_invalid_planned_identity_is_rejected_without_remote_writes (test_controller_http.ControllerHttpTests.test_invalid_planned_identity_is_rejected_without_remote_writes) ... ok
+test_new_session_rolls_back_interrupted_applied_trial (test_controller_http.ControllerHttpTests.test_new_session_rolls_back_interrupted_applied_trial) ... ok
+test_nonmanaged_spec_change_prevents_any_trial_write (test_controller_http.ControllerHttpTests.test_nonmanaged_spec_change_prevents_any_trial_write) ... ok
+test_planned_operation_identity_survives_remote_apply_and_rejects_reuse (test_controller_http.ControllerHttpTests.test_planned_operation_identity_survives_remote_apply_and_rejects_reuse) ... ok
+test_post_measurement_restart_revokes_accept_and_restores_safe_configuration (test_controller_http.ControllerHttpTests.test_post_measurement_restart_revokes_accept_and_restores_safe_configuration) ... FAIL
+test_prometheus_failure_rolls_back_and_does_not_invent_an_observation (test_controller_http.ControllerHttpTests.test_prometheus_failure_rolls_back_and_does_not_invent_an_observation) ... ok
+test_stop_during_warmup_rolls_back_and_fsyncs_interrupted_log (test_controller_http.ControllerHttpTests.test_stop_during_warmup_rolls_back_and_fsyncs_interrupted_log) ... ok
+test_task_cancellation_finishes_rollback_before_propagating (test_controller_http.ControllerHttpTests.test_task_cancellation_finishes_rollback_before_propagating) ... ok
+test_valid_http_errors_are_learned_as_infeasible_after_rollback (test_controller_http.ControllerHttpTests.test_valid_http_errors_are_learned_as_infeasible_after_rollback) ... ok
+
+======================================================================
+FAIL: test_post_measurement_restart_revokes_accept_and_restores_safe_configuration (test_controller_http.ControllerHttpTests.test_post_measurement_restart_revokes_accept_and_restores_safe_configuration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\integration\test_controller_http.py", line 223, in test_post_measurement_restart_revokes_accept_and_restores_safe_configuration
+    self.assertTrue(records[-1].decision.accept)
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 13 tests in 53.132s
+
+FAILED (failures=1)

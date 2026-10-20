@@ -1,0 +1,368 @@
+from __future__ import annotations
+
+import asyncio
+import copy
+import json
+import math
+import sys
+import uuid
+from dataclasses import replace
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+for directory in (".tools/python", "src/optimizer-engine", "src/load-generator"):
+    sys.path.insert(0, str(ROOT / directory))
+
+from aiohttp import web
+import test_actuation_http as protocol
+from jvm_load.runner import RunnerOptions, run_load
+from jvm_load.schedule import TrafficStage
+from jvm_optimizer.actuation import RecoveryRequired, ResizePolicy, configuration_of
+from jvm_optimizer.controller import (BaselineRejected, ControllerPolicy, OnlineController,
+    TrafficProgram, controller_binding)
+from jvm_optimizer.coordination import KubernetesLease
+from jvm_optimizer.domain import Axis, SearchSpace
+from jvm_optimizer.objective import SLO
+from jvm_optimizer.online import OnlineOptimizer, OnlineOptions
+from jvm_optimizer.prometheus import ClientOptions, PrometheusClient
+from jvm_optimizer.rollout import RolloutActuator, RolloutPolicy
+from jvm_optimizer.search import SearchOptions
+from jvm_optimizer.telemetry import MetricScope, PodIdentity, TelemetryCollector, WindowPolicy
+from jvm_optimizer.trials import TrialLedger
+
+
+class ControllerHttpTests(protocol.ActuationFixture):
+    """Real HTTP adapters/state machine, with explicitly synthetic protocol metrics."""
+
+    async def asyncSetUp(self):
+        await super().asyncSetUp()
+        self.rollout_controller = True
+        self.rs['metadata']['resourceVersion'] = '1'
+        for pod in self.pods.values():
+            pod['status']['containerStatuses'][0]['imageID'] = 'containerd://sha256:' + 'a' * 64
+        self.prom_mode, self.work_status = 'normal', 200
+        self.restart_on_gc = False
+        self.work_requests = 0
+        self.prom_queries = []
+        self.window = WindowPolicy(step_s=0.1, rate_window_s=1, max_sample_age_s=1)
+        self.model = self.ledger = None
+
+        async def work(request):
+            self.work_requests += 1
+            return web.json_response({'profile': request.query['profile']}, status=self.work_status)
+
+        async def prometheus(request):
+            expression = request.query['query']
+            self.prom_queries.append(expression)
+            if self.prom_mode == 'unavailable':
+                return web.Response(status=503)
+            identities = tuple(PodIdentity(name, p['metadata']['uid'], self.configs[name]['jvmRunId'],
+                p['status']['containerStatuses'][0]['containerID']) for name, p in sorted(self.pods.items()))
+            scope = MetricScope('jvm-opt', 'target', identities, 1)
+            if request.path.endswith('query_range'):
+                roles = self.collector.queries(scope)
+                role = next(k for k, v in roles.items() if v == expression)
+                start, end, step = (float(request.query[k]) for k in ('start', 'end', 'step'))
+                number = (100 * 1024 ** 2 if role == 'memory' else 50 * 1024 ** 2 if role == 'heap'
+                          else 0.05 if role == 'cpu' else 0.01 if role.endswith('_age') else 0.1 if role == 'throttle' else 1)
+                records = []
+                for pod in identities:
+                    labels = {'pod': pod.name}
+                    if role == 'identity':
+                        labels.update({'pod_uid': pod.uid, 'jvm_run_id': pod.jvm_run_id, 'instance': pod.name + ':8080'})
+                    records.append({'metric': labels, 'values': [[start + i * step, str(number)] for i in range(math.floor((end - start) / step) + 1)]})
+                data = {'resultType': 'matrix', 'result': records}
+            else:
+                end = float(request.query['time'])
+                data = {'resultType': 'vector', 'result': [{'metric': {'pod': p.name}, 'value': [end, '0']} for p in identities]}
+                if self.restart_on_gc:
+                    self.restart_on_gc = False
+                    name = next(iter(self.pods))
+                    status = self.pods[name]['status']['containerStatuses'][0]
+                    status['restartCount'] += 1
+                    status['containerID'] = 'containerd://' + 'f' * 64
+                    self.configs[name]['jvmRunId'] += '-restarted'
+            return web.json_response({'status': 'success', 'data': data})
+
+        app = web.Application()
+        app.router.add_get('/work', work)
+        app.router.add_get('/api/v1/query', prometheus)
+        app.router.add_get('/api/v1/query_range', prometheus)
+        self.extra = web.AppRunner(app)
+        await self.extra.setup()
+        await web.TCPSite(self.extra, '127.0.0.1', 0).start()
+        self.service = 'http://127.0.0.1:' + str(self.extra.addresses[0][1])
+        self.prom = PrometheusClient(self.service, ClientOptions(request_timeout_s=0.5, total_timeout_s=1, attempts=1))
+        await self.prom.__aenter__()
+        self.collector = TelemetryCollector(self.prom, self.window)
+
+    async def asyncTearDown(self):
+        if self.ledger is not None:
+            self.ledger.close()
+        if self.model is not None:
+            self.model.close()
+        await self.prom.__aexit__()
+        await self.extra.cleanup()
+        await super().asyncTearDown()
+
+    async def make_controller(self, route='auto', seed=17):
+        self.space = SearchSpace((Axis(64, 128, 64), Axis(448, 512, 64), Axis(400, 500, 100),
+            Axis(900, 1000, 100), Axis(448, 512, 64), Axis(960, 1024, 64)))
+        self.slo = SLO(latency_p95_ms=500, min_duration_s=0.2, min_started=4)
+        self.options = OnlineOptions(seed=seed, initial_points=2, history_size=8, repeat_every=7,
+            tune_every=2, search=SearchOptions(budget=32, population=4))
+        self.model = OnlineOptimizer(self.scratch / 'model.jsonl', self.space, self.slo, options=self.options)
+        self.program = TrafficProgram((TrafficStage('steady', 0.3, 24, 24),), warmup_s=1.1,
+            runner=RunnerOptions(max_scheduler_lag_s=0.3, timeout_s=0.5))
+        self.policy = ControllerPolicy(self.baseline, route=route, cooldown_s=0,
+            resize=ResizePolicy(timeout_s=1, poll_s=0.01), rollout=RolloutPolicy(timeout_s=1, poll_s=0.01))
+        binding = await controller_binding(self.client, self.ref, self.model, self.collector, self.service, self.program, self.policy)
+        self.ledger = TrialLedger(self.scratch / 'trials.jsonl', binding, space=self.space, slo=self.slo)
+        self.controller = OnlineController(self.client, self.ref, self.model, self.ledger, self.journal,
+            self.collector, self.service, self.program, self.policy, self.scratch / 'requests')
+        return self.controller
+
+    async def current(self):
+        return configuration_of(await self.controller.reader.snapshot())
+
+    async def reopen_controller(self):
+        self.ledger.close()
+        self.model.close()
+        self.model = OnlineOptimizer(self.scratch / 'model.jsonl', self.space, self.slo, options=self.options)
+        binding = await controller_binding(self.client, self.ref, self.model, self.collector, self.service, self.program, self.policy)
+        self.ledger = TrialLedger(self.scratch / 'trials.jsonl', binding, space=self.space, slo=self.slo)
+        self.controller = OnlineController(self.client, self.ref, self.model, self.ledger, self.journal,
+            self.collector, self.service, self.program, self.policy, self.scratch / 'requests')
+        return self.controller
+
+    async def wait_measuring(self):
+        async with asyncio.timeout(5):
+            while self.ledger.pending is None or self.ledger.pending.phase != 'measuring':
+                await asyncio.sleep(0.01)
+
+    async def test_baseline_initial_and_bayesian_trials_use_real_http_and_new_measurements(self):
+        controller = await self.make_controller()
+        records = await controller.run([1, 1, 1])
+        self.assertEqual(['baseline', 'initial', 'bayesian'], [r.proposal.mode for r in records])
+        self.assertTrue(all(r.phase == 'complete' for r in records))
+        self.assertEqual(3, len(self.model.observations))
+        self.assertEqual([], self.model.failed_trials)
+        self.assertGreater(self.work_requests, 80)
+        self.assertTrue(self.prom_queries)
+        self.assertIsNone(self.ledger.pending)
+        self.ledger.verify_model(self.model)
+        for record in records:
+            log = self.scratch / 'requests' / f'trial-{record.proposal.trial_id}-{record.operation_id}.requests.jsonl'
+            items = [json.loads(line) for line in log.read_text(encoding='utf-8').splitlines()]
+            self.assertEqual('summary', items[-1]['kind'])
+        self.assertEqual(self.controller._expected_safe(), await self.current())
+
+    async def test_changed_context_requires_new_baseline_before_exploration(self):
+        controller = await self.make_controller()
+        records = await controller.run([1, 2])
+        self.assertEqual(['baseline', 'baseline'], [r.proposal.mode for r in records])
+        self.assertEqual([24, 48], [r.proposal.context.arrival_rps for r in records])
+        self.assertEqual(self.baseline, await self.current())
+
+    async def test_prometheus_failure_rolls_back_and_does_not_invent_an_observation(self):
+        controller = await self.make_controller()
+        await controller.run([1])
+        self.prom_mode = 'unavailable'
+        records = await controller.run([1])
+        self.assertEqual(1, len(records))
+        self.assertFalse(records[0].keep_candidate)
+        self.assertIsNotNone(records[0].decision.failure)
+        self.assertEqual(1, len(self.model.observations))
+        self.assertEqual(1, len(self.model.failed_trials))
+        self.assertEqual(self.baseline, await self.current())
+
+    async def test_valid_http_errors_are_learned_as_infeasible_after_rollback(self):
+        controller = await self.make_controller()
+        await controller.run([1])
+        self.work_status = 500
+        records = await controller.run([1])
+        self.assertFalse(records[0].keep_candidate)
+        self.assertIsNone(records[0].decision.failure)
+        self.assertEqual(2, len(self.model.observations))
+        self.assertFalse(self.model.observations[-1].assessment.feasible)
+        self.assertEqual(self.baseline, await self.current())
+
+    async def test_bad_baseline_disables_exploration(self):
+        controller = await self.make_controller()
+        self.work_status = 500
+        with self.assertRaises(BaselineRejected):
+            await controller.run([1, 1])
+        self.assertEqual(1, len(self.ledger.records))
+        self.assertIsNone(self.model.pending)
+        self.assertEqual(self.baseline, await self.current())
+
+    async def test_baseline_process_change_after_window_disables_exploration(self):
+        controller = await self.make_controller()
+        self.restart_on_gc = True
+        with self.assertRaises(BaselineRejected):
+            await controller.run([1, 1])
+        self.assertIsNotNone(self.ledger.records[0].revocation)
+        self.assertEqual(1, len(self.model.observations))
+        self.assertIsNone(self.ledger.pending)
+
+    async def test_stop_during_warmup_rolls_back_and_fsyncs_interrupted_log(self):
+        controller = await self.make_controller()
+        await controller.run([1])
+        stop = asyncio.Event()
+        task = asyncio.create_task(controller.run([1], stop=stop))
+        await self.wait_measuring()
+        # Wait until the real HTTP load writer has created its file.
+        await asyncio.sleep(0.05)
+        stop.set()
+        records = await task
+        self.assertFalse(records[-1].keep_candidate)
+        self.assertEqual(self.baseline, await self.current())
+        record = records[-1]
+        raw = self.scratch / 'requests' / f'trial-{record.proposal.trial_id}-{record.operation_id}.requests.jsonl'
+        self.assertEqual('interrupted', json.loads(raw.read_text(encoding='utf-8').splitlines()[-1])['kind'])
+        self.assertIsNone(self.model.pending)
+
+    async def test_task_cancellation_finishes_rollback_before_propagating(self):
+        controller = await self.make_controller()
+        await controller.run([1])
+        task = asyncio.create_task(controller.run([1]))
+        await self.wait_measuring()
+        task.cancel()
+        with self.assertRaises(asyncio.CancelledError):
+            await task
+        self.assertEqual(self.baseline, await self.current())
+        self.assertIsNone(self.model.pending)
+        self.assertIsNone(self.ledger.pending)
+
+    async def test_post_measurement_restart_revokes_accept_and_restores_safe_configuration(self):
+        controller = await self.make_controller(seed=14)
+        await controller.run([1])
+        self.restart_on_gc = True
+        records = await controller.run([1])
+        self.assertTrue(records[-1].decision.accept, records[-1])
+        self.assertFalse(records[-1].keep_candidate)
+        self.assertIsNotNone(records[-1].revocation)
+        self.assertEqual(self.baseline, await self.current())
+        self.assertEqual(2, len(self.model.observations))
+
+    async def test_auto_selects_real_inplace_route_when_heap_and_qos_stay_fixed(self):
+        controller = await self.make_controller(seed=14)
+        identities = (await controller.reader.snapshot()).identities
+        records = await controller.run([1, 1])
+        self.assertEqual('in_place', records[-1].route)
+        self.assertTrue(records[-1].keep_candidate)
+        self.assertEqual(identities, (await controller.reader.snapshot()).identities)
+        self.assertEqual(400, (await self.current()).cpu_request_m)
+
+    async def test_explicit_rollout_resources_route_records_replaced_processes(self):
+        controller = await self.make_controller(route='rollout', seed=14)
+        identities = (await controller.reader.snapshot()).identities
+        records = await controller.run([1, 1])
+        self.assertEqual('rollout', records[-1].route)
+        self.assertTrue(records[-1].keep_candidate)
+        self.assertFalse({p.uid for p in identities} & {p.uid for p in (await controller.reader.snapshot()).identities})
+
+    async def test_new_session_finalizes_durable_accept_without_repeating_the_measurement(self):
+        controller = await self.make_controller(seed=14)
+        await controller.run([1])
+        proposal = self.model.ask(self.program.context(1))
+        op = str(uuid.uuid4())
+        self.ledger.begin(proposal, self.baseline, 'rollout', operation_id=op,
+            reference_objective=self.model.observations[0].assessment.objective)
+        async with KubernetesLease(self.client, 'jvm-opt') as lease:
+            actor = RolloutActuator(self.client, self.ref, lease, self.journal, self.policy.rollout)
+            applied = await actor.apply(proposal.configuration, proposal.trial_id, operation_id=op)
+            self.ledger.applied(op, applied.after.identities, tuple(p.restarts for p in applied.after.pods))
+            self.ledger.measuring(op)
+            _, load = await run_load(self.service, self.program.stages, self.program.runner,
+                self.scratch / 'pre-crash-traffic.jsonl', warmup_s=self.program.warmup_s)
+            after = await controller.reader.snapshot()
+            scope = MetricScope('jvm-opt', 'target', applied.after.identities, proposal.trial_id)
+            report = await self.collector.collect(scope, load, applied.after.window_to(after))
+            self.assertTrue(self.ledger.decide(op, report.measurement).accept)
+        traffic_before = self.work_requests
+        controller = await self.reopen_controller()
+        recovered = await controller.run([])
+        self.assertTrue(recovered[0].keep_candidate)
+        self.assertEqual(proposal.configuration, await self.current())
+        self.assertEqual(traffic_before, self.work_requests)
+        self.assertEqual(2, len(self.model.observations))
+
+    async def test_active_vpa_blocks_before_any_target_write(self):
+        controller = await self.make_controller()
+        self.vpa_active = True
+        before = copy.deepcopy(self.target_writes())
+        from jvm_optimizer.coordination import CompetingController
+        with self.assertRaises(CompetingController):
+            await controller.run([1])
+        self.assertEqual(before, self.target_writes())
+        self.assertEqual((), self.ledger.records)
+
+    async def test_new_session_rolls_back_interrupted_applied_trial(self):
+        controller = await self.make_controller()
+        await controller.run([1])
+        context = self.program.context(1)
+        proposal = self.model.ask(context)
+        op = str(uuid.uuid4())
+        self.ledger.begin(proposal, self.baseline, 'rollout', operation_id=op,
+            reference_objective=self.model.observations[0].assessment.objective)
+        async with KubernetesLease(self.client, 'jvm-opt') as lease:
+            actor = RolloutActuator(self.client, self.ref, lease, self.journal, self.policy.rollout)
+            result = await actor.apply(proposal.configuration, proposal.trial_id, operation_id=op)
+            self.ledger.applied(op, result.after.identities, tuple(p.restarts for p in result.after.pods))
+            self.ledger.measuring(op)
+        controller = await self.reopen_controller()
+        recovered = await controller.run([])
+        self.assertEqual(1, len(recovered))
+        self.assertFalse(recovered[0].keep_candidate)
+        self.assertEqual(self.baseline, await self.current())
+        self.assertEqual(1, len(self.model.failed_trials))
+
+    async def test_orphan_model_proposal_is_preserved_as_unapplied_failure(self):
+        controller = await self.make_controller()
+        await controller.run([1])
+        proposal = self.model.ask(self.program.context(1))
+        before = copy.deepcopy(self.target_writes())
+        controller = await self.reopen_controller()
+        records = await controller.run([])
+        self.assertEqual('unapplied', records[-1].route)
+        self.assertEqual(proposal, self.model.failed_trials[-1][0])
+        self.assertEqual(before, self.target_writes())
+        self.assertEqual(self.baseline, await self.current())
+
+    async def test_program_shape_cannot_change_under_the_same_history(self):
+        controller = await self.make_controller()
+        controller.program = replace(self.program, stages=(replace(self.program.stages[0], profile='CPU'),))
+        with self.assertRaises(RecoveryRequired):
+            await controller.run([1])
+        self.assertEqual((), self.ledger.records)
+
+    async def test_unexpected_initial_actual_config_is_rejected_without_overwriting_it(self):
+        controller = await self.make_controller()
+        for pod in self.pods.values():
+            pod['spec']['containers'][0]['resources']['requests']['cpu'] = '400m'
+            pod['status']['containerStatuses'][0]['resources']['requests']['cpu'] = '400m'
+        before = copy.deepcopy(self.target_writes())
+        with self.assertRaises(RecoveryRequired):
+            await controller.run([])
+        self.assertEqual(before, self.target_writes())
+        self.assertEqual(400, (await self.current()).cpu_request_m)
+
+    async def check_changed_binding(self, change):
+        controller = await self.make_controller()
+        before = copy.deepcopy(self.target_writes())
+        if change == 'image':
+            for pod in self.pods.values():
+                pod['status']['containerStatuses'][0]['imageID'] = 'containerd://sha256:' + 'b' * 64
+        else:
+            self.deployment['spec']['template']['spec']['containers'][0]['env'].append({'name': 'EXTERNAL', 'value': 'changed'})
+        with self.assertRaises(RecoveryRequired):
+            await controller.run([1])
+        self.assertEqual(before, self.target_writes())
+        self.assertEqual((), self.ledger.records)
+
+    async def test_external_image_change_prevents_any_trial_write(self):
+        await self.check_changed_binding('image')
+
+    async def test_nonmanaged_spec_change_prevents_any_trial_write(self):
+        await self.check_changed_binding('spec')

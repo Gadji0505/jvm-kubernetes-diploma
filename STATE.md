@@ -1,8 +1,10 @@
 # Состояние разработки
 
-Дата: 2026-10-19, Europe/Moscow.
+Дата: 2026-10-20, Europe/Moscow.
 
 ## Current Phase & Step
+6.1c PASS: concrete OnlineController, TrafficProgram/ControllerPolicy, actual image/spec/model/program binding, baseline/context/epoch, routes, durable finalize/recovery, stop/cancel и safety revoke. 114unit+83HTTP,strict0,foundation0,29заметок. Live нового controller ещё не запускался. Docker20окт read-only проверка: daemonpipe отсутствует, K8s64693 refused; стенд остановлен, требуется старт hidden и verify, не пересоздание.
+
 6.1b PASS: durable TrialLedger и Proposal.from_dict;112unit+68HTTP,strict0,foundation0;28заметок. Подготовлен checkpoint, исполнитель online-контура остаётся открытым.
 
 6.1a PASS: baseline proposals и заранее закреплённые operation UUID; 100unit+68HTTP, strict0, foundation0. Подготовлен checkpoint; полный controller ещё открыт.
@@ -10,6 +12,8 @@
 5.3c OTLP/Collector/Grafana реализованы и проверены, checkpointe1fefd4. Java19tests PASS; Python98unit+60HTTP strict0 (29322 terminal0). LocalJAR/Collector a6714f1730a9 PASS; liveK8s d837fe6a070f PASS,34queries и обе реальные process identities; visual2dcfe336844a PASS3PNG, все просмотрены. Grafana WAL/Recreate применены monitoring revision3; target OTLP image revision3. Полный onlinecontroller ещё открыт.
 
 ## Completed
+6.1b checkpointc8a5fdf: strictTrialLedger/Proposal parser;112unit+68HTTP.
+6.1c: concrete замкнутый протокольный контур с 19controllerHTTP tests,114unit+83HTTPstrict0. Planned UUID и ledger schema2 с actual restartcounts, отдельно revocation до learning; partial rawlogs fsynced. Старые2actuator tests перенесены из общейfixture в ActuationHttpTests, чтобыне дублировались наследниками (поэтому83 — фактический текущий count, не68+19).
 6.1a checkpoint58cf3bf: baseline proposals и planned actuator UUID,100unit+68HTTP strict0.
 6.1b: TrialLedger states/semantic replay/idempotent model resolution,12новых файловых recovery tests;112unit+68HTTP strict0.
 Фаза5.3c: checkpointe1fefd4. Единая JVM identity в OTLP, pinnedCollector,3liveGrafana dashboards/24panels; Java19,Python98+60strict0,34livequeries,3visuallyinspectedPNG,26заметок.
@@ -39,6 +43,7 @@
 Фаза 4.4 collector: alignment/freshness/cohort, GC quantile, 80 unit + 16 HTTP integration tests и strict types. Коммит `9c5c553`; live collector acceptance остаётся открытым до Kubernetes.
 
 ## Test Status
+6.1c FINAL: `docs/evidence/phase-6-controller-regression-verified.txt`: Ran114tests1.627s OK; Ran83tests90.337s OK;0errors/0warnings/0informations, terminal36149 exit0. Foundation PASS0, gitdiffcheck0. Controller targetedrun3 14testsPASS; затем добавленыbaseline/shape/orphan/startup guards иреальныйreopen модели/ledger. Первыйloginitial: fixtureClientOptions retriesневерноеимя→attempts исправлен; run2 failedtest accept precondition→seed14отactualoptimizer, не подмена score. Первыйfullregressionfunctional114+83PASSstrictlistunknown→уточнёнтип, finalallPASS. Javaисходникинеизменены,19testsисторическийPASS.
 6.1b: `docs/evidence/phase-6-ledger-regression.txt`: Ran112tests2.580s OK; Ran68tests51.924s OK; 0errors/0warnings/0informations. Targeted28testsPASS,foundation0. Проверены реальные reopen, model fsync→terminal gap, отсутствие фиктивного measurement и отказ при расходящихся журналах. Это ledger unit evidence, не live controller E2E.
 6.1a: `docs/evidence/phase-6-controller-primitives-tests-verified.txt`: Ran100tests1.101s OK; Ran68tests62.639s OK; 0errors/0warnings/0informations. Foundation PASS0. Первый лог сохранён: тестыPASS, reportUnnecessaryIsInstance исправлен, повторный suite полностьюPASS.
 Актуально5.3c: docs/evidence/phase-5-monitoring-regression-verified.txt PASS98unit+60HTTP,strict0; Maven phase-5-otlp-java-final.txt BUILD SUCCESS19tests0failures/errors/skips. JARb53bb99738d5969a673ae75b5e60baec94333f3eb2ac177383e4dee657fa59cd совпал sha256sum внутри обоихPod. Imagejvm-opt-target:0.1.0-otel index15d6bafa..., runtime import digest703292c... зафиксированы в provenance. Collector0.163.1 pinned1175b030... Ready; OTLP SDK cumulative seconds, common JVM identity. K8s rund837fe6a070f:2подови34PromQL безwarnings, новые counters доставлены, sourceages в[-2,15]s, transports11904/27312 завершены, credentials удалены. Visual2dcfe336844a:8/8/7canvas, expectedmissingpanelNoData1,query/clienterrors0,transport26584stopped. SQLite_BUSY/liveness restart Grafana доказан previouslogs; WAL=true/Recreate исправлены, новыйGrafana3/3 restart0. Исторические FAIL/PNG сохранены. Один regression FAIL на150ms fixture rollback поднагрузкой: фикстуре даны bounded1s/3s HTTP и1s failure/rollback budget; productionpolicy90s не менялась, финальныйsuitePASS.
@@ -69,11 +74,14 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
+6.1c:29заметок;27_Замкнутый_контроллер_и_границы_пробы, MOC,26,ADR0006,README,thesis03 обновлены. Разобраны binding/epoch/calibration/routes/measurement/recovery/cancellation/revoke. CLI/Service endpoints/Linuxrunner/liveE2E явно не объявлены готовыми.
 6.1b:28заметок,26_Журнал_решений_контроллера иADR0006; MOCобновлён. Разобраны все переходы, критерийaccept,validSLOviolationvsinvaliddata,расхожденияжурналов.
 6.1a:27заметок;25_Baseline_и_идентичность_операции: physical calibration, replay, pending invariants, UUID crash gap, границы идемпотентности/Lease; MOCобновлён.
 26заметок: добавлены23_OTLP_и_единый_идентификатор_JVM и24_Grafana_и_проверка_данных; MOC, ADR0005, README, target-service/monitoring инструкции и thesis03/06 обновлены. Документированы protobuf/503, cumulative/units, jobseparation,actualPodUUID mapping, dashboardmath, SQLiteWAL и визуальнаяQA. Полный построчныйwalkthrough всехфайлов,04/05 иэксперименты ещё открыты.
 
 ## Next Immediate Action
+После checkpoint6.1c: запустить остановленныйDockerDesktop hidden, проверитьdocker version/kubectlnodes/targetpods наexistingkindjvm-opt (kubeconfigartifacts/runtime/kubeconfig-kind.yaml,contextkind-jvm-opt); приIPсмене повторитьпроверкуCSR/TLS, безinsecurefallback. Далее6.2/6.4: добавить Service/EndpointSlice causal-route attestation и narrowRBAC (сейчасbinding фиксируетHTTPorigin, нонепроверяетmembership), лимитывеличиныизмененияcandidate, typedJSON CLI+gracefulSIGTERM, pinnedLinuxPythonrunner NumPy/aiohttp внутриkind. Затем actualclosedloopthroughdirectService/actualPrometheus,hardcrash/Promfailure/OOM,comparativeprotocol/seeds/experiments,04/05,полныйvault/export/audit. Новыйcontroller ещё не менял livecluster.
+
 После checkpoint6.1b реализовать `controller.py`, связав OnlineOptimizer,TrialLedger,низкоуровневый Journal,Lease,InPlace/Rollout,run_load,TelemetryCollector. Ledger уже имеет begin/applied/measuring/decide/complete/verify_model и special unapplied для ask→BEGIN gap. Не вызывать actuator.recover до проверки durable decision: applied+accept decision нужно finalizeaccept, а не автоматическиrollback. Startup binding: DeploymentUID,normalizednonmanagedspec,imageID,trafficshapepolicy иmodel options. Baseline нужна при неизвестномcontext/epoch; direct Service нагрузка, прогрев≥ratewindow+step. Начать реальными HTTP protocol tests, затем pinned Linuxrunnerиkind E2E. Fullgoalещёактивен.
 
 После checkpoint6.1a реализовать durable controller trial ledger и сам цикл. BEGIN должен содержать planned UUID до apply; decision fsync до accept/rollback; replay должен сшивать model.pending/observation с operation intent и не создавать измерение при прерванной пробе. Использовать отдельные model/operation journals; baseline calibration обязательна при новом context/epoch. Продолжить фактическими HTTP contract tests, затем внутри kind прямой Service E2E. Низкоуровневые apply теперь принимают keyword operation_id. Текущий code в6.1a ещё не замкнутый controller.

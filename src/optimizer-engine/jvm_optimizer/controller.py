@@ -1,0 +1,419 @@
+"""Concrete, lease-owning online control loop over Kubernetes, HTTP and Prometheus."""
+from __future__ import annotations
+
+import asyncio
+import re
+from dataclasses import asdict, dataclass, replace
+from pathlib import Path
+from typing import Literal, Sequence, cast
+from urllib.parse import urlsplit
+from uuid import uuid4
+
+from jvm_load.runner import RunnerOptions, run_load
+from jvm_load.schedule import TrafficStage
+
+from .actuation import (ActuationError, InPlaceActuator, RecoveryRequired, ResizePolicy,
+                        RolloutRequired, configuration_of)
+from .coordination import KubernetesLease, LeasePolicy, check_capabilities
+from .domain import Configuration, LoadContext, finite, integer
+from .journal import Journal, mapping
+from .kubernetes import KubernetesClient, RuntimeReader, RuntimeSnapshot, WorkloadRef, object_identity
+from .objective import assess
+from .online import OnlineOptimizer
+from .rollout import RolloutActuator, RolloutPolicy, configured_spec, spec_hash
+from .telemetry import MetricScope, TelemetryCollector
+from .trials import Route, TrialLedger, TrialRecord
+
+
+class BaselineRejected(RuntimeError):
+    """Calibration failed; there is no evidence permitting exploration in this context."""
+
+
+class TrialFailureLimit(RuntimeError):
+    """The declared consecutive failure budget has been exhausted."""
+
+
+class StopRequested(RuntimeError):
+    """A graceful stop interrupted traffic; recovery must run before releasing Lease."""
+
+
+@dataclass(frozen=True, slots=True)
+class TrafficProgram:
+    stages: tuple[TrafficStage, ...]
+    warmup_s: float = 40
+    runner: RunnerOptions = RunnerOptions()
+
+    def __post_init__(self) -> None:
+        if not self.stages:
+            raise ValueError("Controller requires an explicit traffic program")
+        finite("warmup", self.warmup_s)
+        if len({s.name for s in self.stages}) != len(self.stages):
+            raise ValueError("Traffic stage names must be unique")
+
+    def scaled(self, factor: float) -> tuple[TrafficStage, ...]:
+        finite("arrival rate scale", factor, 1e-9)
+        stages = tuple(replace(s, start_rps=s.start_rps * factor, end_rps=s.end_rps * factor) for s in self.stages)
+        if sum(s.expected_arrivals for s in stages) > self.runner.max_requests:
+            raise ValueError("Scaled program exceeds the declared request budget")
+        if self.warmup_s * stages[0].start_rps > self.runner.max_requests:
+            raise ValueError("Scaled warmup exceeds the declared request budget")
+        return stages
+
+    def context(self, factor: float) -> LoadContext:
+        stages = self.scaled(factor)
+        total = sum(s.expected_arrivals for s in stages)
+        duration = sum(s.duration_s for s in stages)
+        return LoadContext(total / duration, sum(s.expected_arrivals * s.allocation_kib for s in stages) / total,
+                           round(sum(s.expected_arrivals * s.cpu_iterations for s in stages) / total))
+
+
+@dataclass(frozen=True, slots=True)
+class ControllerPolicy:
+    baseline: Configuration
+    route: Literal["auto", "in_place", "rollout"] = "auto"
+    cooldown_s: float = 5
+    max_consecutive_failures: int = 3
+    shutdown_timeout_s: float = 240
+    resize: ResizePolicy = ResizePolicy()
+    rollout: RolloutPolicy = RolloutPolicy()
+    lease: LeasePolicy = LeasePolicy()
+
+    def __post_init__(self) -> None:
+        if self.route not in ("auto", "in_place", "rollout"):
+            raise ValueError("Unknown controller actuation policy")
+        finite("cooldown", self.cooldown_s)
+        finite("shutdown timeout", self.shutdown_timeout_s, 1e-6)
+        integer("consecutive failures", self.max_consecutive_failures)
+
+
+def _items(value: object, name: str) -> list[dict[str, object]]:
+    if not isinstance(value, list):
+        raise RecoveryRequired("Invalid " + name)
+    return [mapping(v, name) for v in cast(list[object], value)]
+
+
+def _owner(obj: dict[str, object], kind: str) -> str:
+    owners = [o for o in _items(mapping(obj.get("metadata"), "metadata").get("ownerReferences"), "owners") if o.get("controller") is True]
+    if len(owners) != 1 or owners[0].get("kind") != kind or not isinstance(owners[0].get("uid"), str):
+        raise RecoveryRequired("Environment ownership changed")
+    return cast(str, owners[0]["uid"])
+
+
+async def controller_binding(client: KubernetesClient, workload: WorkloadRef, model: OnlineOptimizer,
+                             collector: TelemetryCollector, service_url: str, program: TrafficProgram,
+                             policy: ControllerPolicy) -> dict[str, object]:
+    """Normalize ONLY six managed fields; bind the rest plus actual image identities.
+
+    List the owned cohort directly so a surge/terminating Pod during recovery does
+    not require a fully Ready RuntimeSnapshot before rollback is possible.
+    """
+    parsed = urlsplit(service_url)
+    if (parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password
+            or parsed.path not in ("", "/") or parsed.query or parsed.fragment):
+        raise ValueError("Traffic service URL must be a credential-free HTTP(S) origin")
+    ns = "/namespaces/" + workload.namespace
+    path = "/apis/apps/v1" + ns + "/deployments/" + workload.deployment
+    deployment = await client.get(path)
+    meta = mapping(deployment.get("metadata"), "deployment metadata")
+    if meta.get("name") != workload.deployment or meta.get("namespace") != workload.namespace:
+        raise RecoveryRequired("Unexpected Deployment identity")
+    uid = object_identity(deployment)[0]
+    spec = mapping(deployment.get("spec"), "deployment spec")
+    replicasets = await client.list("/apis/apps/v1" + ns + "/replicasets", workload.selector)
+    owned = {object_identity(r)[0] for r in replicasets if _owner(r, "Deployment") == uid}
+    pods = await client.list("/api/v1" + ns + "/pods", workload.selector)
+    images: set[str] = set()
+    if not owned or not pods:
+        raise RecoveryRequired("No owned image cohort can attest the controller environment")
+    for pod in pods:
+        if _owner(pod, "ReplicaSet") not in owned:
+            raise RecoveryRequired("Pod selector includes a foreign workload")
+        targets = [c for c in _items(mapping(pod.get("status"), "status").get("containerStatuses", []), "statuses") if c.get("name") == workload.container]
+        if len(targets) > 1:
+            raise RecoveryRequired("Ambiguous target image identity")
+        if targets and targets[0].get("imageID"):
+            image = targets[0]["imageID"]
+            if not isinstance(image, str):
+                raise RecoveryRequired("Invalid target image identity")
+            if re.search(r"(?:^|[@/:])sha256:[a-f0-9]{64}$", image) is None:
+                raise RecoveryRequired("Target imageID must identify an immutable SHA-256 digest")
+            images.add(image)
+    if len(images) != 1:
+        raise RecoveryRequired("Target image identity is missing or heterogeneous")
+    latest = await client.get(path)
+    if object_identity(latest)[0] != uid or spec_hash(mapping(latest.get("spec"), "latest spec")) != spec_hash(spec):
+        raise RecoveryRequired("Deployment changed during environment attestation")
+    model.space.validate(policy.baseline)
+    if program.warmup_s < collector.policy.rate_window_s + collector.policy.step_s:
+        raise ValueError("Warmup must cover rate history and one complete scrape step")
+    if sum(s.duration_s for s in program.stages) < max(model.slo.min_duration_s, 2 * collector.policy.step_s):
+        raise ValueError("Traffic window is shorter than the measurement protocol")
+    return {"schema": 1, "workload": asdict(workload), "deployment_uid": uid,
+        "normalized_spec": spec_hash(configured_spec(spec, workload.container, policy.baseline)), "image_ids": sorted(images),
+        "kubernetes_origin": client.base_url, "prometheus_origin": collector.client.base_url,
+        "service_origin": service_url.rstrip("/"), "program": asdict(program), "controller_policy": asdict(policy),
+        "window_policy": asdict(collector.policy), "online_options": asdict(model.options), "gp": asdict(model.gp_parameters)}
+
+
+class OnlineController:
+    """Caller owns opened clients/journals; run owns one Lease until recovery ends."""
+
+    def __init__(self, client: KubernetesClient, workload: WorkloadRef, model: OnlineOptimizer,
+                 ledger: TrialLedger, operations: Journal, collector: TelemetryCollector,
+                 service_url: str, program: TrafficProgram, policy: ControllerPolicy, raw_directory: Path) -> None:
+        self.client, self.workload, self.model, self.ledger = client, workload, model, ledger
+        self.operations, self.collector = operations, collector
+        self.service_url, self.program, self.policy, self.raw_directory = service_url, program, policy, raw_directory
+        self.reader = RuntimeReader(client, workload)
+        self._running = False
+
+    async def _guard(self, lease: KubernetesLease) -> None:
+        await lease.ensure_held()
+        await check_capabilities(self.client, self.workload)
+        binding = await controller_binding(self.client, self.workload, self.model, self.collector,
+                                           self.service_url, self.program, self.policy)
+        try:
+            self.ledger.verify_binding(binding)
+        except ValueError as exc:
+            raise RecoveryRequired("Controller environment fingerprint changed") from exc
+
+    async def _no_foreign_pending(self, resize: InPlaceActuator, rollout: RolloutActuator, operation_id: str | None) -> None:
+        for intent in (await resize.intent(), await rollout.intent()):
+            if intent is not None and intent.state not in ("accepted", "rolled_back") and intent.operation_id != operation_id:
+                raise RecoveryRequired("An unrelated remote intent is still pending")
+
+    async def _finalize(self, lease: KubernetesLease, resize: InPlaceActuator, rollout: RolloutActuator) -> TrialRecord:
+        record = self.ledger.pending
+        if record is None or record.phase != "decided" or record.decision is None:
+            raise RecoveryRequired("Finalize requires a durable controller decision")
+        await self._guard(lease)
+        await self._no_foreign_pending(resize, rollout, record.operation_id)
+        if record.route in ("baseline", "unapplied"):
+            await self._no_foreign_pending(resize, rollout, None)
+            after = await self.reader.snapshot()
+        else:
+            actor = resize if record.route == "in_place" else rollout
+            intent = await actor.intent()
+            if intent is None or intent.operation_id != record.operation_id:
+                if record.cohort or record.keep_candidate:
+                    raise RecoveryRequired("Remote operation disappeared after controller readiness")
+                after = await self.reader.snapshot()  # BEGIN persisted, no remote intent was written.
+            else:
+                if (intent.trial_id != record.proposal.trial_id or intent.candidate != record.proposal.configuration
+                        or intent.previous != record.safe_before):
+                    raise RecoveryRequired("Remote intent disagrees with the physical trial")
+                if record.keep_candidate:
+                    if intent.state == "applied":
+                        try:
+                            after = await actor.accept(record.operation_id)
+                        except ActuationError:
+                            observed = await actor.intent()
+                            if observed is None or observed.operation_id != record.operation_id or observed.state != "applied":
+                                raise RecoveryRequired("Acceptance outcome requires a fresh recovery") from None
+                            self.ledger.revoke(record.operation_id, "acceptance_cohort_or_state_verification_failed", self.model)
+                            after = await actor.rollback(record.operation_id)
+                    elif intent.state == "accepted":
+                        after = await actor.recover()
+                    else:
+                        raise RecoveryRequired("A durable accept decision cannot match an unapplied/rolled-back intent")
+                elif intent.state == "rolled_back":
+                    after = await actor.recover()
+                else:
+                    after = await actor.rollback(record.operation_id)
+        await self._guard(lease)
+        after = await self.reader.snapshot()
+        pending = self.ledger.pending
+        if (pending is not None and pending.keep_candidate and self.model.pending == pending.proposal
+                and (after.identities != pending.cohort or tuple(p.restarts for p in after.pods) != pending.restarts)):
+            self.ledger.revoke(record.operation_id, "cohort_changed_before_learning", self.model)
+            if record.route not in ("baseline", "unapplied"):
+                actor = resize if record.route == "in_place" else rollout
+                after = await actor.rollback(record.operation_id)
+        actual = configuration_of(after)
+        completed = self.ledger.complete(record.operation_id, self.model, actual)
+        self.operations.append({"kind": "controller_trial_finalized", "operation_id": record.operation_id,
+            "actual": actual.to_dict(), "after": asdict(after), "keep_candidate": completed.keep_candidate})
+        return completed
+
+    async def _recover(self, lease: KubernetesLease, resize: InPlaceActuator, rollout: RolloutActuator,
+                       reason: str = "interrupted_before_durable_decision") -> TrialRecord | None:
+        await self._guard(lease)
+        self.ledger.verify_model(self.model)
+        record = self.ledger.pending
+        if record is None and self.model.pending is not None:
+            await self._no_foreign_pending(resize, rollout, None)
+            actual = configuration_of(await rollout.recover())
+            expected = self._expected_safe()
+            if actual != expected:
+                raise RecoveryRequired("Actual state differs before orphan proposal recovery")
+            record = self.ledger.begin(self.model.pending, actual, "unapplied", operation_id=str(uuid4()))
+        if record is None:
+            await self._no_foreign_pending(resize, rollout, None)
+            return None
+        if record.decision is None:
+            self.ledger.decide(record.operation_id, failure=reason)
+        return await self._finalize(lease, resize, rollout)
+
+    def _expected_safe(self) -> Configuration:
+        if not self.ledger.records:
+            return self.policy.baseline
+        previous = self.ledger.records[-1]
+        if previous.phase != "complete":
+            raise RecoveryRequired("Resolve the current trial before selecting a safe configuration")
+        return previous.proposal.configuration if previous.keep_candidate else previous.safe_before
+
+    def _reference(self, context: LoadContext, actual: Configuration) -> float | None:
+        epoch = self.model.epoch_for(context)
+        for record in reversed(self.ledger.records):
+            if (record.phase == "complete" and record.keep_candidate and record.proposal.configuration == actual
+                    and record.proposal.context == context and record.proposal.epoch == epoch
+                    and record.decision is not None and record.decision.measurement is not None):
+                result = assess(actual, record.decision.measurement, self.model.slo, self.model.policy)
+                if result.feasible:
+                    return result.objective
+        return None
+
+    async def _route(self, resize: InPlaceActuator, before: RuntimeSnapshot) -> Route:
+        proposal = self.model.pending
+        if proposal is None:
+            raise RecoveryRequired("Routing requires a pending proposal")
+        if proposal.mode == "baseline":
+            return "baseline"
+        if self.policy.route != "auto":
+            return self.policy.route
+        capabilities = await check_capabilities(self.client, self.workload)
+        if not capabilities.resize:
+            return "rollout"
+        try:
+            resize.validate_candidate(proposal.configuration, before)
+        except RolloutRequired:
+            return "rollout"
+        return "in_place"
+
+    async def _measure(self, lease: KubernetesLease, resize: InPlaceActuator, rollout: RolloutActuator,
+                       record: TrialRecord, scale: float) -> TrialRecord:
+        await self._guard(lease)
+        if record.route == "baseline":
+            before = await self.reader.snapshot()
+        else:
+            actor = resize if record.route == "in_place" else rollout
+            applied = await actor.apply(record.proposal.configuration, record.proposal.trial_id, operation_id=record.operation_id)
+            before = applied.after
+        if configuration_of(before) != record.proposal.configuration:
+            raise RecoveryRequired("Actual configuration differs before measurement")
+        self.ledger.applied(record.operation_id, before.identities, tuple(p.restarts for p in before.pods))
+        self.ledger.measuring(record.operation_id)
+        raw_log = self.raw_directory / f"trial-{record.proposal.trial_id}-{record.operation_id}.requests.jsonl"
+        warmup, load = await run_load(self.service_url, self.program.scaled(scale), self.program.runner,
+                                     raw_log, warmup_s=self.program.warmup_s)
+        after = await self.reader.snapshot()
+        scope = MetricScope(self.workload.namespace, self.workload.container, before.identities, record.proposal.trial_id)
+        report = await self.collector.collect(scope, load, before.window_to(after))
+        # Retain raw telemetry and traffic provenance before recording the decision.
+        self.operations.append({"kind": "controller_measurement", "operation_id": record.operation_id,
+            "raw_log": str(raw_log.resolve()), "warmup": asdict(warmup) if warmup is not None else None,
+            "load": asdict(load), "report": asdict(report)})
+        await self._guard(lease)
+        self.ledger.decide(record.operation_id, report.measurement)
+        return await self._finalize(lease, resize, rollout)
+
+    async def _with_stop(self, lease: KubernetesLease, resize: InPlaceActuator, rollout: RolloutActuator,
+                         record: TrialRecord, scale: float, stop: asyncio.Event | None) -> TrialRecord:
+        trial = asyncio.create_task(self._measure(lease, resize, rollout, record, scale))
+        waiter = asyncio.create_task(stop.wait()) if stop is not None else None
+        try:
+            if waiter is None:
+                return await trial
+            done, _ = await asyncio.wait((trial, waiter), return_when=asyncio.FIRST_COMPLETED)
+            if trial in done:
+                return await trial
+            trial.cancel()
+            await asyncio.gather(trial, return_exceptions=True)
+            raise StopRequested("Stop requested during physical trial")
+        finally:
+            trial.cancel()
+            pending: list[asyncio.Task[object]] = [cast(asyncio.Task[object], trial)]
+            if waiter is not None:
+                waiter.cancel()
+                pending.append(cast(asyncio.Task[object], waiter))
+            await asyncio.gather(*pending, return_exceptions=True)
+
+    async def _bounded_recovery(self, lease: KubernetesLease, resize: InPlaceActuator,
+                                rollout: RolloutActuator, reason: str) -> TrialRecord | None:
+        async with asyncio.timeout(self.policy.shutdown_timeout_s):
+            return await self._recover(lease, resize, rollout, reason)
+
+    async def run(self, scales: Sequence[float], *, stop: asyncio.Event | None = None) -> tuple[TrialRecord, ...]:
+        """Each scale consumes one physical trial, including required calibration.
+
+        A fixed normalized traffic shape is bound to history. Only its overall
+        arrival intensity varies here; distinct programs require distinct runs.
+        """
+        if self._running:
+            raise RuntimeError("Controller is already running")
+        for scale in scales:
+            self.program.scaled(scale)
+        self._running = True
+        initial_count = len(self.ledger.records) - int(self.ledger.pending is not None)
+        try:
+            async with KubernetesLease(self.client, self.workload.namespace, policy=self.policy.lease) as lease:
+                resize = InPlaceActuator(self.client, self.workload, lease, self.operations, self.policy.resize)
+                rollout = RolloutActuator(self.client, self.workload, lease, self.operations, self.policy.rollout)
+                await self._recover(lease, resize, rollout)
+                if configuration_of(await rollout.recover()) != self._expected_safe():
+                    raise RecoveryRequired("Startup actual configuration differs from durable safe state")
+                failures = 0
+                for previous in reversed(self.ledger.records):
+                    if previous.decision is not None and previous.decision.failure is None and previous.revocation is None:
+                        break
+                    failures += 1
+                if failures >= self.policy.max_consecutive_failures:
+                    raise TrialFailureLimit("Persisted consecutive failure budget exhausted")
+                for scale in scales:
+                    if stop is not None and stop.is_set():
+                        break
+                    await self._guard(lease)
+                    before = await rollout.recover()  # Reconcile an accepted resize onto replacement Pods.
+                    actual = configuration_of(before)
+                    if actual != self._expected_safe():
+                        raise RecoveryRequired("Actual configuration differs from the last completed trial")
+                    context = self.program.context(scale)
+                    reference = self._reference(context, actual)
+                    proposal = self.model.ask(context, baseline=actual if reference is None else None)
+                    try:
+                        route = await self._route(resize, before)
+                        record = self.ledger.begin(proposal, actual, route, operation_id=str(uuid4()),
+                                                   reference_objective=reference if route != "baseline" else None)
+                        result = await self._with_stop(lease, resize, rollout, record, scale, stop)
+                    except asyncio.CancelledError:
+                        recovery = asyncio.create_task(self._bounded_recovery(lease, resize, rollout, "controller_cancelled"))
+                        try:
+                            await asyncio.shield(recovery)
+                        except asyncio.CancelledError:
+                            await recovery
+                        raise
+                    except Exception as exc:
+                        self.operations.append({"kind": "controller_trial_error", "trial_id": proposal.trial_id,
+                                                "error_type": type(exc).__name__})
+                        recovered = await self._bounded_recovery(lease, resize, rollout, "trial_error:" + type(exc).__name__)
+                        if isinstance(exc, StopRequested):
+                            break
+                        if recovered is None:
+                            raise
+                        result = recovered
+                    if result.route == "baseline" and not result.keep_candidate:
+                        raise BaselineRejected("Baseline did not pass calibration; exploration is disabled")
+                    failures = failures + 1 if result.decision is None or result.decision.failure is not None or result.revocation is not None else 0
+                    if failures >= self.policy.max_consecutive_failures:
+                        raise TrialFailureLimit("Consecutive failed trial budget exhausted")
+                    if self.policy.cooldown_s:
+                        if stop is None:
+                            await asyncio.sleep(self.policy.cooldown_s)
+                        else:
+                            try:
+                                await asyncio.wait_for(stop.wait(), self.policy.cooldown_s)
+                            except TimeoutError:
+                                continue
+                return self.ledger.records[initial_count:]
+        finally:
+            self._running = False

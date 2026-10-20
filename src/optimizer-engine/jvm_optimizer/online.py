@@ -243,9 +243,7 @@ class OnlineOptimizer:
                     or baseline != self.pending.configuration):
                 raise ValueError("A pending trial cannot be replaced by a different baseline")
             return self.pending
-        epoch = self.epoch
-        if self._last_context is not None and self._context_distance(self._last_context, context) > self.options.context_shift_threshold:
-            epoch += 1
+        epoch = self.epoch_for(context)
         proposal = (self._propose(context, epoch) if baseline is None else
                     Proposal(self._next_trial, baseline, context, epoch, "baseline"))
         self._journal.append({"kind": "proposal", "proposal": asdict(proposal)})
@@ -254,6 +252,18 @@ class OnlineOptimizer:
         self.pending, self.epoch, self._last_context = proposal, epoch, context
         self._next_trial += 1
         return proposal
+
+    def epoch_for(self, context: LoadContext) -> int:
+        """Preview context-driven epoch without proposing or mutating history."""
+        if self._closed:
+            raise RuntimeError("Optimizer is closed")
+        if self.pending is not None:
+            if self.pending.context != context:
+                raise ValueError("Resolve pending trial before changing context")
+            return self.pending.epoch
+        shifted = (self._last_context is not None and self._context_distance(self._last_context, context)
+                   > self.options.context_shift_threshold)
+        return self.epoch + int(shifted)
 
     def _residual_drift(self, proposal: Proposal, assessment: Assessment) -> tuple[DriftState, bool]:
         if proposal.predicted_mean is None or proposal.predicted_std is None or not assessment.data_valid:

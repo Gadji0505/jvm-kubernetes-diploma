@@ -2,6 +2,8 @@
 
 Дата: 2026-10-19. Статус: ledger реализован; исполнитель полного контура и live E2E ещё открыты.
 
+Дополнение 2026-10-20: concrete controller реализован и проходит протокольные HTTP проверки; live E2E ещё открыт. Ledger schema2 требует реальные restart counts на applied-stage. Safety revoke отменяет keep_candidate до model resolution при несовпадении cohort на финализации, сохраняя оригинальный measurement и policy decision. Это не переписывание истории: veto является новым отдельным событием. После model resolution такой revoke запрещён.
+
 `TrialLedger` использует отдельный строгий поток от модельного журнала и низкоуровневого actuator journal. BEGIN содержит planned UUID до любого применения. Последовательность begun→applied→measuring→decided→complete фиксирует одну физическую пробу. До measuring числовое измерение недопустимо; до durable decision принятие недопустимо.
 
 Решение определяется SLO и objective относительно incumbent в том же контексте; replay пересчитывает его из measurement. Недостаточное качество данных сохраняется в audit как measurement+failure и не обучает GP. Валидное SLO violation обучает constraints после отката.

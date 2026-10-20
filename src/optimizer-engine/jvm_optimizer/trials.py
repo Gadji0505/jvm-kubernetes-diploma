@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Literal, cast
 
 from .actuation import planned_operation_id
-from .domain import Configuration, Measurement, SearchSpace, finite
+from .domain import Configuration, Measurement, SearchSpace, finite, integer
 from .journal import Journal, canonical, mapping
 from .objective import ObjectivePolicy, SLO, assess
 from .online import OnlineOptimizer, Proposal
@@ -46,8 +46,14 @@ class TrialRecord:
     begun_at: float
     phase: Phase = "begun"
     cohort: tuple[PodIdentity, ...] = ()
+    restarts: tuple[int, ...] = ()
     decision: TrialDecision | None = None
     completed_at: float | None = None
+    revocation: str | None = None
+
+    @property
+    def keep_candidate(self) -> bool:
+        return self.decision is not None and self.decision.accept and self.revocation is None
 
 
 class TrialLedger:
@@ -61,10 +67,11 @@ class TrialLedger:
             raise ValueError("An explicit environment/policy binding is required")
         self.space, self.slo, self.policy = space, slo, policy
         self.acceptance_tolerance = acceptance_tolerance
+        self._binding = canonical(binding)
         self._records: list[TrialRecord] = []
         self._closed = False
         self._journal = Journal(path)
-        header: dict[str, object] = {"kind": "trial_header", "schema": 1, "fingerprint": hashlib.sha256(canonical({
+        header: dict[str, object] = {"kind": "trial_header", "schema": 2, "fingerprint": hashlib.sha256(canonical({
             "binding": binding, "space": asdict(space), "slo": asdict(slo), "objective": asdict(policy),
             "acceptance_tolerance": acceptance_tolerance})).hexdigest()}
         try:
@@ -144,7 +151,7 @@ class TrialLedger:
             records.append(TrialRecord(proposal, operation_id, route, safe, reference, at))
         else:
             record = self._active(cast(str, event.get("operation_id")))
-            if kind == "trial_applied" and set(event) == {"kind", "operation_id", "cohort"}:
+            if kind == "trial_applied" and set(event) == {"kind", "operation_id", "cohort", "restarts"}:
                 if record.phase != "begun" or record.route == "unapplied":
                     raise ValueError("Applied stage does not follow an applicable begin")
                 raw = event["cohort"]
@@ -158,7 +165,15 @@ class TrialLedger:
                     pods.append(PodIdentity(cast(str, pod["name"]), cast(str, pod["uid"]), cast(str, pod["jvm_run_id"]), cast(str, pod["container_id"])))
                 if not pods or any(len({getattr(p, key) for p in pods}) != len(pods) for key in ("name", "uid", "jvm_run_id", "container_id")):
                     raise ValueError("A nonempty unique applied cohort is required")
-                records[-1] = replace(record, phase="applied", cohort=tuple(pods))
+                raw_restarts = event["restarts"]
+                if not isinstance(raw_restarts, list):
+                    raise ValueError("Applied cohort requires actual restart counts")
+                counts = tuple(cast(list[int], raw_restarts))
+                if len(counts) != len(pods):
+                    raise ValueError("Applied cohort requires actual restart counts")
+                for count in counts:
+                    integer("applied restart count", count, 0)
+                records[-1] = replace(record, phase="applied", cohort=tuple(pods), restarts=counts)
             elif kind == "trial_measuring" and set(event) == {"kind", "operation_id"}:
                 if record.phase != "applied":
                     raise ValueError("Measurement must follow readiness")
@@ -179,7 +194,7 @@ class TrialLedger:
                 if record.phase != "decided" or record.decision is None:
                     raise ValueError("A trial cannot complete without a durable decision")
                 actual = Configuration.from_dict(cast(dict[str, int], mapping(event["actual"], "actual config")))
-                expected_config = record.proposal.configuration if record.decision.accept else record.safe_before
+                expected_config = record.proposal.configuration if record.keep_candidate else record.safe_before
                 if actual != expected_config:
                     raise ValueError("Actual configuration disagrees with durable accept/rollback decision")
                 at = cast(float, event["at"])
@@ -187,6 +202,10 @@ class TrialLedger:
                 if at < record.begun_at:
                     raise ValueError("Controller wall clock moved backwards within trial")
                 records[-1] = replace(record, phase="complete", completed_at=at)
+            elif kind == "trial_revoke" and set(event) == {"kind", "operation_id", "reason"}:
+                if record.phase != "decided" or not record.keep_candidate:
+                    raise ValueError("Only a pending accept decision may be revoked")
+                records[-1] = replace(record, revocation=_reason(cast(str, event["reason"])))
             else:
                 raise ValueError("Unknown/malformed controller journal event")
         # Replay calls this same validator; append callers validate without mutating.
@@ -199,14 +218,19 @@ class TrialLedger:
         self._journal.append(event)
         self._records = records
 
+    def verify_binding(self, binding: dict[str, object]) -> None:
+        if canonical(binding) != self._binding:
+            raise ValueError("Live environment/policy differs from controller binding")
+
     def begin(self, proposal: Proposal, safe_before: Configuration, route: Route, *,
               operation_id: str, reference_objective: float | None = None) -> TrialRecord:
         self._append({"kind": "trial_begin", "proposal": asdict(proposal), "operation_id": operation_id,
                       "route": route, "safe_before": safe_before.to_dict(), "reference_objective": reference_objective, "at": time.time()})
         return self._active(operation_id)
 
-    def applied(self, operation_id: str, cohort: tuple[PodIdentity, ...]) -> None:
-        self._append({"kind": "trial_applied", "operation_id": operation_id, "cohort": [asdict(p) for p in cohort]})
+    def applied(self, operation_id: str, cohort: tuple[PodIdentity, ...], restarts: tuple[int, ...]) -> None:
+        self._append({"kind": "trial_applied", "operation_id": operation_id,
+                      "cohort": [asdict(p) for p in cohort], "restarts": list(restarts)})
 
     def measuring(self, operation_id: str) -> None:
         self._append({"kind": "trial_measuring", "operation_id": operation_id})
@@ -243,6 +267,14 @@ class TrialLedger:
             if observed:
                 raise ValueError("Model learned an observation for a failed controller trial")
         return False
+
+    def revoke(self, operation_id: str, reason: str, model: OnlineOptimizer) -> None:
+        """Safety veto before learning; preserve the original valid observation."""
+        record = self._active(operation_id)
+        self.verify_model(model)
+        if model.pending != record.proposal:
+            raise ValueError("Acceptance cannot be revoked after model resolution")
+        self._append({"kind": "trial_revoke", "operation_id": operation_id, "reason": reason})
 
     def complete(self, operation_id: str, model: OnlineOptimizer, actual: Configuration) -> TrialRecord:
         """Call only after remote finalization; model tell/fail precedes terminal fsync."""

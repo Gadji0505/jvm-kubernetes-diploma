@@ -389,6 +389,12 @@ class InPlaceActuator:
             self.journal.append({"kind": "pod_resize_desired_confirmed", "operation_id": intent.operation_id, "pod": name})
         return await self._wait(intent, config, before)
 
+    def validate_candidate(self, config: Configuration, before: RuntimeSnapshot) -> None:
+        """Pure preflight; apply repeats this against freshly observed state."""
+        self._check_heap(before, config)
+        for pod in before.pods:
+            self._validate_resize(pod.raw_pod, config)
+
     async def apply(self, config: Configuration, trial_id: int, *, operation_id: str | None = None) -> ResizeResult:
         integer("trial id", trial_id)
         planned = planned_operation_id(operation_id)
@@ -401,14 +407,12 @@ class InPlaceActuator:
                     or self._spec_hash(original_deployment) != self._spec_hash(await self._deployment())):
                 raise RecoveryRequired("Deployment spec changed while preparing the trial")
             previous = configuration_of(before)
-            self._check_heap(before, config)
+            self.validate_candidate(config, before)
             old = await self.intent()
             if old is not None:
                 stable = old.candidate if old.state == "accepted" else old.previous if old.state == "rolled_back" else None
                 if stable is None or previous != stable:
                     raise RecoveryRequired("Resolve or reconcile the existing resource intent first")
-            for pod in before.pods:
-                self._validate_resize(pod.raw_pod, config)
             if old is not None and old.operation_id == planned:
                 raise RecoveryRequired("Operation identity already exists; recover it instead of reapplying")
             intent = ResourceIntent(planned, before.deployment_uid, before.deployment_generation, self._spec_hash(original_deployment), trial_id,

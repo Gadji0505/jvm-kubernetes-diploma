@@ -188,16 +188,21 @@ async def run_load(base_url: str, stages: Sequence[TrafficStage], options: Runne
         output.write(json.dumps({"kind": "header", "schema": 1, "options": asdict(options),
                                  "stages": [asdict(s) for s in stages], "warmup_s": warmup_s,
                                  "wall_anchor": timeline[0]}, allow_nan=False) + "\n")
-        connector = aiohttp.TCPConnector(limit=options.concurrency)
-        async with aiohttp.ClientSession(connector=connector, timeout=timeout, trust_env=False,
-                                         raise_for_status=False) as session:
-            warmup = None
-            if warmup_s:
-                stage = replace(stages[0], name="warmup", duration_s=warmup_s, end_rps=stages[0].start_rps)
-                warmup = await _run_phase(session, base_url.rstrip("/") + "/work", [stage], options, "warmup", output, timeline)
-            measured = await _run_phase(session, base_url.rstrip("/") + "/work", stages, options, "measure", output, timeline)
-        output.write(json.dumps({"kind": "summary", "measured": asdict(measured),
-                                 "warmup": asdict(warmup) if warmup else None}, allow_nan=False) + "\n")
-        output.flush()
-        os.fsync(output.fileno())
+        try:
+            connector = aiohttp.TCPConnector(limit=options.concurrency)
+            async with aiohttp.ClientSession(connector=connector, timeout=timeout, trust_env=False,
+                                             raise_for_status=False) as session:
+                warmup = None
+                if warmup_s:
+                    stage = replace(stages[0], name="warmup", duration_s=warmup_s, end_rps=stages[0].start_rps)
+                    warmup = await _run_phase(session, base_url.rstrip("/") + "/work", [stage], options, "warmup", output, timeline)
+                measured = await _run_phase(session, base_url.rstrip("/") + "/work", stages, options, "measure", output, timeline)
+            output.write(json.dumps({"kind": "summary", "measured": asdict(measured),
+                                     "warmup": asdict(warmup) if warmup else None}, allow_nan=False) + "\n")
+        except BaseException as exc:
+            output.write(json.dumps({"kind": "interrupted", "error_type": type(exc).__name__}, allow_nan=False) + "\n")
+            raise
+        finally:
+            output.flush()
+            os.fsync(output.fileno())
     return warmup, measured
