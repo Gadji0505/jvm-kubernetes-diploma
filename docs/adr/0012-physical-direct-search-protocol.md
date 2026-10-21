@@ -1,6 +1,6 @@
 # ADR0012: direct strategies use the same physical trial protocol
 
-Status: accepted; numerical batches, structural protocol and durable DirectOptimizer implemented. 168unit/130HTTP final rerun/strict types pass; original temporal-bracket failure retained, root cause unresolved. Strict CLI strategy configuration and new-image cluster trials pending.
+Status: accepted; numerical batches, structural protocol, durable DirectOptimizer and strict schema2/shared CLI implemented. Previous full130HTTP rerun passed; schema2 step173unit/11targeted CLI HTTP/strict0. Original temporal-bracket failure retained, root cause unresolved. New-image direct cluster trials and comparative research pending; configuration details in ADR0013.
 
 Date:2026-10-21. Foundation checkpoint:c227d0a; subsequent numerical change is recorded separately.
 

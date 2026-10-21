@@ -13,7 +13,7 @@ created: 2026-10-21
 
 `src/optimizer-engine/jvm_optimizer/direct.py` реализует `DirectOptimizer`, соответствующий `TrialOptimizer`. Static повторяет первую явно заданную baseline; random выбирает глобальные случайные координаты; PSO, BFO и hybrid получают кандидатов из `search_batches`. GaussianProcess не создаётся, predicted_mean/predicted_std остаются None. Применение ресурсов, Lease, измерения и rollback выполняет тот же `OnlineController`, что используется для BO.
 
-Это реализованный движок и HTTP-интеграция. Подключение стратегии к strict CLI configuration и новый Linux image ещё предстоят. Аналитические unit feedback и синтетические ответы HTTP fixture не являются результатами JVM benchmark.
+Это реализованный движок и HTTP-интеграция. На следующем шаге добавлена strict CLI configuration: [[45_Конфигурация_direct_и_общий_CLI]]. Новый Linux image и physical direct trials ещё предстоят. Аналитические unit feedback и синтетические ответы HTTP fixture не являются результатами JVM benchmark.
 
 > [!theory]
 > У прямого поиска дорогим действием является физическая проба. Поэтому declared total_trials включает baseline, повторные измерения и ошибки, а число внутренних операций PSO не увеличивает этот бюджет.

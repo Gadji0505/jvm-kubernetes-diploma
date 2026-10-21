@@ -1,6 +1,6 @@
 # Запуск optimizer CLI
 
-`example.json` — конфигурация собственного исследовательского стенда. `check` проверяет JSON без сети и без создания state. Реальные `new/resume/recover` требуют Kubernetes API, Prometheus и доступного напрямую Service; example предназначен для запуска внутри кластера. Linux runner собран и проверен настоящим Kubernetes Job; live online E2E выполняется отдельно.
+`example.json` schema1 выбирает BO. `direct-example.json` schema2 выбирает direct hybrid; strategy.method также допускает static/random/pso/bfo. `check` проверяет JSON без сети и без создания state. Реальные `new/resume/recover` требуют Kubernetes API, Prometheus и доступного напрямую Service. Указанная baseline должна соответствовать actual owned workload: примеры не заменяют чтение текущего состояния. Старый Linux runner проверен настоящими Kubernetes Job для BO; schema2 требует нового image/session, его cluster trials ещё предстоят.
 
 Локальная проверка из корня проекта в PowerShell:
 
@@ -9,6 +9,7 @@
 $env:PYTHONUTF8 = '1'
 $env:PYTHONPATH = "$PWD/.tools/python;$PWD/src/optimizer-engine;$PWD/src/load-generator"
 & '<путь к Python 3.12>' -m jvm_optimizer.cli check './infra/optimizer/example.json'
+& '<путь к Python 3.12>' -m jvm_optimizer.cli check './infra/optimizer/direct-example.json'
 ```
 
 В окружении runner с config mount `/config/run.json`, state volume `/data` и optimizer ServiceAccount:
@@ -20,6 +21,10 @@ python -m jvm_optimizer.cli recover /config/run.json --state-dir /data/run
 ```
 
 `--trials` задаёт **общий** бюджет записанных попыток, включая baseline и interrupted/unapplied records. Resume без нового бюджета использует сохранённый schedule. `--trials 5` после трёх записей оставляет две новые попытки. Повторный resume с уже исчерпанным бюджетом не генерирует ещё пять окон. `--scales 1 1 2 2` задаёт полный schedule из четырёх RPS-множителей; уже выполненный prefix не разрешается переписать. `recover` не принимает schedule и не запускает новую нагрузку.
+
+Для direct immutable budget B хранится в strategy.total_trials. New без schedule выполняет B; partial --trials S разрешён при S<=B. Resume без override сохраняет прежний partial S и не расширяется автоматически до B. Изменение B/seed/method или любого сохранённого поля запрещает продолжение истории; используется новая сессия. BO сохраняет прежний default10 и extendable invocation schedule. В schema2 execution содержит весь schema1 object, но его online/gp параметры не управляют direct и не создают GP; полный документ всё равно входит в snapshot/hash. Baseline, repeats и failed trials расходуют B.
+
+`render_optimizer_job.py` монтирует полную schema2 envelope, используя namespace из execution. `verify_online_session.py` выбирает ту же конкретную модель и для direct требует `--runtime-evidence <pinned-runner-check.json>`: эталон runtime не берётся из проверяемого журнала. Новый image необходимо собрать из текущих исходников; старый phase6 image/history сохраняются отдельно. Это не разрешает продолжить old online-6-5a новым engine.
 
 New требует пустой state directory; существующие файлы не удаляет и не перезаписывает. В state сохраняются normalized `configuration.json`, hash-chain journals `operations.jsonl`, `model.jsonl`, `trials.jsonl` и raw request logs. При resume конфигурация, model policies и runtime identity проверяются повторно. Pinned environment descriptor читается из ledger до обращения к Service: удалённый Service не должен блокировать rollback workload.
 
@@ -35,6 +40,6 @@ Decoder отвергает unknown/duplicate fields, неподходящие en
 
 Runtime identity содержит фактические Python/platform/machine, NumPy/aiohttp versions и SHA-256 дерева Python source engine+loadgen. Она фиксируется один раз на startup; перенос одинакового source tree не меняет digest, изменение source меняет. Переход на другой runtime не разрешается молча в прежнем эксперименте. Container image/wheel provenance добавляется при упаковке runner.
 
-Проверки: `tests/unit/test_configuration.py` и `tests/integration/test_cli_http.py`. CLI tests запускают настоящий child interpreter и HTTP protocol servers; отдельно проверяют SIGTERM callback и hard process exit с новым Lease/rollback. Это не замена live in-cluster latency/OOM/Prometheus fault experiments.
+Проверки:173unit/strict0;11целевых CLI HTTP tests PASS117.620s (`test_cli_http.py` и `test_direct_cli_http.py`). Это реальные child interpreters/locks/HTTP, включая5direct methods, partial resume, hard exit/recovery, SIGTERM старого BO и отказ до state при overbudget. Schema1 canonical SHA остался прежним; новые аудиторы повторно проверили original9-trial export и measuring-stage crash gap. Synthetic loopback metrics не являются JVM benchmark; реальные direct cluster trials и сравнения ещё предстоят.
 
 Текущий TrialLedger schema4 требует actual initial cgroup memory event counters. Предыдущая schema3 не мигрируется автоматически: нужного initial proof в ней нет. Не удаляйте старые журналы для обхода отказа. Restore незавершённой старой операции выполняется совместимым исходным image; новое исследование создаётся отдельной сессией. Missing kernel sensor не позволяет начать новую ресурсную мутацию/числовое измерение; static resource rollback остаётся доступным.

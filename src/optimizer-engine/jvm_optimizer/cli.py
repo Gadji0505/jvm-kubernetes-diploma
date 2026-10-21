@@ -15,12 +15,12 @@ from pathlib import Path
 from types import FrameType
 from typing import Callable, Literal, Sequence, cast
 
-from .configuration import RunConfiguration, load_configuration
+from .configuration import (CampaignConfiguration, DirectRunConfiguration, execution_configuration,
+                            load_configuration, make_optimizer, validate_trial_budget)
 from .controller import BaselineRejected, OnlineController, controller_binding
 from .domain import finite, integer
 from .journal import Journal
 from .kubernetes import KubernetesClient
-from .online import OnlineOptimizer
 from .prometheus import PrometheusClient
 from .runtime import EngineRuntime
 from .telemetry import TelemetryCollector
@@ -112,7 +112,7 @@ def _arguments(argv: Sequence[str] | None) -> Arguments:
                      proxy, trials, scales, cast(bool, raw.reset_failure_budget))
 
 
-def _schedule(args: Arguments, operations: Journal) -> tuple[float, ...]:
+def _schedule(args: Arguments, operations: Journal, config: CampaignConfiguration) -> tuple[float, ...]:
     if args.mode == 'recover':
         return ()
     if args.scales is not None:
@@ -127,19 +127,24 @@ def _schedule(args: Arguments, operations: Journal) -> tuple[float, ...]:
             for value in cast(list[object], raw):
                 finite('recorded arrival scale', value, 1e-9)
             return tuple(float(v) for v in cast(list[float], raw))
-    return (1.0,) * 10
+    return (1.0,) * (config.strategy.total_trials if isinstance(config, DirectRunConfiguration) else 10)
 
 
-def _write_configuration(path: Path, config: RunConfiguration) -> None:
+def _write_configuration(path: Path, config: CampaignConfiguration) -> None:
     with path.open('xb') as output:
         output.write(config.canonical_bytes + b'\n')
         output.flush()
         os.fsync(output.fileno())
 
 
-async def execute(args: Arguments, config: RunConfiguration, stop: asyncio.Event) -> dict[str, object]:
+async def execute(args: Arguments, document: CampaignConfiguration, stop: asyncio.Event) -> dict[str, object]:
     if args.state_dir is None:
         raise ValueError('Execution requires an explicit state directory')
+    config = execution_configuration(document)
+    if args.trials is not None:
+        validate_trial_budget(document, args.trials)
+    if args.scales is not None:
+        validate_trial_budget(document, len(args.scales))
     state = args.state_dir.resolve()
     snapshot, model_path, trial_path, operation_path = (state / name for name in ('configuration.json', 'model.jsonl', 'trials.jsonl', 'operations.jsonl'))
     if args.mode == 'new':
@@ -148,7 +153,7 @@ async def execute(args: Arguments, config: RunConfiguration, stop: asyncio.Event
         state.mkdir(parents=True, exist_ok=True)
     else:
         saved = load_configuration(snapshot)
-        if saved.canonical_bytes != config.canonical_bytes:
+        if saved.canonical_bytes != document.canonical_bytes:
             raise ValueError('Configuration differs from the saved campaign policy')
         if trial_path.is_file() and not model_path.is_file():
             raise ValueError('Existing trial history lost its model journal; automatic replacement is forbidden')
@@ -158,11 +163,13 @@ async def execute(args: Arguments, config: RunConfiguration, stop: asyncio.Event
     with ExitStack() as stack:
         operations = stack.enter_context(Journal(operation_path))
         if args.mode == 'new':
-            _write_configuration(snapshot, config)
-        schedule = _schedule(args, operations)
+            _write_configuration(snapshot, document)
+        schedule = _schedule(args, operations, document)
+        if schedule:
+            validate_trial_budget(document, len(schedule))
         for factor in schedule:
             config.traffic.scaled(factor)
-        model = stack.enter_context(OnlineOptimizer(model_path, config.space, config.slo, config.objective, config.online, config.gp))
+        model = stack.enter_context(make_optimizer(model_path, document))
         if trial_path.is_file():
             binding = TrialLedger.read_binding(trial_path)
         else:
@@ -172,7 +179,7 @@ async def execute(args: Arguments, config: RunConfiguration, stop: asyncio.Event
                 raise ValueError('Missing controller journal after attempted execution; recovery needs the original history')
             binding = None
         operations.append({'kind': 'cli_session_started', 'schema': 1, 'mode': args.mode, 'at': time.time(),
-            'config_sha256': hashlib.sha256(config.canonical_bytes).hexdigest(), 'runtime': asdict(runtime),
+            'config_sha256': hashlib.sha256(document.canonical_bytes).hexdigest(), 'runtime': asdict(runtime),
             'schedule': list(schedule), 'reset_failure_budget': args.reset_failure_budget})
         try:
             async with KubernetesClient(args.api_server, config.kubernetes_options, token_file=token, ca_file=ca,
@@ -207,7 +214,7 @@ async def execute(args: Arguments, config: RunConfiguration, stop: asyncio.Event
             raise
 
 
-async def _run(args: Arguments, config: RunConfiguration) -> dict[str, object]:
+async def _run(args: Arguments, config: CampaignConfiguration) -> dict[str, object]:
     stop = asyncio.Event()
     with StopSignals(stop):
         return await execute(args, config, stop)

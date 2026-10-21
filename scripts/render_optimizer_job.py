@@ -11,11 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]
 for directory in ('.tools/python', 'src/optimizer-engine', 'src/load-generator'):
     sys.path.insert(0, str(ROOT / directory))
 
-from jvm_optimizer.configuration import RunConfiguration, load_configuration
+from jvm_optimizer.configuration import (CampaignConfiguration, execution_configuration,
+    load_configuration, validate_trial_budget)
 from jvm_optimizer.telemetry import validate_dns
 
 
-def render(config: RunConfiguration, *, image: str, job: str, session: str,
+def render(config: CampaignConfiguration, *, image: str, job: str, session: str,
            mode: str, claim: str = 'jvm-optimizer-state', create_claim: bool = False,
            trials: int | None = None, scales: tuple[float, ...] | None = None,
            reset_failure_budget: bool = False) -> dict[str, object]:
@@ -38,12 +39,16 @@ def render(config: RunConfiguration, *, image: str, job: str, session: str,
         raise ValueError('check cannot reset a failure budget')
     if trials is not None and (type(trials) is not int or trials < 1):
         raise ValueError('Positive total trial budget required')
+    execution = execution_configuration(config)
+    if trials is not None:
+        validate_trial_budget(config, trials)
     if scales is not None:
         if not scales or (trials is not None and trials != len(scales)):
             raise ValueError('Scale schedule must match the total budget')
+        validate_trial_budget(config, len(scales))
         for scale in scales:
-            config.traffic.scaled(scale)
-    namespace = config.workload.namespace
+            execution.traffic.scaled(scale)
+    namespace = execution.workload.namespace
     labels = {'app.kubernetes.io/name': 'jvm-optimizer', 'jvm-opt/session': session}
     metadata: dict[str, object] = {'name': job, 'namespace': namespace, 'labels': labels}
     config_name = job + '-config'

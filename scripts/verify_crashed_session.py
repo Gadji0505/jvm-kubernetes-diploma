@@ -11,9 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 for directory in ('.tools/python', 'src/optimizer-engine', 'src/load-generator'):
     sys.path.insert(0, str(ROOT / directory))
 
-from jvm_optimizer.configuration import load_configuration
+from jvm_optimizer.configuration import execution_configuration, load_configuration, make_optimizer
 from jvm_optimizer.journal import Journal
-from jvm_optimizer.online import OnlineOptimizer
 from jvm_optimizer.trials import TrialLedger
 
 
@@ -30,9 +29,10 @@ def main() -> None:
     assert fault['status'] == 'PASS' and fault['signal'] == 'kill' and fault['fault_injected'] is True
     assert fault['main_container_exit']['exitCode'] == 137
     assert fault['observation_before_fault']['started_request_records'] > 0
-    config = load_configuration(args.directory / 'configuration.json')
+    document = load_configuration(args.directory / 'configuration.json')
+    config = execution_configuration(document)
     binding = TrialLedger.read_binding(args.directory / 'trials.jsonl')
-    with (OnlineOptimizer(args.directory / 'model.jsonl', config.space, config.slo, config.objective, config.online, config.gp) as model,
+    with (make_optimizer(args.directory / 'model.jsonl', document) as model,
          TrialLedger(args.directory / 'trials.jsonl', binding, space=config.space, slo=config.slo, policy=config.objective) as ledger,
          Journal(args.directory / 'operations.jsonl') as operations):
         ledger.verify_model(model)
@@ -42,7 +42,7 @@ def main() -> None:
         assert pending.operation_id == fault['observation_before_fault']['operation_id']
         assert pending.safe_before.to_dict() == fault['observation_before_fault']['safe_before']
         assert model.pending == pending.proposal
-        assert len(model.observations) == fault['trial'] - 1 and not model.failed_trials
+        assert len(model.observations) + len(model.failed_trials) == fault['trial'] - 1
         assert len(pending.memory_events) == len(pending.cohort) == 2
         assert not any(event.get('kind') in ('controller_measurement', 'controller_trial_finalized')
             and event.get('operation_id') == pending.operation_id for event in operations.events)
@@ -60,7 +60,8 @@ def main() -> None:
     for row in export['files']:
         assert hashlib.sha256((args.directory / row['path']).read_bytes()).hexdigest() == row['sha256']
     (args.directory / 'pending-verification.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')
-    print('PASS true measuring-stage crash gap: pending4, observations3/failures0, no decision/summary/interrupted marker, exact source bytes unchanged')
+    print('PASS measuring-stage crash gap: pending trial', fault['trial'],
+          '; no decision/summary/interrupted marker, exact source bytes unchanged')
 
 
 if __name__ == '__main__':

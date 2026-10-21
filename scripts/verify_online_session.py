@@ -13,10 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 for directory in ('.tools/python', 'src/optimizer-engine', 'src/load-generator'):
     sys.path.insert(0, str(ROOT / directory))
 
-from jvm_optimizer.configuration import load_configuration
+from jvm_optimizer.configuration import (DirectRunConfiguration, execution_configuration,
+    load_configuration, make_optimizer)
 from jvm_optimizer.journal import Journal
 from jvm_optimizer.memory_events import MemoryEvents
-from jvm_optimizer.online import OnlineOptimizer
 from jvm_optimizer.trials import TrialLedger
 
 
@@ -32,6 +32,8 @@ def main() -> None:
     parser.add_argument('directory', type=Path)
     parser.add_argument('--attempts', type=int, required=True)
     parser.add_argument('--require-modes', nargs='+', default=['baseline'])
+    parser.add_argument('--runtime-evidence', type=Path,
+        help='Pinned runner check JSON containing runtime; required for direct campaigns')
     args = parser.parse_args()
     directory = args.directory.resolve()
     exported = json.loads((directory / 'export-manifest.json').read_bytes())
@@ -45,12 +47,16 @@ def main() -> None:
         hashes[row['path']] = digest
     for required in ('configuration.json', 'model.jsonl', 'trials.jsonl', 'operations.jsonl'):
         assert required in hashes
-    config = load_configuration(directory / 'configuration.json')
+    document = load_configuration(directory / 'configuration.json')
+    config = execution_configuration(document)
     binding = TrialLedger.read_binding(directory / 'trials.jsonl')
-    expected_runtime = json.loads((ROOT / 'docs/evidence/phase-6-oom-runner-image-check.txt').read_bytes())['runtime']
+    if isinstance(document, DirectRunConfiguration) and args.runtime_evidence is None:
+        parser.error('Direct campaign audit requires explicit --runtime-evidence')
+    runtime_evidence = args.runtime_evidence or ROOT / 'docs/evidence/phase-6-oom-runner-image-check.txt'
+    expected_runtime = json.loads(runtime_evidence.read_bytes())['runtime']
     assert binding['engine_runtime'] == expected_runtime
-    with Journal(directory / 'operations.jsonl') as operations, OnlineOptimizer(directory / 'model.jsonl',
-        config.space, config.slo, config.objective, config.online, config.gp) as model, TrialLedger(directory / 'trials.jsonl',
+    with Journal(directory / 'operations.jsonl') as operations, make_optimizer(directory / 'model.jsonl',
+        document) as model, TrialLedger(directory / 'trials.jsonl',
         binding, space=config.space, slo=config.slo, policy=config.objective) as ledger:
         ledger.verify_model(model)
         assert len(ledger.records) == args.attempts and ledger.pending is model.pending is None
@@ -69,6 +75,9 @@ def main() -> None:
                 assert record.proposal.predicted_mean is not None and math.isfinite(record.proposal.predicted_mean)
                 assert record.proposal.predicted_std is not None and math.isfinite(record.proposal.predicted_std)
                 assert record.proposal.predicted_std >= 0
+            if isinstance(document, DirectRunConfiguration):
+                assert record.proposal.predicted_mean is record.proposal.predicted_std is None
+                assert 'direct_options' in binding and 'gp' not in binding
             if record.operation_id in measured:
                 event = measured[record.operation_id]
                 measurement = event['report']['measurement']

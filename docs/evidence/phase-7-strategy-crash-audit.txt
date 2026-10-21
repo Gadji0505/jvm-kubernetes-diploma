@@ -1,0 +1,1 @@
+PASS measuring-stage crash gap: pending trial 4 ; no decision/summary/interrupted marker, exact source bytes unchanged

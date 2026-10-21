@@ -16,10 +16,11 @@ from .actuation import ResizePolicy
 from .controller import ControllerPolicy, TrafficProgram
 from .coordination import LeasePolicy
 from .domain import Axis, ChangeLimits, Configuration, SearchSpace
+from .direct import DirectOptimizer, DirectOptions
 from .journal import canonical, mapping
 from .kubernetes import KubernetesOptions, WorkloadRef
 from .objective import ObjectivePolicy, SLO
-from .online import OnlineOptions
+from .online import OnlineOptimizer, OnlineOptions
 from .prometheus import ClientOptions
 from .rollout import RolloutPolicy
 from .search import SearchOptions
@@ -97,9 +98,53 @@ class RunConfiguration:
         return canonical(self.to_dict())
 
 
+@dataclass(frozen=True, slots=True)
+class DirectRunConfiguration:
+    """Explicit strategy envelope; the legacy execution canonical form is intact."""
+    schema: Literal[2]
+    execution: RunConfiguration
+    strategy: DirectOptions
+
+    def __post_init__(self) -> None:
+        if type(self.schema) is not int or self.schema != 2:
+            raise ValueError('Unsupported direct configuration schema')
+        if (not isinstance(cast(object, self.execution), RunConfiguration)
+                or not isinstance(cast(object, self.strategy), DirectOptions)):
+            raise ValueError('Direct configuration requires typed execution and strategy')
+
+    def to_dict(self) -> dict[str, object]:
+        return asdict(self)
+
+    @property
+    def canonical_bytes(self) -> bytes:
+        return canonical(self.to_dict())
+
+
+CampaignConfiguration = RunConfiguration | DirectRunConfiguration
+
+
+def execution_configuration(config: CampaignConfiguration) -> RunConfiguration:
+    return config.execution if isinstance(config, DirectRunConfiguration) else config
+
+
+def validate_trial_budget(config: CampaignConfiguration, total: int) -> None:
+    """A partial invocation may stop early but cannot extend a direct campaign."""
+    if type(total) is not int or total < 1:
+        raise ValueError('Positive total trial budget required')
+    if isinstance(config, DirectRunConfiguration) and total > config.strategy.total_trials:
+        raise ValueError('Requested schedule exceeds the immutable direct physical trial budget')
+
+
+def make_optimizer(path: Path, config: CampaignConfiguration) -> OnlineOptimizer | DirectOptimizer:
+    execution = execution_configuration(config)
+    if isinstance(config, DirectRunConfiguration):
+        return DirectOptimizer(path, execution.space, execution.slo, execution.objective, config.strategy)
+    return OnlineOptimizer(path, execution.space, execution.slo, execution.objective, execution.online, execution.gp)
+
+
 # Only these local dataclasses can be constructed; JSON never names a module/class.
 _CONSTRUCTORS: dict[object, Callable[..., object]] = {cls: cls for cls in (
-    RunConfiguration, WorkloadRef, ServiceRef, TrafficProgram, TrafficStage, RunnerOptions,
+    RunConfiguration, DirectRunConfiguration, DirectOptions, WorkloadRef, ServiceRef, TrafficProgram, TrafficStage, RunnerOptions,
     ControllerPolicy, Configuration, SearchSpace, Axis, ChangeLimits, ResizePolicy, RolloutPolicy,
     LeasePolicy, SLO, ObjectivePolicy, OnlineOptions, SearchOptions, GPParameters,
     WindowPolicy, KubernetesOptions, ClientOptions)}
@@ -176,17 +221,22 @@ def _nonfinite(value: str) -> object:
     raise ValueError('Nonfinite JSON number is not allowed: ' + value)
 
 
-def parse_configuration(content: bytes) -> RunConfiguration:
+def parse_configuration(content: bytes) -> CampaignConfiguration:
     if len(content) > MAX_CONFIG_BYTES:
         raise ValueError('Run configuration exceeds the 1MiB parser budget')
     try:
         raw: object = json.loads(content.decode('utf-8-sig'), object_pairs_hook=_pairs, parse_constant=_nonfinite)
-        return cast(RunConfiguration, _decode(raw, RunConfiguration, 'configuration'))
+        obj = mapping(raw, 'configuration')
+        schema = obj.get('schema')
+        if type(schema) is not int or schema not in (1, 2):
+            raise ValueError('Unsupported run configuration schema')
+        kind = RunConfiguration if schema == 1 else DirectRunConfiguration
+        return cast(CampaignConfiguration, _decode(obj, kind, 'configuration'))
     except (OverflowError, RecursionError) as exc:
         raise ValueError('Configuration exceeds finite numeric or JSON nesting limits') from exc
 
 
-def load_configuration(path: Path) -> RunConfiguration:
+def load_configuration(path: Path) -> CampaignConfiguration:
     if path.stat().st_size > MAX_CONFIG_BYTES:
         raise ValueError('Run configuration exceeds the 1MiB parser budget')
     return parse_configuration(path.read_bytes())

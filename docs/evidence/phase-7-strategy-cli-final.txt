@@ -1,0 +1,17 @@
+test_check_new_resume_and_recover_are_real_cli_operations (test_cli_http.CliHttpTests.test_check_new_resume_and_recover_are_real_cli_operations) ... Executing <Task pending name='Task-6' coro=<CliHttpTests.test_check_new_resume_and_recover_are_real_cli_operations() running at C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\integration\test_cli_http.py:81> wait_for=<_OverlappedFuture pending cb=[Task.task_wakeup()] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\windows_events.py:605> cb=[_run_until_complete_cb() at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:181] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:100> took 0.234 seconds
+ok
+test_cli_hard_process_exit_recovers_under_a_new_lease_without_repeating_old_traffic (test_cli_http.CliHttpTests.test_cli_hard_process_exit_recovers_under_a_new_lease_without_repeating_old_traffic) ... ok
+test_cli_sigterm_during_actual_warmup_is_graceful_and_not_a_fake_observation (test_cli_http.CliHttpTests.test_cli_sigterm_during_actual_warmup_is_graceful_and_not_a_fake_observation) ... ok
+test_bfo_check_partial_new_resume_and_recover (test_direct_cli_http.DirectCliHttpTests.test_bfo_check_partial_new_resume_and_recover) ... ok
+test_default_schedule_uses_declared_budget_and_changed_strategy_cannot_resume (test_direct_cli_http.DirectCliHttpTests.test_default_schedule_uses_declared_budget_and_changed_strategy_cannot_resume) ... ok
+test_hard_child_exit_recovers_pending_population_without_new_traffic (test_direct_cli_http.DirectCliHttpTests.test_hard_child_exit_recovers_pending_population_without_new_traffic) ... ok
+test_hybrid_check_partial_new_resume_and_recover (test_direct_cli_http.DirectCliHttpTests.test_hybrid_check_partial_new_resume_and_recover) ... ok
+test_overbudget_refused_before_state_or_target_mutation (test_direct_cli_http.DirectCliHttpTests.test_overbudget_refused_before_state_or_target_mutation) ... ok
+test_pso_check_partial_new_resume_and_recover (test_direct_cli_http.DirectCliHttpTests.test_pso_check_partial_new_resume_and_recover) ... ok
+test_random_check_partial_new_resume_and_recover (test_direct_cli_http.DirectCliHttpTests.test_random_check_partial_new_resume_and_recover) ... ok
+test_static_check_partial_new_resume_and_recover (test_direct_cli_http.DirectCliHttpTests.test_static_check_partial_new_resume_and_recover) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 117.620s
+
+OK

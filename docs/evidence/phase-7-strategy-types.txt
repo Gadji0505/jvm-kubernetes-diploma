@@ -1,0 +1,4 @@
+c:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\configuration.py
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\configuration.py:111:16 - error: Unnecessary isinstance call; "RunConfiguration" is always an instance of "RunConfiguration" (reportUnnecessaryIsInstance)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\configuration.py:111:68 - error: Unnecessary isinstance call; "DirectOptions" is always an instance of "DirectOptions" (reportUnnecessaryIsInstance)
+2 errors, 0 warnings, 0 informations

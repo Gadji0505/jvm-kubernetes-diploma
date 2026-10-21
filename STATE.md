@@ -3,7 +3,7 @@
 Дата: 2026-10-21, Europe/Moscow.
 
 ## Current Phase & Step
-COMPLETED7.0b.2 commit38463c7: concrete DirectOptimizer static/random/PSO/BFO/hybrid, deterministic per-row replay/partialbatch/globalprojection/immutablephysicalbudget. Final168unitPASS6.975s+130HTTPPASS347.360s+strict0/foundation0/diffcheck0. Initialfull130/1failure retainedwith6rawfiles178246bytes; exacttemporal-bracketcauseunresolved, diagnostic addedonly/no guard relaxation,3targetedrepeatsPASS.46Obsidian notes. Allhandles64736/37467/79822terminal0,69836terminal1(originalFAIL). No newclusterJob/image/directJVMtrials.
+VERIFIED7.0c pendingcommit: strictschema2/envelope/factory/sharedCLI/renderer/auditor implemented, legacycanonicalhash unchanged.173unitPASS6.540s/11targetedCLIHTTPPASS117.620s/strict0/foundation0/diffcheck0; actuallegacy9trial andcrashgap rawauditsPASS/no sourceexportchanged.47notes. Allhosthandles3569/95902/4015terminal0;58737terminal1initialstrict2annotationerrorsretained/corrected. NewLinuximage/actualdirectclustertrials pending; noJobsstartedthisstep.
 
 ## Completed
 7.0b.2 committed38463c7: concreteDirectOptimizer5methods/per-rowWAL/partialpopulationreplay/physicalbudget/globalprojection/contextcalibration,14newunit+8newHTTP;168unit+130HTTPfinal+strict0/foundation0/diffcheck0,46notes. Initialfullfailure temporalbracket retained/rawarchive/diagnostic-only enhancement; rootcauseunresolved, noguardrelaxation. Noactivehandles/clusterjobsstarted.
@@ -56,6 +56,8 @@ COMPLETED7.0b.2 commit38463c7: concrete DirectOptimizer static/random/PSO/BFO/hy
 Фаза 4.4 collector: alignment/freshness/cohort, GC quantile, 80 unit + 16 HTTP integration tests и strict types. Коммит `9c5c553`; live collector acceptance остаётся открытым до Kubernetes.
 
 ## Test Status
+LATEST7.0c:173unitPASS6.540s (`phase-7-strategy-unit-final.txt`), strict0 (`phase-7-strategy-types-final.txt`);11targetedCLIHTTPPASS117.620s (`phase-7-strategy-cli-final.txt`), previous8newdirectCLI97.124s. Oldreal9trial+measuringcrashgap replay/rawauditsPASS, examplecheckJSONPASS. No full138HTTP runthisstep: changeslimitedparser/factory/CLI/render/auditors, sharedsearch/actuation/telemetryunchangedafterprevious130PASS. Noactivehandles. Initialstrict2errorsretained,castsobjectruntimevalidationfixed.
+
 LATEST7.0b.2 FINAL:168unitPASS6.975s/130HTTPPASS347.360s/strict0; exec64736/37467/79822terminal0,69836terminal1(original130/1failure). Source committed38463c7. Currentallcheckscompleted/nohandles. Prior RUNNING lines below are superseded; temporal mismatch originalcauseunknown, archived6files178246bytes hashes+FAIL intact.
 
 
@@ -126,6 +128,8 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
+7.0c:45_Конфигурация_direct_и_общий_CLI+MOC/44/ADR0013/0012/README/CLIguide/thesis03,47notes. Schema1hash/schema2strictness/inactiveinneronlinegp/immutableBvspartialS/commonfactory/realchildcrash/pinnedruntimeaudit covered.
+
 7.0b.2:44_Durable_direct_поиск_и_физический_бюджет+MOC/43/ADR0012/README/thesis03,46notes. Rankmath/globalprojection/line-map/replay/realchildcrash/failurebudget and retainedtemporaltestfailure explained. Committed38463c7.
 
 7.0b.1:43_Контракт_оптимизатора_и_safety_controller+MOC,45notes. ExplicitlydistinguishesimplementedBO/typingcontract and futuredurabledirectadapter.

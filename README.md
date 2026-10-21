@@ -6,7 +6,7 @@
 
 Java21/Spring Boot target-service выполняет настраиваемую CPU/allocation/retention нагрузку и экспортирует Micrometer/OTLP, JVM identity и точные cgroup v2 memory events. Python engine содержит GP, EI/UCB, PSO/BFO/hybrid acquisition search, общий online controller, Kubernetes/Prometheus adapters, open-loop load generator и durable журналы. InPlaceActuator и RolloutActuator поддерживают rollback и восстановление. Helm/RBAC/QoS, Prometheus, OTel Collector, Grafana и отдельная инфраструктура VPA проверены на лабораторном стенде.
 
-Concrete DirectOptimizer поддерживает static/random/PSO/BFO/hybrid через тот же controller. Он сохраняет каждое предложение, actual region и реальный результат либо failure, восстанавливает partial population и включает baseline/ошибки в immutable physical budget. GP и predicted scores для direct не создаются. Strategy configuration CLI и новый Linux runtime для direct ещё не подключены: текущий CLI запускает BO. [ADR0012](docs/adr/0012-physical-direct-search-protocol.md) фиксирует границы реализации.
+Concrete DirectOptimizer поддерживает static/random/PSO/BFO/hybrid через тот же controller. Он сохраняет каждое предложение, actual region и реальный результат либо failure, восстанавливает partial population и включает baseline/ошибки в immutable physical budget. GP и predicted scores для direct не создаются. Schema1 CLI запускает BO, schema2 envelope — выбранный direct method с immutable budget. Новый Linux runtime для direct ещё не собран. [ADR0012](docs/adr/0012-physical-direct-search-protocol.md) фиксирует границы реализации.
 
 ## Проверки и запуск
 
@@ -21,7 +21,7 @@ $env:PYTHONUTF8 = '1'
 
 Нужны Python3.12+ и зависимости из `pyproject.toml`; для target — JDK21/Maven, для контейнерных и кластерных проверок — Docker/Kubernetes. Скрипт тестирования использует локальные dependencies в `.tools/python`, если они установлены. Фактические пути инструментов и ограничения Windows записаны в STATE.
 
-Текущие unit:168 PASS, strict Pyright0. Полный набор130HTTP tests прошёл за347.360s. Первый запуск имел1failure в существующем frozen-remeasurement тесте из-за несогласованных временных границ, все8directHTTP tests прошли. Исходные журналы сохранены в [failure evidence](docs/evidence/phase-7-direct-http-failure/manifest.json); добавлена точная диагностика timestamp без ослабления проверки,3целевых повтора PASS. Причина исходного временного расхождения остаётся неустановленной; успешный повтор не является её исправлением. Итог — в STATE и `docs/evidence/phase-7-direct-http-final.txt`. Java25JUnit/HTTP/OTLP tests и Docker child OOM проверены на предыдущем checkpoint; Java-код текущим шагом не менялся.
+Текущие unit:173 PASS6.540s, strict Pyright0;11целевых CLI HTTP tests PASS117.620s (BO и5direct methods). На предыдущем checkpoint полный130HTTP tests прошёл за347.360s; полный138test discover после schema2 не запускался. Первый запуск имел1failure в существующем frozen-remeasurement тесте из-за несогласованных временных границ, все8directHTTP tests прошли. Исходные журналы сохранены в [failure evidence](docs/evidence/phase-7-direct-http-failure/manifest.json); добавлена точная диагностика timestamp без ослабления проверки,3целевых повтора PASS. Причина исходного временного расхождения остаётся неустановленной; успешный повтор не является её исправлением. Итог — в STATE и `docs/evidence/phase-7-direct-http-final.txt`. Java25JUnit/HTTP/OTLP tests и Docker child OOM проверены на предыдущем checkpoint; Java-код текущим шагом не менялся.
 
 HTTP fixtures используют реальные loopback clients и файлы с явно синтетическими Kubernetes/Prometheus datasets. Их результаты не являются измерениями производительности JVM. Unit/math tests на аналитических функциях также не доказывают ускорение приложения.
 
@@ -57,6 +57,6 @@ Trial8 принят: Xms192/Xmx448MiB, CPU400/1200m, memory448/896MiB. Trial9 в
 
 ## Что ещё необходимо для диплома
 
-Нужны strict strategy configuration и CLI для direct, новый Linux image и реальные пробы каждого метода; масштабируемый export; пилот нагрузки/дисперсии, пререгистрация, равные бюджеты/повторы/seeds, абляции, nonstationary сценарии, VPA сравнение и независимая validation. Затем — статистика, научные графики/XLSX, итоговые главы, оформление DOCX/PDF и проверка требований R01–R18. Превосходство BO/BFPSO пока не доказано.
+Нужны новый Linux image и реальные пробы каждого direct метода; масштабируемый export; пилот нагрузки/дисперсии, пререгистрация, равные бюджеты/повторы/seeds, абляции, nonstationary сценарии, VPA сравнение и независимая validation. Затем — статистика, научные графики/XLSX, итоговые главы, оформление DOCX/PDF и проверка требований R01–R18. Превосходство BO/BFPSO пока не доказано.
 
-Открыть `obsidian_vault` как хранилище Obsidian и начать с `00_MOC/00_Главная_Карта_Диплома.md`. Сейчас46связанных заметок; полный построчный разбор всего проекта и подготовка защиты ещё продолжаются. Результаты курсовых служат материалом анализа, а не новыми измерениями.
+Открыть `obsidian_vault` как хранилище Obsidian и начать с `00_MOC/00_Главная_Карта_Диплома.md`. Сейчас47связанных заметок; полный построчный разбор всего проекта и подготовка защиты ещё продолжаются. Результаты курсовых служат материалом анализа, а не новыми измерениями.
