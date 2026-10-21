@@ -9,6 +9,7 @@
 .mypy_cache/
 .ruff_cache/
 node_modules/
+*.xlsx.inspect.ndjson
 .tools/
 artifacts/runtime/
 artifacts/test-runs/

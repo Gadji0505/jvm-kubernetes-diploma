@@ -127,3 +127,24 @@ Job UIDf04385bc-be3c-4503-9835-730ba9c634c0 завершился за645s с exi
 Стоимость ресурсов в нормированной функции постоянна0.335; $J=0.335+0.001L_{95}$. Проба4 валидна, но не улучшает incumbent3: keep=False не удаляет observation и не означает технический failure. Поскольку candidate=safe_before, фактические параметры при этом не меняются. Различия p95 отражают временную вариативность при одинаковой конфигурации; они не являются выигрышем алгоритма. Шесть окон одного процесса не считаются независимыми seeds, а static functional trace не является сравнением с предыдущей BO сессией.
 
 Полные источники: docs/evidence/phase-7-direct-static/{verification.json,static-proof.json,static-windows.csv,actual-target.json} и export-manifest.json с original raw hashes. GP/predictions в direct binding отсутствуют. Реальные random/PSO/BFO/hybrid trials и пререгистрированная сравнительная кампания ещё предстоят.
+
+## 4.12. Реальные предложения random и отклонение по objective
+
+Следующая отдельная сессия direct-random-7-0e завершилась за820s:6attempts/6observations/0failures/pendingnull, optimizer exit0/restart0. Fresh preflight подтвердил исходную safe-конфигурацию после static, owned workload/kernel/JAR, VPAOff и отсутствие другого writer. Сохранены fixed B6/pop2/seed17/full40s warmup60s measurement20RPS и тот же pinned source/image; старая BO история не продолжалась.
+
+| Trial | Xms/Xmx MiB | CPU req/lim m | RAM req/lim MiB | p95, ms | J | Keep |
+|---|---|---|---|---:|---:|---|
+|1|192/448|400/1200|448/896|2.686440|0.337686440|True|
+|2|128/640|600/600|704/1280|3.610056|0.518610056|False|
+|3|256/384|450/600|704/1408|3.554995|0.458554995|False|
+|4|256/384|500/1400|832/1536|4.153659|0.529153659|False|
+|5|192/640|500/1500|448/1536|3.757104|0.378757104|False|
+|6|256/448|450/900|704/896|3.778615|0.458778615|False|
+
+Все5random candidates реально применены через rollout и измерены. Они не улучшили incumbent objective, поэтому выполнены5подтверждённых rollback. Это валидные negative outcomes, а не технические failures: все наблюдения сохранены. Final Pod/JVM/kernel proof подтвердил baseline192/448MiB,400/1200m,448/896MiB после последнего rollback.
+
+Каждое окно содержит800warmup+1200measured successes, failed/dropped0,13/13fresh steps/coverage1, exact kernelOOMdelta0/restarts0. Всего4800+7200успешных запросов. Readonly shared-lock export сохранил13files4991386bytes, helper удалён. Generic independent raw/replay/quantile/kernel/route audit и дополнительная сверка candidate heap/desired/status resources по обоим Pod до/после каждого окна прошли. GP/predictions отсутствуют. Источники: docs/evidence/phase-7-direct-random/{verification.json,direct-physical-proof.json,direct-windows.csv,actual-target.json} и raw hashes в export-manifest.json.
+
+Baseline уже выбрана прежней BO кампанией; слабая нагрузка20RPS и шесть попыток не являются пререгистрированным сравнением. У static горячие неизменные JVM, у random новые процессы после rollout;40s warmup не доказывает равенство JIT/GC состояния. Поэтому ноль принятых случайных candidates здесь не устанавливает превосходство BO/static и не заменяет последующие repeats/seeds/reset/validation эксперименты.
+
+Параллельно на host создавался XLSX предшествующей static-сессии. Эта фоновая работа дополнительно ограничивает интерпретацию latency как изолированной производительности; functional trace подтверждает исполнение протокола, а не сравнительную эффективность.
