@@ -1,0 +1,12 @@
+c:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\direct.py
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\direct.py:100:88 - error: Argument type is partially unknown
+    Argument corresponds to parameter "obj" in function "len"
+    Argument type is "list[Unknown]" (reportUnknownArgumentType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\direct.py:114:43 - error: Argument type is partially unknown
+    Argument corresponds to parameter "obj" in function "len"
+    Argument type is "list[Unknown]" (reportUnknownArgumentType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\direct.py:166:38 - error: Argument of type "dict[str, str | int]" cannot be assigned to parameter "event" of type "dict[str, object]" in function "append"
+    "dict[str, str | int]" is not assignable to "dict[str, object]"
+      Type parameter "_VT@dict" is invariant, but "str | int" is not the same as "object"
+      Consider switching from "dict" to "Mapping" which is covariant in the value type (reportArgumentType)
+3 errors, 0 warnings, 0 informations

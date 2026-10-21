@@ -1,0 +1,6 @@
+test_population_rows_match_independent_batch_driver_with_actual_global_feedback (test_direct.DirectTests.test_population_rows_match_independent_batch_driver_with_actual_global_feedback) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.514s
+
+OK

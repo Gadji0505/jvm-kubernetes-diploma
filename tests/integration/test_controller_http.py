@@ -619,7 +619,8 @@ class ControllerHttpTests(ControllerFixture):
         records = await controller.run([1, 1, 1])
         self.assertEqual(['baseline', 'remeasure', 'remeasure'], [r.proposal.mode for r in records])
         self.assertTrue(all(r.proposal.configuration == self.baseline for r in records))
-        self.assertEqual(3, len(self.model.observations))
+        errors = [e for e in self.journal.events if e.get('kind') == 'controller_trial_error']
+        self.assertEqual(3, len(self.model.observations), repr(errors))
         self.assertEqual(3, len({o.measurement.started_at for o in self.model.observations}))
         self.assertGreater(self.work_requests, 80)
         self.assertEqual(self.baseline, await self.current())

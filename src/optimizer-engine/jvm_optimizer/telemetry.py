@@ -97,7 +97,9 @@ class RuntimeWindow:
         if sorted(self.before, key=lambda p: p.name) != expected or sorted(self.after, key=lambda p: p.name) != expected:
             raise TelemetryError("Pod UID, container or JVM identity changed across the measurement window")
         if self.observed_before > load.started_at or self.observed_after < load.drain_end_at:
-            raise TelemetryError("Runtime snapshots do not bracket offered traffic and drain")
+            raise TelemetryError("Runtime snapshots do not bracket offered traffic and drain: "
+                f"observed_before={self.observed_before!r}, load_start={load.started_at!r}, "
+                f"load_drain={load.drain_end_at!r}, observed_after={self.observed_after!r}")
 
 
 @dataclass(frozen=True, slots=True)

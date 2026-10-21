@@ -1,0 +1,16 @@
+test_bfo_real_trials_and_partial_population_reopen (test_direct_controller_http.DirectControllerHttpTests.test_bfo_real_trials_and_partial_population_reopen) ... Executing <Task pending name='Task-6' coro=<DirectControllerHttpTests.test_bfo_real_trials_and_partial_population_reopen() running at C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\integration\test_direct_controller_http.py:87> wait_for=<_OverlappedFuture pending cb=[Task.task_wakeup()] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\windows_events.py:605> cb=[_run_until_complete_cb() at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:181] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:100> took 0.234 seconds
+ok
+test_changed_load_context_runs_a_new_physical_calibration (test_direct_controller_http.DirectControllerHttpTests.test_changed_load_context_runs_a_new_physical_calibration) ... ok
+test_hybrid_real_trials_and_partial_population_reopen (test_direct_controller_http.DirectControllerHttpTests.test_hybrid_real_trials_and_partial_population_reopen) ... ok
+test_pending_applied_direct_trial_recovers_without_new_http_or_score (test_direct_controller_http.DirectControllerHttpTests.test_pending_applied_direct_trial_recovers_without_new_http_or_score) ... ok
+test_prometheus_failure_consumes_trial_without_fabricated_observation (test_direct_controller_http.DirectControllerHttpTests.test_prometheus_failure_consumes_trial_without_fabricated_observation) ... Executing <Task pending name='Task-8264' coro=<OnlineController._measure() running at C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\controller.py:413> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:448> cb=[Task.task_wakeup()] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\tasks.py:420> took 0.109 seconds
+ok
+test_pso_real_trials_and_partial_population_reopen (test_direct_controller_http.DirectControllerHttpTests.test_pso_real_trials_and_partial_population_reopen) ... ok
+test_random_real_trials_and_reopen (test_direct_controller_http.DirectControllerHttpTests.test_random_real_trials_and_reopen) ... ok
+test_static_fresh_trials_and_reopen (test_direct_controller_http.DirectControllerHttpTests.test_static_fresh_trials_and_reopen) ... Executing <Task pending name='Task-12713' coro=<OnlineController._measure() running at C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\controller.py:413> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:448> cb=[Task.task_wakeup()] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\tasks.py:420> took 0.125 seconds
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 123.151s
+
+OK

@@ -1,0 +1,9 @@
+test_frozen_search_runs_new_http_measurements_instead_of_stalling_or_caching (test_controller_http.ControllerHttpTests.test_frozen_search_runs_new_http_measurements_instead_of_stalling_or_caching) ... Executing <Task pending name='Task-6' coro=<ControllerHttpTests.test_frozen_search_runs_new_http_measurements_instead_of_stalling_or_caching() running at C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\integration\test_controller_http.py:618> wait_for=<_OverlappedFuture pending cb=[Task.task_wakeup()] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\windows_events.py:605> cb=[_run_until_complete_cb() at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:181] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:100> took 0.235 seconds
+ok
+test_frozen_search_runs_new_http_measurements_instead_of_stalling_or_caching (test_controller_http.ControllerHttpTests.test_frozen_search_runs_new_http_measurements_instead_of_stalling_or_caching) ... ok
+test_frozen_search_runs_new_http_measurements_instead_of_stalling_or_caching (test_controller_http.ControllerHttpTests.test_frozen_search_runs_new_http_measurements_instead_of_stalling_or_caching) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 26.122s
+
+OK

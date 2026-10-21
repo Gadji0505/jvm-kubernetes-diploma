@@ -1,0 +1,38 @@
+{
+  "scope": "Preserved synthetic HTTP protocol fixture failure, not JVM benchmark",
+  "source_directory": "artifacts\\test-runs\\actuation-593092f767da4792b5c926ae0282ede2",
+  "test": "test_frozen_search_runs_new_http_measurements_instead_of_stalling_or_caching",
+  "failure": "trial2 TelemetryError: runtime snapshots do not bracket offered traffic and drain; exact runtime boundary timestamps absent in original error",
+  "files": [
+    {
+      "path": "events.jsonl",
+      "bytes": 130088,
+      "sha256": "efca8be7f6c195fb5030ba111ee9aa60e5317a43bfbc9daeab35030634d4c4de"
+    },
+    {
+      "path": "model.jsonl",
+      "bytes": 3400,
+      "sha256": "3c42ecab001527b4bcd35ef1cd66487a68c441d5278917c50a43d23e5fe12453"
+    },
+    {
+      "path": "trials.jsonl",
+      "bytes": 12318,
+      "sha256": "0a8a48af38a85bf03b4a3090b72454b1f4f52309c5aeb8ac44a36671477e2a63"
+    },
+    {
+      "path": "requests/trial-1-2c9d5099-2c99-4ba6-b461-98392e16f663.requests.jsonl",
+      "bytes": 10808,
+      "sha256": "f8c0e2c9ad3f5553bdffe5dbf62ee1433c37e3f53650341c26d30cdf7b51ed36"
+    },
+    {
+      "path": "requests/trial-2-c8366621-947a-4b30-ab9c-7082b021a51d.requests.jsonl",
+      "bytes": 10820,
+      "sha256": "ac73c929b731d07e6a09c9b1676361ca4d16d47397b2709638d8609136d59ed6"
+    },
+    {
+      "path": "requests/trial-3-99bedc95-7b1d-4912-b168-519cc5238bc0.requests.jsonl",
+      "bytes": 10812,
+      "sha256": "0079d8de4c6a14377cac4fc03299f8b8b8cba2ddbff36441ed6dcfa67403f995"
+    }
+  ]
+}

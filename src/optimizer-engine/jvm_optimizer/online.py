@@ -16,6 +16,9 @@ from .objective import Assessment, ObjectivePolicy, SLO, assess
 from .search import SearchOptions, maximize
 from .surrogate import FloatArray, GPParameters, GaussianProcess
 
+BO_MODES = ("initial", "remeasure", "bayesian", "baseline")
+DIRECT_MODES = ("static", "random", "direct_pso", "direct_bfo", "direct_hybrid")
+
 
 @dataclass(frozen=True, slots=True)
 class OnlineOptions:
@@ -86,7 +89,7 @@ class Proposal:
     def __post_init__(self) -> None:
         integer("trial_id", self.trial_id)
         integer("epoch", self.epoch, 0)
-        if self.mode not in ("initial", "remeasure", "bayesian", "baseline"):
+        if self.mode not in BO_MODES + DIRECT_MODES:
             raise ValueError("Unknown proposal mode")
         if (self.predicted_mean is None) != (self.predicted_std is None):
             raise ValueError("Both predicted moments must be present or absent")
@@ -96,6 +99,8 @@ class Proposal:
 
     @classmethod
     def from_dict(cls, raw: dict[str, object]) -> Proposal:
+        if set(raw) != set(cls.__dataclass_fields__):
+            raise ValueError("Invalid proposal schema")
         value = raw.copy()
         config = Configuration.from_dict(cast(dict[str, int], mapping(value.pop("configuration"), "config")))
         raw_context = mapping(value.pop("context"), "context")
@@ -357,6 +362,8 @@ class OnlineOptimizer:
             if self.pending is not None:
                 raise ValueError("Journal proposes a trial before resolving the previous one")
             proposal = Proposal.from_dict(mapping(event["proposal"], "proposal"))
+            if proposal.mode not in BO_MODES:
+                raise ValueError("BO journal cannot contain direct-strategy proposals")
             self.space.validate(proposal.configuration)
             if proposal.trial_id != self._next_trial or proposal.epoch not in (self.epoch, self.epoch + 1):
                 raise ValueError("Invalid trial sequence or epoch")
