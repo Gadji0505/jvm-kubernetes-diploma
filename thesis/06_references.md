@@ -18,3 +18,10 @@
 13. OpenTelemetry Authors. Collector internal telemetry. [Документация](https://opentelemetry.io/docs/collector/internal-telemetry/).
 14. Kubernetes Autoscaler Authors. VPA1.7.1 API. [Документация](https://github.com/kubernetes/autoscaler/blob/vertical-pod-autoscaler-1.7.1/vertical-pod-autoscaler/docs/api.md).
 15. Grafana Labs. Grafana database configuration and SQLite WAL. [Документация](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/#database).
+
+Дополнительно проверены21.10.2026:
+
+16. Oracle. Garbage-First Garbage Collector Tuning. Java21. [Документация](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-garbage-collector-tuning.html).
+17. Oracle. Available Collectors. Java21. [Документация](https://docs.oracle.com/en/java/javase/21/gctuning/available-collectors.html). Используется для версионной семантики UseZGC/ZGenerational; перенаправления других страниц на более новые JDK не считаются источником поведения Java21.
+18. Oracle. Java HotSpot Virtual Machine Performance Enhancements. Java21. [Документация](https://docs.oracle.com/en/java/javase/21/vm/java-hotspot-virtual-machine-performance-enhancements.html).
+19. Oracle. Semaphore API. Java21. [Документация](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Semaphore.html).

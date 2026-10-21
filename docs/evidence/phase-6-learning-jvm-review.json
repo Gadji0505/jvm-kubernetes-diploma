@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "scope": "Documentation source review, arithmetic checks and cross-check with previously exported real data; no new JVM benchmark or regression run",
+  "git_source_checkpoint": "584293d",
+  "source_sha256": {
+    "src/target-service/src/main/java/ru/shurpaev/diploma/WorkloadService.java": "205685a0750f3d22886ad5452a735689073849a7c5855a7a08db0dce1550924e",
+    "src/target-service/src/main/java/ru/shurpaev/diploma/RetentionStore.java": "fdd2636a89e76ccfe97c2c34aeef63d559beeb6612f23771df63ea7f31c362a6",
+    "src/target-service/src/main/java/ru/shurpaev/diploma/WorkRequest.java": "412fdab2b9437824338392c0bf6c63a636e97681c8de35a18e4255b1955fb0bc",
+    "src/target-service/src/main/java/ru/shurpaev/diploma/WorkloadController.java": "f2a4b98a5d7fd521605be5de47a67d487d7e121e92ab8f559f5956e84add5533"
+  },
+  "nominal_payload_bytes_per_request": 1048576,
+  "nominal_payload_bytes_per_measure_window": 1258291200,
+  "nominal_cpu_iterations_per_measure_window": 12000000,
+  "actual_trial6_successful_http_measured": 1200,
+  "actual_trial6_has_no_valid_optimizer_measurement": true,
+  "notes_count": 41,
+  "source_version_caution": "Python runtime fingerprint is not a Java source digest"
+}
