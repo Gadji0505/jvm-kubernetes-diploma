@@ -76,6 +76,8 @@ Resource contribution неизменна: $0.4(400/1000)+0.4(448/1024)=0.335$. �
 
 Источники: `docs/evidence/phase-7-direct-static/verification.json`, `static-proof.json`, `static-windows.csv`, `actual-target.json` и original13raw files с export hashes. `verify_static_session.py` дополнительно сопоставляет preflight/final/window JVM identities, full raw headers/counts/success и distinct windows; он не заменяет generic independent quantile/kernel/route audit. Во время наблюдения первая PowerShell Tee-Object команда имела ошибку параметров; остановлен только attested host observer PID20444, Job не перезапускался. Исправленный наблюдатель75729 завершился0. Дополнительные typed memory-source/exact-MiB guards helper проверены на первоначальном сохранённом actual preflight; они не выдаются за отдельный повтор физического запуска.
 
+После завершения и фиксации static запущена отдельная random-сессия direct-random-7-0e с новым fresh preflight той же фактической baseline и B6/pop2/full40/60 windows. Job UID006eeacb-1698-4ff8-9124-7205fe3c235c подтверждён Running/ready1; результаты пока не заявлены. Это следующий функциональный тест, не готовое сравнение со static.
+
 > [!exam]
 > **Зачем static проходит actuator, если ресурсы не изменились?** Для одинакового physical protocol: controller проверяет actual state, intent, readiness, kernel counters, Service и измеряет новую нагрузку. Неизменность конфигурации не разрешает пропустить эти проверки или переиспользовать score.
 
