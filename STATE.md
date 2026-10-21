@@ -3,7 +3,7 @@
 Дата: 2026-10-21, Europe/Moscow.
 
 ## Current Phase & Step
-COMPLETED7.0c commit5ec9868: strictschema2/envelope/factory/sharedCLI/renderer/auditor implemented, legacycanonicalhash unchanged.173unitPASS6.540s/11targetedCLIHTTPPASS117.620s/strict0/foundation0/diffcheck0; actuallegacy9trial andcrashgap rawauditsPASS/no sourceexportchanged.47notes. Allhosthandles3569/95902/4015terminal0;58737terminal1initialstrict2annotationerrorsretained/corrected. NewLinuximage/actualdirectclustertrials pending; noJobsstartedthisstep.
+VERIFIED7.0d pendingcommit: NEWLinuxrunner jvm-opt-optimizer:0.1.0-direct, manifest07b03d4f..., source819e2b06..., native2fde/buildprovenanceb1a6 unchanged. Offlinewheels/build/schema2check/actual5methodLinuxjournalprobe/3nodeCRIalias/rootfs/config/platform/actualcheckJobPASS; oldimage801a preserved. CheckJobjvm-optimizer-direct-check-7-0d Succeededexit0/restart0 UID10001/readonly/projection/sameBoundPVC verified. Coreunchangedafter5ec9868 (173unit/11CLIstrict0).48notes. Import1531terminal0; nohosthandles/newphysicaldirecttrials.
 
 ## Completed
 7.0c committed5ec9868: schema2/directfactory/CLI/renderer/auditors,173unit/11CLIHTTP/strict0/foundation0,47notes. Originalschema1canonicalhash and real9trial/rawcrashgap compatibility proven, offlineexamplecheckPASS. Newimage/actualdirectclustertrials pending.
@@ -58,6 +58,8 @@ COMPLETED7.0c commit5ec9868: strictschema2/envelope/factory/sharedCLI/renderer/a
 Фаза 4.4 collector: alignment/freshness/cohort, GC quantile, 80 unit + 16 HTTP integration tests и strict types. Коммит `9c5c553`; live collector acceptance остаётся открытым до Kubernetes.
 
 ## Test Status
+LATEST7.0d: actualofflinewheels/build/check and preservedscript5methodLinuxprobe PASS; guarded3node import1531terminal0; actualschema2checkJobSucceeded/exit0/restart0/pinnedCRI/UID10001/readonly/seccomp/projectedSA/samePVCUID/runtime equality PASS via scripts/verify_direct_runner.py. phase-7-direct-runner-acceptance.json andrawDocker/Kube/import/check/probe evidence. OldtagId801a unchanged; newindex07b03...; corehash819e matchesWindowscheck/native2fde/buildb1a6. No unit/HTTP repetition: coreunchanged, newhelpers verifiedactualexecution; foundation/diffcheckpendingfinal.
+
 LATEST7.0c:173unitPASS6.540s (`phase-7-strategy-unit-final.txt`), strict0 (`phase-7-strategy-types-final.txt`);11targetedCLIHTTPPASS117.620s (`phase-7-strategy-cli-final.txt`), previous8newdirectCLI97.124s. Oldreal9trial+measuringcrashgap replay/rawauditsPASS, examplecheckJSONPASS. No full138HTTP runthisstep: changeslimitedparser/factory/CLI/render/auditors, sharedsearch/actuation/telemetryunchangedafterprevious130PASS. Noactivehandles. Initialstrict2errorsretained,castsobjectruntimevalidationfixed.
 
 LATEST7.0b.2 FINAL:168unitPASS6.975s/130HTTPPASS347.360s/strict0; exec64736/37467/79822terminal0,69836terminal1(original130/1failure). Source committed38463c7. Currentallcheckscompleted/nohandles. Prior RUNNING lines below are superseded; temporal mismatch originalcauseunknown, archived6files178246bytes hashes+FAIL intact.
@@ -130,6 +132,8 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
+7.0d:46_Новый_direct_runner_и_проверка_образа+MOC/README/CONTAINER/CLIguide/thesis03,48notes. Explainsactualimageidentity/CRIalias/UID/PVC/checkvsphysicaltrial/noMeasurementofflineprobe/oldruntimepreservation. Commitpending.
+
 7.0c:45_Конфигурация_direct_и_общий_CLI+MOC/44/ADR0013/0012/README/CLIguide/thesis03,47notes. Schema1hash/schema2strictness/inactiveinneronlinegp/immutableBvspartialS/commonfactory/realchildcrash/pinnedruntimeaudit covered.
 
 7.0b.2:44_Durable_direct_поиск_и_физический_бюджет+MOC/43/ADR0012/README/thesis03,46notes. Rankmath/globalprojection/line-map/replay/realchildcrash/failurebudget and retainedtemporaltestfailure explained. Committed38463c7.

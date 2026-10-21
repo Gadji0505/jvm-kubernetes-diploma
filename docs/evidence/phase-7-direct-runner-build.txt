@@ -1,0 +1,49 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.88kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.14-slim-bookworm@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a
+#2 DONE 1.9s
+
+#3 [internal] load build context
+#3 transferring context: 145.97kB 0.0s done
+#3 DONE 0.1s
+
+#4 [stage-0 1/8] FROM docker.io/library/python:3.12.14-slim-bookworm@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a
+#4 resolve docker.io/library/python:3.12.14-slim-bookworm@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a 0.1s done
+#4 DONE 0.1s
+
+#5 [stage-0 2/8] WORKDIR /opt/jvm-optimizer
+#5 CACHED
+
+#6 [stage-0 3/8] COPY infra/optimizer/requirements-linux-amd64.txt ./requirements.txt
+#6 CACHED
+
+#7 [stage-0 4/8] COPY infra/optimizer/build-provenance.json ./build-provenance.json
+#7 CACHED
+
+#8 [stage-0 5/8] RUN --mount=type=bind,source=.tools/optimizer-wheels,target=/wheels,readonly --network=none     python -c "import hashlib,json,pathlib; p=pathlib.Path; assert hashlib.sha256(p('requirements.txt').read_bytes()).hexdigest()==json.loads(p('build-provenance.json').read_bytes())['requirements_sha256']"     && python -m pip install --no-cache-dir --disable-pip-version-check     --no-index --find-links=/wheels --only-binary=:all: --require-hashes -r requirements.txt     && python -m pip check     && install -d -m 0750 -o 10001 -g 10001 /data
+#8 CACHED
+
+#9 [stage-0 6/8] COPY src/optimizer-engine/jvm_optimizer ./engine/jvm_optimizer
+#9 DONE 0.2s
+
+#10 [stage-0 7/8] COPY src/load-generator/jvm_load ./load/jvm_load
+#10 DONE 0.2s
+
+#11 [stage-0 8/8] COPY infra/optimizer/example.json ./example.json
+#11 DONE 0.1s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.4s done
+#12 exporting manifest sha256:d5e0bd50cfdaf0c5ee552d397adad613baba513d3e8b38fb1c5954f62b39b8dd 0.0s done
+#12 exporting config sha256:3ce049a71445a268268290c4d1b738af13ff3a5e630cebf8e865719a44638f1e 0.0s done
+#12 exporting attestation manifest sha256:71c95dce475e669eb01b274c6210d965bafe72add0717bbc6dcb49fc368e7752
+#12 exporting attestation manifest sha256:71c95dce475e669eb01b274c6210d965bafe72add0717bbc6dcb49fc368e7752 0.0s done
+#12 exporting manifest list sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586 0.0s done
+#12 naming to docker.io/library/jvm-opt-optimizer:0.1.0-direct done
+#12 unpacking to docker.io/library/jvm-opt-optimizer:0.1.0-direct 0.1s done
+#12 DONE 0.8s

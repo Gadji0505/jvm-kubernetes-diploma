@@ -1,0 +1,34 @@
+{
+  "cluster_reference": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+  "job_uid": "ace422ea-047c-404b-9b3a-a573a529b473",
+  "methods": [
+    "static",
+    "random",
+    "pso",
+    "bfo",
+    "hybrid"
+  ],
+  "node": "jvm-opt-worker",
+  "old_image_preserved": "sha256:801a35225136223331e0e7d5a0b6165da0b6f793c8b0f0e7d77cc766cfe966eb",
+  "pod": "jvm-optimizer-direct-check-7-0d-xkv74",
+  "pod_uid": "1ed4b7c3-274d-48b3-9489-edcb64aad9ef",
+  "pvc_uid": "38458d00-3285-4088-8437-e5c98d776e9c",
+  "runtime": {
+    "aiohttp": "3.14.5",
+    "blas_num_threads": "1",
+    "build_provenance_sha256": "b1a6e1896585cd61f738b18c68b981b9072076d7acfeba506e695280a228f163",
+    "dependencies_sha256": "2fde2a1bf25613c85adde30008934d762119ea276c8cf075eaf05f57cf84f332",
+    "engine_version": "0.1.0",
+    "libc": [
+      "glibc",
+      "2.36"
+    ],
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "python": "3.12.14",
+    "source_sha256": "819e2b06d08eb592ee7f860b259a3760f9f18e99e18947400a139a4cecba426b",
+    "system": "Linux"
+  },
+  "scope": "Actual Linux build/3-node CRI/check Job/security/PVC identity and offline journal probe; no physical JVM trial, API/TLS optimization cycle or comparative performance claim",
+  "status": "PASS"
+}

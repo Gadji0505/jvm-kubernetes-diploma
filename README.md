@@ -6,7 +6,7 @@
 
 Java21/Spring Boot target-service выполняет настраиваемую CPU/allocation/retention нагрузку и экспортирует Micrometer/OTLP, JVM identity и точные cgroup v2 memory events. Python engine содержит GP, EI/UCB, PSO/BFO/hybrid acquisition search, общий online controller, Kubernetes/Prometheus adapters, open-loop load generator и durable журналы. InPlaceActuator и RolloutActuator поддерживают rollback и восстановление. Helm/RBAC/QoS, Prometheus, OTel Collector, Grafana и отдельная инфраструктура VPA проверены на лабораторном стенде.
 
-Concrete DirectOptimizer поддерживает static/random/PSO/BFO/hybrid через тот же controller. Он сохраняет каждое предложение, actual region и реальный результат либо failure, восстанавливает partial population и включает baseline/ошибки в immutable physical budget. GP и predicted scores для direct не создаются. Schema1 CLI запускает BO, schema2 envelope — выбранный direct method с immutable budget. Новый Linux runtime для direct ещё не собран. [ADR0012](docs/adr/0012-physical-direct-search-protocol.md) фиксирует границы реализации.
+Concrete DirectOptimizer поддерживает static/random/PSO/BFO/hybrid через тот же controller. Он сохраняет каждое предложение, actual region и реальный результат либо failure, восстанавливает partial population и включает baseline/ошибки в immutable physical budget. GP и predicted scores для direct не создаются. Schema1 CLI запускает BO, schema2 envelope — выбранный direct method с immutable budget. Новый Linux runtime для direct собран, прошёл offline probes и actual schema2 check Job; physical direct trials ещё предстоят. [ADR0012](docs/adr/0012-physical-direct-search-protocol.md) фиксирует границы реализации.
 
 ## Проверки и запуск
 
@@ -29,7 +29,7 @@ HTTP fixtures используют реальные loopback clients и файл
 
 - [Java target](src/target-service/README.md) и `scripts/smoke_java.py` для настоящего JAR.
 - [CLI и конфигурация](infra/optimizer/README.md): `python -m jvm_optimizer.cli check|new|resume|recover`.
-- [Linux runner/Job/PVC](infra/optimizer/CONTAINER.md): pinned image, locked wheels, runtime provenance и export.
+- [Linux runner/Job/PVC](infra/optimizer/CONTAINER.md): pinned image, locked wheels, runtime provenance и export. Новый direct runner прошёл3node CRI attestation, actual check Job и offline model/journal probe5methods; [acceptance](docs/evidence/phase-7-direct-runner-acceptance.json).
 - [OTLP/Grafana](infra/monitoring/otel/README.md):3dashboard/24panel/34проверенных PromQL-запроса и просмотренные PNG.
 - [VPA](infra/k8s/vpa/README.md): отдельный режим управления ресурсами, TLS и interlock с оптимизатором.
 
@@ -57,6 +57,6 @@ Trial8 принят: Xms192/Xmx448MiB, CPU400/1200m, memory448/896MiB. Trial9 в
 
 ## Что ещё необходимо для диплома
 
-Нужны новый Linux image и реальные пробы каждого direct метода; масштабируемый export; пилот нагрузки/дисперсии, пререгистрация, равные бюджеты/повторы/seeds, абляции, nonstationary сценарии, VPA сравнение и независимая validation. Затем — статистика, научные графики/XLSX, итоговые главы, оформление DOCX/PDF и проверка требований R01–R18. Превосходство BO/BFPSO пока не доказано.
+Нужны реальные пробы каждого direct метода с новым закреплённым image; масштабируемый export; пилот нагрузки/дисперсии, пререгистрация, равные бюджеты/повторы/seeds, абляции, nonstationary сценарии, VPA сравнение и независимая validation. Затем — статистика, научные графики/XLSX, итоговые главы, оформление DOCX/PDF и проверка требований R01–R18. Превосходство BO/BFPSO пока не доказано.
 
-Открыть `obsidian_vault` как хранилище Obsidian и начать с `00_MOC/00_Главная_Карта_Диплома.md`. Сейчас47связанных заметок; полный построчный разбор всего проекта и подготовка защиты ещё продолжаются. Результаты курсовых служат материалом анализа, а не новыми измерениями.
+Открыть `obsidian_vault` как хранилище Obsidian и начать с `00_MOC/00_Главная_Карта_Диплома.md`. Сейчас48связанных заметок; полный построчный разбор всего проекта и подготовка защиты ещё продолжаются. Результаты курсовых служат материалом анализа, а не новыми измерениями.

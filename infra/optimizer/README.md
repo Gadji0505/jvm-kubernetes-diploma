@@ -1,6 +1,6 @@
 # Запуск optimizer CLI
 
-`example.json` schema1 выбирает BO. `direct-example.json` schema2 выбирает direct hybrid; strategy.method также допускает static/random/pso/bfo. `check` проверяет JSON без сети и без создания state. Реальные `new/resume/recover` требуют Kubernetes API, Prometheus и доступного напрямую Service. Указанная baseline должна соответствовать actual owned workload: примеры не заменяют чтение текущего состояния. Старый Linux runner проверен настоящими Kubernetes Job для BO; schema2 требует нового image/session, его cluster trials ещё предстоят.
+`example.json` schema1 выбирает BO. `direct-example.json` schema2 выбирает direct hybrid; strategy.method также допускает static/random/pso/bfo. `check` проверяет JSON без сети и без создания state. Реальные `new/resume/recover` требуют Kubernetes API, Prometheus и доступного напрямую Service. Указанная baseline должна соответствовать actual owned workload: примеры не заменяют чтение текущего состояния. Отдельный direct Linux image собран и прошёл actual schema2 check Job; его physical controller trials ещё предстоят. Pinned reference/proofs — в CONTAINER.md; старые image/history сохраняются отдельно.
 
 Локальная проверка из корня проекта в PowerShell:
 

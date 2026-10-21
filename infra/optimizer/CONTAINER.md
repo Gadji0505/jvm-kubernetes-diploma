@@ -1,5 +1,9 @@
 # Linux runner в kind
 
+Актуальное дополнение phase7: direct/schema2 image собран отдельно как `jvm-opt-optimizer:0.1.0-direct`, pinned reference `docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586`. Source819e2b06... совпал с проверенной рабочей версией; native dependencies2fde.../build provenanceb1a6... сохранены. Offline wheels/build,3node CRI/rootfs/config/platform и actual schema2 check Job прошли. Старый runner801a.../source9f... сохранён для старой истории. Доказательства: `docs/evidence/phase-7-direct-runner-acceptance.json`; verifier `scripts/verify_direct_runner.py`.
+
+`probe_direct_runner.py /config/run.json` запускается только внутри read-only Linux UID10001 container с tmpfs /tmp и schema2 config mount. Скрипт монтируется как read-only test helper; он проверяет5конкретных моделей и реальные journal locks/reopen, сохраняя explicit unexecuted failure без Measurement. Это offline packaging proof. Actual check Job также не выполняет API/traffic/learning: реальные direct controller trials ещё предстоят. Старые команды/phase6 данные ниже являются историей соответствующего runtime, а не разрешением переиспользовать его для нового кода.
+
 Dockerfile собирается из корня репозитория. Профиль рассчитан на собственный `kind-jvm-opt`, Linux/amd64 и StorageClass `standard`; он не является универсальным production deployment.
 
 ```powershell
