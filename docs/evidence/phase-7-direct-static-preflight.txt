@@ -1,0 +1,1 @@
+PASS actual baseline {'xms_mib': 192, 'xmx_mib': 448, 'cpu_request_m': 400, 'cpu_limit_m': 1200, 'memory_request_mib': 448, 'memory_limit_mib': 896} ; new static B6/pop2/40s warmup+60s measure

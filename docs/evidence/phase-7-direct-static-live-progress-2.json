@@ -1,0 +1,1 @@
+{"scope": "Best-effort read-only live progress, not an atomic export/audit", "observations": 4, "failures": 0, "proposed": [1, 2, 3, 4, 5], "complete": 4, "last_trial_event": "trial_measuring"}

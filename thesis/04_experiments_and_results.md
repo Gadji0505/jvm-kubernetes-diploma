@@ -108,3 +108,22 @@ Local max/oom контейнера остались0; в parent Pod cgroup по�
 Проверка подтверждает совместное исполнение CLI, real Service traffic, SA/TLS Kubernetes access, свежей JVM/cgroups telemetry, durable ledger, реального initial/Bayesian поиска, rollback и принятия новой конфигурации с меньшим CPU request. Она не подтверждает устойчивую экономию, качество калибровки posterior GP, способность справляться с нестационарной нагрузкой, все виды отказа Prometheus/узлов/control plane или превосходство над static/random/direct/VPA baselines. Для этих утверждений необходимы самостоятельные измерения.
 
 Один короткий trial при20RPS не даёт доверительного интервала превосходства. Оба worker разделяют Docker VM и физический host; фоновые процессы и cache/JIT/GC состояния могут влиять на результат. Service proof не измеряет баланс backend. Warmup40s выбран как функциональный протокол, а не доказанная для всех нагрузок граница стационарности. Сравнительный эксперимент должен заранее определить бюджеты/контексты/seeds/reset protocol, одинаковые физические пробы и независимую validation load, после чего учитывать все успешные и неуспешные попытки.
+
+## 4.11. Реальные повторные измерения static
+
+Отдельная schema2 сессия direct-static-7-0e использовала новый pinned runner07b03.../source819e... и тот же физический протокол40s warmup/60s measurement/20RPS. Actual baseline прочитана из двух owned Pod через API/JVM/kernel: Xms192/Xmx448MiB,CPU400/1200m,memory448/896MiB. Это состояние после прежней BO кампании, а не возврат к первоначальным Helm values. VPAOff и отсутствие другого writer проверены перед запуском.
+
+Job UIDf04385bc-be3c-4503-9835-730ba9c634c0 завершился за645s с exit0/restart0:6attempts/6observations/0failures/pendingnull. Первая проба — baseline, остальные5 — static; все шесть сохраняют одну конфигурацию и тот же JVM cohort, но имеют отдельные новые окна/сырые request logs. В каждом окне800warmup и1200measured requests успешны, failed/dropped0; суммарно4800+7200success. Prometheus дала13/13fresh steps/coverage1 для каждой пробы; exact kernel delta0/restarts0. Readonly shared-lock export сохранил13files4647116bytes, helper удалён. Independent replay/raw/quantile/kernel/route audit и final API/JVM/kernel proof прошли.
+
+| Trial | Mode | p95, ms | p99, ms | J | Keep |
+|---|---|---:|---:|---:|---|
+|1|baseline|2.802639|3.892840|0.337802639|True|
+|2|static|2.772007|3.593285|0.337772007|True|
+|3|static|2.668029|3.326889|0.337668029|True|
+|4|static|2.690184|3.677712|0.337690184|False|
+|5|static|2.649367|3.744402|0.337649367|True|
+|6|static|2.550970|3.430982|0.337550970|True|
+
+Стоимость ресурсов в нормированной функции постоянна0.335; $J=0.335+0.001L_{95}$. Проба4 валидна, но не улучшает incumbent3: keep=False не удаляет observation и не означает технический failure. Поскольку candidate=safe_before, фактические параметры при этом не меняются. Различия p95 отражают временную вариативность при одинаковой конфигурации; они не являются выигрышем алгоритма. Шесть окон одного процесса не считаются независимыми seeds, а static functional trace не является сравнением с предыдущей BO сессией.
+
+Полные источники: docs/evidence/phase-7-direct-static/{verification.json,static-proof.json,static-windows.csv,actual-target.json} и export-manifest.json с original raw hashes. GP/predictions в direct binding отсутствуют. Реальные random/PSO/BFO/hybrid trials и пререгистрированная сравнительная кампания ещё предстоят.

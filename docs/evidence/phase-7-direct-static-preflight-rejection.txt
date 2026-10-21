@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\prepare_direct_functional.py", line 106, in <module>
+    main()
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\prepare_direct_functional.py", line 31, in main
+    raise ValueError('New functional campaign files must not overwrite existing evidence')
+ValueError: New functional campaign files must not overwrite existing evidence
