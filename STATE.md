@@ -3,7 +3,7 @@
 Дата: 2026-10-21, Europe/Moscow.
 
 ## Current Phase & Step
-LIVE7.0e-random: Jobjvm-optimizer-direct-random-7-0e UID006eeacb-1698-4ff8-9124-7205fe3c235c/sessiondirect-random-7-0e created15:36:11Z andactualactive1/ready1; Pod47v8l Running/restart0. B6/pop2/full40warm60measure; baselineactual192/448heap400/1200m448/896Mi verifiedfresh. Pinned07b03/source819e unchanged. Nohostsessionhandle. MUSTpollsameJob/no duplicate/newwriter/enginechanges. Static6obs/rawaudit/finalactualproof completedcommittaa162b0; randomresultsnotclaimeduntilterminalexportaudit.
+LIVE7.0e-random: Jobjvm-optimizer-direct-random-7-0e UID006eeacb-1698-4ff8-9124-7205fe3c235c/sessiondirect-random-7-0e created15:36:11Z andactualactive1/ready1; Pod47v8l Running/restart0. B6/pop2/full40warm60measure; baselineactual192/448heap400/1200m448/896Mi verifiedfresh. Pinned07b03/source819e unchanged. Observerexecsession12506RUNNING/currentJobactualactive1. MUSTpollsamehandle/Job, no duplicate/newwriter/enginechanges. ParallelstaticXLSX VERIFIED:6actualrows/objectiveformulaagreement0delta/weightperturbation+0.1→J+0.04/sourceunchanged/errorScan0/2sheetsvisualPASS/OOXMLcachedformulaPASS; outputoutputs/01a153c8-9e66-71a2-b8f2-5b5701751e73/static-functional.xlsx. NativeExcelnotlaunched.50notes; commitpending. Randomstillrunning; noenginechange. Static6obs/rawaudit/finalactualproof completedcommittaa162b0; randomresultsnotclaimeduntilterminalexportaudit.
 
 ## Completed
 7.0e-static committedaa162b0: actual6freshphysicalwindows/6obs0fail/noGP/cohortconstant, all12000HTTPsuccess/13freshsteps/kernel0, 13sourcefiles4647116bytes, genericraw+staticproof+finalAPI/JVM/kernelPASS,49notes/foundation0/diffcheck0. Operatorpreflight+exclusivefileguard tested; no enginechange.
@@ -62,6 +62,8 @@ LIVE7.0e-random: Jobjvm-optimizer-direct-random-7-0e UID006eeacb-1698-4ff8-9124-
 Фаза 4.4 collector: alignment/freshness/cohort, GC quantile, 80 unit + 16 HTTP integration tests и strict types. Коммит `9c5c553`; live collector acceptance остаётся открытым до Kubernetes.
 
 ## Test Status
+StaticXLSX: artifact-tool actualrecalc6rows/0formulaerrors; CPUweightperturbationdelta0.1→Jdelta0.04/sourcevaluesunchanged, restoredbeforeexport. Bothsheetsrendered+viewedPASS; savedOOXML2sheets/formulaSUM/cached6J/panes4rows+1col PASS. 8703byteXLSX; Excelapplicationnotlaunched. Readonlyoriginalstaticdatauntouched; newrandomdataexcluded. Observer12506live/JobUID006ee...lastactive1; liveWAL3obs0fails/trial4proposed.
+
 LIVE7.0e-random: freshactualpreflight/stricttypedcounter/exactMiB/noactivewriters/VPAOffPASS; serverdryrun/createPASS; actualJobUID006ee... active1 ready1/Pod47v8lRunning0restart. Nooutcomesyet; nohostmonitorhandle. Do not exportactivewriter orclaimnewmeasurements. StaticfullauditPASScommittedaa162b0; core173unit/11CLI/strict0 unchanged.
 
 LATEST7.0e-static: actual645s/6obs0fail6attempts, readonlyexport13files4647116bytes, independentraw/hashchain/modelreplay/countquantile/kernel/route/staticidentity/fullheaderfreshwindows andactualtarget proofPASS. scripts/prepare_direct_functional.py actualpositive+duplicatefileguardnegative/hashunchangedPASS; additionaltypedmemorysource/exactMiBguards pass onoriginalcapture. scripts/verify_static_session.py actualPASS. Core173unit/11CLI/strict0 unchanged/no unnecessaryrepeat. Foundation0/diffcheck0. OriginalobserverTeeerrorcorrectedonlyhostobserver, no physicalrerun.
@@ -140,6 +142,8 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
+StaticXLSX:48_Проверяемый_XLSX_и_расчёт_целевой_функции+MOC,50notes; normalizations/formulaanchors/sourcevsbuild/whatifvsproduction/quantileaggregation andnativeExcelverificationboundary explained.
+
 7.0e-static:47_Физический_static_и_неизменная_конфигурация+MOC/README/thesis04,49notes. Actual6rowsCSV/proof/p95range/fixedresourceJ0.335+0.001L95/validtrial4rollback-with-same-config and temporalnoise/nonindependentwindows explained. Committedaa162b0.
 
 7.0d:46_Новый_direct_runner_и_проверка_образа+MOC/README/CONTAINER/CLIguide/thesis03,48notes. Explainsactualimageidentity/CRIalias/UID/PVC/checkvsphysicaltrial/noMeasurementofflineprobe/oldruntimepreservation. Committed0a347bb.

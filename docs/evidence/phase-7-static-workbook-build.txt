@@ -1,0 +1,2 @@
+Inspect result written to file: C:\Users\User\Documents\ChatGPT\Дипломная 2\outputs\jvm-optimization\static-functional.xlsx.inspect.ndjson
+PASS static XLSX:6recorded windows, objective formulas agree; changed weight recalculates, source remains intact; rendered2sheets
