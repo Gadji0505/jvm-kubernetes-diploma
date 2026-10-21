@@ -1,0 +1,1 @@
+PASS pso 6 fresh physical windows; actual candidate JVM/resources match; no GP/predictions; original hashes unchanged

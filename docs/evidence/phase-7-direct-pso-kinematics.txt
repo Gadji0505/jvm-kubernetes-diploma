@@ -1,0 +1,1 @@
+PASS independent PSO physical kinematics: 5 actual population evaluations; [{'kind': 'initial_population', 'rows': 2}, {'kind': 'velocity_update', 'inertia': 0.7, 'rows': 2}, {'kind': 'velocity_update', 'inertia': 0.5, 'rows': 1}]

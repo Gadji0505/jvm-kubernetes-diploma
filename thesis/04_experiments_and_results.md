@@ -148,3 +148,22 @@ Job UIDf04385bc-be3c-4503-9835-730ba9c634c0 завершился за645s с exi
 Baseline уже выбрана прежней BO кампанией; слабая нагрузка20RPS и шесть попыток не являются пререгистрированным сравнением. У static горячие неизменные JVM, у random новые процессы после rollout;40s warmup не доказывает равенство JIT/GC состояния. Поэтому ноль принятых случайных candidates здесь не устанавливает превосходство BO/static и не заменяет последующие repeats/seeds/reset/validation эксперименты.
 
 Параллельно на host создавался XLSX предшествующей static-сессии. Эта фоновая работа дополнительно ограничивает интерпретацию latency как изолированной производительности; functional trace подтверждает исполнение протокола, а не сравнительную эффективность.
+
+## 4.13. Физический PSO и независимая проверка его движения
+
+Отдельная direct-pso-7-0e сессия завершилась за859s:6attempts/6observations/0failures/pendingnull, optimizer exit0/restart0. Сохранены pinned image/source, B6/pop2/seed17 и40s warmup60s measurement20RPS. Fresh baseline прочитана после предыдущих rollback:192/448MiB,400/1200m,448/896MiB. Каждое окно имеет800warmup+1200measured successes, dropped/failed0,13/13fresh steps/coverage1, exact kernelOOMdelta0/restarts0.
+
+| Trial | Xms/Xmx MiB | CPU req/lim m | RAM req/lim MiB | p95, ms | J | Keep |
+|---|---|---|---|---:|---:|---|
+|1|192/448|400/1200|448/896|4.117496|0.339117496|True|
+|2|128/576|350/500|704/1280|3.668205|0.418668205|False|
+|3|128/320|600/900|768/1280|3.740134|0.543740134|False|
+|4|128/576|350/500|704/1280|3.636015|0.418636015|False|
+|5|128/448|500/700|640/1280|3.633715|0.453633715|False|
+|6|128/576|350/500|704/1280|3.617369|0.418617369|False|
+
+Все5candidate физически применены и откатились по худшей J, исходная safe-конфигурация восстановлена и проверена через API/JVM/kernel. У trials2/4/6 одна дискретная конфигурация, но отдельные новые окна/latency/J; такие повторы расходуют бюджет. Снижение latency относительно baseline не означает улучшение общей функции, учитывающей requests.
+
+После generic independent raw/replay/quantile/kernel/route и candidate-state audit выполнена отдельная проверка PSO equations без вызова DirectOptimizer/search_batches/maximize. Она использует реальные global encoded actual configurations и проверенный objective. Пять population evaluations воспроизведены как initial2, update2 с inertia0.7, update1 с inertia0.5; seed1026 и maximum raw coordinate error0.0. Baseline включена в физический B6, но не является дополнительной частицей. Следовательно, проверено движение после initial population, а не только random initialization.
+
+Три регрессионные проверки аудитора прошли: реальная trace и обнаружение намеренно изменённых initial/update coordinates и feedback в копиях. Полный unit набор176PASS6.648s. Readonly export сохранил13source files4897690bytes; helper удалён, original hashes не изменились. Источники: docs/evidence/phase-7-direct-pso/{verification.json,direct-physical-proof.json,pso-kinematics-proof.json,direct-windows.csv,actual-target.json}. Эта функциональная проверка не устанавливает сравнительное преимущество PSO при иной нагрузке или бюджете.

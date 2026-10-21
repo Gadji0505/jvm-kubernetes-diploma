@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "session": "direct-pso-7-0e",
+  "physical_attempts": 6,
+  "population_evaluations": 5,
+  "segment_seed": 1026,
+  "batches": [
+    {
+      "kind": "initial_population",
+      "rows": 2
+    },
+    {
+      "kind": "velocity_update",
+      "inertia": 0.7,
+      "rows": 2
+    },
+    {
+      "kind": "velocity_update",
+      "inertia": 0.5,
+      "rows": 1
+    }
+  ],
+  "max_raw_coordinate_error": 0.0,
+  "best_population_rank": 0.7049117134557659,
+  "scope": "Independent explicit PSO equations using actual globally encoded projected configurations and feasible measured feedback; no generator/model replay calls. Single-context no-failure trace only; no comparative claim."
+}

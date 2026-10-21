@@ -1,0 +1,8 @@
+test_actual_trace_has_initial_and_two_velocity_updates (test_pso_physical_audit.PsoPhysicalAuditTests.test_actual_trace_has_initial_and_two_velocity_updates) ... ok
+test_changed_real_feedback_reverses_best_and_cannot_match_recorded_velocity (test_pso_physical_audit.PsoPhysicalAuditTests.test_changed_real_feedback_reverses_best_and_cannot_match_recorded_velocity) ... ok
+test_corrupted_initial_or_updated_coordinate_fails_the_equation_check (test_pso_physical_audit.PsoPhysicalAuditTests.test_corrupted_initial_or_updated_coordinate_fails_the_equation_check) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.084s
+
+OK
