@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "scope": "Search batch primitive preserves original deterministic analytic traces;153unit+121HTTPprotocol+strict0;old9trialclusterarchiveofflineaudit,notnewdirectclusterexecutor",
+  "unit_tests": 153,
+  "http_protocol_tests": 121,
+  "pyright_errors": 0,
+  "pre_refactor_fixture_sha256": "42e111d20434e1a9e4b647fb78ce6ac8ec4e1ead22c2e5503646f950953365fc",
+  "initial_http_run": {
+    "status": "FAIL",
+    "errors": 1,
+    "test": "stop_during_warmup",
+    "stage": "baseline calibration before any search",
+    "exact_cause": "unknown; old fixture deleted scratch",
+    "followup": "diagnostic preservation added/tested, exact test and full suite passed; no SLO/product checks relaxed"
+  },
+  "latest_http_duration_s": 220.148,
+  "future_work": "Durable direct strategy/replay/controller/CLI/newLinuximage/newrealclustercomparisons"
+}

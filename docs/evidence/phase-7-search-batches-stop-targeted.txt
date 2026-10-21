@@ -1,0 +1,7 @@
+test_stop_during_warmup_rolls_back_and_fsyncs_interrupted_log (test_controller_http.ControllerHttpTests.test_stop_during_warmup_rolls_back_and_fsyncs_interrupted_log) ... Executing <Task pending name='Task-6' coro=<ControllerHttpTests.test_stop_during_warmup_rolls_back_and_fsyncs_interrupted_log() running at C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\integration\test_controller_http.py:415> wait_for=<_OverlappedFuture pending cb=[Task.task_wakeup()] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\windows_events.py:605> cb=[_run_until_complete_cb() at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:181] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:100> took 0.235 seconds
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 4.311s
+
+OK

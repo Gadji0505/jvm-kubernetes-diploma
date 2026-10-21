@@ -233,7 +233,14 @@ class ActuationFixture(unittest.IsolatedAsyncioTestCase):
         self.journal.close()
         await self.client.__aexit__()
         await self.server.cleanup()
-        if self.scratch.resolve().is_relative_to((ROOT / 'artifacts/test-runs').resolve()):
+        outcome = self._outcome
+        result = None if outcome is None else outcome.result
+        failed = result is not None and any(
+            case is self or getattr(case, 'test_case', None) is self
+            for case, _ in result.failures + result.errors)
+        if failed:
+            print('Retained failing HTTP protocol evidence: ' + str(self.scratch), file=sys.stderr)
+        elif self.scratch.resolve().is_relative_to((ROOT / 'artifacts/test-runs').resolve()):
             shutil.rmtree(self.scratch)
 
     def actuator(self, lease, *, timeout=0.4):

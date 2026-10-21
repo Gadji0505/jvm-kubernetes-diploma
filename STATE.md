@@ -3,9 +3,10 @@
 Дата: 2026-10-21, Europe/Moscow.
 
 ## Current Phase & Step
-6.5f/g actual K8sOOM/recovery verified:9attempts/5obs/4fails/pendingnone; newactualsafe(192,448,400,1200,448,896). Original helper assertion FAIL preserved, independent oldCRI/kernel proofPASS, controller noMeasurement9/rollbackPASS. Documentation/note41 synchronized; final microstep checks+commit pending. No active helper/Job.
+7.0a verified: search_batches suspension primitive+unchanged synchronousmaximize traces;153unit+121HTTPfinal+strict0;44notes/ADR0012/old9trialarchiveaudit. Finalfoundation/diffcheck/localcommit pending. Directdurablestrategy/controller/CLI stillunimplemented. No activehosthandle/Job;89734terminal0.
 
 ## Completed
+6.5f/g committedc227d0a: actualK8sgroupOOM/mainOOMKilled137/noObservation9/safe rollback, independentproofs/prefixes/originalverifierFAILs retained;43notes/foundation0.
 6.5e committed54d1f7b: actual explicitreset/newbaseline7/oldhistory retained;4obs3fails7attempts,pendingnone;42notes/foundation0/fullraw+actualkernelPASS.
 6.6-docs committed019f2f0:41notes/GC/JIT/warmup/line-level Java walkthrough, source+arithmetic review/foundation0. Previous approval quota blocker resolved on this turn.
 6.5d committed584293d: actual PromService outage128.301s, safe rollback/noMeasurement6, exact selector restore/same Prom process, new resume refusal before proposal/HTTP. 39notes, foundation0.
@@ -51,6 +52,9 @@
 Фаза 4.4 collector: alignment/freshness/cohort, GC quantile, 80 unit + 16 HTTP integration tests и strict types. Коммит `9c5c553`; live collector acceptance остаётся открытым до Kubernetes.
 
 ## Test Status
+7.0a FINAL:153unitPASS3.929s +121HTTPPASS220.148s (89734terminal0),strictPyright0; oldreal9trialarchive replay/rawPASS. 5newtests/4pre-refactortraces/budget/ownership/invalidfeedback/asyncawaitPASS;44notes. OriginalHTTP121runERROR1 duringinitialcalibration beforesearch retained; exactcauseunknownbecauseoldfixturedeleteddata. Diagnosticpreservation+lockreacquireselftestPASS,targetedtestPASS; no product/SLOrelaxation. Allhosthandles81908/95199/89734terminal; nonepending. Enginefingerprintchanged, oldLinux9f bindingfrozen.
+7.0a HTTPfirst121 finished218.856s/ERROR1 unexpectedBaselineRejected during initialcalibration ofwarmupstop test, beforesearch. OriginalFAILlog retained; originalscratchhadbeendeletedbyfixture so exactcalibrationcauseunknown. NoSLO/productchecksrelaxed. Fixture nowpreservesfailingcase scratch; actualdeliberatefailure-retention selftestPASS. Targetedwarmupstop testPASS4.311s withdiagnosticnote hook. FullHTTP rerunNOWRUNNINGexecsession89734/logphase-7-search-batches-http-final.txt;95199terminal1. Unit153/strict0stillcurrent, engineunchangedafterthosechecks.
+7.0a unit153PASS3.929s/strictPyright0;5newbatchtests old4methodtrace equivalence+budget+ownership+invalidfeedback+asyncawait. FullHTTPintegration121 currently RUNNING execsession95199, logphase-7-search-batches-http.txt; pollsamehandle, do notduplicate. Initialnormal-sandboxasync test81908 hung; exactownedPID15624verified/killed,handleterminal1; escalatedsame5testsPASS. NoKubeJobrunning; searchsourcechangedsoold9fPvc campaign mustuseoldimage only.
 6.5f/g FINAL actual9 verified: kernel local victims0→3/group0→1, child137/mainmatchedoldCRIOOMKilled137. Localmax0 isvalid; parentaftermax32/oom1, parentbeforeunknown. OriginalhelperFAIL retained, correctedpredicateactualdataPASS+wrongreason/exit/state negativesPASS. Full16files5736989bytes export/3journal/raw/actualPodJVMkernel/prefix proofPASS; trial9ServiceRouteError,noObservation9; all2000HTTPsuccess(no backenddistributionclaim). Safe restored192/448400/1200448/896, oldfaultedPod+fixturegone/newPodsrestart0. Helpers63800/77910terminal1; Job9Succeeded/Complete, no live wait. Javafixturecompile5invalidargs+actualboundedpositivechildOOM; engine/targetJARunchanged. Foundation/diffcheck next.
 6.5g LIVE: Job jvm-optimizer-online-6-5g-oom TOTAL9 created, helperexecsession77910 RUNNING atlastyield; poll exacthandle. Actualsafe beforetrial9=(192,448,400,1200,448,896), fromacceptedtrial8. Noassumptionaboutkerneloutcomeuntilreport/CRIproof.
 6.5f interim8 terminalComplete129s: helperfirstaliasguard and retrylatewarmupguard both fault_requestedFalse; noOOMintroduced, ownfixturedeleted. Trial8validBayesianaccepted,8attempts5obs3fails,15files4997084bytes fullaudit/actualkernelPASS. Newactualsafe={'xms_mib': 192, 'xmx_mib': 448, 'cpu_request_m': 400, 'cpu_limit_m': 1200, 'memory_request_mib': 448, 'memory_limit_mib': 896}. NextnewJob9actualOOM; do notoverwritevalidtrial8 orreuseold192450safe assumption.
@@ -113,6 +117,7 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
+7.0a:42_Поиск_с_ожиданием_реальных_оценок+MOC,44notes. ADR0012accepteddesign explicitlymarks durable directmodel/CLI/controller integrationpending.
 6.5f/g:41_OOM_в_Kubernetes_и_родительская_cgroup +MOC/thesis04/06/README/runnerdocs,43notes. Explains parent/local event semantics, guard failure audit, allHTTPsuccess but invalid route, exactsafe8.
 6.5e:40_Явный_reset_и_новый_baseline+MOC/thesis04,42notes; actual reset proof distinguishes failures retained/current streak reset.
 6.6-docs verified/uncommitted:38_G1_ZGC_JIT_и_честный_прогрев +39_Построчный_разбор_Java_нагрузки, MOC/01/11 crosslinks, thesis06 sources;41notes total.
@@ -134,10 +139,11 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 26заметок: добавлены23_OTLP_и_единый_идентификатор_JVM и24_Grafana_и_проверка_данных; MOC, ADR0005, README, target-service/monitoring инструкции и thesis03/06 обновлены. Документированы protobuf/503, cumulative/units, jobseparation,actualPodUUID mapping, dashboardmath, SQLiteWAL и визуальнаяQA. Полный построчныйwalkthrough всехфайлов,04/05 иэксперименты ещё открыты.
 
 ## Next Immediate Action
-1. Final microstep checks: check_foundation.py, git diff --check; commit scripts/fault_kubernetes_oom.py, fixture, all6.5f/g originalguardFAILs/actualrawexports/proofs,43notes/thesis/README/STATE. Do not overwrite originalFAIL or repeat actualfault9 to fabricate helperPASS. No pending operation/liveJob. Sourceengine9f0ad38e/targetJAR7d6964 remain bound oldsession.
-2. Start next major implementation: inspect baselines.py/search.py/online.py/trials.py/controller.py/cli.py and tests. Existing run_direct accepts synchronous evaluate and is NOT realasyncdurablecontroller executor. Need real strategy interface/static/random/directPSO/BFO/BFPSO with actual shared trial execution/WAL/recovery/budgets. Preserve replay of oldBO evidence; source changes require newLinux image and NEW session, not resumeonline-6-5a.
-3. Before larger comparisons fix exporter scalability (current64MiBraw/6MiBgziplog transfer limits), freeze prereg protocol/pilot load+SLO pressure+equalbudgets/seeds/drift/ablations+independentvalidation, implement actualrepeats/statistics/plots/XLSX/thesisresults. Never extrapolate advantage from current20RPSfunctionaltrace. Full goal stays incomplete; no comparisons yet.
-4. Later fulltheory/linewalkthrough/defense, finalchapters/departmentDOCXPDFvisualQA, R01–R18 audit. Do not reset Helm-managed livefields over boundoldhistory; oldsessionPVC remains for offlineaudit/recovery with its pinnedoldimage.
+1. Poll exact fullHTTP execsession89734 (log phase-7-search-batches-http-final.txt). Previous95199terminal1/121tests1initialcalibrationerror beforesearch; originalFAILlogkept; sourceSLOunchanged. TargetedtestPASS; newdiagnosticpreservation selftestPASS/lockreacquired. If rerunfails readprintedretainedscratch/trials/rawbeforemakingchanges. Never start duplicate suite because observationtimeexpired.
+2. When actual153unit+121HTTP+strict0 green: finalfoundation/diffcheck; Obsidian42/MOC44notes+ADR0012, commit search.py/goldenfixture/5newtests/HTTPdiagnosticpreservation/allregressionlogs/STATE. Oldreal9trialarchive offline replays with newcode (phase-7-search-batches-old-replay.txt).
+3. START7.0b implement structural Optimizer protocol and durable DirectOptimizer (static/random/PSO/BFO/hybrid), namespace/fingerprint journals; per-row proposal/actualregion/context+partialbatch deterministicreplay; nofakeMeasurements. Follow ADR0012, sharedTrialLedger/controller safety, globalparticlecoordinates. Add strictunit/recovery tests beforeCLI/schema2 envelope integration. Current batchprimitive alone is NOT actualdirectclusterexecutor.
+4. Newcore source invalidates oldruntime9f; oldsessiononline-6-5a staysfrozen9attempts5obs4fails/pendingnone/safe1924484001200448896; oldLinuximage canstillrecoverit. Newengine needsnewimage/newsession. DonotHelmresetmanagedlivefields overboundhistory.
+5. Remainingfullscope: scalableexportbeforelargecomparisons; pilot/prereg/equalbudgets/seeds/drift/ablations/VPA/statistics/scientificplotsXLSX; finaltext/Obsidian/defense/DOCXPDFvisualQA/R01–R18 audit. Fullgoalactive/incomplete.
 
 ## Команды и ограничения среды
 

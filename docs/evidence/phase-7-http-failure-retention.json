@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "scope": "Diagnostic infrastructure self-test: one intentional unittest failure preserves actual protocol scratch after clients/locks close; not a product test failure",
+  "retained_directory": "C:\\Users\\User\\Documents\\ChatGPT\\\u0414\u0438\u043f\u043b\u043e\u043c\u043d\u0430\u044f 2\\artifacts\\test-runs\\actuation-05e06c59b90446c889a1cf9047d4ec5a",
+  "intentional_failures": 1,
+  "unexpected_errors": 0,
+  "journal_lock_reacquired_after_teardown": true
+}

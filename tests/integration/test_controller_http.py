@@ -413,7 +413,11 @@ class ControllerHttpTests(ControllerFixture):
 
     async def test_stop_during_warmup_rolls_back_and_fsyncs_interrupted_log(self):
         controller = await self.make_controller()
-        await controller.run([1])
+        try:
+            await controller.run([1])
+        except BaselineRejected as error:
+            error.add_note('Unexpected calibration record: ' + repr(self.ledger.records[-1]))
+            raise
         stop = asyncio.Event()
         task = asyncio.create_task(controller.run([1], stop=stop))
         await self.wait_measuring()
