@@ -3,9 +3,10 @@
 Дата: 2026-10-21, Europe/Moscow.
 
 ## Current Phase & Step
-START6.5e after019f2f0: approval service restored, docs committed. Revalidated3Ready nodes/PVC Bound/no active optimizer/Prom selector original. Explicit reset7 same runtime/session with fresh physical baseline; preserve all observations and failures.
+6.5f/g actual K8sOOM/recovery verified:9attempts/5obs/4fails/pendingnone; newactualsafe(192,448,400,1200,448,896). Original helper assertion FAIL preserved, independent oldCRI/kernel proofPASS, controller noMeasurement9/rollbackPASS. Documentation/note41 synchronized; final microstep checks+commit pending. No active helper/Job.
 
 ## Completed
+6.5e committed54d1f7b: actual explicitreset/newbaseline7/oldhistory retained;4obs3fails7attempts,pendingnone;42notes/foundation0/fullraw+actualkernelPASS.
 6.6-docs committed019f2f0:41notes/GC/JIT/warmup/line-level Java walkthrough, source+arithmetic review/foundation0. Previous approval quota blocker resolved on this turn.
 6.5d committed584293d: actual PromService outage128.301s, safe rollback/noMeasurement6, exact selector restore/same Prom process, new resume refusal before proposal/HTTP. 39notes, foundation0.
 6.5c tested: physicaloptimizerhardcrash4/newholderrecovery+actualSIGTERM5,fullpending/recovered/stoppedexports/prefixproof/actualkernelstatePASS,38заметок;checkpoint9c1961c. SIGTERMtrial5sameconfigremeasure,nochanged-resource-rollbackclaim.
@@ -50,6 +51,12 @@ START6.5e after019f2f0: approval service restored, docs committed. Revalidated3R
 Фаза 4.4 collector: alignment/freshness/cohort, GC quantile, 80 unit + 16 HTTP integration tests и strict types. Коммит `9c5c553`; live collector acceptance остаётся открытым до Kubernetes.
 
 ## Test Status
+6.5f/g FINAL actual9 verified: kernel local victims0→3/group0→1, child137/mainmatchedoldCRIOOMKilled137. Localmax0 isvalid; parentaftermax32/oom1, parentbeforeunknown. OriginalhelperFAIL retained, correctedpredicateactualdataPASS+wrongreason/exit/state negativesPASS. Full16files5736989bytes export/3journal/raw/actualPodJVMkernel/prefix proofPASS; trial9ServiceRouteError,noObservation9; all2000HTTPsuccess(no backenddistributionclaim). Safe restored192/448400/1200448/896, oldfaultedPod+fixturegone/newPodsrestart0. Helpers63800/77910terminal1; Job9Succeeded/Complete, no live wait. Javafixturecompile5invalidargs+actualboundedpositivechildOOM; engine/targetJARunchanged. Foundation/diffcheck next.
+6.5g LIVE: Job jvm-optimizer-online-6-5g-oom TOTAL9 created, helperexecsession77910 RUNNING atlastyield; poll exacthandle. Actualsafe beforetrial9=(192,448,400,1200,448,896), fromacceptedtrial8. Noassumptionaboutkerneloutcomeuntilreport/CRIproof.
+6.5f interim8 terminalComplete129s: helperfirstaliasguard and retrylatewarmupguard both fault_requestedFalse; noOOMintroduced, ownfixturedeleted. Trial8validBayesianaccepted,8attempts5obs3fails,15files4997084bytes fullaudit/actualkernelPASS. Newactualsafe={'xms_mib': 192, 'xmx_mib': 448, 'cpu_request_m': 400, 'cpu_limit_m': 1200, 'memory_request_mib': 448, 'memory_limit_mib': 896}. NextnewJob9actualOOM; do notoverwritevalidtrial8 orreuseold192450safe assumption.
+6.5f faulthelpers terminal/noOOM:63800exit1 beforestaging due exacttargetimageprefix mismatch(shortsameDigest vs canonical); fixedclosedtwoaliases/JARstillattested. Retryreportphase-6-online-kube-oom-retry.json rejectedlateafterwarmup beforefault_requested,own/tmpfixturecleanup verified. ExistingJob8allowedtofinishordinaryrealtrial; do notalter/cancel/relabelasOOM. Exportitsactualoutcome then actualfaultinnewtrial9. No hosthelperactive.
+6.5f LIVE: actual resumeJob8 created; boundedK8sOOMhelper execsession63800 RUNNING. Poll exacthandle via write_stdin(63800); no timeout-based restart. Reportphase-6-online-kube-oom-fault.json durable stage. No kernel outcome assumed yet.
+6.5f PREP PASS: Java21 boundedfixturecompile+5invalidargs reject beforefaultIO; counterparserstrictchecks; actualterminalJobguard rejects beforetargetselection/staging/fault. No physicalK8sOOM injected yet. Starting ownedresumeTOTAL8+boundedhelper, preserveexisting7attempts4obs3fails. Mustpoll actualreturnedhosthandle; no duplicate Job.
 6.5e FINAL PASS: realresetJobComplete110s/exit0;14files4201186bytes export; threejournals/raw/actualPodJVMkernelPASS; resetmarkerafter6/oldprefixes/oldrawexact/newbaseline7 actual800+1200success,13/13fresh,kernel0/restart0,4obs3fails7attempts. Foundation/diffcheck pending final. Prep fixture compiledJava21/5negativeinputsPASS, not yet physical K8sOOM. No activeJobs/hosthandles.
 6.6-docs FINAL: check_foundation.py → Foundation: PASS;0errors; git diff --check exit0 (LF conversion warnings only). phase-6-learning-jvm-review.json PASS arithmetic/source hashes and actual exported G1/heap/1200HTTP cross-check;41notes. No new JVMbenchmark/Pythonregression claimed; core unchanged. Newdocs/evidence uncommitted because Git metadata needs functioning approval review. Last committedcheckpoint584293d.
 Approval service rejected explicit reset Job command BEFORE execution: usage limit, retry5:34AM; technical review failure, not unsafe decision. No reset manifest/Job created, no handle/live wait from rejected attempt. Do not retry via bypass. This is first observed blocker turn; no goal blocked/paused/complete status set.
@@ -106,6 +113,7 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
+6.5f/g:41_OOM_в_Kubernetes_и_родительская_cgroup +MOC/thesis04/06/README/runnerdocs,43notes. Explains parent/local event semantics, guard failure audit, allHTTPsuccess but invalid route, exactsafe8.
 6.5e:40_Явный_reset_и_новый_baseline+MOC/thesis04,42notes; actual reset proof distinguishes failures retained/current streak reset.
 6.6-docs verified/uncommitted:38_G1_ZGC_JIT_и_честный_прогрев +39_Построчный_разбор_Java_нагрузки, MOC/01/11 crosslinks, thesis06 sources;41notes total.
 6.5d: создана37_Prometheus_outage_и_лимит_ошибок, обновлены MOC и thesis04; всего39заметок.
@@ -126,13 +134,10 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 26заметок: добавлены23_OTLP_и_единый_идентификатор_JVM и24_Grafana_и_проверка_данных; MOC, ADR0005, README, target-service/monitoring инструкции и thesis03/06 обновлены. Документированы protobuf/503, cumulative/units, jobseparation,actualPodUUID mapping, dashboardmath, SQLiteWAL и визуальнаяQA. Полный построчныйwalkthrough всехфайлов,04/05 иэксперименты ещё открыты.
 
 ## Next Immediate Action
-CURRENT: commit verified reset7 evidence/note40/thesis04/STATE, excluding pending fixture prep. Then START6.5f implement bounded actual K8sOOM helper, attest driver+target+CRI+localcgroup, record group1/main137/OOMKilled/kerneldelta and trial8 noObservation/safe rollback. Fixture accepts<=2048MiB (default1024),5invalidargs tested. Currentactualsafe192/512450/1000512/1024, no live writer; Prom healthy/VPAOff.
-CURRENT: poll actual jvm-optimizer-online-6-5e-reset Job; do not duplicate. Once terminal export phase-6-online-budget-reset and verify7attempts/4obs/3fails/newbaseline7 plus oldprefixes/durable reset and actual target. If apply did not finish inspect actual Job first.
-1. Read STATE/ROADMAP/git status. Educational GC/JIT note and line-level workload walkthrough already verified (phase-6-learning-jvm-review.json;foundation0;41notes). Review/stage/commit these pending docs plus STATE/evidence/thesis06 when approval service works, without changing runtime sources. Do not redo completed Prom fault or bypass automatic approval. Then explicit reset7 below.
-2. Approval blocker (first observed this goal turn): require_escalated exec was rejected BEFORE execution because automatic approval reviewer usage quota exhausted (retry message5:34AM). It was review failure, not unsafe classification. No reset manifest/Job was created by that command. No live process/Job is waiting from this attempt. Last actual terminal session has6attempts/3observations/3failures and no pending operation.
-3. When approval service works: revalidate Jobs/Pods/Service/PVC first; render fresh jvm-optimizer-online-6-5e-reset resumeTOTAL7 --reset-failure-budget, same config/sessiononline-6-5a/PVC/image9f runtime. Wait terminal; export phase-6-online-budget-reset, replay+raw+actualPod/JVM/kernel audit. Prove old3GP observations/failures remain, reset marker durable, fresh baseline7 measured.
-4. Then actual K8s bounded OOM fault8; current helper maximum1GiB can be too small, adjust bounded stimulus outside target JAR and validate before impact. Capture oldUID/CID/kernel/group/reason before rollback deletes Pod. Do not claim existing Docker child OOM as Kubernetes proof. Do not reset Helm managed fields or edit engine/target runtime during current bound session.
-5. Entire scope remains active: real direct-baseline executor, preregistered equal-budget comparisons/ablations/nonstationarity/statistics, scientific artifacts, final chapters/Obsidian/code walkthrough/defense and R01–R18 audit.
+1. Final microstep checks: check_foundation.py, git diff --check; commit scripts/fault_kubernetes_oom.py, fixture, all6.5f/g originalguardFAILs/actualrawexports/proofs,43notes/thesis/README/STATE. Do not overwrite originalFAIL or repeat actualfault9 to fabricate helperPASS. No pending operation/liveJob. Sourceengine9f0ad38e/targetJAR7d6964 remain bound oldsession.
+2. Start next major implementation: inspect baselines.py/search.py/online.py/trials.py/controller.py/cli.py and tests. Existing run_direct accepts synchronous evaluate and is NOT realasyncdurablecontroller executor. Need real strategy interface/static/random/directPSO/BFO/BFPSO with actual shared trial execution/WAL/recovery/budgets. Preserve replay of oldBO evidence; source changes require newLinux image and NEW session, not resumeonline-6-5a.
+3. Before larger comparisons fix exporter scalability (current64MiBraw/6MiBgziplog transfer limits), freeze prereg protocol/pilot load+SLO pressure+equalbudgets/seeds/drift/ablations+independentvalidation, implement actualrepeats/statistics/plots/XLSX/thesisresults. Never extrapolate advantage from current20RPSfunctionaltrace. Full goal stays incomplete; no comparisons yet.
+4. Later fulltheory/linewalkthrough/defense, finalchapters/departmentDOCXPDFvisualQA, R01–R18 audit. Do not reset Helm-managed livefields over boundoldhistory; oldsessionPVC remains for offlineaudit/recovery with its pinnedoldimage.
 
 ## Команды и ограничения среды
 
@@ -147,7 +152,7 @@ CURRENT: poll actual jvm-optimizer-online-6-5e-reset Job; do not duplicate. Once
 
 ## Ещё не выполнено
 
-Сравнительные VPA эксперименты; actual Kubernetes OOM/restart fault; explicit failure reset/fresh baseline; real direct-baseline trial executor; сравнительные эксперименты и статистика; финальные главы 04/05; полный построчный Obsidian walkthrough и итоговый аудит R01–R18. Telemetry, RBAC/QoS, cooperative Lease и низкоуровневый CPU resize/restore уже имеют live evidence, но это не завершает весь контур. Наличие готового ядра не означает завершение системы. Не маркировать goal complete до доказательства всех требований.
+Сравнительные VPA эксперименты; real direct-baseline trial executor; сравнительные эксперименты и статистика; финальные главы 04/05; полный построчный Obsidian walkthrough и итоговый аудит R01–R18. Telemetry, RBAC/QoS, cooperative Lease и низкоуровневый CPU resize/restore уже имеют live evidence, но это не завершает весь контур. Наличие готового ядра не означает завершение системы. Не маркировать goal complete до доказательства всех требований.
 
 ## Объём обязательств
 Полное задание: `C:/Users/User/.codex/attachments/92f4ebbd-b94e-4873-8a5c-e915ba693418/pasted-text-1.txt`.

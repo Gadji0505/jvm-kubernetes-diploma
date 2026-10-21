@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "started_at": 1792575027.2202704,
+  "job": "jvm-optimizer-online-6-5d-blocked",
+  "session": "online-6-5a",
+  "trial": 6,
+  "fault_requested": false,
+  "fixture_sha256": "dbb4feb9b6d579b48653cb345b8d7323bf5c3dd85a4842c5dcdb560a6b0fe957",
+  "scope": "Actual Kubernetes target container group OOM; not simulated counters or optimizer SIGKILL",
+  "error_type": "RuntimeError",
+  "error": "Requested Job is already terminal; no fault injected",
+  "finished_at": 1792575027.4160154
+}

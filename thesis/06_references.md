@@ -25,3 +25,5 @@
 17. Oracle. Available Collectors. Java21. [Документация](https://docs.oracle.com/en/java/javase/21/gctuning/available-collectors.html). Используется для версионной семантики UseZGC/ZGenerational; перенаправления других страниц на более новые JDK не считаются источником поведения Java21.
 18. Oracle. Java HotSpot Virtual Machine Performance Enhancements. Java21. [Документация](https://docs.oracle.com/en/java/javase/21/vm/java-hotspot-virtual-machine-performance-enhancements.html).
 19. Oracle. Semaphore API. Java21. [Документация](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Semaphore.html).
+
+20. Linux Kernel Authors. Control Group v2: memory.events, memory.events.local, memory.oom.group. [Документация](https://docs.kernel.org/admin-guide/cgroup-v2.html). Проверено21.10.2026.

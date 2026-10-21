@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "scope": "Real JDK21 compilation and invalid-argument rejection before Linux fault IO; positive physical stimulus not yet executed",
+  "class_directory": "artifacts\\test-runs\\kube-oom-fixture-74895fec64b1",
+  "cases": [
+    {
+      "args": [
+        "15"
+      ],
+      "exit": 1,
+      "validation_before_fault_io": true
+    },
+    {
+      "args": [
+        "2049"
+      ],
+      "exit": 1,
+      "validation_before_fault_io": true
+    },
+    {
+      "args": [
+        "-16"
+      ],
+      "exit": 1,
+      "validation_before_fault_io": true
+    },
+    {
+      "args": [
+        "abc"
+      ],
+      "exit": 1,
+      "validation_before_fault_io": true
+    },
+    {
+      "args": [
+        "16",
+        "extra"
+      ],
+      "exit": 1,
+      "validation_before_fault_io": true
+    }
+  ]
+}

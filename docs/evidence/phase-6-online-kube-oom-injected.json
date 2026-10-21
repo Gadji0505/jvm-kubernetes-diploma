@@ -1,0 +1,137 @@
+{
+  "status": "FAIL",
+  "started_at": 1792575236.4380257,
+  "job": "jvm-optimizer-online-6-5g-oom",
+  "session": "online-6-5a",
+  "trial": 9,
+  "fault_requested": true,
+  "fixture_sha256": "dbb4feb9b6d579b48653cb345b8d7323bf5c3dd85a4842c5dcdb560a6b0fe957",
+  "scope": "Actual Kubernetes target container group OOM; not simulated counters or optimizer SIGKILL",
+  "job_uid": "606a9877-eedf-457e-825b-68b8c001eba5",
+  "driver_pod_uid": "b5c0e823-0f6a-4d34-9eb2-2482429240a5",
+  "observation_before_fault": {
+    "trial": 9,
+    "ready": true,
+    "operation_id": "395a66eb-1c72-45ea-9d51-70296eceb764",
+    "safe_before": {
+      "cpu_limit_m": 1200,
+      "cpu_request_m": 400,
+      "memory_limit_mib": 896,
+      "memory_request_mib": 448,
+      "xms_mib": 192,
+      "xmx_mib": 448
+    },
+    "proposal": {
+      "configuration": {
+        "cpu_limit_m": 1300,
+        "cpu_request_m": 250,
+        "memory_limit_mib": 1280,
+        "memory_request_mib": 384,
+        "xms_mib": 192,
+        "xmx_mib": 256
+      },
+      "context": {
+        "allocation_kib": 1024.0,
+        "arrival_rps": 20.0,
+        "cpu_iterations": 10000
+      },
+      "epoch": 0,
+      "mode": "bayesian",
+      "predicted_mean": 0.34653844531172845,
+      "predicted_std": 0.05565541215019173,
+      "trial_id": 9
+    },
+    "route": "rollout",
+    "phase_event": "trial_measuring",
+    "started_request_records": 27,
+    "raw_terminal": false,
+    "last_request": {
+      "kind": "request",
+      "sequence": 26,
+      "phase": "warmup",
+      "stage": "warmup",
+      "scheduled_at": 1792575253.6404977,
+      "started_at": 1792575253.6415403,
+      "finished_at": 1792575253.645219,
+      "status": 200,
+      "outcome": "success",
+      "latency_ms": 4.7214110025379785,
+      "scheduler_lag_ms": 1.0426110027765834
+    }
+  },
+  "target_pod": "jvm-platform-target-7cdc778fdc-h2wgg",
+  "target_pod_uid": "b0a502fb-9821-40f4-ac8c-af95408c6d1f",
+  "deployment_uid": "e54c279e-5c1e-4399-ba01-fec94cab87f3",
+  "node": "jvm-opt-worker2",
+  "container_id": "containerd://517d282eada42bc6bddb925e8965a4c69a5f8ae81e21ed594ac30515fa71d0fa",
+  "node_cgroup": "/sys/fs/cgroup/kubelet.slice/kubelet-kubepods.slice/kubelet-kubepods-burstable.slice/kubelet-kubepods-burstable-podb0a502fb_9821_40f4_ac8c_af95408c6d1f.slice/cri-containerd-517d282eada42bc6bddb925e8965a4c69a5f8ae81e21ed594ac30515fa71d0fa.scope",
+  "memory_limit_bytes": 1342177280,
+  "swap_limit_bytes": 0,
+  "oom_group": 1,
+  "vm_available_bytes_before": 4084813824,
+  "kernel_before_raw": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "main_pid_before": 8997,
+  "jar_sha256": "7d6964c3e62e585d6f13e420704d324c2d5afcc980be3f99d3d70ac195ba4350",
+  "observation_immediately_before_fault": {
+    "trial": 9,
+    "ready": true,
+    "operation_id": "395a66eb-1c72-45ea-9d51-70296eceb764",
+    "safe_before": {
+      "cpu_limit_m": 1200,
+      "cpu_request_m": 400,
+      "memory_limit_mib": 896,
+      "memory_request_mib": 448,
+      "xms_mib": 192,
+      "xmx_mib": 448
+    },
+    "proposal": {
+      "configuration": {
+        "cpu_limit_m": 1300,
+        "cpu_request_m": 250,
+        "memory_limit_mib": 1280,
+        "memory_request_mib": 384,
+        "xms_mib": 192,
+        "xmx_mib": 256
+      },
+      "context": {
+        "allocation_kib": 1024.0,
+        "arrival_rps": 20.0,
+        "cpu_iterations": 10000
+      },
+      "epoch": 0,
+      "mode": "bayesian",
+      "predicted_mean": 0.34653844531172845,
+      "predicted_std": 0.05565541215019173,
+      "trial_id": 9
+    },
+    "route": "rollout",
+    "phase_event": "trial_measuring",
+    "started_request_records": 85,
+    "raw_terminal": false,
+    "last_request": {
+      "kind": "request",
+      "sequence": 84,
+      "phase": "warmup",
+      "stage": "warmup",
+      "scheduled_at": 1792575256.5404975,
+      "started_at": 1792575256.5410395,
+      "finished_at": 1792575256.5459306,
+      "status": 200,
+      "outcome": "success",
+      "latency_ms": 5.432852000376798,
+      "scheduler_lag_ms": 0.5417150008728555
+    }
+  },
+  "injected_at": 1792575256.8024287,
+  "maximum_stimulus_mib": 2048,
+  "child_exit": 137,
+  "child_stdout": "touchedMiB=16\ntouchedMiB=32\ntouchedMiB=48\ntouchedMiB=64\ntouchedMiB=80\ntouchedMiB=96\ntouchedMiB=112\ntouchedMiB=128\ntouchedMiB=144\ntouchedMiB=160\ntouchedMiB=176\ntouchedMiB=192\ntouchedMiB=208\ntouchedMiB=224\ntouchedMiB=240\ntouchedMiB=256\ntouchedMiB=272\ntouchedMiB=288\ntouchedMiB=304\ntouchedMiB=320\ntouchedMiB=336\ntouchedMiB=352\ntouchedMiB=368\ntouchedMiB=384\ntouchedMiB=400\ntouchedMiB=416\ntouchedMiB=432\ntouchedMiB=448\ntouchedMiB=464\ntouchedMiB=480\ntouchedMiB=496\ntouchedMiB=512\ntouchedMiB=528\ntouchedMiB=544\ntouchedMiB=560\ntouchedMiB=576\ntouchedMiB=592\ntouchedMiB=608\ntouchedMiB=624\ntouchedMiB=640\ntouchedMiB=656\ntouchedMiB=672\ntouchedMiB=688\ntouchedMiB=704\ntouchedMiB=720\ntouchedMiB=736\ntouchedMiB=752\ntouchedMiB=768\ntouchedMiB=784\ntouchedMiB=800\ntouchedMiB=816\ntouchedMiB=832\ntouchedMiB=848\ntouchedMiB=864\ntouchedMiB=880\ntouchedMiB=896\ntouchedMiB=912\ntouchedMiB=928\ntouchedMiB=944\ntouchedMiB=960\ntouchedMiB=976\ntouchedMiB=992\ntouchedMiB=1008\ntouchedMiB=1024\n",
+  "child_stderr": "Picked up JAVA_TOOL_OPTIONS: \ncommand terminated with exit code 137\n",
+  "kernel_after_raw": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 3\noom_group_kill 1\n",
+  "kernel_oom_kill_delta": 3,
+  "kernel_oom_group_kill_delta": 1,
+  "error_type": "AssertionError",
+  "error": "",
+  "fixture_cleanup": "unconfirmed:RuntimeError",
+  "finished_at": 1792575259.9377832
+}

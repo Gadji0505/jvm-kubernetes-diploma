@@ -1,0 +1,79 @@
+{
+  "status": "FAIL",
+  "started_at": 1792575128.0109525,
+  "job": "jvm-optimizer-online-6-5f-oom",
+  "session": "online-6-5a",
+  "trial": 8,
+  "fault_requested": false,
+  "fixture_sha256": "dbb4feb9b6d579b48653cb345b8d7323bf5c3dd85a4842c5dcdb560a6b0fe957",
+  "scope": "Actual Kubernetes target container group OOM; not simulated counters or optimizer SIGKILL",
+  "job_uid": "de6fd479-fbb7-419e-944f-35508328f29e",
+  "driver_pod_uid": "3949f53b-33d7-4b27-8a4c-89c26c0f4ac0",
+  "observation_before_fault": {
+    "trial": 8,
+    "ready": true,
+    "operation_id": "507d624b-1f0a-4ff3-a4c6-e8bb7ea21527",
+    "safe_before": {
+      "cpu_limit_m": 1000,
+      "cpu_request_m": 450,
+      "memory_limit_mib": 1024,
+      "memory_request_mib": 512,
+      "xms_mib": 192,
+      "xmx_mib": 512
+    },
+    "proposal": {
+      "configuration": {
+        "cpu_limit_m": 1200,
+        "cpu_request_m": 400,
+        "memory_limit_mib": 896,
+        "memory_request_mib": 448,
+        "xms_mib": 192,
+        "xmx_mib": 448
+      },
+      "context": {
+        "allocation_kib": 1024.0,
+        "arrival_rps": 20.0,
+        "cpu_iterations": 10000
+      },
+      "epoch": 0,
+      "mode": "bayesian",
+      "predicted_mean": 0.38363269662621036,
+      "predicted_std": 0.036847334011940215,
+      "trial_id": 8
+    },
+    "route": "rollout",
+    "phase_event": "trial_measuring",
+    "started_request_records": 1129,
+    "raw_terminal": false,
+    "last_request": {
+      "kind": "request",
+      "sequence": 328,
+      "phase": "measure",
+      "stage": "steady",
+      "scheduled_at": 1792575127.0616026,
+      "started_at": 1792575127.0620637,
+      "finished_at": 1792575127.0643413,
+      "status": 200,
+      "outcome": "success",
+      "latency_ms": 2.738575002876331,
+      "scheduler_lag_ms": 0.4609650015474642
+    }
+  },
+  "target_pod": "jvm-platform-target-f6cf75964-jwcbc",
+  "target_pod_uid": "f61cf510-15d3-460c-b34c-e62a34cb07b4",
+  "deployment_uid": "e54c279e-5c1e-4399-ba01-fec94cab87f3",
+  "node": "jvm-opt-worker2",
+  "container_id": "containerd://56a305c1329e2e685aa44abb87172f84e4fd19f7ad1c6fad49a12c5b2547079d",
+  "node_cgroup": "/sys/fs/cgroup/kubelet.slice/kubelet-kubepods.slice/kubelet-kubepods-burstable.slice/kubelet-kubepods-burstable-podf61cf510_15d3_460c_b34c_e62a34cb07b4.slice/cri-containerd-56a305c1329e2e685aa44abb87172f84e4fd19f7ad1c6fad49a12c5b2547079d.scope",
+  "memory_limit_bytes": 939524096,
+  "swap_limit_bytes": 0,
+  "oom_group": 1,
+  "vm_available_bytes_before": 4024274944,
+  "kernel_before_raw": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "main_pid_before": 8503,
+  "jar_sha256": "7d6964c3e62e585d6f13e420704d324c2d5afcc980be3f99d3d70ac195ba4350",
+  "error_type": "AssertionError",
+  "error": "No late fault after warmup",
+  "fixture_cleanup": "own_file_removed",
+  "finished_at": 1792575131.4811132
+}

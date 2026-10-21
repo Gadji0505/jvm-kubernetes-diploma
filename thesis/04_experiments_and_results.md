@@ -93,8 +93,18 @@ Quantiles end-to-end рассчитаны по latency от намеченног
 
 Baseline7 содержит800warmup+1200measured successful HTTP,13/13fresh steps, kernelOOMdelta0/restarts0; p95=2.989354ms, p99=4.433129ms. Независимые replay/raw и API/JVM/kernel проверки пройдены. Это новое наблюдение того же параметрического состояния в другом временном окне; разницу с trial3 нельзя трактовать как эффект алгоритма. Источники: phase-6-online-budget-reset/ иphase-6-online-budget-reset-proof.json. Обычный resume без explicit reset ранее не создавал proposal или нагрузку.
 
-## 4.9. Интерпретация и ограничения
+## 4.9. Реальный OOM в Kubernetes
 
-Проверка подтверждает совместное исполнение CLI, real Service traffic, SA/TLS Kubernetes access, свежей JVM/cgroups telemetry, durable ledger, реального initial/Bayesian поиска, rollback и принятия новой конфигурации с меньшим CPU request. Она не подтверждает устойчивую экономию, качество калибровки posterior GP, способность справляться с нестационарной нагрузкой, все виды отказа Prometheus, Kubernetes OOM/restarts или превосходство над static/random/direct/VPA baselines. Для этих утверждений необходимы самостоятельные измерения.
+Trial8 завершился валидным Bayesian observation и принял192/448MiB,400/1200m,448/896MiB. Две подготовительные попытки helper отказались до воздействия: на форме имени pinned image и на завершившемся warmup. Они сохранены с fault_requestedFalse; trial8 не переписан в несуществующую неудачу. Во время preflight происходил operator exec/staging, поэтому проба не является benchmark без вмешательств.
+
+В trial9 применён candidate192/256MiB,250/1300m,384/1280MiB. Во время warmup запущен ограниченный child allocator внутри проверенного target container с memory.oom.group1 иswap0. Watcher сохранил local oom_kill0→3 иoom_group_kill0→1; old main CRI container завершился137 с reasonOOMKilled. Отдельно сохранены UID/containerID/owner chain. Это kernel OOM workload, а не намеренный SIGKILL optimizer.
+
+Local max/oom контейнера остались0; в parent Pod cgroup после воздействия прочитаны max32/oom1 иmemory.max1280MiB. Данные согласуются с hierarchical limit; parent before counters не сохранены, их дельта не заявляется. Helper ошибочно требовал local max growth и сохранил FAIL. Проверка исправлена по семантике Linux; physical proof составлен из сохранённых raw counters и независимого old CRI inspect, без замены исходного отчёта.
+
+Все2000HTTP requests, включая warmup, получили success; распределение между Pod не измерено. Controller отклонил окно с ServiceRouteError из-за изменения Service/EndpointSlice: measurement9 иobservation9 отсутствуют. Фактический rollback к safe trial8 подтверждён API/JVM/kernel на двух новых Pod. Итог9attempts/5observations/4failures/pendingnull. Старые prefixes/raw files сохранены; faulted Pod иtemporary class отсутствуют. Источники: phase-6-online-kube-oom-physical-proof.json, phase-6-online-kube-oom-recovery-proof.json иphase-6-online-kube-oom-recovered/.
+
+## 4.10. Интерпретация и ограничения
+
+Проверка подтверждает совместное исполнение CLI, real Service traffic, SA/TLS Kubernetes access, свежей JVM/cgroups telemetry, durable ledger, реального initial/Bayesian поиска, rollback и принятия новой конфигурации с меньшим CPU request. Она не подтверждает устойчивую экономию, качество калибровки posterior GP, способность справляться с нестационарной нагрузкой, все виды отказа Prometheus/узлов/control plane или превосходство над static/random/direct/VPA baselines. Для этих утверждений необходимы самостоятельные измерения.
 
 Один короткий trial при20RPS не даёт доверительного интервала превосходства. Оба worker разделяют Docker VM и физический host; фоновые процессы и cache/JIT/GC состояния могут влиять на результат. Service proof не измеряет баланс backend. Warmup40s выбран как функциональный протокол, а не доказанная для всех нагрузок граница стационарности. Сравнительный эксперимент должен заранее определить бюджеты/контексты/seeds/reset protocol, одинаковые физические пробы и независимую validation load, после чего учитывать все успешные и неуспешные попытки.

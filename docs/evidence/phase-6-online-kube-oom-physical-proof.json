@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "scope": "Independent verification of actual kernel counters and actual old CRI container identity/reason; original fault helper FAIL retained as verifier defect",
+  "verified_kernel_exit": {
+    "oom_kill_delta": 3,
+    "oom_group_kill_delta": 1,
+    "local_max_delta": 0
+  },
+  "main_container_exit": {
+    "id": "517d282eada42bc6bddb925e8965a4c69a5f8ae81e21ed594ac30515fa71d0fa",
+    "state": "CONTAINER_EXITED",
+    "exitCode": 137,
+    "reason": "OOMKilled",
+    "startedAt": "2026-10-21T09:34:05.509565794Z",
+    "finishedAt": "2026-10-21T09:34:19.69293924Z"
+  },
+  "rejected_wrong_reason_exit_state": true,
+  "parent_after": {
+    "path": "/sys/fs/cgroup/kubelet.slice/kubelet-kubepods.slice/kubelet-kubepods-burstable.slice/kubelet-kubepods-burstable-podb0a502fb_9821_40f4_ac8c_af95408c6d1f.slice",
+    "memory_max": "1342177280\n",
+    "events_local": "low 0\nhigh 0\nmax 32\noom 1\noom_kill 0\noom_group_kill 0\n"
+  },
+  "parent_before_not_captured_in_original_run": true,
+  "attribution_caution": "Parent max/oom read after fault; do not claim an unobserved parent counter delta"
+}
