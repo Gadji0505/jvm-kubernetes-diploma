@@ -3,9 +3,10 @@
 Дата: 2026-10-21, Europe/Moscow.
 
 ## Current Phase & Step
-START7.0b.1 after3b81639: separate structural TrialOptimizer contract from BO implementation in TrialLedger/controller; expose detached algorithm binding while preserving oldBOkeys. This enables realdirectadapter next, not a replacement implementation. Add boundary compatibility checks and strict types; oldsessionruntimefrozen.
+7.0b.1 complete and committede7cbeaf: structural TrialOptimizer/sharedcontroller binding,154unit+5targetedHTTPCLI+strict0/foundation0,45notes. Next actual DirectOptimizer implementation7.0b.2. No active hosthandle/Job; old9trialcluster campaign remains safe/frozen underoldimage.
 
 ## Completed
+7.0b.1 commite7cbeaf: structuralTrialOptimizer/BOdetachedpolicybinding/noreservedkeyoverride,154unit+5targetedHTTPCLI/strict0/foundation0,45notes. Directimplementationstillpending.
 7.0a committed3b81639: resumablebatchprimitive/4originaltraces/5newtests;153unit+121HTTPfinal+strict0/old9archiveaudit;44notes/ADR0012. FirstHTTPcalibrationfailureunknown logged,diagnostics preservednow.
 6.5f/g committedc227d0a: actualK8sgroupOOM/mainOOMKilled137/noObservation9/safe rollback, independentproofs/prefixes/originalverifierFAILs retained;43notes/foundation0.
 6.5e committed54d1f7b: actual explicitreset/newbaseline7/oldhistory retained;4obs3fails7attempts,pendingnone;42notes/foundation0/fullraw+actualkernelPASS.
@@ -142,7 +143,7 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 26заметок: добавлены23_OTLP_и_единый_идентификатор_JVM и24_Grafana_и_проверка_данных; MOC, ADR0005, README, target-service/monitoring инструкции и thesis03/06 обновлены. Документированы protobuf/503, cumulative/units, jobseparation,actualPodUUID mapping, dashboardmath, SQLiteWAL и визуальнаяQA. Полный построчныйwalkthrough всехфайлов,04/05 иэксперименты ещё открыты.
 
 ## Next Immediate Action
-1. Runfoundation/diffcheck; commit verified7.0b.1 Protocol/BOdetachedbinding/controller+TrialLedgergeneralization/newunit+HTTPnegative/154unit+5HTTP+strictlogs/note43+MOC/STATE. ThenupdateSTATEresult/Next with actualcommit. Noactivehandles orKubeJobs.
+1. Read STATE/ROADMAP/git status. Verified7.0b.1 already committede7cbeaf;154unit+5HTTPCLI+strict0/foundation0,45notes. No active handles/Jobs. Continue actual DirectOptimizer below, do not redo completed safety campaign or claim interface itself implements direct methods.
 2. START7.0b.2 implement actual DirectOptimizer perADR0012. Concrete static/random/directPSO/BFO/hybrid; immutabledeclaredphysicalbudget includingbaseline/failures; directjournalnamespacedheader+per-rowproposal(region/context/globalnormalizedposition)/observation/failure; deterministic search_batches replay fromseed and actualfeedback, includingpartialbatch/pendingtrial. No GP fitting/predicted score fordirect, nofakeMeasurement. Extend sharedProposal modes explicitly and keepBOjournalrejectingdirectmodes. Addstrictnumeric/replay/crash/header/budget/context tests.
 3. Direct coordinates mustremainGLOBAL; projectglobalrawpoint into activealignedregion (mapparentaxisrealvalue tochildunitcoordinates, clip0..1, region.decode forcouplings), returnspace.encode(actualconfig) forfitness. Persistregioninputforreplay. Feedbackrank isinternalfeasibilityordering, notnumericMeasurement; handlefloatingpoint saturation/overflow. Newcontext forcesbaseline and definedpopulationreset; preserveallpastrecords. Staticanchor comesfromfirstexplicitbaseline, nevercachedmetrics. Partialbatchrows mustnotrepeatphysicaltrials afterrecovery.
 4. Thenstrictschema2 strategyconfigenvelope preservingoldschema1canonicalbytes; commonCLI/model factory/sharedcontroller, newLinuximage/newsession andactualeachstrategysmoke. Oldsessiononline-6-5a frozen9attempts5obs4fails/pendingnone/safe1924484001200448896; old9fLinuximage onlyforitsrecovery. Do notHelmresetmanagedlivefields overboundhistory.
