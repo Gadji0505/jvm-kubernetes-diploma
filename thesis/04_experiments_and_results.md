@@ -85,9 +85,15 @@ Quantiles end-to-end рассчитаны по latency от намеченног
 
 Зафиксированная недоступность до exact selector restore составила128.301s. Все800warmup и1200measured HTTP requests были успешны, но controller получил PrometheusError после bounded retry. Шестая проба не получила measurement/objective и не стала observation GP. Выполнен rollback к принятой конфигурации192/512MiB,450/1000m,512/1024MiB, подтверждённый отдельно через API/JVM/kernel. Исходный Service selector восстановлен; UID и процесс Prometheus сохранились. Доказательства: phase-6-online-prom-outage.json, phase-6-online-prom-failed/ иphase-6-online-prom-proof.json.
 
-Три последовательных failures4–6 исчерпали limit3. Новый resume Job с TOTAL7 без reset отказался до proposal и HTTP: Persisted consecutive failure budget exhausted. Model/trial/config/raw request bytes не изменились; lifecycle operations добавлены. Итог6attempts/3observations/3failures. Следовательно, обычный перезапуск не обходит лимит. Явный reset с новым baseline проверяется отдельно. Backup helper дополнительно усилен atomic replace после fsync; guards проверены отдельно после fault execution и не приписываются более раннему воздействию.
+Три последовательных failures4–6 исчерпали limit3. Новый resume Job с TOTAL7 без reset отказался до proposal и HTTP: Persisted consecutive failure budget exhausted. Model/trial/config/raw request bytes не изменились; lifecycle operations добавлены. Итог6attempts/3observations/3failures. Следовательно, обычный перезапуск не обходит лимит. Явный reset с новым baseline проверен отдельно в разделе4.8. Backup helper дополнительно усилен atomic replace после fsync; guards проверены отдельно после fault execution и не приписываются более раннему воздействию.
 
-## 4.8. Интерпретация и ограничения
+## 4.8. Продолжение после явного сброса лимита
+
+Отдельный resume Job с TOTAL7 и explicit reset завершился0 за110s. Durable marker after_trial6 сохранён до новой baseline7. Прежние3observations и3failures остались в журналах; итог7attempts/4observations/3failures/pendingnull. Все старые prefixes сохранены, raw requests/configuration byte-identical. Новая калибровка использует actual safe192/512MiB,450/1000m,512/1024MiB; она не сбрасывает ресурсы к исходным Helm values.
+
+Baseline7 содержит800warmup+1200measured successful HTTP,13/13fresh steps, kernelOOMdelta0/restarts0; p95=2.989354ms, p99=4.433129ms. Независимые replay/raw и API/JVM/kernel проверки пройдены. Это новое наблюдение того же параметрического состояния в другом временном окне; разницу с trial3 нельзя трактовать как эффект алгоритма. Источники: phase-6-online-budget-reset/ иphase-6-online-budget-reset-proof.json. Обычный resume без explicit reset ранее не создавал proposal или нагрузку.
+
+## 4.9. Интерпретация и ограничения
 
 Проверка подтверждает совместное исполнение CLI, real Service traffic, SA/TLS Kubernetes access, свежей JVM/cgroups telemetry, durable ledger, реального initial/Bayesian поиска, rollback и принятия новой конфигурации с меньшим CPU request. Она не подтверждает устойчивую экономию, качество калибровки posterior GP, способность справляться с нестационарной нагрузкой, все виды отказа Prometheus, Kubernetes OOM/restarts или превосходство над static/random/direct/VPA baselines. Для этих утверждений необходимы самостоятельные измерения.
 

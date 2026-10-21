@@ -1,0 +1,179 @@
+{
+  "status": "PASS",
+  "scope": "Explicit durable reset preserves historical failures/observations, forces new real baseline, and keeps all previous raw bytes",
+  "reset_marker": {
+    "after_trial": 6,
+    "at": 1792574651.1403341,
+    "holder": "optimizer-d62166d562dc4861a7522991bae64af4",
+    "kind": "controller_failure_budget_reset",
+    "schema": 1
+  },
+  "old_source_prefixes": [
+    {
+      "path": "configuration.json",
+      "old_bytes": 2917,
+      "new_bytes": 2917,
+      "exact": true
+    },
+    {
+      "path": "model.jsonl",
+      "old_bytes": 6441,
+      "new_bytes": 7683,
+      "exact": false
+    },
+    {
+      "path": "model.jsonl.lock",
+      "old_bytes": 1,
+      "new_bytes": 1,
+      "exact": true
+    },
+    {
+      "path": "operations.jsonl",
+      "old_bytes": 1089233,
+      "new_bytes": 1231549,
+      "exact": false
+    },
+    {
+      "path": "operations.jsonl.lock",
+      "old_bytes": 1,
+      "new_bytes": 1,
+      "exact": true
+    },
+    {
+      "path": "requests/trial-1-3bcaca47-8b35-4520-babe-d6ed98a50f10.requests.jsonl",
+      "old_bytes": 582311,
+      "new_bytes": 582311,
+      "exact": true
+    },
+    {
+      "path": "requests/trial-2-4b8ae82e-63b3-461d-9819-dc3fd690e620.requests.jsonl",
+      "old_bytes": 582002,
+      "new_bytes": 582002,
+      "exact": true
+    },
+    {
+      "path": "requests/trial-3-96bcca36-2aec-40bb-8caa-5e80fbbc67c7.requests.jsonl",
+      "old_bytes": 581389,
+      "new_bytes": 581389,
+      "exact": true
+    },
+    {
+      "path": "requests/trial-4-7b8a3e2b-1cda-48d3-8c41-6f332f620925.requests.jsonl",
+      "old_bytes": 8231,
+      "new_bytes": 8231,
+      "exact": true
+    },
+    {
+      "path": "requests/trial-5-28ea4b5a-5cef-46e7-98b9-f3a9d638854a.requests.jsonl",
+      "old_bytes": 14649,
+      "new_bytes": 14649,
+      "exact": true
+    },
+    {
+      "path": "requests/trial-6-1f41c7ea-049e-4dfb-bb27-b4414b9b346c.requests.jsonl",
+      "old_bytes": 582035,
+      "new_bytes": 582035,
+      "exact": true
+    },
+    {
+      "path": "trials.jsonl",
+      "old_bytes": 22995,
+      "new_bytes": 26473,
+      "exact": false
+    },
+    {
+      "path": "trials.jsonl.lock",
+      "old_bytes": 1,
+      "new_bytes": 1,
+      "exact": true
+    }
+  ],
+  "fresh_baseline": {
+    "trial": 7,
+    "mode": "baseline",
+    "route": "baseline",
+    "configuration": {
+      "xms_mib": 192,
+      "xmx_mib": 512,
+      "cpu_request_m": 450,
+      "cpu_limit_m": 1000,
+      "memory_request_mib": 512,
+      "memory_limit_mib": 1024
+    },
+    "keep_candidate": true,
+    "failure": null,
+    "revocation": null,
+    "predicted_mean": null,
+    "predicted_std": null,
+    "reference_objective": null,
+    "objective": 0.38298935380112975,
+    "measurement": {
+      "coverage_fraction": 1.0,
+      "cpu_mean_cores": 0.06813841947696533,
+      "dropped": 0,
+      "ended_at": 1792574751.4515762,
+      "failed": 0,
+      "gc_pause_p99_ms": 3.139318041666667,
+      "heap_peak_mib": 149.06853485107422,
+      "latency_p95_ms": 2.989353801129724,
+      "latency_p99_ms": 4.433128510229343,
+      "max_staleness_s": 4.759999990463257,
+      "memory_peak_mib": 614.3828125,
+      "oom_kills": 0,
+      "restarts": 0,
+      "scheduled": 1200,
+      "started": 1200,
+      "started_at": 1792574691.4515762,
+      "succeeded": 1200,
+      "throttled_fraction": 0.004545454545454545
+    },
+    "traffic": {
+      "warmup": {
+        "scheduled": 800,
+        "started": 800,
+        "succeeded": 800,
+        "dropped": 0,
+        "failed": 0,
+        "p95_ms": 3.3444368483105604,
+        "p99_ms": 5.730796069466679
+      },
+      "measure": {
+        "scheduled": 1200,
+        "started": 1200,
+        "succeeded": 1200,
+        "dropped": 0,
+        "failed": 0,
+        "p95_ms": 2.989353801129724,
+        "p99_ms": 4.433128510229343
+      }
+    },
+    "complete_steps": 13,
+    "expected_steps": 13
+  },
+  "cli_result": {
+    "at": 1792574756.8443847,
+    "failed_trials": 3,
+    "new_attempts": 1,
+    "observations": 4,
+    "pending_trial": null,
+    "runtime": {
+      "aiohttp": "3.14.5",
+      "blas_num_threads": "1",
+      "build_provenance_sha256": "b1a6e1896585cd61f738b18c68b981b9072076d7acfeba506e695280a228f163",
+      "dependencies_sha256": "2fde2a1bf25613c85adde30008934d762119ea276c8cf075eaf05f57cf84f332",
+      "engine_version": "0.1.0",
+      "libc": [
+        "glibc",
+        "2.36"
+      ],
+      "machine": "x86_64",
+      "numpy": "2.3.5",
+      "python": "3.12.14",
+      "source_sha256": "9f0ad38ebbfa53963ba85d31f0eb0110a81e19770a870270fe0add3423efb1ac",
+      "system": "Linux"
+    },
+    "state_dir": "/data/online-6-5a",
+    "status": "complete",
+    "total_attempts": 7
+  }
+}

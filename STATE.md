@@ -3,9 +3,10 @@
 Дата: 2026-10-21, Europe/Moscow.
 
 ## Current Phase & Step
-6.6-docs verified, not committed:41Obsidian notes; GC/JIT/warmup and line-level Java workload walkthrough complete for this microstep. Privileged execution approval service unavailable; explicit reset7 has NOT executed. Full goal remains incomplete/active.
+START6.5e after019f2f0: approval service restored, docs committed. Revalidated3Ready nodes/PVC Bound/no active optimizer/Prom selector original. Explicit reset7 same runtime/session with fresh physical baseline; preserve all observations and failures.
 
 ## Completed
+6.6-docs committed019f2f0:41notes/GC/JIT/warmup/line-level Java walkthrough, source+arithmetic review/foundation0. Previous approval quota blocker resolved on this turn.
 6.5d committed584293d: actual PromService outage128.301s, safe rollback/noMeasurement6, exact selector restore/same Prom process, new resume refusal before proposal/HTTP. 39notes, foundation0.
 6.5c tested: physicaloptimizerhardcrash4/newholderrecovery+actualSIGTERM5,fullpending/recovered/stoppedexports/prefixproof/actualkernelstatePASS,38заметок;checkpoint9c1961c. SIGTERMtrial5sameconfigremeasure,nochanged-resource-rollbackclaim.
 6.5b tested: realresumeTOTAL3/2newtrials,initialrollback+Bayesianaccept,actualsafe192/512heap450/1000m512/1024Mi,independentaudit/prefixproof/recover-only/readonlySHexport+activeguardPASS,37заметок;checkpoint d9c749f.
@@ -49,6 +50,7 @@
 Фаза 4.4 collector: alignment/freshness/cohort, GC quantile, 80 unit + 16 HTTP integration tests и strict types. Коммит `9c5c553`; live collector acceptance остаётся открытым до Kubernetes.
 
 ## Test Status
+6.5e FINAL PASS: realresetJobComplete110s/exit0;14files4201186bytes export; threejournals/raw/actualPodJVMkernelPASS; resetmarkerafter6/oldprefixes/oldrawexact/newbaseline7 actual800+1200success,13/13fresh,kernel0/restart0,4obs3fails7attempts. Foundation/diffcheck pending final. Prep fixture compiledJava21/5negativeinputsPASS, not yet physical K8sOOM. No activeJobs/hosthandles.
 6.6-docs FINAL: check_foundation.py → Foundation: PASS;0errors; git diff --check exit0 (LF conversion warnings only). phase-6-learning-jvm-review.json PASS arithmetic/source hashes and actual exported G1/heap/1200HTTP cross-check;41notes. No new JVMbenchmark/Pythonregression claimed; core unchanged. Newdocs/evidence uncommitted because Git metadata needs functioning approval review. Last committedcheckpoint584293d.
 Approval service rejected explicit reset Job command BEFORE execution: usage limit, retry5:34AM; technical review failure, not unsafe decision. No reset manifest/Job created, no handle/live wait from rejected attempt. Do not retry via bypass. This is first observed blocker turn; no goal blocked/paused/complete status set.
 Historical Test Status entries below are prior snapshots; latest lines above take precedence.
@@ -104,6 +106,7 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
+6.5e:40_Явный_reset_и_новый_baseline+MOC/thesis04,42notes; actual reset proof distinguishes failures retained/current streak reset.
 6.6-docs verified/uncommitted:38_G1_ZGC_JIT_и_честный_прогрев +39_Построчный_разбор_Java_нагрузки, MOC/01/11 crosslinks, thesis06 sources;41notes total.
 6.5d: создана37_Prometheus_outage_и_лимит_ошибок, обновлены MOC и thesis04; всего39заметок.
 
@@ -123,6 +126,8 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 26заметок: добавлены23_OTLP_и_единый_идентификатор_JVM и24_Grafana_и_проверка_данных; MOC, ADR0005, README, target-service/monitoring инструкции и thesis03/06 обновлены. Документированы protobuf/503, cumulative/units, jobseparation,actualPodUUID mapping, dashboardmath, SQLiteWAL и визуальнаяQA. Полный построчныйwalkthrough всехфайлов,04/05 иэксперименты ещё открыты.
 
 ## Next Immediate Action
+CURRENT: commit verified reset7 evidence/note40/thesis04/STATE, excluding pending fixture prep. Then START6.5f implement bounded actual K8sOOM helper, attest driver+target+CRI+localcgroup, record group1/main137/OOMKilled/kerneldelta and trial8 noObservation/safe rollback. Fixture accepts<=2048MiB (default1024),5invalidargs tested. Currentactualsafe192/512450/1000512/1024, no live writer; Prom healthy/VPAOff.
+CURRENT: poll actual jvm-optimizer-online-6-5e-reset Job; do not duplicate. Once terminal export phase-6-online-budget-reset and verify7attempts/4obs/3fails/newbaseline7 plus oldprefixes/durable reset and actual target. If apply did not finish inspect actual Job first.
 1. Read STATE/ROADMAP/git status. Educational GC/JIT note and line-level workload walkthrough already verified (phase-6-learning-jvm-review.json;foundation0;41notes). Review/stage/commit these pending docs plus STATE/evidence/thesis06 when approval service works, without changing runtime sources. Do not redo completed Prom fault or bypass automatic approval. Then explicit reset7 below.
 2. Approval blocker (first observed this goal turn): require_escalated exec was rejected BEFORE execution because automatic approval reviewer usage quota exhausted (retry message5:34AM). It was review failure, not unsafe classification. No reset manifest/Job was created by that command. No live process/Job is waiting from this attempt. Last actual terminal session has6attempts/3observations/3failures and no pending operation.
 3. When approval service works: revalidate Jobs/Pods/Service/PVC first; render fresh jvm-optimizer-online-6-5e-reset resumeTOTAL7 --reset-failure-budget, same config/sessiononline-6-5a/PVC/image9f runtime. Wait terminal; export phase-6-online-budget-reset, replay+raw+actualPod/JVM/kernel audit. Prove old3GP observations/failures remain, reset marker durable, fresh baseline7 measured.
