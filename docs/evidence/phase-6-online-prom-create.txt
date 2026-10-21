@@ -1,0 +1,4 @@
+configmap/jvm-optimizer-online-6-5d-prom-config
+job.batch/jvm-optimizer-online-6-5d-prom
+configmap/jvm-optimizer-online-6-5d-prom-config created
+job.batch/jvm-optimizer-online-6-5d-prom created

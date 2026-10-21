@@ -79,8 +79,16 @@ Quantiles end-to-end рассчитаны по latency от намеченног
 
 Источники: phase-6-online-crash-pending/, phase-6-online-crash-recovered/, phase-6-online-crash-recovery-proof.json, phase-6-online-term-stopped/ и phase-6-online-term-proof.json. Code137 сам по себе не является доказательством OOM; здесь подтверждён намеренный CRI SIGKILL. Cooperative Lease не следует трактовать как server-side fencing любого stale process.
 
-## 4.7. Интерпретация и ограничения
+## 4.7. Недоступность API Prometheus и persistent failure budget
 
-Проверка подтверждает совместное исполнение CLI, real Service traffic, SA/TLS Kubernetes access, свежей JVM/cgroups telemetry, durable ledger, реального initial/Bayesian поиска, rollback и принятия новой конфигурации с меньшим CPU request. Она не подтверждает устойчивую экономию, качество калибровки posterior GP, способность справляться с нестационарной нагрузкой, устойчивость к Prometheus outage, Kubernetes OOM/restarts или превосходство над static/random/direct/VPA baselines. Для этих утверждений необходимы самостоятельные измерения.
+В trial6 реальный rollout применил Xms256/Xmx576MiB, CPU500/1100m иmemory448/1024MiB. После начала нагрузки проверенный UID/RV patch временно лишил Prometheus Service готовых backend. Недоступность подтверждена запросом из driver Pod и отсутствием EndpointSlice backends. Prometheus процесс и scraping продолжали работать; это проверка Service transport outage, а не остановки сервера мониторинга.
+
+Зафиксированная недоступность до exact selector restore составила128.301s. Все800warmup и1200measured HTTP requests были успешны, но controller получил PrometheusError после bounded retry. Шестая проба не получила measurement/objective и не стала observation GP. Выполнен rollback к принятой конфигурации192/512MiB,450/1000m,512/1024MiB, подтверждённый отдельно через API/JVM/kernel. Исходный Service selector восстановлен; UID и процесс Prometheus сохранились. Доказательства: phase-6-online-prom-outage.json, phase-6-online-prom-failed/ иphase-6-online-prom-proof.json.
+
+Три последовательных failures4–6 исчерпали limit3. Новый resume Job с TOTAL7 без reset отказался до proposal и HTTP: Persisted consecutive failure budget exhausted. Model/trial/config/raw request bytes не изменились; lifecycle operations добавлены. Итог6attempts/3observations/3failures. Следовательно, обычный перезапуск не обходит лимит. Явный reset с новым baseline проверяется отдельно. Backup helper дополнительно усилен atomic replace после fsync; guards проверены отдельно после fault execution и не приписываются более раннему воздействию.
+
+## 4.8. Интерпретация и ограничения
+
+Проверка подтверждает совместное исполнение CLI, real Service traffic, SA/TLS Kubernetes access, свежей JVM/cgroups telemetry, durable ledger, реального initial/Bayesian поиска, rollback и принятия новой конфигурации с меньшим CPU request. Она не подтверждает устойчивую экономию, качество калибровки posterior GP, способность справляться с нестационарной нагрузкой, все виды отказа Prometheus, Kubernetes OOM/restarts или превосходство над static/random/direct/VPA baselines. Для этих утверждений необходимы самостоятельные измерения.
 
 Один короткий trial при20RPS не даёт доверительного интервала превосходства. Оба worker разделяют Docker VM и физический host; фоновые процессы и cache/JIT/GC состояния могут влиять на результат. Service proof не измеряет баланс backend. Warmup40s выбран как функциональный протокол, а не доказанная для всех нагрузок граница стационарности. Сравнительный эксперимент должен заранее определить бюджеты/контексты/seeds/reset protocol, одинаковые физические пробы и независимую validation load, после чего учитывать все успешные и неуспешные попытки.

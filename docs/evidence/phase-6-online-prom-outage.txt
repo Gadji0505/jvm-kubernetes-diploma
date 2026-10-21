@@ -1,0 +1,2 @@
+PASS actual driver Prometheus origin unreachable, no ready Service endpoints; bounded restore armed
+PASS original Prometheus Service selector restored, API healthy, same server Pods; inspect optimizer journals for learning/rollback

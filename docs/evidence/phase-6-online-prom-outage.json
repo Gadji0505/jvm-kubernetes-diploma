@@ -1,0 +1,365 @@
+{
+  "status": "PASS",
+  "fault_id": "f64a213229f0412eab3bfd11b18dba23",
+  "started_at": 1792540540.1569333,
+  "job": "jvm-optimizer-online-6-5d-prom",
+  "session": "online-6-5a",
+  "trial": 6,
+  "scope": "Real Service no-backend transport outage; Prometheus process/collection remain running",
+  "service_before": {
+    "apiVersion": "v1",
+    "kind": "Service",
+    "metadata": {
+      "annotations": {
+        "meta.helm.sh/release-name": "jvm-monitoring",
+        "meta.helm.sh/release-namespace": "monitoring"
+      },
+      "creationTimestamp": "2026-10-19T12:53:59Z",
+      "labels": {
+        "app": "kube-prometheus-stack-prometheus",
+        "app.kubernetes.io/instance": "jvm-monitoring",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/part-of": "kube-prometheus-stack",
+        "app.kubernetes.io/version": "92.10.1",
+        "chart": "kube-prometheus-stack-92.10.1",
+        "heritage": "Helm",
+        "release": "jvm-monitoring",
+        "self-monitor": "true"
+      },
+      "name": "jvm-monitoring-prometheus",
+      "namespace": "monitoring",
+      "resourceVersion": "1158",
+      "uid": "6f0b51d3-fded-472b-bfae-faa2f0500739"
+    },
+    "spec": {
+      "clusterIP": "10.96.188.229",
+      "clusterIPs": [
+        "10.96.188.229"
+      ],
+      "internalTrafficPolicy": "Cluster",
+      "ipFamilies": [
+        "IPv4"
+      ],
+      "ipFamilyPolicy": "SingleStack",
+      "ports": [
+        {
+          "name": "http-web",
+          "port": 9090,
+          "protocol": "TCP",
+          "targetPort": 9090
+        },
+        {
+          "appProtocol": "http",
+          "name": "reloader-web",
+          "port": 8080,
+          "protocol": "TCP",
+          "targetPort": "reloader-web"
+        }
+      ],
+      "selector": {
+        "app.kubernetes.io/name": "prometheus",
+        "operator.prometheus.io/name": "jvm-monitoring-prometheus"
+      },
+      "sessionAffinity": "None",
+      "type": "ClusterIP"
+    },
+    "status": {
+      "loadBalancer": {}
+    }
+  },
+  "fault_selector": {
+    "app.kubernetes.io/name": "prometheus",
+    "operator.prometheus.io/name": "jvm-monitoring-prometheus",
+    "research.jvm-opt/fault": "f64a213229f0412eab3bfd11b18dba23"
+  },
+  "optimizer_pod_uid": "765a4815-5c96-4b9c-857e-5568a2e33373",
+  "optimizer_pod": "jvm-optimizer-online-6-5d-prom-8hwhd",
+  "job_uid": "92a98f43-a618-4413-b1e3-915a34e38bd7",
+  "observation_before_fault": {
+    "trial": 6,
+    "ready": true,
+    "operation_id": "1f41c7ea-049e-4dfb-bb27-b4414b9b346c",
+    "safe_before": {
+      "cpu_limit_m": 1000,
+      "cpu_request_m": 450,
+      "memory_limit_mib": 1024,
+      "memory_request_mib": 512,
+      "xms_mib": 192,
+      "xmx_mib": 512
+    },
+    "proposal": {
+      "configuration": {
+        "cpu_limit_m": 1100,
+        "cpu_request_m": 500,
+        "memory_limit_mib": 1024,
+        "memory_request_mib": 448,
+        "xms_mib": 256,
+        "xmx_mib": 576
+      },
+      "context": {
+        "allocation_kib": 1024.0,
+        "arrival_rps": 20.0,
+        "cpu_iterations": 10000
+      },
+      "epoch": 0,
+      "mode": "bayesian",
+      "predicted_mean": 0.4022277395846365,
+      "predicted_std": 0.044846764444772064,
+      "trial_id": 6
+    },
+    "route": "rollout",
+    "phase_event": "trial_measuring",
+    "started_request_records": 27,
+    "raw_terminal": false,
+    "last_request": {
+      "kind": "request",
+      "sequence": 26,
+      "phase": "warmup",
+      "stage": "warmup",
+      "scheduled_at": 1792540562.4254928,
+      "started_at": 1792540562.426232,
+      "finished_at": 1792540562.4301121,
+      "status": 200,
+      "outcome": "success",
+      "latency_ms": 4.619386999183961,
+      "scheduler_lag_ms": 0.7392269988486522
+    }
+  },
+  "prometheus_pod_uids_before": [
+    "a1e1f0be-67a2-4e93-8d22-dea61a31bc02"
+  ],
+  "prometheus_processes_before": {
+    "a1e1f0be-67a2-4e93-8d22-dea61a31bc02": [
+      [
+        "prometheus",
+        "containerd://1f03efcbe346a11dbbe2351e54146c049a85ed8a717dbf3ff64fa7ec6dab70ff",
+        2
+      ]
+    ]
+  },
+  "stage": "controller_terminal",
+  "empty_ready_endpoints": true,
+  "driver_http_probe": {
+    "reachable": false,
+    "error_type": "URLError"
+  },
+  "outage_verified_at": 1792540564.0143316,
+  "job_after_outage": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+      "creationTimestamp": "2026-10-20T23:55:39Z",
+      "generation": 1,
+      "labels": {
+        "app.kubernetes.io/name": "jvm-optimizer",
+        "jvm-opt/session": "online-6-5a"
+      },
+      "name": "jvm-optimizer-online-6-5d-prom",
+      "namespace": "jvm-opt",
+      "resourceVersion": "72102",
+      "uid": "92a98f43-a618-4413-b1e3-915a34e38bd7"
+    },
+    "spec": {
+      "activeDeadlineSeconds": 7200,
+      "backoffLimit": 0,
+      "completionMode": "NonIndexed",
+      "completions": 1,
+      "manualSelector": false,
+      "parallelism": 1,
+      "podReplacementPolicy": "TerminatingOrFailed",
+      "selector": {
+        "matchLabels": {
+          "batch.kubernetes.io/controller-uid": "92a98f43-a618-4413-b1e3-915a34e38bd7"
+        }
+      },
+      "suspend": false,
+      "template": {
+        "metadata": {
+          "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "batch.kubernetes.io/controller-uid": "92a98f43-a618-4413-b1e3-915a34e38bd7",
+            "batch.kubernetes.io/job-name": "jvm-optimizer-online-6-5d-prom",
+            "controller-uid": "92a98f43-a618-4413-b1e3-915a34e38bd7",
+            "job-name": "jvm-optimizer-online-6-5d-prom",
+            "jvm-opt/session": "online-6-5a"
+          }
+        },
+        "spec": {
+          "automountServiceAccountToken": true,
+          "containers": [
+            {
+              "args": [
+                "resume",
+                "/config/run.json",
+                "--state-dir",
+                "/data/online-6-5a",
+                "--trials",
+                "6"
+              ],
+              "image": "docker.io/library/jvm-opt-optimizer@sha256:801a35225136223331e0e7d5a0b6165da0b6f793c8b0f0e7d77cc766cfe966eb",
+              "imagePullPolicy": "Never",
+              "name": "optimizer",
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "768Mi"
+                },
+                "requests": {
+                  "cpu": "250m",
+                  "memory": "256Mi"
+                }
+              },
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "readOnlyRootFilesystem": true
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/data",
+                  "name": "state"
+                },
+                {
+                  "mountPath": "/config",
+                  "name": "config",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "nodeSelector": {
+            "kubernetes.io/arch": "amd64"
+          },
+          "restartPolicy": "Never",
+          "schedulerName": "default-scheduler",
+          "securityContext": {
+            "fsGroup": 10001,
+            "runAsGroup": 10001,
+            "runAsNonRoot": true,
+            "runAsUser": 10001,
+            "seccompProfile": {
+              "type": "RuntimeDefault"
+            }
+          },
+          "serviceAccount": "jvm-optimizer",
+          "serviceAccountName": "jvm-optimizer",
+          "terminationGracePeriodSeconds": 300,
+          "volumes": [
+            {
+              "name": "state",
+              "persistentVolumeClaim": {
+                "claimName": "jvm-optimizer-state"
+              }
+            },
+            {
+              "configMap": {
+                "defaultMode": 420,
+                "name": "jvm-optimizer-online-6-5d-prom-config"
+              },
+              "name": "config"
+            }
+          ]
+        }
+      }
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastProbeTime": "2026-10-20T23:58:11Z",
+          "lastTransitionTime": "2026-10-20T23:58:11Z",
+          "message": "Job has reached the specified backoff limit",
+          "reason": "BackoffLimitExceeded",
+          "status": "True",
+          "type": "FailureTarget"
+        },
+        {
+          "lastProbeTime": "2026-10-20T23:58:11Z",
+          "lastTransitionTime": "2026-10-20T23:58:11Z",
+          "message": "Job has reached the specified backoff limit",
+          "reason": "BackoffLimitExceeded",
+          "status": "True",
+          "type": "Failed"
+        }
+      ],
+      "failed": 1,
+      "ready": 0,
+      "startTime": "2026-10-20T23:55:39Z",
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    }
+  },
+  "controller_terminal_at": 1792540692.002365,
+  "restore": "original_selector_restored",
+  "service_after_restore": {
+    "apiVersion": "v1",
+    "kind": "Service",
+    "metadata": {
+      "annotations": {
+        "meta.helm.sh/release-name": "jvm-monitoring",
+        "meta.helm.sh/release-namespace": "monitoring"
+      },
+      "creationTimestamp": "2026-10-19T12:53:59Z",
+      "labels": {
+        "app": "kube-prometheus-stack-prometheus",
+        "app.kubernetes.io/instance": "jvm-monitoring",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/part-of": "kube-prometheus-stack",
+        "app.kubernetes.io/version": "92.10.1",
+        "chart": "kube-prometheus-stack-92.10.1",
+        "heritage": "Helm",
+        "release": "jvm-monitoring",
+        "self-monitor": "true"
+      },
+      "name": "jvm-monitoring-prometheus",
+      "namespace": "monitoring",
+      "resourceVersion": "72106",
+      "uid": "6f0b51d3-fded-472b-bfae-faa2f0500739"
+    },
+    "spec": {
+      "clusterIP": "10.96.188.229",
+      "clusterIPs": [
+        "10.96.188.229"
+      ],
+      "internalTrafficPolicy": "Cluster",
+      "ipFamilies": [
+        "IPv4"
+      ],
+      "ipFamilyPolicy": "SingleStack",
+      "ports": [
+        {
+          "name": "http-web",
+          "port": 9090,
+          "protocol": "TCP",
+          "targetPort": 9090
+        },
+        {
+          "appProtocol": "http",
+          "name": "reloader-web",
+          "port": 8080,
+          "protocol": "TCP",
+          "targetPort": "reloader-web"
+        }
+      ],
+      "selector": {
+        "app.kubernetes.io/name": "prometheus",
+        "operator.prometheus.io/name": "jvm-monitoring-prometheus"
+      },
+      "sessionAffinity": "None",
+      "type": "ClusterIP"
+    },
+    "status": {
+      "loadBalancer": {}
+    }
+  },
+  "restored_at": 1792540692.3151138,
+  "finished_at": 1792540692.6484246,
+  "prometheus_service_healthy_after": true,
+  "prometheus_processes_unchanged": true
+}

@@ -1,0 +1,1 @@
+{"status": "error", "error_type": "TrialFailureLimit", "error": "Persisted consecutive failure budget exhausted"}

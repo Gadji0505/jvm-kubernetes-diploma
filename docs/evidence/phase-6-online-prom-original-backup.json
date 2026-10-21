@@ -1,0 +1,73 @@
+{
+  "fault_id": "f64a213229f0412eab3bfd11b18dba23",
+  "service_before": {
+    "apiVersion": "v1",
+    "kind": "Service",
+    "metadata": {
+      "annotations": {
+        "meta.helm.sh/release-name": "jvm-monitoring",
+        "meta.helm.sh/release-namespace": "monitoring"
+      },
+      "creationTimestamp": "2026-10-19T12:53:59Z",
+      "labels": {
+        "app": "kube-prometheus-stack-prometheus",
+        "app.kubernetes.io/instance": "jvm-monitoring",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/part-of": "kube-prometheus-stack",
+        "app.kubernetes.io/version": "92.10.1",
+        "chart": "kube-prometheus-stack-92.10.1",
+        "heritage": "Helm",
+        "release": "jvm-monitoring",
+        "self-monitor": "true"
+      },
+      "name": "jvm-monitoring-prometheus",
+      "namespace": "monitoring",
+      "resourceVersion": "1158",
+      "uid": "6f0b51d3-fded-472b-bfae-faa2f0500739"
+    },
+    "spec": {
+      "clusterIP": "10.96.188.229",
+      "clusterIPs": [
+        "10.96.188.229"
+      ],
+      "internalTrafficPolicy": "Cluster",
+      "ipFamilies": [
+        "IPv4"
+      ],
+      "ipFamilyPolicy": "SingleStack",
+      "ports": [
+        {
+          "name": "http-web",
+          "port": 9090,
+          "protocol": "TCP",
+          "targetPort": 9090
+        },
+        {
+          "appProtocol": "http",
+          "name": "reloader-web",
+          "port": 8080,
+          "protocol": "TCP",
+          "targetPort": "reloader-web"
+        }
+      ],
+      "selector": {
+        "app.kubernetes.io/name": "prometheus",
+        "operator.prometheus.io/name": "jvm-monitoring-prometheus"
+      },
+      "sessionAffinity": "None",
+      "type": "ClusterIP"
+    },
+    "status": {
+      "loadBalancer": {}
+    }
+  },
+  "fault_selector": {
+    "app.kubernetes.io/name": "prometheus",
+    "operator.prometheus.io/name": "jvm-monitoring-prometheus",
+    "research.jvm-opt/fault": "f64a213229f0412eab3bfd11b18dba23"
+  },
+  "job": "jvm-optimizer-online-6-5d-prom",
+  "session": "online-6-5a",
+  "trial": 6,
+  "scope": "Real Service no-backend transport outage; Prometheus process/collection remain running"
+}

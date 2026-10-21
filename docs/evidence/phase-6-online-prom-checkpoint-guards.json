@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "atomic_replace_after_fsync": true,
+  "serialization_failure_keeps_old_backup": true,
+  "no_temporary_files_left": true,
+  "already_restored_is_readonly": true,
+  "wrong_uid_rejected_before_patch": true,
+  "service_resource_version_unchanged": true
+}
