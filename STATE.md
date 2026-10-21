@@ -3,9 +3,10 @@
 Дата: 2026-10-21, Europe/Moscow.
 
 ## Current Phase & Step
-7.0a verified: search_batches suspension primitive+unchanged synchronousmaximize traces;153unit+121HTTPfinal+strict0;44notes/ADR0012/old9trialarchiveaudit. Finalfoundation/diffcheck/localcommit pending. Directdurablestrategy/controller/CLI stillunimplemented. No activehosthandle/Job;89734terminal0.
+START7.0b.1 after3b81639: separate structural TrialOptimizer contract from BO implementation in TrialLedger/controller; expose detached algorithm binding while preserving oldBOkeys. This enables realdirectadapter next, not a replacement implementation. Add boundary compatibility checks and strict types; oldsessionruntimefrozen.
 
 ## Completed
+7.0a committed3b81639: resumablebatchprimitive/4originaltraces/5newtests;153unit+121HTTPfinal+strict0/old9archiveaudit;44notes/ADR0012. FirstHTTPcalibrationfailureunknown logged,diagnostics preservednow.
 6.5f/g committedc227d0a: actualK8sgroupOOM/mainOOMKilled137/noObservation9/safe rollback, independentproofs/prefixes/originalverifierFAILs retained;43notes/foundation0.
 6.5e committed54d1f7b: actual explicitreset/newbaseline7/oldhistory retained;4obs3fails7attempts,pendingnone;42notes/foundation0/fullraw+actualkernelPASS.
 6.6-docs committed019f2f0:41notes/GC/JIT/warmup/line-level Java walkthrough, source+arithmetic review/foundation0. Previous approval quota blocker resolved on this turn.
@@ -52,6 +53,7 @@
 Фаза 4.4 collector: alignment/freshness/cohort, GC quantile, 80 unit + 16 HTTP integration tests и strict types. Коммит `9c5c553`; live collector acceptance остаётся открытым до Kubernetes.
 
 ## Test Status
+7.0b.1 FINAL:154unitPASS3.962s/strictPyright0;5targetedHTTPCLIPASS25.720s(42720terminal0), bindingcollision negative/BO baselineinitialbayesian/durableacceptreopen/interruptedrollback/CLInewresumerecover. Detacheddescriptor mutation/header/reopen unitPASS. Thisstep5targetednotfull122discovery; previous3b81639full121PASS retained. Noactivehandle/Job. NewTrialOptimizerProtocol istypinginterface, notdirectimplementation.
 7.0a FINAL:153unitPASS3.929s +121HTTPPASS220.148s (89734terminal0),strictPyright0; oldreal9trialarchive replay/rawPASS. 5newtests/4pre-refactortraces/budget/ownership/invalidfeedback/asyncawaitPASS;44notes. OriginalHTTP121runERROR1 duringinitialcalibration beforesearch retained; exactcauseunknownbecauseoldfixturedeleteddata. Diagnosticpreservation+lockreacquireselftestPASS,targetedtestPASS; no product/SLOrelaxation. Allhosthandles81908/95199/89734terminal; nonepending. Enginefingerprintchanged, oldLinux9f bindingfrozen.
 7.0a HTTPfirst121 finished218.856s/ERROR1 unexpectedBaselineRejected during initialcalibration ofwarmupstop test, beforesearch. OriginalFAILlog retained; originalscratchhadbeendeletedbyfixture so exactcalibrationcauseunknown. NoSLO/productchecksrelaxed. Fixture nowpreservesfailingcase scratch; actualdeliberatefailure-retention selftestPASS. Targetedwarmupstop testPASS4.311s withdiagnosticnote hook. FullHTTP rerunNOWRUNNINGexecsession89734/logphase-7-search-batches-http-final.txt;95199terminal1. Unit153/strict0stillcurrent, engineunchangedafterthosechecks.
 7.0a unit153PASS3.929s/strictPyright0;5newbatchtests old4methodtrace equivalence+budget+ownership+invalidfeedback+asyncawait. FullHTTPintegration121 currently RUNNING execsession95199, logphase-7-search-batches-http.txt; pollsamehandle, do notduplicate. Initialnormal-sandboxasync test81908 hung; exactownedPID15624verified/killed,handleterminal1; escalatedsame5testsPASS. NoKubeJobrunning; searchsourcechangedsoold9fPvc campaign mustuseoldimage only.
@@ -117,6 +119,7 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
+7.0b.1:43_Контракт_оптимизатора_и_safety_controller+MOC,45notes. ExplicitlydistinguishesimplementedBO/typingcontract and futuredurabledirectadapter.
 7.0a:42_Поиск_с_ожиданием_реальных_оценок+MOC,44notes. ADR0012accepteddesign explicitlymarks durable directmodel/CLI/controller integrationpending.
 6.5f/g:41_OOM_в_Kubernetes_и_родительская_cgroup +MOC/thesis04/06/README/runnerdocs,43notes. Explains parent/local event semantics, guard failure audit, allHTTPsuccess but invalid route, exactsafe8.
 6.5e:40_Явный_reset_и_новый_baseline+MOC/thesis04,42notes; actual reset proof distinguishes failures retained/current streak reset.
@@ -139,11 +142,11 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 26заметок: добавлены23_OTLP_и_единый_идентификатор_JVM и24_Grafana_и_проверка_данных; MOC, ADR0005, README, target-service/monitoring инструкции и thesis03/06 обновлены. Документированы protobuf/503, cumulative/units, jobseparation,actualPodUUID mapping, dashboardmath, SQLiteWAL и визуальнаяQA. Полный построчныйwalkthrough всехфайлов,04/05 иэксперименты ещё открыты.
 
 ## Next Immediate Action
-1. Poll exact fullHTTP execsession89734 (log phase-7-search-batches-http-final.txt). Previous95199terminal1/121tests1initialcalibrationerror beforesearch; originalFAILlogkept; sourceSLOunchanged. TargetedtestPASS; newdiagnosticpreservation selftestPASS/lockreacquired. If rerunfails readprintedretainedscratch/trials/rawbeforemakingchanges. Never start duplicate suite because observationtimeexpired.
-2. When actual153unit+121HTTP+strict0 green: finalfoundation/diffcheck; Obsidian42/MOC44notes+ADR0012, commit search.py/goldenfixture/5newtests/HTTPdiagnosticpreservation/allregressionlogs/STATE. Oldreal9trialarchive offline replays with newcode (phase-7-search-batches-old-replay.txt).
-3. START7.0b implement structural Optimizer protocol and durable DirectOptimizer (static/random/PSO/BFO/hybrid), namespace/fingerprint journals; per-row proposal/actualregion/context+partialbatch deterministicreplay; nofakeMeasurements. Follow ADR0012, sharedTrialLedger/controller safety, globalparticlecoordinates. Add strictunit/recovery tests beforeCLI/schema2 envelope integration. Current batchprimitive alone is NOT actualdirectclusterexecutor.
-4. Newcore source invalidates oldruntime9f; oldsessiononline-6-5a staysfrozen9attempts5obs4fails/pendingnone/safe1924484001200448896; oldLinuximage canstillrecoverit. Newengine needsnewimage/newsession. DonotHelmresetmanagedlivefields overboundhistory.
-5. Remainingfullscope: scalableexportbeforelargecomparisons; pilot/prereg/equalbudgets/seeds/drift/ablations/VPA/statistics/scientificplotsXLSX; finaltext/Obsidian/defense/DOCXPDFvisualQA/R01–R18 audit. Fullgoalactive/incomplete.
+1. Runfoundation/diffcheck; commit verified7.0b.1 Protocol/BOdetachedbinding/controller+TrialLedgergeneralization/newunit+HTTPnegative/154unit+5HTTP+strictlogs/note43+MOC/STATE. ThenupdateSTATEresult/Next with actualcommit. Noactivehandles orKubeJobs.
+2. START7.0b.2 implement actual DirectOptimizer perADR0012. Concrete static/random/directPSO/BFO/hybrid; immutabledeclaredphysicalbudget includingbaseline/failures; directjournalnamespacedheader+per-rowproposal(region/context/globalnormalizedposition)/observation/failure; deterministic search_batches replay fromseed and actualfeedback, includingpartialbatch/pendingtrial. No GP fitting/predicted score fordirect, nofakeMeasurement. Extend sharedProposal modes explicitly and keepBOjournalrejectingdirectmodes. Addstrictnumeric/replay/crash/header/budget/context tests.
+3. Direct coordinates mustremainGLOBAL; projectglobalrawpoint into activealignedregion (mapparentaxisrealvalue tochildunitcoordinates, clip0..1, region.decode forcouplings), returnspace.encode(actualconfig) forfitness. Persistregioninputforreplay. Feedbackrank isinternalfeasibilityordering, notnumericMeasurement; handlefloatingpoint saturation/overflow. Newcontext forcesbaseline and definedpopulationreset; preserveallpastrecords. Staticanchor comesfromfirstexplicitbaseline, nevercachedmetrics. Partialbatchrows mustnotrepeatphysicaltrials afterrecovery.
+4. Thenstrictschema2 strategyconfigenvelope preservingoldschema1canonicalbytes; commonCLI/model factory/sharedcontroller, newLinuximage/newsession andactualeachstrategysmoke. Oldsessiononline-6-5a frozen9attempts5obs4fails/pendingnone/safe1924484001200448896; old9fLinuximage onlyforitsrecovery. Do notHelmresetmanagedlivefields overboundhistory.
+5. Remainingfullscope: scalableexportbeforelargecomparisons; pilot/prereg/equalbudgets/seeds/drift/ablations/VPA/statistics/scientificplotsXLSX; fulltext/Obsidian/defense/DOCXPDFvisualQA/R01–R18 audit. Goalactive/incomplete. InitialHTTPcalibrationfailurecauseunknown; originalFAILlogretained, preservationfixture nowkeepsfuturefailures.
 
 ## Команды и ограничения среды
 

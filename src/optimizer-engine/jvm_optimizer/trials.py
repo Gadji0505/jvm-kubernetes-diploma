@@ -18,7 +18,8 @@ from .domain import Configuration, Measurement, SearchSpace, finite, integer
 from .journal import Journal, canonical, mapping
 from .memory_events import MemoryEvents
 from .objective import ObjectivePolicy, SLO, assess
-from .online import OnlineOptimizer, Proposal
+from .online import Proposal
+from .optimizer import TrialOptimizer
 from .telemetry import PodIdentity
 
 Route = Literal["baseline", "in_place", "rollout", "unapplied"]
@@ -277,7 +278,7 @@ class TrialLedger:
             "accept": decision.accept, "failure": decision.failure})
         return decision
 
-    def _model_record(self, model: OnlineOptimizer, record: TrialRecord) -> bool:
+    def _model_record(self, model: TrialOptimizer, record: TrialRecord) -> bool:
         """Return True only for an identical, already-resolved learning event."""
         decision = record.decision
         if decision is None:
@@ -302,7 +303,7 @@ class TrialLedger:
                 raise ValueError("Model learned an observation for a failed controller trial")
         return False
 
-    def revoke(self, operation_id: str, reason: str, model: OnlineOptimizer) -> None:
+    def revoke(self, operation_id: str, reason: str, model: TrialOptimizer) -> None:
         """Safety veto before learning; preserve the original valid observation."""
         record = self._active(operation_id)
         self.verify_model(model)
@@ -310,7 +311,7 @@ class TrialLedger:
             raise ValueError("Acceptance cannot be revoked after model resolution")
         self._append({"kind": "trial_revoke", "operation_id": operation_id, "reason": reason})
 
-    def complete(self, operation_id: str, model: OnlineOptimizer, actual: Configuration) -> TrialRecord:
+    def complete(self, operation_id: str, model: TrialOptimizer, actual: Configuration) -> TrialRecord:
         """Call only after remote finalization; model tell/fail precedes terminal fsync."""
         record = self._active(operation_id)
         self.verify_model(model)
@@ -331,7 +332,7 @@ class TrialLedger:
         self._append(event)
         return self._records[-1]
 
-    def verify_model(self, model: OnlineOptimizer) -> None:
+    def verify_model(self, model: TrialOptimizer) -> None:
         """Check both streams, allowing only the documented inter-journal gaps."""
         if model.space != self.space or model.slo != self.slo or model.policy != self.policy:
             raise ValueError("Model and controller objective/search policies disagree")

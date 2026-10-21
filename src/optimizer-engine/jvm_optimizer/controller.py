@@ -20,7 +20,7 @@ from .domain import ChangeLimits, Configuration, LoadContext, finite, integer
 from .journal import Journal, mapping
 from .kubernetes import KubernetesClient, KubernetesError, RuntimeReader, RuntimeSnapshot, WorkloadRef, object_identity
 from .objective import assess
-from .online import OnlineOptimizer
+from .optimizer import TrialOptimizer
 from .rollout import RolloutActuator, RolloutPolicy, configured_spec, spec_hash
 from .runtime import EngineRuntime
 from .service_route import ServiceIdentity, ServiceRef, ServiceRouteReader
@@ -109,7 +109,7 @@ def _owner(obj: dict[str, object], kind: str) -> str:
     return cast(str, owners[0]["uid"])
 
 
-async def _workload_binding(client: KubernetesClient, workload: WorkloadRef, model: OnlineOptimizer,
+async def _workload_binding(client: KubernetesClient, workload: WorkloadRef, model: TrialOptimizer,
                              collector: TelemetryCollector, service_url: str, program: TrafficProgram,
                              policy: ControllerPolicy, traffic_service: ServiceRef, engine_runtime: EngineRuntime) -> dict[str, object]:
     """Normalize ONLY six managed fields; bind the rest plus actual image identities.
@@ -158,15 +158,19 @@ async def _workload_binding(client: KubernetesClient, workload: WorkloadRef, mod
         raise ValueError("Warmup must cover rate history and one complete scrape step")
     if sum(s.duration_s for s in program.stages) < max(model.slo.min_duration_s, 2 * collector.policy.step_s):
         raise ValueError("Traffic window is shorter than the measurement protocol")
-    return {"schema": 1, "workload": asdict(workload), "deployment_uid": uid,
+    binding: dict[str, object] = {"schema": 1, "workload": asdict(workload), "deployment_uid": uid,
         "normalized_spec": spec_hash(configured_spec(spec, workload.container, policy.baseline)), "image_ids": sorted(images),
         "kubernetes_origin": client.base_url, "prometheus_origin": collector.client.base_url,
         "service_origin": service_url.rstrip("/"), "program": asdict(program), "controller_policy": asdict(policy),
-        "window_policy": asdict(collector.policy), "online_options": asdict(model.options), "gp": asdict(model.gp_parameters),
+        "window_policy": asdict(collector.policy),
         "traffic_service_ref": asdict(traffic_service), "engine_runtime": asdict(engine_runtime)}
+    options = model.binding_options
+    if set(options) & set(binding):
+        raise ValueError("Optimizer policy cannot override workload or runtime binding fields")
+    return {**binding, **options}
 
 
-async def controller_binding(client: KubernetesClient, workload: WorkloadRef, model: OnlineOptimizer,
+async def controller_binding(client: KubernetesClient, workload: WorkloadRef, model: TrialOptimizer,
                              collector: TelemetryCollector, service_url: str, program: TrafficProgram,
                              policy: ControllerPolicy, *, traffic_service: ServiceRef,
                              engine_runtime: EngineRuntime | None = None) -> dict[str, object]:
@@ -180,7 +184,7 @@ async def controller_binding(client: KubernetesClient, workload: WorkloadRef, mo
 class OnlineController:
     """Caller owns opened clients/journals; run owns one Lease until recovery ends."""
 
-    def __init__(self, client: KubernetesClient, workload: WorkloadRef, model: OnlineOptimizer,
+    def __init__(self, client: KubernetesClient, workload: WorkloadRef, model: TrialOptimizer,
                  ledger: TrialLedger, operations: Journal, collector: TelemetryCollector,
                  service_url: str, program: TrafficProgram, policy: ControllerPolicy, raw_directory: Path, *,
                  traffic_service: ServiceRef, engine_runtime: EngineRuntime | None = None) -> None:

@@ -1,0 +1,11 @@
+test_optimizer_policy_cannot_override_environment_binding (test_controller_http.ControllerHttpTests.test_optimizer_policy_cannot_override_environment_binding) ... Executing <Task pending name='Task-6' coro=<ControllerHttpTests.test_optimizer_policy_cannot_override_environment_binding() running at C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\integration\test_controller_http.py:245> wait_for=<_OverlappedFuture pending cb=[Task.task_wakeup()] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\windows_events.py:605> cb=[_run_until_complete_cb() at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:181] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:100> took 0.235 seconds
+ok
+test_baseline_initial_and_bayesian_trials_use_real_http_and_new_measurements (test_controller_http.ControllerHttpTests.test_baseline_initial_and_bayesian_trials_use_real_http_and_new_measurements) ... ok
+test_new_session_finalizes_durable_accept_without_repeating_the_measurement (test_controller_http.ControllerHttpTests.test_new_session_finalizes_durable_accept_without_repeating_the_measurement) ... ok
+test_new_session_rolls_back_interrupted_applied_trial (test_controller_http.ControllerHttpTests.test_new_session_rolls_back_interrupted_applied_trial) ... ok
+test_check_new_resume_and_recover_are_real_cli_operations (test_cli_http.CliHttpTests.test_check_new_resume_and_recover_are_real_cli_operations) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 25.720s
+
+OK

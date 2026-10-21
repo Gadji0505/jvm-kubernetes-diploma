@@ -234,6 +234,24 @@ class ControllerFixture(protocol.ActuationFixture):
 
 
 class ControllerHttpTests(ControllerFixture):
+    async def test_optimizer_policy_cannot_override_environment_binding(self):
+        # Adversarial concrete selector tests the extension boundary; HTTP
+        # adapters, workload attestation and journal implementation remain real.
+        class ConflictingPolicy(OnlineOptimizer):
+            @property
+            def binding_options(self):
+                return {**super().binding_options, 'deployment_uid': 'foreign'}
+
+        await self.make_controller()
+        self.model.close()
+        self.model = ConflictingPolicy(self.scratch / 'model.jsonl', self.space, self.slo, options=self.options)
+        before = copy.deepcopy(self.target_writes())
+        with self.assertRaisesRegex(ValueError, 'cannot override workload or runtime'):
+            await controller_binding(self.client, self.ref, self.model, self.collector, self.service,
+                self.program, self.policy, traffic_service=self.traffic_service)
+        self.assertEqual(before, self.target_writes())
+        self.assertEqual(0, self.work_requests)
+
     async def test_child_oom_during_resize_rolls_back_before_sending_new_traffic(self):
         controller = await self.make_controller(seed=14)
         await controller.run([1])

@@ -160,6 +160,11 @@ class OnlineOptimizer:
         return [o for o in self.observations if o.proposal.epoch == active_epoch
                 and o.assessment.data_valid][-self.options.history_size:]
 
+    @property
+    def binding_options(self) -> dict[str, object]:
+        """Detached legacy BO policy fields; keep existing controller bindings readable."""
+        return {"online_options": asdict(self.options), "gp": asdict(self.gp_parameters)}
+
     def _features(self, config: Configuration, context: LoadContext) -> tuple[float, ...]:
         return self.space.encode(config) + context.features()
 
