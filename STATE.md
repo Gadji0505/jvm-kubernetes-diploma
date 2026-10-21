@@ -3,9 +3,11 @@
 Дата: 2026-10-21, Europe/Moscow.
 
 ## Current Phase & Step
-VERIFIED7.0b.2 awaitingcommit: concrete DirectOptimizer static/random/PSO/BFO/hybrid, deterministic per-row replay/partialbatch/globalprojection/immutablephysicalbudget. Final168unitPASS6.975s+130HTTPPASS347.360s+strict0/foundation0/diffcheck0. Initialfull130/1failure retainedwith6rawfiles178246bytes; exacttemporal-bracketcauseunresolved, diagnostic addedonly/no guard relaxation,3targetedrepeatsPASS.46Obsidian notes. Allhandles64736/37467/79822terminal0,69836terminal1(originalFAIL). No newclusterJob/image/directJVMtrials.
+COMPLETED7.0b.2 commit38463c7: concrete DirectOptimizer static/random/PSO/BFO/hybrid, deterministic per-row replay/partialbatch/globalprojection/immutablephysicalbudget. Final168unitPASS6.975s+130HTTPPASS347.360s+strict0/foundation0/diffcheck0. Initialfull130/1failure retainedwith6rawfiles178246bytes; exacttemporal-bracketcauseunresolved, diagnostic addedonly/no guard relaxation,3targetedrepeatsPASS.46Obsidian notes. Allhandles64736/37467/79822terminal0,69836terminal1(originalFAIL). No newclusterJob/image/directJVMtrials.
 
 ## Completed
+7.0b.2 committed38463c7: concreteDirectOptimizer5methods/per-rowWAL/partialpopulationreplay/physicalbudget/globalprojection/contextcalibration,14newunit+8newHTTP;168unit+130HTTPfinal+strict0/foundation0/diffcheck0,46notes. Initialfullfailure temporalbracket retained/rawarchive/diagnostic-only enhancement; rootcauseunresolved, noguardrelaxation. Noactivehandles/clusterjobsstarted.
+
 7.0b.1 commite7cbeaf: structuralTrialOptimizer/BOdetachedpolicybinding/noreservedkeyoverride,154unit+5targetedHTTPCLI/strict0/foundation0,45notes. Directimplementationstillpending.
 7.0a committed3b81639: resumablebatchprimitive/4originaltraces/5newtests;153unit+121HTTPfinal+strict0/old9archiveaudit;44notes/ADR0012. FirstHTTPcalibrationfailureunknown logged,diagnostics preservednow.
 6.5f/g committedc227d0a: actualK8sgroupOOM/mainOOMKilled137/noObservation9/safe rollback, independentproofs/prefixes/originalverifierFAILs retained;43notes/foundation0.
@@ -54,6 +56,8 @@ VERIFIED7.0b.2 awaitingcommit: concrete DirectOptimizer static/random/PSO/BFO/hy
 Фаза 4.4 collector: alignment/freshness/cohort, GC quantile, 80 unit + 16 HTTP integration tests и strict types. Коммит `9c5c553`; live collector acceptance остаётся открытым до Kubernetes.
 
 ## Test Status
+LATEST7.0b.2 FINAL:168unitPASS6.975s/130HTTPPASS347.360s/strict0; exec64736/37467/79822terminal0,69836terminal1(original130/1failure). Source committed38463c7. Currentallcheckscompleted/nohandles. Prior RUNNING lines below are superseded; temporal mismatch originalcauseunknown, archived6files178246bytes hashes+FAIL intact.
+
 
 7.0b.2 current: `python -m unittest discover -s tests/unit -v` PASS168tests6.473s (`phase-7-direct-unit-final.txt`); strict Pyright0 (`phase-7-direct-types-final.txt`). Added independent numerical row-driver PASS across PSO/BFO/hybrid25post-baseline trials each, projectedactualcoordinates/failure/infeasiblefeedback (`phase-7-direct-batch-driver.txt`). FullHTTPsession69836 stillRUNNING, mustpoll. Initial strict3errors log retained, correctedtypeannotations/no test weakened. FoundationPASS0/diffcheck0. Newnote44+MOC/ADR/README/thesis03,46notes; notyetcommitted.
 7.0b.1 FINAL:154unitPASS3.962s/strictPyright0;5targetedHTTPCLIPASS25.720s(42720terminal0), bindingcollision negative/BO baselineinitialbayesian/durableacceptreopen/interruptedrollback/CLInewresumerecover. Detacheddescriptor mutation/header/reopen unitPASS. Thisstep5targetednotfull122discovery; previous3b81639full121PASS retained. Noactivehandle/Job. NewTrialOptimizerProtocol istypinginterface, notdirectimplementation.
@@ -122,6 +126,8 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 Историческая ошибка первичной инвентаризации (Docker Engine отсутствовал) устранена; актуальные runtime-проверки приведены выше. Текущая ветка codex/jvm-online-optimization, HEAD eab8908 при возобновлении, рабочее дерево было чистым.
 
 ## Obsidian Sync
+7.0b.2:44_Durable_direct_поиск_и_физический_бюджет+MOC/43/ADR0012/README/thesis03,46notes. Rankmath/globalprojection/line-map/replay/realchildcrash/failurebudget and retainedtemporaltestfailure explained. Committed38463c7.
+
 7.0b.1:43_Контракт_оптимизатора_и_safety_controller+MOC,45notes. ExplicitlydistinguishesimplementedBO/typingcontract and futuredurabledirectadapter.
 7.0a:42_Поиск_с_ожиданием_реальных_оценок+MOC,44notes. ADR0012accepteddesign explicitlymarks durable directmodel/CLI/controller integrationpending.
 6.5f/g:41_OOM_в_Kubernetes_и_родительская_cgroup +MOC/thesis04/06/README/runnerdocs,43notes. Explains parent/local event semantics, guard failure audit, allHTTPsuccess but invalid route, exactsafe8.
@@ -145,8 +151,8 @@ Docker: `python scripts/smoke_docker.py`: PASS, 8/8 запросов, UID 999, c
 26заметок: добавлены23_OTLP_и_единый_идентификатор_JVM и24_Grafana_и_проверка_данных; MOC, ADR0005, README, target-service/monitoring инструкции и thesis03/06 обновлены. Документированы protobuf/503, cumulative/units, jobseparation,actualPodUUID mapping, dashboardmath, SQLiteWAL и визуальнаяQA. Полный построчныйwalkthrough всехфайлов,04/05 иэксперименты ещё открыты.
 
 ## Next Immediate Action
-1. FullHTTP rerun execsession64736 TERMINAL0:130tests347.360s. Initialfull69836 TERMINAL1:130tests340.630s/1oldfrozenremeasurefailure; all8directtestsPASS. Original6files178246bytes+hashmanifest archived docs/evidence/phase-7-direct-http-failure/. Actualreason RuntimeWindow doesnotbracketdrain, exactboundsnotloggedoriginally; do notclaimclockcause/fix. Addedfourtimestampdiagnostic,3targetedrepeatsPASS26.122s; unit168PASS6.975s/strict0 session37467terminal0. Nootherhosthandles/clusterJobsstartedthisstep. Keepengineunchangeduntilfullsuiteends.
-2. FinalREADME/ADR/note44/STATE/evidenceupdatedwithactual130PASS; finishfoundation/diffcheck thencommit direct.py/online.py/telemetrydiagnostic/tests/evidence/docs. Obsidian44+MOC/43,46notes; initialFAILsretained. No commitforcurrentstepyet; HEADbe9486d.
+1. Read STATE/ROADMAP/gitstatus. Step7.0b.2 committed38463c7, final168unit/130HTTP/strict0/foundation0,46notes. Allhosthandles terminal, no clusterJob/image changed. Do not rerun completed tests unless newchanges/failure/concern justifies. Initial temporal-bracket failure cause remainsunknown; sixoriginalrawfiles/FAILlog retained, strict guard unchanged. Newerror diagnostics containfourtimestamps for future diagnosis.
+2. START7.0c by updating STATE, then inspect configuration.py/cli.py/test_configuration.py/test_cli_http.py/render_optimizer_job.py/verify_online_session.py and implement strictstrategyenvelope below. Preserve schema1 canonicalbytes and oldBOheader; capture currentexamplecanonical goldenhash beforechange. No duplicatephysicalfaultcampaign.
 3. Nextstep7.0c: strict schema2 direct config envelope in configuration.py, containing schema1 RunConfiguration execution + DirectOptions strategy; neveradddefaults tolegacyRunConfiguration orchangeitscanonicalbytes/BOheader. Add envelope type/closed constructors/schema dispatch/execution unwrap and make_optimizer factory returning concrete BO/directcontextmanager. Test5methods/strictunknownboolenum/budgets/roundtrip/legacygoldencanonicalhash/headers.
 4. Adapt cli.py snapshot/hash tofullouterdocument, execution usesinner settings; immutableDirectOptions.total_trials is declaredphysicalB, requestedpartialTOTAL<=B inclbaseline/failures. Rejectoverbudget beforeAPI/traffic; defaultdirectnewTOTAL=B, resumekeeppriorpartial/fullscheduleexplicit. LegacyBOschedule semanticsunchanged. Renderer render_optimizer_job.py usesinnernamespace/traffic butfullouterConfigMap; verify_online_session.py usesfactory andexplicitpinnedruntimeevidence insteadofhardcodedphase6only. TestactualdirectCLInew/resume/recoverandfailurepaths/oldBOunchanged, strict0.
 5. NewLinuximage/provenance/importphase7filenames andNEWsessions/actualeachstrategybaseline+candidates/exportaudit. Preservephase6 9f historicalimage/provenance; oldsessiononline-6-5a frozen9attempts5obs4fails/pendingnone/safe1924484001200448896, recoveroldimageonly. Do notHelmresetmanagedlivefields overboundhistory. NoactualdirectJVMtrialsorcomparativeclaims yet.
