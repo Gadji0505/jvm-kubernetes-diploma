@@ -1,0 +1,11 @@
+test_actual_trace_executes_pso_and_chemotaxis (test_hybrid_physical_audit.HybridPhysicalAuditTests.test_actual_trace_executes_pso_and_chemotaxis) ... ok
+test_changed_initial_best_feedback_breaks_recorded_hybrid_motion (test_hybrid_physical_audit.HybridPhysicalAuditTests.test_changed_initial_best_feedback_breaks_recorded_hybrid_motion) ... ok
+test_changed_initial_pso_or_chemotaxis_coordinate_is_detected (test_hybrid_physical_audit.HybridPhysicalAuditTests.test_changed_initial_pso_or_chemotaxis_coordinate_is_detected) ... ok
+test_resealed_configuration_change_is_not_same_campaign (test_hybrid_physical_audit.HybridPhysicalAuditTests.test_resealed_configuration_change_is_not_same_campaign) ... ok
+test_resume_preserves_original_three_journals_verbatim (test_hybrid_physical_audit.HybridPhysicalAuditTests.test_resume_preserves_original_three_journals_verbatim) ... ok
+test_self_consistent_foreign_journal_header_cannot_replace_prefix (test_hybrid_physical_audit.HybridPhysicalAuditTests.test_self_consistent_foreign_journal_header_cannot_replace_prefix) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.571s
+
+OK

@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "session": "direct-hybrid-7-0e",
+  "journals": [
+    {
+      "path": "operations.jsonl",
+      "prefix_bytes": 1145,
+      "final_bytes": 1384135,
+      "prefix_sha256": "8890f744fd46df1676ececcc8c19df736f1379cb0f827cfddbc107b8e5ebf87e",
+      "prefix_events": 2,
+      "final_events": 90
+    },
+    {
+      "path": "model.jsonl",
+      "prefix_bytes": 304,
+      "final_bytes": 9813,
+      "prefix_sha256": "d38cf6735058d0356e056875565b840722040fa1382d8971890235635dde63a4",
+      "prefix_events": 1,
+      "final_events": 13
+    },
+    {
+      "path": "trials.jsonl",
+      "prefix_bytes": 3000,
+      "final_bytes": 23885,
+      "prefix_sha256": "efe77f5c748716b0923ce8d4f7d008dede98dd319bb7fbd4edb0a9bae0c7e7c0",
+      "prefix_events": 1,
+      "final_events": 31
+    }
+  ],
+  "configuration_unchanged": true,
+  "scope": "Both original exports and three hash chains verified; same campaign configuration and byte-exact preserved prefixes. Complements final physical audit, not an algorithm performance claim."
+}

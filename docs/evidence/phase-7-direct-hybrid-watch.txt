@@ -9,3 +9,20 @@
 {"at":"2026-10-29T07:54:06.1845130Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
 {"at":"2026-10-29T07:54:36.2979888Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
 {"at":"2026-10-29T07:55:06.4259144Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
+{"at":"2026-10-29T07:55:36.5293329Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
+{"at":"2026-10-29T07:56:06.6402565Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
+{"at":"2026-10-29T07:56:36.7423564Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
+{"at":"2026-10-29T07:57:06.8818185Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
+{"at":"2026-10-29T07:57:36.9954370Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
+{"at":"2026-10-29T07:58:07.0972748Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
+{"at":"2026-10-29T07:58:37.2211226Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
+{"at":"2026-10-29T07:59:07.3209252Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
+{"at":"2026-10-29T07:59:37.4239258Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
+{"at":"2026-10-29T08:00:07.5320363Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
+{"at":"2026-10-29T08:00:37.6416605Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
+{"at":"2026-10-29T08:01:07.7436210Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
+{"at":"2026-10-29T08:01:37.8453784Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
+{"at":"2026-10-29T08:02:07.9517237Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
+{"at":"2026-10-29T08:02:38.0511522Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
+{"at":"2026-10-29T08:03:08.1729166Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":1,"ready":1,"succeeded":null,"failed":null,"conditions":null}
+{"at":"2026-10-29T08:03:38.2730472Z","uid":"b7bc92f8-6969-4634-bf05-96e29c0360e3","active":null,"ready":0,"succeeded":1,"failed":null,"conditions":[{"lastProbeTime":"2026-10-29T08:03:23Z","lastTransitionTime":"2026-10-29T08:03:23Z","message":"Reached expected number of succeeded pods","reason":"CompletionsReached","status":"True","type":"SuccessCriteriaMet"},{"lastProbeTime":"2026-10-29T08:03:23Z","lastTransitionTime":"2026-10-29T08:03:23Z","message":"Reached expected number of succeeded pods","reason":"CompletionsReached","status":"True","type":"Complete"}]}

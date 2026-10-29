@@ -199,3 +199,26 @@ Baseline уже выбрана прежней BO кампанией; слаба�
 
 Пять regression tests покрывают реальные snapshots, отрицательные копии и отсутствие trial в исходном отказе. Fullunit184PASS10.088s; explicit strict0errors. Исходные typing diagnostics сохранены отдельно. Resume Job UIDb7bc92f8-6969-4634-bf05-96e29c0360e3 использует ту же direct-hybrid-7-0e сессию, configuration и pinned runtime; измерительные результаты на данном этапе ещё не заявлены. Во время функционального запуска выполнялись host unit tests, что дополнительно запрещает трактовать его как изолированное сравнение производительности.
 После разбора отказа preflight дополнен verify_completed_intents: terminal state/UID/spec fingerprint проверяются до создания campaign files. Regression на реальных snapshots подтверждает отклонение обнаруженного конфликта и допуск состояния после явного архивирования. Итоговый полный unit-набор185PASS11.455s, шесть целевых checksPASS; strict обоих операторских скриптов0errors. Recovery guard внутри frozen engine не изменён.
+
+## 4.16. Физический direct hybrid и проверяемое продолжение сессии
+
+Resume Job UIDb7bc92f8-6969-4634-bf05-96e29c0360e3 завершился29.10.2026 в08:03:23Z за874s:6attempts/6observations/0failed trials/pendingnull, optimizer exit0/restart0. Сессия direct-hybrid-7-0e и configuration не пересоздавались. Исходная initialization error из§4.15 сохранена, но не выдаётся за физическую попытку с измеренным J. Pinned source819e/image07b03, B6/pop2/seed17,40s warmup60s measurement20RPS неизменны.
+
+| Trial | Xms/Xmx MiB | CPU req/lim m | RAM req/lim MiB | p95, ms | J | Keep |
+|---|---|---|---|---:|---:|---|
+|1|192/448|400/1200|448/896|3.384071|0.338384071|True|
+|2|128/576|350/500|704/1280|3.533647|0.418533647|False|
+|3|128/320|600/900|768/1280|4.045038|0.544045038|False|
+|4|128/576|350/500|704/1280|3.636513|0.418636513|False|
+|5|128/448|500/700|640/1280|3.687374|0.453687374|False|
+|6|128/576|350/500|704/1280|3.485164|0.418485164|False|
+
+Все6окон имеют800warmup+1200measured successes:4800+7200успешных HTTP, failed/dropped0,13/13fresh steps/coverage1, kernelOOMdelta0/restarts0. Пять candidates физически применены и откатились по худшему J. Четыре уникальные конфигурации, в том числе свежие повторные измерения trials2/4/6. Actual candidate desired/status resources и JVM heap до/после каждого окна, raw counts/quantiles/kernel/route и конечная safe-конфигурация через API/JVM/cgroups независимо проверены.
+
+Независимый equation audit воспроизвёл initial2, PSO2 с inertia0.7 и chemotaxis1 с step0.0432, seed1026 и max raw coordinate error0.0. Trial6 оценивает только первую строку активной популяции из-за оставшегося бюджета. Он улучшил fitness частицы0 относительно trial4, но повторного swim после этого нет. Reproduction и dispersal не достигнуты. Доказано исполнение обеих численных ветвей на реальных измерениях; полнота поздних стадий и сравнительная эффективность этим запуском не установлены.
+
+Readonly export сохранил13source files4908609bytes. Дополнительный verify_session_continuity.py подтвердил неизменную configuration и byte-exact prefixes трёх журналов относительно initial-failure export: operations1145→1384135bytes/2→90events; model304→9813bytes/1→13events; trials3000→23885bytes/1→31events. Сохранены исходные error events и hash chains. Шесть новых tests проверяют реальный trace, изменённые координаты/feedback и самосогласованные копии с чужим journal header или изменённой configuration. Fullunit191PASS7.856s, strict нового continuity auditor0errors. Source/core engine не изменён; нового полного HTTP regression run не заявляется.
+
+Источники: docs/evidence/phase-7-direct-hybrid/{verification.json,direct-physical-proof.json,chemotaxis-equations-proof.json,continuity-proof.json,direct-windows.csv,actual-target.json}. Во время функционального запуска выполнялись host unit tests. BO-selected baseline, малый budget/arrival rate и различия JVM состояния запрещают интерпретацию этой таблицы как доказательства превосходства hybrid над другими методами.
+
+В docs/research-protocol.md сохранён проект основного протокола: пилот давления/прогрева/дисперсии, равные бюджеты физических попыток, отдельный режим VPA, randomized blocks, JVM/resources/joint абляции, independent validation и CI. Он не является уже замороженной пререгистрацией или результатом сравнения. Предложенный B97/pop4 оставляет оценки после четвёртого reproduction cycle при постоянном контексте; параметры пилота и число повторов ещё должны быть определены. Перед основными кампаниями обязательна масштабируемая замена нынешнего logs-based export64MiBraw/6MiBgzip.
