@@ -1,0 +1,6 @@
+c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\retire_completed_maintenance_intent.py
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\retire_completed_maintenance_intent.py:56:9 - error: Type of "append" is partially unknown
+    Type of "append" is "(object: Unknown, /) -> None" (reportUnknownMemberType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\retire_completed_maintenance_intent.py:62:9 - error: Type of "append" is partially unknown
+    Type of "append" is "(object: Unknown, /) -> None" (reportUnknownMemberType)
+2 errors, 0 warnings, 0 informations

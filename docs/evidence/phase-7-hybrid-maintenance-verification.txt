@@ -1,0 +1,1 @@
+PASS same Deployment UID and identical full spec except restart annotation; 2 updated Ready replicas

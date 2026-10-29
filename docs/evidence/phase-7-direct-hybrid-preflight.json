@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "at": 1793259817.7354393,
+  "method": "hybrid",
+  "physical_budget": 6,
+  "baseline": {
+    "xms_mib": 192,
+    "xmx_mib": 448,
+    "cpu_request_m": 400,
+    "cpu_limit_m": 1200,
+    "memory_request_mib": 448,
+    "memory_limit_mib": 896
+  },
+  "pods": [
+    {
+      "pod": "jvm-platform-target-56f5ff56b7-p7scm",
+      "uid": "b44973b3-87a5-468d-ba49-b661294c994b",
+      "container_id": "containerd://b1d63ac7b36756d40d07c16f447a4db0bb74ed8db600fd4509f0d525e513a039",
+      "configuration": {
+        "jvmRunId": "b44973b3-87a5-468d-ba49-b661294c994b-8e456370-c48b-4580-bfad-fe22d457bece",
+        "javaVersion": "21.0.11+10-LTS",
+        "initialHeapBytes": 201326592,
+        "maximumHeapBytes": 469762048,
+        "availableProcessors": 2,
+        "collectors": [
+          "G1 Young Generation",
+          "G1 Concurrent GC",
+          "G1 Old Generation"
+        ],
+        "memoryEvents": {
+          "available": true,
+          "unavailableReason": null,
+          "cgroupPath": "/",
+          "eventsFile": "/sys/fs/cgroup/memory.events.local",
+          "scope": "cgroup_v2_local",
+          "oomEvents": 0,
+          "oomKills": 0,
+          "maxEvents": 0,
+          "observedAtEpochMillis": 1793259815519
+        }
+      },
+      "resources": {
+        "cpu_request_m": 400,
+        "cpu_limit_m": 1200,
+        "memory_request_bytes": 469762048,
+        "memory_limit_bytes": 939524096
+      },
+      "cpu_quota": 120000,
+      "cpu_period": 100000,
+      "memory_max": 939524096,
+      "kernel_memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "jar_sha256": "7d6964c3e62e585d6f13e420704d324c2d5afcc980be3f99d3d70ac195ba4350"
+    },
+    {
+      "pod": "jvm-platform-target-56f5ff56b7-qkqq2",
+      "uid": "86554845-a872-4051-8df1-ac9641549417",
+      "container_id": "containerd://57029618fdc3b8213800980d1fd9a813295bc17b1adc714ad95882e55b5a8921",
+      "configuration": {
+        "jvmRunId": "86554845-a872-4051-8df1-ac9641549417-79fcda35-e05b-4d26-a3a3-ef162f97a926",
+        "javaVersion": "21.0.11+10-LTS",
+        "initialHeapBytes": 201326592,
+        "maximumHeapBytes": 469762048,
+        "availableProcessors": 2,
+        "collectors": [
+          "G1 Young Generation",
+          "G1 Concurrent GC",
+          "G1 Old Generation"
+        ],
+        "memoryEvents": {
+          "available": true,
+          "unavailableReason": null,
+          "cgroupPath": "/",
+          "eventsFile": "/sys/fs/cgroup/memory.events.local",
+          "scope": "cgroup_v2_local",
+          "oomEvents": 0,
+          "oomKills": 0,
+          "maxEvents": 0,
+          "observedAtEpochMillis": 1793259816457
+        }
+      },
+      "resources": {
+        "cpu_request_m": 400,
+        "cpu_limit_m": 1200,
+        "memory_request_bytes": 469762048,
+        "memory_limit_bytes": 939524096
+      },
+      "cpu_quota": 120000,
+      "cpu_period": 100000,
+      "memory_max": 939524096,
+      "kernel_memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "jar_sha256": "7d6964c3e62e585d6f13e420704d324c2d5afcc980be3f99d3d70ac195ba4350"
+    }
+  ],
+  "deployment_uid": "e54c279e-5c1e-4399-ba01-fec94cab87f3",
+  "service_uid": "249aaa17-b0af-4a88-b6ff-2acbdc601b60",
+  "prometheus_service_uid": "6f0b51d3-fded-472b-bfae-faa2f0500739",
+  "config_sha256": "d20f0c4a06645077a467a976011cff0bf997114d2d116c05bb971cb8a307ae8e",
+  "scope": "Read-only owned target/JVM/kernel/API preflight and new full-window functional config; not a comparison or API authentication/traffic proof"
+}

@@ -1,0 +1,1 @@
+PASS archived completed intent; unchanged live spec; guarded CAS retirement; writer Lease released

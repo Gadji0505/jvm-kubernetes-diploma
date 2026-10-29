@@ -1,0 +1,1 @@
+{"status": "error", "error_type": "RecoveryRequired", "error": "Deployment spec/UID changed outside rollout intent"}

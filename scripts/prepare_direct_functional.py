@@ -18,8 +18,30 @@ from jvm_optimizer.configuration import parse_configuration
 from jvm_optimizer.domain import Configuration
 from jvm_optimizer.kubernetes import ContainerResources
 from jvm_optimizer.memory_events import MemoryEvents
+from jvm_optimizer.actuation import INTENT_ANNOTATION, ROLLOUT_ANNOTATION, ResourceIntent
+from jvm_optimizer.rollout import RolloutIntent, spec_hash
+from jvm_optimizer.journal import mapping
 
 SELECTOR = 'app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target'
+
+
+def verify_completed_intents(deployment: dict[str, object]) -> None:
+    metadata = mapping(deployment['metadata'], 'deployment metadata')
+    annotations = mapping(metadata.get('annotations', {}), 'deployment annotations')
+    spec = mapping(deployment['spec'], 'deployment spec')
+    if ROLLOUT_ANNOTATION in annotations:
+        rollout = RolloutIntent.decode(annotations[ROLLOUT_ANNOTATION])
+        if rollout.state not in ('accepted', 'rolled_back'):
+            raise ValueError('Pending rollout intent requires recovery before a new campaign')
+        expected = rollout.candidate_spec if rollout.state == 'accepted' else rollout.rollback_spec
+        if rollout.deployment_uid != metadata['uid'] or spec_hash(expected) != spec_hash(spec):
+            raise ValueError('Completed rollout intent differs from live spec; explicit maintenance is required')
+    if INTENT_ANNOTATION in annotations:
+        resource = ResourceIntent.decode(annotations[INTENT_ANNOTATION])
+        if resource.state not in ('accepted', 'rolled_back'):
+            raise ValueError('Pending resource intent requires recovery before a new campaign')
+        if resource.deployment_uid != metadata['uid'] or resource.spec_fingerprint != spec_hash(spec):
+            raise ValueError('Completed resource intent differs from live spec')
 
 
 def main() -> None:
@@ -41,6 +63,7 @@ def main() -> None:
     vpas = json.loads(kubectl('-n', 'jvm-opt', 'get', 'vpa', '-o', 'json'))['items']
     assert all(vpa['spec'].get('updatePolicy', {}).get('updateMode') == 'Off' for vpa in vpas)
     deployment = json.loads(kubectl('-n', 'jvm-opt', 'get', 'deployment', 'jvm-platform-target', '-o', 'json'))
+    verify_completed_intents(deployment)
     assert deployment['metadata']['labels']['app.kubernetes.io/instance'] == 'jvm-platform'
     assert deployment['spec']['replicas'] == deployment['status']['readyReplicas'] == 2
     replica_sets = json.loads(kubectl('-n', 'jvm-opt', 'get', 'replicasets', '-l', SELECTOR, '-o', 'json'))['items']
@@ -50,7 +73,8 @@ def main() -> None:
     assert len(pods) == 2
     target_import = json.loads((ROOT / 'docs/evidence/phase-6-oom-target-import.json').read_bytes())
     jar_sha = hashlib.sha256((ROOT / 'src/target-service/target/target-service-0.1.0.jar').read_bytes()).hexdigest()
-    observations, configurations = [], []
+    observations: list[dict[str, object]] = []
+    configurations: list[Configuration] = []
     for pod in pods:
         assert any(o.get('controller') is True and o['uid'] in owned_rs for o in pod['metadata']['ownerReferences'])
         name, node = pod['metadata']['name'], pod['spec']['nodeName']

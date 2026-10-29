@@ -1,0 +1,9 @@
+test_actual_restart_only_plan_preserves_both_snapshots_and_spec (test_maintenance_intent.MaintenanceIntentTests.test_actual_restart_only_plan_preserves_both_snapshots_and_spec) ... ok
+test_changed_resources_or_identity_or_intent_are_rejected (test_maintenance_intent.MaintenanceIntentTests.test_changed_resources_or_identity_or_intent_are_rejected) ... ok
+test_missing_maintenance_change_or_wrong_durable_baseline_is_rejected (test_maintenance_intent.MaintenanceIntentTests.test_missing_maintenance_change_or_wrong_durable_baseline_is_rejected) ... ok
+test_pending_intent_cannot_be_retired (test_maintenance_intent.MaintenanceIntentTests.test_pending_intent_cannot_be_retired) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.008s
+
+OK

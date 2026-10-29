@@ -1,0 +1,14 @@
+c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\prepare_direct_functional.py
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\prepare_direct_functional.py:102:9 - error: Type of "append" is partially unknown
+    Type of "append" is "(object: Unknown, /) -> None" (reportUnknownMemberType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\prepare_direct_functional.py:103:9 - error: Type of "append" is partially unknown
+    Type of "append" is "(object: Unknown, /) -> None" (reportUnknownMemberType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\prepare_direct_functional.py:108:43 - error: Type of "p" is unknown (reportUnknownVariableType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\prepare_direct_functional.py:115:43 - error: Type of "to_dict" is unknown (reportUnknownMemberType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\prepare_direct_functional.py:118:5 - error: Type of "report" is partially unknown
+    Type of "report" is "dict[str, str | float | Any | int | Unknown | list[Unknown]]" (reportUnknownVariableType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\prepare_direct_functional.py:119:21 - error: Type of "to_dict" is unknown (reportUnknownMemberType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\prepare_direct_functional.py:128:35 - error: Type of "to_dict" is unknown (reportUnknownMemberType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\prepare_direct_functional.py:128:35 - error: Argument type is unknown
+    Argument corresponds to parameter "values" in function "print" (reportUnknownArgumentType)
+8 errors, 0 warnings, 0 informations
