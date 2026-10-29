@@ -1,0 +1,1 @@
+PASS actual Pod and suspended Job export refusal; no exporter/destination; fixture cleanup confirmed

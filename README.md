@@ -59,10 +59,19 @@ Trial8 принят: Xms192/Xmx448MiB, CPU400/1200m, memory448/896MiB. Trial9 в
 
 Нужны функциональные пробы BFO и hybrid с новым закреплённым image; масштабируемый export; пилот нагрузки/дисперсии, пререгистрация, равные бюджеты/повторы/seeds, абляции, nonstationary сценарии, VPA сравнение и независимая validation. Затем — статистика, научные графики/XLSX, итоговые главы, оформление DOCX/PDF и проверка требований R01–R18. Превосходство BO/BFPSO пока не доказано.
 
-Открыть `obsidian_vault` как хранилище Obsidian и начать с `00_MOC/00_Главная_Карта_Диплома.md`. Сейчас55связанных заметок; полный построчный разбор всего проекта и подготовка защиты ещё продолжаются. Результаты курсовых служат материалом анализа, а не новыми измерениями.
+Открыть `obsidian_vault` как хранилище Obsidian и начать с `00_MOC/00_Главная_Карта_Диплома.md`. Сейчас56связанных заметок; полный построчный разбор всего проекта и подготовка защиты ещё продолжаются. Результаты курсовых служат материалом анализа, а не новыми измерениями.
 
 
 Новая physical direct static-сессия проверена отдельно:6attempts/6observations/0failures за645s, одна конфигурация/JVM cohort и6fresh windows. Все4800warmup+7200measured HTTPsuccess,13/13fresh steps в каждом окне, kernelOOMdelta0/restart0.13raw files4647116bytes экспортированы readonly и независимо проверены; [static proof](docs/evidence/phase-7-direct-static/static-proof.json), [CSV](docs/evidence/phase-7-direct-static/static-windows.csv). Разброс p95 2.551–2.803ms при неизменных ресурсах описывает временную вариативность, не преимущество алгоритма. Random physical trace также проверен:6наблюдений/0failures,5реальных rollouts и5rollback по худшему objective,4800+7200success,13/13fresh steps. Final safe восстановлен; [данные](docs/evidence/phase-7-direct-random/direct-physical-proof.json). Это функциональная проверка, не доказательство превосходства метода; PSO physical trace тоже проверен:6observations/0failures,5rollouts+rollback и независимое воспроизведение raw координат с ошибкой0.0; [PSO proof](docs/evidence/phase-7-direct-pso/pso-kinematics-proof.json). BFO также проверен:6observations/0failures, независимые initial/tumble/swim equations совпали с raw trace (ошибка0.0); [BFO proof](docs/evidence/phase-7-direct-bfo/chemotaxis-equations-proof.json). Reproduction/dispersal при B6 не достигнуты; hybrid physical trial завершён через resume той же сессии:6observations/0failures, PSO+BFO equations maxerror0.0 и три byte-exact prefixes исходного отказа проверены; [hybrid proof](docs/evidence/phase-7-direct-hybrid/chemotaxis-equations-proof.json), [continuity](docs/evidence/phase-7-direct-hybrid/continuity-proof.json). Все эти малые запуски функциональные; контролируемое сравнение ещё впереди. [Проект исследовательского протокола](docs/research-protocol.md) ожидает пилота и фиксации параметров.
 
 
 Проверенный static XLSX: [static-functional.xlsx](outputs/01a153c8-9e66-71a2-b8f2-5b5701751e73/static-functional.xlsx). Два листа сохраняют6исходных окон и пересчитывают J с отдельными CPU/RAM/latency contributions; все6значений совпали с журналом, изменение веса CPU корректно меняет расчёт без изменения source. Formula error scan/OOXML cached checks и visual QA пройдены; нативный Excel не запускался. Таблица содержит только static, результаты других методов не подставлены.
+
+
+Потоковый экспорт больших сессий:
+
+```powershell
+& 'C:/Users/User/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' scripts/export_optimizer_stream.py --session direct-hybrid-7-0e --output docs/evidence/next-campaign-stream --provenance docs/evidence/phase-7-direct-runner-import.json
+```
+
+Output должен быть новым. После экспорта нужен независимый verify_online_session.py с подходящим runtime evidence. Проверены две реальные сессии и отдельный80MiB transport corpus; [evidence](docs/evidence/phase-7-stream-large-release-proof.json). Этот тест не является JVM benchmark. Legacy logs exporter сохранён; streaming использует bounded chunks, shared locks, receipt/CRC и UID-precondition cleanup.

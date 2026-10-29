@@ -1,0 +1,10 @@
+test_corruption_and_unsafe_archives_do_not_get_a_pass_report (test_session_stream.SessionStreamTests.test_corruption_and_unsafe_archives_do_not_get_a_pass_report) ... ok
+test_cross_platform_paths_and_unbounded_reads_are_rejected (test_session_stream.SessionStreamTests.test_cross_platform_paths_and_unbounded_reads_are_rejected) ... ok
+test_gzip_truncation_and_crc_are_checked_after_tar_end (test_session_stream.SessionStreamTests.test_gzip_truncation_and_crc_are_checked_after_tar_end) ... ok
+test_raw_file_count_and_session_limits (test_session_stream.SessionStreamTests.test_raw_file_count_and_session_limits) ... ok
+test_recorded_bytes_round_trip_and_compatible_manifest (test_session_stream.SessionStreamTests.test_recorded_bytes_round_trip_and_compatible_manifest) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.146s
+
+OK

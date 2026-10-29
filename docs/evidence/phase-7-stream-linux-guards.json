@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "exclusive-lock",
+      "rejected": true,
+      "error_type": "BlockingIOError",
+      "error": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "case": "symlink",
+      "rejected": true,
+      "error_type": "ValueError",
+      "error": "Symlink in session"
+    },
+    {
+      "case": "fifo",
+      "rejected": true,
+      "error_type": "ValueError",
+      "error": "Nonregular session member"
+    },
+    {
+      "case": "missing-lock",
+      "rejected": true,
+      "error_type": "FileNotFoundError",
+      "error": "[Errno 2] No such file or directory: '/tmp/tmpclo3bi7o/missing-lock/operations.jsonl.lock'"
+    },
+    {
+      "case": "file-count",
+      "rejected": true,
+      "error_type": "ValueError",
+      "error": "Reserved name or file count exceeded"
+    }
+  ],
+  "scope": "Isolated real Linux transport fixtures, not JVM measurements"
+}

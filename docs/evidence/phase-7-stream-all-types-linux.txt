@@ -1,0 +1,8 @@
+c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\verify_stream_large_transport.py
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\verify_stream_large_transport.py:17:6 - error: Import "test_online" could not be resolved (reportMissingImports)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\verify_stream_large_transport.py:17:25 - error: Type of "scratch_directory" is unknown (reportUnknownVariableType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\verify_stream_large_transport.py:40:33 - error: Type of "directory" is unknown (reportUnknownVariableType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\verify_stream_large_transport.py:41:21 - error: Argument type is unknown
+    Argument corresponds to parameter "args" in function "__init__" (reportUnknownArgumentType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\verify_stream_large_transport.py:77:57 - error: Operator ">" not supported for types "object" and "Literal[67108864]" (reportOperatorIssue)
+5 errors, 0 warnings, 0 informations

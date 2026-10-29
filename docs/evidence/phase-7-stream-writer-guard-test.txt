@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\verify_stream_writer_guards.py", line 73, in <module>
+    main()
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\verify_stream_writer_guards.py", line 33, in main
+    created = json.loads(kubectl('create', '-f', '-', '-o', 'json', body=manifest))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\export_optimizer_session.py", line 55, in kubectl
+    raise RuntimeError('Export Kubernetes command failed: ' + result.stderr[-1000:])
+RuntimeError: Export Kubernetes command failed: Error from server (Forbidden): error when creating "STDIN": pods "stream-guard-5c74cb339369" is forbidden: violates PodSecurity "restricted:v1.36": seccompProfile (pod or container "fixture" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+

@@ -1,0 +1,1 @@
+PASS actual Linux exclusive flock, symlink, FIFO, missing lock and file-count guards

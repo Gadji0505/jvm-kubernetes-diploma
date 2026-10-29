@@ -1,0 +1,27 @@
+{
+  "current_sender_sha256": "1d6d3546882a8a37f8200094f69a07821572845d776328363cdb22603ae7e10c",
+  "status": "PASS",
+  "scope": "All 13 source files of both real sessions equal original hashes; no new measurements",
+  "pairs": [
+    {
+      "sender_sha256": "338fc41bc7da75e9b41f821a634daa9aec57bb64a64d2fcbec2d72e1380abc7a",
+      "source_files": 13,
+      "session": "direct-hybrid-7-0e",
+      "old_archive_sha256": "489e2b8cde05a57c604299d05af9eef39f21eea3d53e1d9600e21014c6a3f3ad",
+      "helper_removed": true,
+      "raw_bytes": 4908609,
+      "all_source_bytes_identical": true,
+      "stream_archive_sha256": "e12a955ed2ca98b1dd48a2f32cce6e6bb0e803d2fa81f215e23eb849d8abab03"
+    },
+    {
+      "sender_sha256": "1d6d3546882a8a37f8200094f69a07821572845d776328363cdb22603ae7e10c",
+      "source_files": 13,
+      "session": "direct-bfo-7-0e",
+      "old_archive_sha256": "f5b844b6fa88bd39925044769d710403634a2a735c447d8e9b10eea3f735f725",
+      "helper_removed": true,
+      "raw_bytes": 4895434,
+      "all_source_bytes_identical": true,
+      "stream_archive_sha256": "5c90c7cf5731c10063c2baf23b2981a6201705a57e4aefa65629a36b135c3947"
+    }
+  ]
+}

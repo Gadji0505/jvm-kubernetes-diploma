@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "session": "transport-test-only",
+  "files": [
+    {
+      "path": "configuration.json",
+      "bytes": 3104,
+      "sha256": "5414da85b7a8ea450997204e3b2cc7213865337d4ccdc2ba0dca766b008abb55"
+    },
+    {
+      "path": "model.jsonl",
+      "bytes": 304,
+      "sha256": "d38cf6735058d0356e056875565b840722040fa1382d8971890235635dde63a4"
+    },
+    {
+      "path": "model.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "operations.jsonl",
+      "bytes": 1145,
+      "sha256": "8890f744fd46df1676ececcc8c19df736f1379cb0f827cfddbc107b8e5ebf87e"
+    },
+    {
+      "path": "operations.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "transport-test-only.bin",
+      "bytes": 83886080,
+      "sha256": "e888fc8a4021e8111a1d4a55b856f01e38de36fe4b8b7a0420f2f203f787d258"
+    },
+    {
+      "path": "trials.jsonl",
+      "bytes": 3000,
+      "sha256": "efe77f5c748716b0923ce8d4f7d008dede98dd319bb7fbd4edb0a9bae0c7e7c0"
+    },
+    {
+      "path": "trials.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    }
+  ],
+  "raw_bytes": 83893636,
+  "archive_sha256": "db00d84e1f921626bf3e1258089340de60fcf73a5c4421cb167a2dc7ee0bd42b",
+  "archive_bytes": 83917348,
+  "transport": "exec-stdout-gzip-tar-v2",
+  "chunk_bytes": 1048576,
+  "scope": "80MiB entropy payload plus recorded startup files; transport stress only, no JVM performance observations",
+  "linux": {
+    "sender_maxrss_kib": 24108,
+    "cgroup_memory_max": "134217728"
+  },
+  "receiver_tracemalloc_peak_bytes": 4439654,
+  "source_unchanged": true,
+  "receiver_files_match": true,
+  "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+  "sender_sha256": "1d6d3546882a8a37f8200094f69a07821572845d776328363cdb22603ae7e10c"
+}

@@ -1,0 +1,25 @@
+c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\export_optimizer_stream.py
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\export_optimizer_stream.py:129:32 - error: Argument of type "object" cannot be assigned to parameter "obj" of type "Sized" in function "len"
+    "object" is incompatible with protocol "Sized"
+      "__len__" is not present (reportArgumentType)
+c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\session_archive_stream.py
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\session_archive_stream.py:65:47 - error: Argument type is unknown
+    Argument corresponds to parameter "flags" in function "open" (reportUnknownArgumentType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\session_archive_stream.py:65:61 - error: Type of "O_NOFOLLOW" is unknown (reportUnknownMemberType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\session_archive_stream.py:65:64 - error: "O_NOFOLLOW" is not a known attribute of module "os" (reportAttributeAccessIssue)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\session_archive_stream.py:69:13 - error: Type of "flock" is unknown (reportUnknownMemberType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\session_archive_stream.py:69:19 - error: "flock" is not a known attribute of module "fcntl" (reportAttributeAccessIssue)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\session_archive_stream.py:69:40 - error: Type of "LOCK_SH" is unknown (reportUnknownMemberType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\session_archive_stream.py:69:46 - error: "LOCK_SH" is not a known attribute of module "fcntl" (reportAttributeAccessIssue)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\session_archive_stream.py:69:56 - error: Type of "LOCK_NB" is unknown (reportUnknownMemberType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\session_archive_stream.py:69:62 - error: "LOCK_NB" is not a known attribute of module "fcntl" (reportAttributeAccessIssue)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\session_archive_stream.py:76:18 - error: No overloads for "open" match the provided arguments
+    Argument types: (GzipFile, Literal['w|'], Literal[1048576]) (reportCallIssue)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\session_archive_stream.py:76:84 - error: Type of "archive" is unknown (reportUnknownVariableType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\session_archive_stream.py:86:50 - error: Argument type is unknown
+    Argument corresponds to parameter "flags" in function "open" (reportUnknownArgumentType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\session_archive_stream.py:86:64 - error: Type of "O_NOFOLLOW" is unknown (reportUnknownMemberType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\session_archive_stream.py:86:67 - error: "O_NOFOLLOW" is not a known attribute of module "os" (reportAttributeAccessIssue)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\session_archive_stream.py:96:25 - error: Type of "addfile" is unknown (reportUnknownMemberType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\session_archive_stream.py:111:17 - error: Type of "addfile" is unknown (reportUnknownMemberType)
+17 errors, 0 warnings, 0 informations

@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "kind": "Pod",
+      "fixture_uid": "c50244c1-5768-471d-bf3f-66a7e5711f0e",
+      "refusal": "Refusing active writer pods",
+      "destination_absent": true,
+      "no_exporter_created": true,
+      "pvc_not_mounted": true,
+      "fixture_removed": true
+    },
+    {
+      "kind": "Job",
+      "fixture_uid": "8b8201aa-dae7-4616-a261-db90bba472e3",
+      "refusal": "Refusing active writer jobs",
+      "destination_absent": true,
+      "no_exporter_created": true,
+      "pvc_not_mounted": true,
+      "fixture_removed": true
+    }
+  ],
+  "scope": "Actual API transport guards with nonwriter fixtures; no PVC access and no JVM performance data"
+}

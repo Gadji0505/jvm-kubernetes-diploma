@@ -222,3 +222,20 @@ Readonly export сохранил13source files4908609bytes. Дополнител
 Источники: docs/evidence/phase-7-direct-hybrid/{verification.json,direct-physical-proof.json,chemotaxis-equations-proof.json,continuity-proof.json,direct-windows.csv,actual-target.json}. Во время функционального запуска выполнялись host unit tests. BO-selected baseline, малый budget/arrival rate и различия JVM состояния запрещают интерпретацию этой таблицы как доказательства превосходства hybrid над другими методами.
 
 В docs/research-protocol.md сохранён проект основного протокола: пилот давления/прогрева/дисперсии, равные бюджеты физических попыток, отдельный режим VPA, randomized blocks, JVM/resources/joint абляции, independent validation и CI. Он не является уже замороженной пререгистрацией или результатом сравнения. Предложенный B97/pop4 оставляет оценки после четвёртого reproduction cycle при постоянном контексте; параметры пилота и число повторов ещё должны быть определены. Перед основными кампаниями обязательна масштабируемая замена нынешнего logs-based export64MiBraw/6MiBgzip.
+
+## 4.17. Потоковый экспорт для больших экспериментальных серий
+
+Старый экспорт через base64 в kubectl logs ограничен64MiBraw/6MiBgzip и собирает архив в памяти. Добавлен отдельный export_optimizer_stream.py, сохранивший прежний manifest interface и legacy tool. Standalone sender session_archive_stream.py передаётся в pinned readonly helper через stdin; бинарный stdout exec записывается сразу на диск без текстовой перекодировки. Sender SHA и image/PVC/helper UID сохранены.
+
+Отправитель держит shared nonblocking flock трёх журналов, перечисляет файлы после locks, отвергает symlink/FIFO, читает ограниченными порциями и вычисляет SHA на отправляемых байтах. Receiver проверяет пути/типы/дубликаты/размеры, exact receipt и gzip CRC, распаковывая только в новый staging. Финальная публикация выполняется после успешного exec, проверенного PVC UID и подтверждённого удаления helper с API UID precondition. Default raw limit4GiB/file limit10000/receipt4MiB являются политикой ограничения, а не утверждением о безграничной масштабируемости. Ошибки сохраняют spool/partial без готового output.
+
+| Проверка реальной сессии | Source files | Raw bytes | Gzip bytes | Результат |
+|---|---:|---:|---:|---|
+| Hybrid, первая streaming версия |13|4908609|552877|Все исходные byte hashes совпали, generic audit PASS|
+| BFO, окончательный sender |13|4895434|570343|Все исходные byte hashes совпали, generic audit PASS|
+
+Проверены не только три WAL, но и все13source hashes каждой сессии. Измерения не повторялись и не изменялись. Отдельный transport stress test использовал80MiB entropy bytes и копии startup headers:83893636raw/83917343compressed bytes. Это не набор результатов JVM. При Linux cgroup memory.max134217728bytes sender maxRSS составил24432KiB, peak Python allocations receiver4439718bytes. Tracemalloc не измеряет полный Windows process RSS. Превышены оба прежних лимита, но передача4GiB и полный projected research storage этим тестом не заявляются.
+
+Пять unit tests проверяют actual startup bytes, corrupt receipt/CRC/truncation, traversal/symlink/duplicate/footer order и лимиты. Реальные Linux guards проверены для exclusive flock, symlink, FIFO, missing lock и file count. API fixtures без PVC подтверждают отказ при активном Pod и suspended Job до создания exporter/output; cleanup подтверждён. Первоначальный PodSecurity отказ fixture без seccomp и typing diagnostics сохранены, исправления проверены. Полный unit-набор196PASS7.039s, strict пяти скриптов0errors для Linux/Windows, engine/source819e не менялся. Новый полный HTTP regression run не заявляется.
+
+Источники: docs/evidence/phase-7-stream-equivalence.json, phase-7-stream-large-release-proof.json, phase-7-stream-linux-guards.json, phase-7-stream-writer-guards.json и исходные streaming exports. Таким образом, старый logs cap снят проверенным альтернативным транспортом. Следующий этап — live пилот давления/прогрева/дисперсии, оценка projected storage и фиксация основного сравнительного протокола; исследовательские выводы по-прежнему не подменяются transport tests.
