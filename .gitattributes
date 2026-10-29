@@ -9,3 +9,4 @@ docs/assignment.txt -text
 # path formatting and the original failed unittest progress log contain spaces.
 artifacts/figures/pressure-pilot/pressure-pilot.svg -text -whitespace
 docs/evidence/phase-7-pressure-auditor-tests.txt -text -whitespace
+artifacts/figures/cpu-pilot/cpu-pilot.svg -text -whitespace

@@ -75,3 +75,7 @@ Fault scenarios отдельно: потеря Prometheus/API, OOM, незаве
 ## Pilot checkpoint 1 (не confirmatory data)
 
 MIXED50–800RPS, static independentinitial128/512heap500/1000m512/1024MiB, seed29:155000successes, fixedcohort, audited CPU~0.4cores при800RPS и limit2. Средний CPU не насыщен; падающая latency смешана со временем/JIT/GC, причина не установлена. Следующий пилот должен усилить CPU profile до выбора основного режима; нужны allocation/GC, warmup и independent repeats. Actual request logs291.921258bytes/arrival дают request-only projection~2.27GB дляB97@800RPS/100s, поэтому до main campaign решить storage/archival/retention. Evidence: phase-7-pressure-pilot/pressure-proof.json. Прежние functional traces и этот pilot не включаются в confirmatory estimates.
+
+## Pilot checkpoint 2 (CPU1M)
+
+CPU1000000iterations/allocation0,25–400RPS/staticseed31:77500successes, samecohort, frozen workload headers и independentPromarithmetics проверены. CPU~0.8cores при400RPS из limit2; sustained quota saturation пока не показана. При25RPS подтвержденыzeroGCcounters: percentile не оценивался, а не равен0ms. Следующая bounded calibration — CPU2M/source max2M и200/400/800RPS с сохранением safety failures/partial data. Она не заменяет repeats, GC/warmup и основное сравнение. CPU request-size projection~2.29GB дляB97@800 остаётся сценарием хранения, не измеренной серией.

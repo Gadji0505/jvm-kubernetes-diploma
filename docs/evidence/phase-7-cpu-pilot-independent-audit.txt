@@ -1,0 +1,1 @@
+PASS frozen rates/constant actual configuration+cohort/independent Prometheus arithmetic; 77500.0 actual arrivals; 294.84011612903225 request bytes/arrival

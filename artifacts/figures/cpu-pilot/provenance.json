@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "scope": "One audited CPU sweep; zero GC events displayed without a percentile point",
+  "source_proof_sha256": "fade5baf83b7179b692069a6b29851e63122e07a9abf64239dfeca4e00890158",
+  "source_csv_sha256": "5ee529da1ca8160c3e15750743a231e10e0bb463318457c383ed52886f1fae77",
+  "script_sha256": "17522338b9fcd6b8ae4d71b69a5cfbe37d304f5ce121e0141c6e76e8733b7603",
+  "typed_style_boundary_sha256": "f396b8f1afb9385128076c8968255884d048a0b1347e0ba527e04c8dff0463cc",
+  "matplotlib": "3.11.2",
+  "numeric_series": {
+    "arrival_rps": [
+      25.0,
+      50.0,
+      100.0,
+      200.0,
+      400.0
+    ],
+    "p95_ms": [
+      4.93201729973638,
+      4.695498799825759,
+      4.029852050090388,
+      3.9286939004732897,
+      3.6945451004030905
+    ],
+    "p99_ms": [
+      5.240115340528453,
+      5.108947799253316,
+      4.3336574001274295,
+      4.251474140613478,
+      3.922874110200105
+    ],
+    "cpu_mean_cores": [
+      0.06468419205567763,
+      0.12266086111383599,
+      0.2294428305521553,
+      0.44373755689916183,
+      0.7966798588969835
+    ],
+    "gc_pause_p99_ms": [
+      0.0,
+      2.09365575,
+      2.09365575,
+      2.09365575,
+      2.0919081302960736
+    ],
+    "throttled_fraction": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gc_events_increase": [
+      0.0,
+      2.181897523546311,
+      2.1819173600603348,
+      5.454783481893824,
+      9.818618202014495
+    ]
+  },
+  "gc_percentile_unestimated_rates": [
+    25.0
+  ],
+  "figure_files": {
+    "cpu-pilot.png": "5c535ced5706aa205db393213619ca3bfbc6d2a61e6751a33e4c12a31f4150df",
+    "cpu-pilot.svg": "3f05fdb4c3768bbe56cab8b19a6994649ba611be62037db52ad1989bd7737da0"
+  }
+}

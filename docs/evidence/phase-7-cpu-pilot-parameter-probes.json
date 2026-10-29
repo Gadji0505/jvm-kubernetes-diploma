@@ -1,0 +1,30 @@
+{
+  "probes": [
+    {
+      "pod": "jvm-platform-target-68bc45c785-wfq6f",
+      "response": {
+        "profile": "CPU",
+        "allocatedBytes": 0,
+        "cpuIterations": 1000000,
+        "retainedBytes": 0,
+        "checksum": 1150925608514815854
+      },
+      "at": "2026-10-29T09:19:24.4936306Z",
+      "uid": "74af80c9-20d6-47a3-a1b5-2008fe45fe6b"
+    },
+    {
+      "pod": "jvm-platform-target-68bc45c785-xfqpr",
+      "response": {
+        "profile": "CPU",
+        "allocatedBytes": 0,
+        "cpuIterations": 1000000,
+        "retainedBytes": 0,
+        "checksum": 1150925608514815854
+      },
+      "at": "2026-10-29T09:19:24.5922947Z",
+      "uid": "9a1040a7-91d7-4c46-a4f9-db4254a1a3c1"
+    }
+  ],
+  "scope": "Two API-proxy parameter acceptance requests, not Service performance samples",
+  "status": "PASS"
+}

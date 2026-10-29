@@ -1,0 +1,10 @@
+{
+  "host_c_free_bytes": 39211008000,
+  "at": "2026-10-29T09:19:24.9486407Z",
+  "scope": "Pre-CPU-pilot storage observation; guest virtual space does not imply host physical capacity",
+  "pv_df": [
+    "Filesystem         1B-blocks        Used     Available Use% Mounted on",
+    "/dev/sde       1081101176832 23653675008 1002455146496   3% /var"
+  ],
+  "status": "PASS"
+}

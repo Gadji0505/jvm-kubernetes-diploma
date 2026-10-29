@@ -1,0 +1,18 @@
+{"conditions":null,"succeeded":null,"at":"2026-10-29T09:22:14.3232041Z","active":1,"ready":1,"failed":null,"uid":"5af81bdd-42fd-48f6-a0d7-cbc80a24d641"}
+{"conditions":null,"succeeded":null,"at":"2026-10-29T09:22:44.4809378Z","active":1,"ready":1,"failed":null,"uid":"5af81bdd-42fd-48f6-a0d7-cbc80a24d641"}
+{"conditions":null,"succeeded":null,"at":"2026-10-29T09:23:14.5809048Z","active":1,"ready":1,"failed":null,"uid":"5af81bdd-42fd-48f6-a0d7-cbc80a24d641"}
+{"conditions":null,"succeeded":null,"at":"2026-10-29T09:23:44.6875237Z","active":1,"ready":1,"failed":null,"uid":"5af81bdd-42fd-48f6-a0d7-cbc80a24d641"}
+{"conditions":null,"succeeded":null,"at":"2026-10-29T09:24:14.7942929Z","active":1,"ready":1,"failed":null,"uid":"5af81bdd-42fd-48f6-a0d7-cbc80a24d641"}
+{"conditions":null,"succeeded":null,"at":"2026-10-29T09:24:44.8947768Z","active":1,"ready":1,"failed":null,"uid":"5af81bdd-42fd-48f6-a0d7-cbc80a24d641"}
+{"conditions":null,"succeeded":null,"at":"2026-10-29T09:25:14.9992790Z","active":1,"ready":1,"failed":null,"uid":"5af81bdd-42fd-48f6-a0d7-cbc80a24d641"}
+{"conditions":null,"succeeded":null,"at":"2026-10-29T09:25:45.1017993Z","active":1,"ready":1,"failed":null,"uid":"5af81bdd-42fd-48f6-a0d7-cbc80a24d641"}
+{"conditions":null,"succeeded":null,"at":"2026-10-29T09:26:15.2079881Z","active":1,"ready":1,"failed":null,"uid":"5af81bdd-42fd-48f6-a0d7-cbc80a24d641"}
+{"conditions":null,"succeeded":null,"at":"2026-10-29T09:26:45.2995655Z","active":1,"ready":1,"failed":null,"uid":"5af81bdd-42fd-48f6-a0d7-cbc80a24d641"}
+{"conditions":null,"succeeded":null,"at":"2026-10-29T09:27:15.4134921Z","active":1,"ready":1,"failed":null,"uid":"5af81bdd-42fd-48f6-a0d7-cbc80a24d641"}
+{"conditions":null,"succeeded":null,"at":"2026-10-29T09:27:45.5279395Z","active":1,"ready":1,"failed":null,"uid":"5af81bdd-42fd-48f6-a0d7-cbc80a24d641"}
+{"conditions":null,"succeeded":null,"at":"2026-10-29T09:28:15.6374311Z","active":1,"ready":1,"failed":null,"uid":"5af81bdd-42fd-48f6-a0d7-cbc80a24d641"}
+{"conditions":null,"succeeded":null,"at":"2026-10-29T09:28:45.7417478Z","active":1,"ready":1,"failed":null,"uid":"5af81bdd-42fd-48f6-a0d7-cbc80a24d641"}
+{"conditions":null,"succeeded":null,"at":"2026-10-29T09:29:15.8402026Z","active":1,"ready":1,"failed":null,"uid":"5af81bdd-42fd-48f6-a0d7-cbc80a24d641"}
+{"conditions":null,"succeeded":null,"at":"2026-10-29T09:29:45.9424906Z","active":1,"ready":1,"failed":null,"uid":"5af81bdd-42fd-48f6-a0d7-cbc80a24d641"}
+{"conditions":null,"succeeded":null,"at":"2026-10-29T09:30:16.0458361Z","active":1,"ready":1,"failed":null,"uid":"5af81bdd-42fd-48f6-a0d7-cbc80a24d641"}
+{"conditions":[{"lastProbeTime":"2026-10-29T09:30:35Z","lastTransitionTime":"2026-10-29T09:30:35Z","message":"Reached expected number of succeeded pods","reason":"CompletionsReached","status":"True","type":"SuccessCriteriaMet"},{"lastProbeTime":"2026-10-29T09:30:35Z","lastTransitionTime":"2026-10-29T09:30:35Z","message":"Reached expected number of succeeded pods","reason":"CompletionsReached","status":"True","type":"Complete"}],"succeeded":1,"at":"2026-10-29T09:30:46.1431367Z","active":null,"ready":0,"failed":null,"uid":"5af81bdd-42fd-48f6-a0d7-cbc80a24d641"}

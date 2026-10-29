@@ -279,3 +279,43 @@ Frozen plan/config bytes упакованы в ZIP после завершени
 Request logs45247795bytes/155000arrivals дают291.921258bytes/arrival. Проекция для97окон по100s при800RPS —2265308963bytes (~2.11GiB) только requests, без WAL/telemetry/repeats/temporary copies. Это расчёт по пилотному формату, не измеренный B97 dataset. Он превышает PVC request1GiB; фактический hostPath не делает request доказанной физической квотой. До больших серий обязательны storage/archival/retention решения и проверка free space, без удаления единственной копии raw data.
 
 Источники: docs/evidence/phase-7-pressure-pilot/{verification.json,actual-target.json,pressure-proof.json,pressure-pilot.csv}, phase-7-pressure-plan-snapshot.zip и artifacts/figures/pressure-pilot/{provenance.json,requirements.lock}. Следующие bounded pilots должны отдельно усилить CPU work, затем изучить allocation/GC, warmup durations и fixed-rate repeats. Основной confirmatory protocol и сравнительное преимущество ещё не установлены.
+
+## 4.20. Подготовка отдельного CPU-пилота
+
+После слабого среднего CPU давления MIXED выбран отдельный exploratory workload: profileCPU/cpuIterations1000000/allocationKib0/retainKib0. Java service для CPU отключает явную payload allocation и выполняет зависимый xorshift/add loop с возвратом checksum. Source maximum iterations2000000; pinned actual JAR и отсутствие Deployment command/args/envFrom/WORKLOAD/SPRING overrides проверены. Оба Pod дополнительно приняли один записанный API-proxy probe, вернув CPU/allocatedBytes0/cpuIterations1000000/retainedBytes0. Probe latency не является Service performance sample.
+
+Исходная independent JVM/resources configuration128/512/500/1000/512/1024 сохранена без повторной инициализации; JVM warmed после MIXED. Нулевая явная allocation не означает отсутствия любых HTTP/JVM allocations или GC. Actual preflight снова подтвердил kernel/JAR/Ready/restart0/VPAOff/terminal writers; проверен storage headroom.
+
+Frozen plan docs/pilot-cpu-plan.md: staticB5/seed31,25/50/100/200/400RPS,40s warmup60s measured/cooldown5, concurrency32/timeout5. Planned31000warmup+46500measured arrivals не выдаются за реальные successes. SLO и data-quality/kernel guards сохранены; при отказе не разрешается слепое продолжение ради полного графика.
+
+Plan/config/seal ZIP создан до Job. Canonical config SHA9ede4a8298d8fd28eabc4b98b3a115eaa916bd11e7b986a782ecde79f41698b7. Job UID5af81bdd-42fd-48f6-a0d7-cbc80a24d641 создан один раз и подтверждён Running/restart0, pinned source819e/image07b03. Измерительных выводов до terminal raw audit нет.203unit checks программы уже пройдены; новая configuration проверена offline CLI/server dry-run/real probes, во время нагрузки новые builds/tests не запускаются.
+
+Эта серия меняет workload и использует warmed cohort, поэтому не является causal CPU-vs-MIXED comparison, холодным стартом или независимыми repeats. Следующие решения по pressure range принимаются после actual audit, до freeze основного confirmatory protocol. Большие бюджеты и хранение данных остаются отдельной обязательной частью исследования.
+
+## 4.21. CPU1M: результаты, workload attribution и нулевые GC counters
+
+CPU pilot UID5af81bdd-42fd-48f6-a0d7-cbc80a24d641 завершился за533s:5attempts/5observations/0failed trials/pendingnull, exit0/restart0. Подтверждены31000warmup+46500measured successes, failed/dropped/restarts/kernelOOMdelta0,13/13fresh steps/coverage1 в каждом окне. Все trials являются baseline calibration новых контекстов: конфигурация128/512/500/1000/512/1024 и обе JVM/Pod/container identities неизменны. Финальный API/JVM/kernel state отдельно проверен.
+
+| RPS | Measured successes | HTTP p95 ms | HTTP p99 ms | CPU cores, сумма | GC p99 ms | Max throttle |
+|---:|---:|---:|---:|---:|---|---:|
+|25|1500|4.932017|5.240115|0.064684|Не оценивался: GC increase0|0|
+|50|3000|4.695499|5.108948|0.122661|2.093656|0|
+|100|6000|4.029852|4.333657|0.229443|2.093656|0|
+|200|12000|3.928694|4.251474|0.443738|2.093656|0|
+|400|24000|3.694545|3.922874|0.796680|2.091908|0|
+
+Streaming export сохранил12source files23565197bytes/gzip2990279bytes. Generic hash-chain/model/ledger/raw-count/quantile/kernel/route audit PASS. Дополнительная CPU ветка аудитора проверяет собственный sealed ZIP, CLI scales, actual contexts и raw workload headers: profileCPU,1000000iterations,allocation0/retain0 и RunnerOptions должны совпасть с frozen configuration. Прежняя MIXED ветка сохранила свои строгие проверки. Независимая Prometheus arithmetic также прошла.
+
+В первом measured окне оба gc_count vector доступны и дают0increase; buckets закономерно не запрашивались. Measurement convention gc_pause_p99_ms=0 в этом случае не означает, что реальные GC паузы имели нулевую длительность: percentile пустого распределения не оценивается. Поэтому отдельный CPU figure не рисует GC p99 точку при25RPS. При отсутствии gc_count audit отказывает, а не подставляет0. В остальных окнах increase положителен и может быть дробным из-за Prometheus extrapolation; малое число событий/bucket resolution ограничивают интерпретацию p99.
+
+![CPU1M pilot: HTTP, CPU, GC и throttling](../artifacts/figures/cpu-pilot/cpu-pilot.png)
+
+График300dpiPNG/SVG проверен визуально: подписи/единицы/шкалы читаемы, clipping нет, zero-event GC point отсутствует, confidence intervals не выдуманы. Source CSV/proof hashes и renderer provenance сохранены; numerical JSON не содержит NaN. Аналитическое окружение по-прежнему отделено от engine runtime.
+
+При400RPS CPUmean0.79667986cores=39.83399% суммарного limit2cores. Throttle fraction0 относится к сохранённым свежим grid samples. Исследованный диапазон не показывает насыщения среднего CPU. Снижение latency при росте rate не доказывает causal effect: rate и elapsed JVM time/warmed state смешаны. Это не paired сравнение CPU и MIXED: workloads/rates/seeds различаются. Ресурсная часть J остаётся0.4.
+
+Четыре новых actual-record tests покрывают frozen CPU workload/counts, confirmedzeroGC-vs-missingcounter, повреждённый raw header и чужой MIXED plan. С прежними MIXED regression cases8PASS0.297s; полный unit-набор207PASS8.773s. Strict расширенного аудитора и обоих renderer0errors; source819e не менялся, новый полный core HTTP regression не заявляется.
+
+Request logs22850109bytes/77500arrivals=294.840116bytes/arrival. Экстраполяция формата для гипотетического B97@800RPS/100s даёт~2.29GB только requests; это не измеренный CPU@800 dataset и не latency prediction. Capacity/archival/retention остаются необходимыми до основной серии.
+
+Следующая bounded calibration должна заранее зафиксировать CPU2000000iterations в пределах source maximum и rates200/400/800RPS, сохранив guards. При неуспешной последней calibration нужны actual attempt count, successful prefix, partial raw data и причина safety stop; текущий successful-sweep audit нельзя ослабить ради PASS. После определения pressure knee ещё нужны allocation/GC, warmup и независимые fixed-rate repeats перед confirmatory protocol freeze.

@@ -1,0 +1,28 @@
+{
+  "plan_sha256": "27502e13daa4bf43e29a7a502bc2dc6c3e8ec137131e6423f27cefdf21039447",
+  "allocation_kib": 0,
+  "scope": "Exploratory CPU range calibration, not confirmatory preregistration",
+  "cpu_iterations": 1000000,
+  "job_name": "jvm-optimizer-cpu-pilot-7-1",
+  "rates": [
+    25,
+    50,
+    100,
+    200,
+    400
+  ],
+  "at": "2026-10-29T09:21:41.6881021Z",
+  "canonical_config_sha256": "9ede4a8298d8fd28eabc4b98b3a115eaa916bd11e7b986a782ecde79f41698b7",
+  "status": "FROZEN_BEFORE_JOB_CREATION",
+  "scales": [
+    1.25,
+    2.5,
+    5,
+    10,
+    20
+  ],
+  "session": "cpu-pilot-7-1",
+  "profile": "CPU",
+  "raw_config_sha256": "0bf401f4ea3521de968a97bb77b9eef4ce5c5a0561adac76be732445c5495db9",
+  "retain_kib": 0
+}

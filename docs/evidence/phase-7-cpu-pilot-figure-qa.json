@@ -1,0 +1,16 @@
+{
+  "renderer": "3.11.2",
+  "png_visually_inspected": true,
+  "scope": "Final CPU figure visual inspection and PNG/SVG hash checks",
+  "source_csv_sha256": "5ee529da1ca8160c3e15750743a231e10e0bb463318457c383ed52886f1fae77",
+  "source_proof_sha256": "fade5baf83b7179b692069a6b29851e63122e07a9abf64239dfeca4e00890158",
+  "checks": [
+    "4panels readable",
+    "units and scales labelled",
+    "25RPS no-GC p99 point absent",
+    "no invented CI",
+    "rate-time confounding explicit",
+    "no clipping"
+  ],
+  "status": "PASS"
+}

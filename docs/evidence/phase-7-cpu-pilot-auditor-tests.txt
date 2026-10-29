@@ -1,0 +1,13 @@
+test_changed_raw_workload_header_cannot_match_frozen_cpu_policy (test_cpu_pilot_audit.CpuPilotAuditTests.test_changed_raw_workload_header_cannot_match_frozen_cpu_policy) ... ok
+test_confirmed_zero_gc_is_not_a_missing_counter_default (test_cpu_pilot_audit.CpuPilotAuditTests.test_confirmed_zero_gc_is_not_a_missing_counter_default) ... ok
+test_previous_mixed_plan_cannot_explain_cpu_campaign (test_cpu_pilot_audit.CpuPilotAuditTests.test_previous_mixed_plan_cannot_explain_cpu_campaign) ... ok
+test_real_cpu_sweep_uses_frozen_workload_and_counts (test_cpu_pilot_audit.CpuPilotAuditTests.test_real_cpu_sweep_uses_frozen_workload_and_counts) ... ok
+test_actual_frozen_sweep_and_independent_prometheus_arithmetic (test_pressure_pilot_audit.PressurePilotAuditTests.test_actual_frozen_sweep_and_independent_prometheus_arithmetic) ... ok
+test_altered_frozen_configuration_cannot_explain_pilot (test_pressure_pilot_audit.PressurePilotAuditTests.test_altered_frozen_configuration_cannot_explain_pilot) ... ok
+test_changed_cpu_memory_heap_throttle_answers_break_recorded_reductions (test_pressure_pilot_audit.PressurePilotAuditTests.test_changed_cpu_memory_heap_throttle_answers_break_recorded_reductions) ... ok
+test_corrupted_gc_identity_and_missing_samples_are_rejected (test_pressure_pilot_audit.PressurePilotAuditTests.test_corrupted_gc_identity_and_missing_samples_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.297s
+
+OK

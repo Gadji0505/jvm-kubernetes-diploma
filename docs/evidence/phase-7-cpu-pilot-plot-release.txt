@@ -1,0 +1,1 @@
+PASS CPU PNG/SVG from audited values; confirmed no-GC window has no p99 point; source unchanged
