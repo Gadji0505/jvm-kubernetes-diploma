@@ -1,7 +1,7 @@
 ---
 tags: [experiments, pilot, kubernetes, safety, code]
 aliases: [Почему нельзя сравнивать всё с найденным BO минимумом]
-status: initialization-verified-pressure-pilot-running
+status: initialization-and-pressure-pilot-completed
 created: 2026-10-29
 ---
 
@@ -70,3 +70,6 @@ Job jvm-optimizer-pressure-pilot-7-1, UIDc51c796e-23b3-492a-a4fa-894c5e7cc32c, �
 
 > [!exam]
 > **Почему операторское принятие baseline не считается успешной оптимизацией?** Оно подтверждает готовность/применение заранее выбранной конфигурации, без traffic и J. **Можно ли по одному восходящему sweep выбрать число независимых повторов?** Нет: для variance между кампаниями нужны отдельные повторные blocks. Sweep помогает выбрать следующие нагрузки и обнаружить проблему измерительного конвейера.
+
+
+Завершение: terminal export и actual metrics теперь проверены; результаты и ограничения см. [[56_Результаты_пилота_и_независимые_метрики]].

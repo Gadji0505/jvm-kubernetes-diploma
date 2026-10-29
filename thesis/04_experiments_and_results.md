@@ -251,3 +251,31 @@ Readonly export сохранил13source files4908609bytes. Дополнител
 До начала записаны environment и hashes плана/config. Docker VM имеет12CPU/7966236672bytes RAM;3kind nodes делят эту VM. Host C: свободно39908720640bytes; PV guest df сообщает виртуальное свободное место порядка1TB, что не доказывает такую физическую ёмкость host. PVC request1GiB не заменяет измерение actual available space. После пилота требуется actual bytes/arrival и projected storage для больших серий.
 
 Job UIDc51c796e-23b3-492a-a4fa-894c5e7cc32c создан однократно и подтверждён Running/restart0. Canonical config SHA a74a60e53ecca0a1a59fb64c310ead208b2d1df4c70844bcf4f8095430bd72a9. На данном этапе измерительные результаты пилота ещё не заявляются. Один восходящий sweep не отделяет rate от времени/JIT/GC и не определяет variance между кампаниями; нужны дальнейшие фиксированные повторы/профили/прогрев, после которых основной confirmatory protocol фиксируется отдельно.
+
+## 4.19. Результаты MIXED-пилота и независимый пересчёт метрик
+
+Pressure pilot завершился за533s:5attempts/5observations/0failures/pendingnull, exit0/restart0. Все пять trials являются baseline calibration новых контекстов; конфигурация128/512heap500/1000m512/1024MiB и обе JVM/Pod/container identities оставались неизменны. Подтверждены62000warmup+93000measured successes, failed/dropped/restarts/kernelOOMdelta0 и13/13fresh steps/coverage1 в каждом окне. Экспорт12source files45987564bytes, gzip5913017bytes, выполнен readonly streaming; конечный API/JVM/kernel state проверен.
+
+| RPS | Measured successes | HTTP p95 ms | HTTP p99 ms | CPU cores, сумма | GC p99 ms | Max throttled periods % |
+|---:|---:|---:|---:|---:|---:|---:|
+|50|3000|3.825026|5.018235|0.142747|4.050999|0.636943|
+|100|6000|3.422944|4.003605|0.153132|3.007664|2.512563|
+|200|12000|2.278012|3.273218|0.172324|2.090818|3.571429|
+|400|24000|2.147398|3.424337|0.264208|2.090959|1.886792|
+|800|48000|2.011652|3.073965|0.402270|2.092086|0|
+
+Дополнительно к raw HTTP/count/quantile/kernel/route/replay аудиту разработан независимый arithmetic audit serialized Prometheus responses без вызова production collector. Он повторно проверяет cohort labels, sample time grid/freshness, complete steps, mean суммарного CPU, максимум суммы memory/heap, максимум per-Pod throttle period fraction и p99 из pooled cumulative GC buckets. Все полученные значения совпали с сохранёнными Measurement. GC quantile является histogram estimate, а increase counters могут быть дробными из-за extrapolation; их нельзя выдавать за восстановленные индивидуальные GC events.
+
+Frozen plan/config bytes упакованы в ZIP после завершения, но проверены по hashes seal, записанного до результатов; canonical policy совпала с реально использованной configuration. Это решает newline portability без ретроспективной замены условий. Проверены CLI scales, actual arrival contexts и planned-vs-actual counts. Запросов155000, но независимая серия одна, а не155000повторов алгоритма.
+
+![MIXED pilot: HTTP, CPU, GC и throttling](../artifacts/figures/pressure-pilot/pressure-pilot.png)
+
+Рисунок: один восходящий sweep, по одному окну на rate, без выдуманных CI/smoothing. PNG300dpi/SVG созданы из25точных audited values; подписи/единицы/читаемость/отсутствие clipping визуально проверены. Source CSV/proof hashes сохранены; analysis dependencies и renderer отделены от engine environment. Engine unit checks подтвердили NumPy2.3.5; отдельный Matplotlib3.11.2 analysis environment не меняет pinned Linux runner.
+
+На800RPS средний CPU0.40227cores составляет20.1135% суммарного limit2cores; p95 существенно ниже SLO200ms. Следовательно, средний CPU далёк от quota в исследованном диапазоне. Снижение latency при повышении rate не позволяет установить улучшение от нагрузки: rate и elapsed JVM time/JIT/GC state смешаны. При постоянных requests ресурсный вклад J остаётся0.4, а J=0.4+0.001L95. Изменение J не является экономией ресурсов или успехом нового поиска конфигурации.
+
+Четыре новых regression tests проверяют actual sweep и отрицательные копии Prometheus samples/GC/identity/missing data/frozen configuration. Первоначально тест менял nonpeak memory/heap sample, что могло корректно не менять максимум; проверка исправлена на изменение реального peak. Диагностика сохранена. Полный unit-набор203PASS8.055s; strict обоих независимых аудиторов и отдельного figure builder0errors. Matplotlib style kwargs описаны узким Protocol boundary; строгая проверка численных данных не отключалась. Новый полный core HTTP regression не заявляется: source819e не изменён.
+
+Request logs45247795bytes/155000arrivals дают291.921258bytes/arrival. Проекция для97окон по100s при800RPS —2265308963bytes (~2.11GiB) только requests, без WAL/telemetry/repeats/temporary copies. Это расчёт по пилотному формату, не измеренный B97 dataset. Он превышает PVC request1GiB; фактический hostPath не делает request доказанной физической квотой. До больших серий обязательны storage/archival/retention решения и проверка free space, без удаления единственной копии raw data.
+
+Источники: docs/evidence/phase-7-pressure-pilot/{verification.json,actual-target.json,pressure-proof.json,pressure-pilot.csv}, phase-7-pressure-plan-snapshot.zip и artifacts/figures/pressure-pilot/{provenance.json,requirements.lock}. Следующие bounded pilots должны отдельно усилить CPU work, затем изучить allocation/GC, warmup durations и fixed-rate repeats. Основной confirmatory protocol и сравнительное преимущество ещё не установлены.

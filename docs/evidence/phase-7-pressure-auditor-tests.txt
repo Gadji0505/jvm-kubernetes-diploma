@@ -1,0 +1,29 @@
+test_actual_frozen_sweep_and_independent_prometheus_arithmetic (test_pressure_pilot_audit.PressurePilotAuditTests.test_actual_frozen_sweep_and_independent_prometheus_arithmetic) ... ok
+test_altered_frozen_configuration_cannot_explain_pilot (test_pressure_pilot_audit.PressurePilotAuditTests.test_altered_frozen_configuration_cannot_explain_pilot) ... ok
+test_changed_cpu_memory_heap_throttle_answers_break_recorded_reductions (test_pressure_pilot_audit.PressurePilotAuditTests.test_changed_cpu_memory_heap_throttle_answers_break_recorded_reductions) ... 
+  test_changed_cpu_memory_heap_throttle_answers_break_recorded_reductions (test_pressure_pilot_audit.PressurePilotAuditTests.test_changed_cpu_memory_heap_throttle_answers_break_recorded_reductions) (metric='memory') ... FAIL
+  test_changed_cpu_memory_heap_throttle_answers_break_recorded_reductions (test_pressure_pilot_audit.PressurePilotAuditTests.test_changed_cpu_memory_heap_throttle_answers_break_recorded_reductions) (metric='heap') ... FAIL
+test_corrupted_gc_identity_and_missing_samples_are_rejected (test_pressure_pilot_audit.PressurePilotAuditTests.test_corrupted_gc_identity_and_missing_samples_are_rejected) ... ok
+
+======================================================================
+FAIL: test_changed_cpu_memory_heap_throttle_answers_break_recorded_reductions (test_pressure_pilot_audit.PressurePilotAuditTests.test_changed_cpu_memory_heap_throttle_answers_break_recorded_reductions) (metric='memory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_pressure_pilot_audit.py", line 42, in test_changed_cpu_memory_heap_throttle_answers_break_recorded_reductions
+    with self.assertRaisesRegex(AssertionError, 'Prometheus reduction mismatch'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+======================================================================
+FAIL: test_changed_cpu_memory_heap_throttle_answers_break_recorded_reductions (test_pressure_pilot_audit.PressurePilotAuditTests.test_changed_cpu_memory_heap_throttle_answers_break_recorded_reductions) (metric='heap')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_pressure_pilot_audit.py", line 42, in test_changed_cpu_memory_heap_throttle_answers_break_recorded_reductions
+    with self.assertRaisesRegex(AssertionError, 'Prometheus reduction mismatch'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.128s
+
+FAILED (failures=2)

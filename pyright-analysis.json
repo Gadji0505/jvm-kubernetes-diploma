@@ -1,0 +1,6 @@
+{
+  "include": ["scripts/plot_pressure_pilot.py"],
+  "extraPaths": [".tools/analysis", "scripts"],
+  "typeCheckingMode": "strict",
+  "pythonVersion": "3.12"
+}

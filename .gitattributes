@@ -5,3 +5,7 @@ docs/assignment.txt -text
 *.pdf binary
 *.docx binary
 *.xlsx binary
+# Preserve generated vector bytes referenced by provenance hashes. Matplotlib
+# path formatting and the original failed unittest progress log contain spaces.
+artifacts/figures/pressure-pilot/pressure-pilot.svg -text -whitespace
+docs/evidence/phase-7-pressure-auditor-tests.txt -text -whitespace

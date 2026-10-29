@@ -7,3 +7,11 @@
 {"ready":1,"succeeded":null,"active":1,"uid":"c51c796e-23b3-492a-a4fa-894c5e7cc32c","at":"2026-10-29T08:44:03.1777019Z","failed":null,"conditions":null}
 {"ready":1,"succeeded":null,"active":1,"uid":"c51c796e-23b3-492a-a4fa-894c5e7cc32c","at":"2026-10-29T08:44:33.2764756Z","failed":null,"conditions":null}
 {"ready":1,"succeeded":null,"active":1,"uid":"c51c796e-23b3-492a-a4fa-894c5e7cc32c","at":"2026-10-29T08:45:03.3830455Z","failed":null,"conditions":null}
+{"ready":1,"succeeded":null,"active":1,"uid":"c51c796e-23b3-492a-a4fa-894c5e7cc32c","at":"2026-10-29T08:45:33.4942631Z","failed":null,"conditions":null}
+{"ready":1,"succeeded":null,"active":1,"uid":"c51c796e-23b3-492a-a4fa-894c5e7cc32c","at":"2026-10-29T08:46:03.6194404Z","failed":null,"conditions":null}
+{"ready":1,"succeeded":null,"active":1,"uid":"c51c796e-23b3-492a-a4fa-894c5e7cc32c","at":"2026-10-29T08:46:33.7481751Z","failed":null,"conditions":null}
+{"ready":1,"succeeded":null,"active":1,"uid":"c51c796e-23b3-492a-a4fa-894c5e7cc32c","at":"2026-10-29T08:47:03.8685998Z","failed":null,"conditions":null}
+{"ready":1,"succeeded":null,"active":1,"uid":"c51c796e-23b3-492a-a4fa-894c5e7cc32c","at":"2026-10-29T08:47:33.9771542Z","failed":null,"conditions":null}
+{"ready":1,"succeeded":null,"active":1,"uid":"c51c796e-23b3-492a-a4fa-894c5e7cc32c","at":"2026-10-29T08:48:04.0823116Z","failed":null,"conditions":null}
+{"ready":1,"succeeded":null,"active":1,"uid":"c51c796e-23b3-492a-a4fa-894c5e7cc32c","at":"2026-10-29T08:48:34.1899332Z","failed":null,"conditions":null}
+{"ready":0,"succeeded":1,"active":null,"uid":"c51c796e-23b3-492a-a4fa-894c5e7cc32c","at":"2026-10-29T08:49:04.2945437Z","failed":null,"conditions":[{"lastProbeTime":"2026-10-29T08:49:00Z","lastTransitionTime":"2026-10-29T08:49:00Z","message":"Reached expected number of succeeded pods","reason":"CompletionsReached","status":"True","type":"SuccessCriteriaMet"},{"lastProbeTime":"2026-10-29T08:49:00Z","lastTransitionTime":"2026-10-29T08:49:00Z","message":"Reached expected number of succeeded pods","reason":"CompletionsReached","status":"True","type":"Complete"}]}

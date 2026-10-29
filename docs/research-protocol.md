@@ -71,3 +71,7 @@ Fault scenarios отдельно: потеря Prometheus/API, OOM, незаве
 Для каждого run сохраняются configuration/manifest/source/runtime/image digests, block/method/seed/order, timestamps, initial environment fingerprint, все три WAL, raw HTTP logs, Prometheus windows и actual JVM/kernel/route brackets. Failed attempts и initialization errors не удаляются. Каждый export проверяется по hashes; resume требует byte-exact prefix proofs.
 
 Для каждого сравнения: machine-readable CSV, расчёты с проверяемыми формулами, XLSX, научные графики с единицами/CI и числом независимых blocks, таблица SLO/failure/disruption, отдельные угрозы валидности. Текст выводов должен ссылаться на конкретные артефакты. Финальный R01–R18 audit проверяет основной протокол и результаты, а не только наличие этого документа.
+
+## Pilot checkpoint 1 (не confirmatory data)
+
+MIXED50–800RPS, static independentinitial128/512heap500/1000m512/1024MiB, seed29:155000successes, fixedcohort, audited CPU~0.4cores при800RPS и limit2. Средний CPU не насыщен; падающая latency смешана со временем/JIT/GC, причина не установлена. Следующий пилот должен усилить CPU profile до выбора основного режима; нужны allocation/GC, warmup и independent repeats. Actual request logs291.921258bytes/arrival дают request-only projection~2.27GB дляB97@800RPS/100s, поэтому до main campaign решить storage/archival/retention. Evidence: phase-7-pressure-pilot/pressure-proof.json. Прежние functional traces и этот pilot не включаются в confirmatory estimates.

@@ -1,0 +1,1 @@
+PASS PNG/SVG from 25 exact audited values; source hashes unchanged; visual inspection required

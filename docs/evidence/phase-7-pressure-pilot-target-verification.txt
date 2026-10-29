@@ -1,0 +1,1 @@
+PASS final durable configuration equals both actual Pod resources/JVM heap/kernel limits
