@@ -1,0 +1,25 @@
+{
+  "session": "cpu2-pilot-7-1",
+  "manifest_sha256": "1266ea1fb8817897bfa511abe810bb3b4081e79141eb629123f63b8055a2bfb2",
+  "scope": "Exploratory CPU2M calibration, including first rejected prefix; not confirmatory comparison",
+  "raw_config_sha256": "a6bc86cf33ddb3efb603c46caa9fe68fba3d2348a97b88918dca5b25460ae688",
+  "job_name": "jvm-optimizer-cpu2-pilot-7-1",
+  "allocation_kib": 0,
+  "profile": "CPU",
+  "status": "FROZEN_BEFORE_JOB_CREATION",
+  "rates": [
+    200,
+    400,
+    800
+  ],
+  "plan_sha256": "e5e9d3d8cd85eb8ca4979e9062f4b02e7b61c3d2282bb854b8702e07412c46e6",
+  "at": "2026-10-29T10:40:39.3717078Z",
+  "scales": [
+    10,
+    20,
+    40
+  ],
+  "retain_kib": 0,
+  "cpu_iterations": 2000000,
+  "canonical_config_sha256": "42679400a3e1d2717a1dbc1fc6a92a4093207b3d791bfb62776faec300205360"
+}

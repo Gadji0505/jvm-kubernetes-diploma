@@ -1,0 +1,11 @@
+{
+  "minimum_bytes": 536870912,
+  "pv_df": [
+    "Filesystem         1B-blocks        Used     Available Use% Mounted on",
+    "/dev/sde       1081101176832 22637621248 1003471200256   3% /var"
+  ],
+  "scope": "PV guest capacity is virtual; host physical headroom checked separately",
+  "at": "2026-10-29T10:40:39.3334361Z",
+  "host_free_bytes": 38433718272,
+  "pv_available_bytes": 1003471200256
+}

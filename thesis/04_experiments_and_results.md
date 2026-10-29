@@ -319,3 +319,10 @@ Streaming export сохранил12source files23565197bytes/gzip2990279bytes. G
 Request logs22850109bytes/77500arrivals=294.840116bytes/arrival. Экстраполяция формата для гипотетического B97@800RPS/100s даёт~2.29GB только requests; это не измеренный CPU@800 dataset и не latency prediction. Capacity/archival/retention остаются необходимыми до основной серии.
 
 Следующая bounded calibration должна заранее зафиксировать CPU2000000iterations в пределах source maximum и rates200/400/800RPS, сохранив guards. При неуспешной последней calibration нужны actual attempt count, successful prefix, partial raw data и причина safety stop; текущий successful-sweep audit нельзя ослабить ради PASS. После определения pressure knee ещё нужны allocation/GC, warmup и независимые fixed-rate repeats перед confirmatory protocol freeze.
+
+
+## 4.22 Подготовка CPU2M калибровки
+
+До создания отдельного Job зафиксированы200/400/800RPS при2000000CPU iterations, allocation0/retain0, staticB3seed37 и40s прогрева/60s измерения. Обе JVM приняли параметры в отдельных API-proxy probes, не включённых в Service dataset. Исходные ресурсы и warmed cohort сохранены. Canonical configuration SHA42679400a3e1d2717a1dbc1fc6a92a4093207b3d791bfb62776faec300205360; frozen plan/config/manifest/seal находятся в docs/evidence/phase-7-cpu2-plan-snapshot.zip.
+
+План предусматривает остановку при первой непринятой калибровке. Пригодное окно с нарушением SLO остаётся model observation; отсутствие/непригодность данных и safety revocation учитываются отдельно как failures. Независимый классификатор не вычисляет фиктивный J. Четыре новых tests и полный suite211tests PASS проверены до нагрузки. Это подготовка; новые performance results в данном разделе пока отсутствуют. Дальнейшие контролируемые сравнения, повторы и статистика остаются обязательными.

@@ -1,0 +1,28 @@
+{
+  "at": "2026-10-29T10:40:04.9953881Z",
+  "probes": [
+    {
+      "response": {
+        "profile": "CPU",
+        "allocatedBytes": 0,
+        "cpuIterations": 2000000,
+        "retainedBytes": 0,
+        "checksum": 7466217718543137594
+      },
+      "pod": "jvm-platform-target-68bc45c785-wfq6f",
+      "uid": "74af80c9-20d6-47a3-a1b5-2008fe45fe6b"
+    },
+    {
+      "response": {
+        "profile": "CPU",
+        "allocatedBytes": 0,
+        "cpuIterations": 2000000,
+        "retainedBytes": 0,
+        "checksum": 7466217718543137594
+      },
+      "pod": "jvm-platform-target-68bc45c785-xfqpr",
+      "uid": "9a1040a7-91d7-4c46-a4f9-db4254a1a3c1"
+    }
+  ],
+  "scope": "API proxy parameter acceptance only; not Service performance"
+}

@@ -6,11 +6,11 @@
 
 ## Current Phase & Step
 
-Фаза7: CPU1M pilot завершён и независимо проверен. Job jvm-optimizer-cpu-pilot-7-1 UID5af81bdd-42fd-48f6-a0d7-cbc80a24d641/sessioncpu-pilot-7-1: Complete533s,5attempts/5observations/0failures/pendingnull. Observer66449 завершён exit0. Живых handles/writers нет.
+START фаза7 CPU2M preparation: CPU1M checkpointbc7645a/242e7bc завершён; живых handles/writers нет. До новой нагрузки реализовать и проверить независимую классификацию calibration outcomes: accepted, valid SLO rejected (всё ещё observation), invalid data/model failure, unmeasured failure и safety revocation. Подготовить frozenCPU2M/staticB3seed37/200-400-800RPS40warm60measure, preflight/probes/storage, затем отдельный Job один раз. Engine819e не менять.
 
 Исходные данные: docs/evidence/phase-7-cpu-pilot,12files23565197bytes/gzip2990279bytes. Подтверждены31000warmup+46500measured successes, fixed2JVMcohort/actual12851250010005121024,13/13fresh steps/kernelOOMdelta0/restarts0. На400RPS CPUmean0.79667986cores=39.83399%limit2; throttle0 в сохранённых samples. В первом окне GC counters подтверждённо0: Measurement convention0 не является оценённым percentile0ms; график не рисует эту точку.
 
-CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/auditor/figure/note57–58 сохранены в commitbc7645a. Никаких измерительных/optimizer source edits819e не было. STATE сокращён до актуальных указаний; полная прежняя история сохранена и её byte identity проверена перед заменой файла. Следующий шаг — подготовка CPU2M pilot; он ещё не создан.
+CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/auditor/figure/note57–58 сохранены в commitbc7645a. Никаких измерительных/optimizer source edits819e не было. STATE сокращён до актуальных указаний; полная прежняя история сохранена и её byte identity проверена перед заменой файла. CPU2M preparation выполнена: свежий actualpreflight,2API probes подтвердили2M/allocation0/retain0; hostfree38435119104bytes, guestPV1003473051648bytes отдельно. Plan/config/seal/manifest ZIP закреплён до Job; canonical42679400a3e1d2717a1dbc1fc6a92a4093207b3d791bfb62776faec300205360. Job ещё не создан. Следующий шаг — foundation, commit подготовки, затем create once и UID observation.
 
 ## Completed
 
@@ -25,7 +25,7 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Test Status
 
-- Последний полный unit run: python -m unittest discover -s tests/unit —207PASS8.773s (docs/evidence/phase-7-cpu-pilot-unit-suite.txt).
+- Последний полный unit run: python -m unittest discover -s tests/unit —211PASS8.178s (docs/evidence/phase-7-cpu2-preparation-unit-suite.txt). CPU2M classifier strict0errors/targeted4PASS; первые диагностические ошибки strict сохранены и исправлены.
 - TargetedCPU4+MIXED4 auditor checks:8PASS0.297s, real records и повреждённые копии; source не изменяется.
 - Strict Pyright: расширенный verify_pressure_pilot/audit_prometheus_window0errors; оба renderer через pyright-analysis.json0errors.
 - Реальные CPU genericraw/count/quantile/kernel/route/hash-chain/model/ledger audit и API/JVM/kernel finalstatePASS; frozenplan/header/PromarithmeticsPASS.
@@ -35,7 +35,7 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Obsidian Sync
 
-60Markdown notes. CPU notes57_CPU_профиль_и_новая_лестница (startup и подтверждённые parameters) и58_CPU_результаты_и_нулевые_GC_события (actual results/zero-events interpretation) committedbc7645a. Note57 statuscompleted; MOC/README/thesis4.20–4.21 и research protocol draft синхронизированы/foundationPASS. Полный построчный walkthrough/defense prep ещё не закончен.
+61Markdown notes. Note59_CPU2M_калибровка_и_исходы добавлена с outcome semantics и подтверждённой подготовкой; MOC/README/thesis4.22 синхронизированы. CPU notes57_CPU_профиль_и_новая_лестница (startup и подтверждённые parameters) и58_CPU_результаты_и_нулевые_GC_события (actual results/zero-events interpretation) committedbc7645a. Note57 statuscompleted; MOC/README/thesis4.20–4.21 и research protocol draft синхронизированы/foundationPASS. Полный построчный walkthrough/defense prep ещё не закончен.
 
 ## Next Immediate Action
 
