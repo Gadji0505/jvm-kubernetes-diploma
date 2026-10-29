@@ -1,0 +1,1 @@
+PASS operator initial configuration; credentials removed; journal retained

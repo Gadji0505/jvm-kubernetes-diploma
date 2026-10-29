@@ -1,0 +1,8 @@
+test_actual_operator_rollout_created_independent_initial_configuration (test_research_initialization.ResearchInitializationTests.test_actual_operator_rollout_created_independent_initial_configuration) ... ok
+test_frozen_pilot_counts_and_configuration_are_independent_of_prior_best (test_research_initialization.ResearchInitializationTests.test_frozen_pilot_counts_and_configuration_are_independent_of_prior_best) ... ok
+test_real_operator_journal_has_accepted_intent_and_no_optimizer_observation (test_research_initialization.ResearchInitializationTests.test_real_operator_journal_has_accepted_intent_and_no_optimizer_observation) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.018s
+
+OK

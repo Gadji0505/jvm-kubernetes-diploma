@@ -1,0 +1,25 @@
+{
+  "status": "FROZEN_BEFORE_MEASURED_RESULTS",
+  "raw_config_sha256": "36ca87352166bdef78ba928abea60ee4daa39c7d6878e6c45e0c8c7a1163fb7d",
+  "initializer_sha256": "95e7c8ba5ea0ae211330578087b34d817ac565f833173dec7d0642879838b747",
+  "session": "pressure-pilot-7-1",
+  "canonical_config_sha256": "a74a60e53ecca0a1a59fb64c310ead208b2d1df4c70844bcf4f8095430bd72a9",
+  "at": "2026-10-29T08:40:40.9804789Z",
+  "scales": [
+    2.5,
+    5,
+    10,
+    20,
+    40
+  ],
+  "plan_sha256": "d990a6210d1eb65e90f1824118476aa9c8019d72cedc4e5122a36f05713b741b",
+  "scope": "Exploratory pressure plan, not final confirmatory preregistration",
+  "job_uid": "c51c796e-23b3-492a-a4fa-894c5e7cc32c",
+  "rates": [
+    50,
+    100,
+    200,
+    400,
+    800
+  ]
+}

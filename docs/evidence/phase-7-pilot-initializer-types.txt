@@ -1,0 +1,4 @@
+c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\initialize_research_baseline.py
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\initialize_research_baseline.py:36:40 - error: Argument of type "object" cannot be assigned to parameter "value" of type "Mapping[str, int]" in function "from_dict"
+    "object" is not assignable to "Mapping[str, int]" (reportArgumentType)
+1 error, 0 warnings, 0 informations

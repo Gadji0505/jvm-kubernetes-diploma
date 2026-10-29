@@ -1,0 +1,14 @@
+{
+  "host_c_used_bytes": 471043485696,
+  "pvc_requested_storage": "1Gi",
+  "docker_cpu_ram": "12 7966236672",
+  "pvc_uid": "38458d00-3285-4088-8437-e5c98d776e9c",
+  "scope": "Pre-pilot resource/storage observation; virtual filesystem availability is not host physical capacity",
+  "pv_filesystem_df": [
+    "Filesystem         1B-blocks        Used     Available Use% Mounted on",
+    "/dev/sde       1081101176832 23417339904 1002691481600   3% /var"
+  ],
+  "at": "2026-10-29T08:37:10.0507018Z",
+  "kind_nodes_share_one_vm": true,
+  "host_c_free_bytes": 39908720640
+}
