@@ -10,7 +10,7 @@
 
 Исходные данные: docs/evidence/phase-7-cpu-pilot,12files23565197bytes/gzip2990279bytes. Подтверждены31000warmup+46500measured successes, fixed2JVMcohort/actual12851250010005121024,13/13fresh steps/kernelOOMdelta0/restarts0. На400RPS CPUmean0.79667986cores=39.83399%limit2; throttle0 в сохранённых samples. В первом окне GC counters подтверждённо0: Measurement convention0 не является оценённым percentile0ms; график не рисует эту точку.
 
-CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/auditor/figure/note57–58 ещё ожидают общего локального коммита. Никаких измерительных/optimizer source edits819e не было. STATE сокращён до актуальных указаний; полная прежняя история сохранена и её byte identity проверена перед заменой файла.
+CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/auditor/figure/note57–58 сохранены в commitbc7645a. Никаких измерительных/optimizer source edits819e не было. STATE сокращён до актуальных указаний; полная прежняя история сохранена и её byte identity проверена перед заменой файла. Следующий шаг — подготовка CPU2M pilot; он ещё не создан.
 
 ## Completed
 
@@ -19,7 +19,7 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 - Direct functional traces static/random/PSO/BFO/hybrid: actual raw/replay/kernel/route и независимые PSO/BFO/hybrid equations. Hybrid resume сохранил byte-exact prefixes initial safety-stop. SmallB6/20RPS не доказывают superiority или поздние reproduction/dispersal стадии.
 - Streaming export fa67138/ddf8542: readonly tokenless helper/shared nonblocking flock, exec binary stdout/receipt/CRC/strict paths/staged publish/APIUID cleanup. Проверены2real sessions,80MiB entropy transport (не JVM dataset), Linux5guards/API2guards. Legacy exporter сохранён.
 - MIXED pilot b8765e9/b283251:155000successes, fixedcohort, independentPromarithmetics/sealedplan/CSV/scientificPNG/SVG, no causal/algorithm advantage claim. Request-only B97@800 projection~2.27GB отдельно от измеренного размера.
-- CPU1M pilot теперь verified, pendingcommit:77500successes, sealedworkload/header audit, actualfinalkernel, zero-GC-vs-missingdata tests, CSV/PNG/SVG/provenance/QA. Не считать сравнение алгоритмов выполненным.
+- CPU1M pilot verified и committedbc7645a:77500successes, sealedworkload/header audit, actualfinalkernel, zero-GC-vs-missingdata tests, CSV/PNG/SVG/provenance/QA. Не считать сравнение алгоритмов выполненным.
 
 Точные исторические commit IDs, Job UIDs и ограничения прежних этапов находятся в архиве STATE и docs/evidence. Старые BO sessions имеют другой frozen image/source; их нельзя возобновлять новым runtime или при отличной durable safe configuration без корректного восстановления.
 
@@ -30,16 +30,16 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 - Strict Pyright: расширенный verify_pressure_pilot/audit_prometheus_window0errors; оба renderer через pyright-analysis.json0errors.
 - Реальные CPU genericraw/count/quantile/kernel/route/hash-chain/model/ledger audit и API/JVM/kernel finalstatePASS; frozenplan/header/PromarithmeticsPASS.
 - CPU scientificPNG/SVG visuallychecked: читаемые4панели, units/scales/no clipping, no-GC point absent, no inventedCI; hashes/source unchanged. Аналитические dependencies изолированы от engine NumPy2.3.5.
-- Последний foundation после docs —PASS0errors,60notes. После этой консолидации и перед commit повторить foundation/diffcheck.
+- Последний foundation после docs/консолидации —PASS0errors,60notes; stageddiffcheckPASS передbc7645a.
 - Новый полный core HTTP regression в этом шаге не запускался. История прежнего intermittent temporal-bracket failure сохранена; root cause не объявлен исправленным, границы/quality guards не ослаблять.
 
 ## Obsidian Sync
 
-60Markdown notes. PendingCPU notes:57_CPU_профиль_и_новая_лестница (startup и подтверждённые parameters) и58_CPU_результаты_и_нулевые_GC_события (actual results/zero-events interpretation). MOC/README/thesis4.20–4.21 и research protocol draft синхронизированы. Перед commit обновить note57 status на completed и проверить foundation. Полный построчный walkthrough/defense prep ещё не закончен.
+60Markdown notes. CPU notes57_CPU_профиль_и_новая_лестница (startup и подтверждённые parameters) и58_CPU_результаты_и_нулевые_GC_события (actual results/zero-events interpretation) committedbc7645a. Note57 statuscompleted; MOC/README/thesis4.20–4.21 и research protocol draft синхронизированы/foundationPASS. Полный построчный walkthrough/defense prep ещё не закончен.
 
 ## Next Immediate Action
 
-1. Завершить CPU checkpoint: foundation/diffcheck, git add ONLY принадлежащие этапу файлы, localcommit. Включить pendingCPU plan/config/probes/preflight/frozenZIP/created/terminal/export/raw/audit/CSV/figure/QA/tests/notes/thesis/STATE/history; unrelatedlab_energy не трогать. После commit записать его ID в STATE.
+1. CPU1M checkpointbc7645a завершён. Не повторять его подготовку/Job/export/observer/commit; перейти кCPU2M подготовке ниже. unrelatedlab_energy не трогать. Живых handles нет.
 2. Следующий эксперимент — отдельный bounded CPU2M knee pilot: source maxCpuIterations2000000, proposed rates200/400/800RPS, staticB3seed37,40warm60measure, allocation0/retain0, тот же independentbaseline. Сначала проверить actualpreflight/headroom/terminalwriters/VPAOff и recorded2M acceptance probes, затем frozenplan/config/ZIP ДО создания NEWsession/Job; pinned07b03/source819e.
 3. До нагрузки подготовить правила audit successful prefix и возможной failed attempted calibration. Последняя ступень может нарушить SLO/quality: сохранить actual attempt count/raw/error/decision/rollback, не продолжать слепо и не ослаблять successful-sweep verifier ради PASS. Никаких fakeMeasurement/J/CI. У текущего CPU plot фиксированная серия1M; не использовать его title/labels вслепую для2M.
 4. Создать Job один раз, сохранитьUID, наблюдать именно его. Timeout наблюдения не terminal. Во время measurement не выполнять новые host builds/tests; только лёгкое ведение документации/read-only observation. После terminal stream export и independentauditactualoutcomes.
