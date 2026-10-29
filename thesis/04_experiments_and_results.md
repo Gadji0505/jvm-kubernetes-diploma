@@ -167,3 +167,24 @@ Baseline уже выбрана прежней BO кампанией; слаба�
 После generic independent raw/replay/quantile/kernel/route и candidate-state audit выполнена отдельная проверка PSO equations без вызова DirectOptimizer/search_batches/maximize. Она использует реальные global encoded actual configurations и проверенный objective. Пять population evaluations воспроизведены как initial2, update2 с inertia0.7, update1 с inertia0.5; seed1026 и maximum raw coordinate error0.0. Baseline включена в физический B6, но не является дополнительной частицей. Следовательно, проверено движение после initial population, а не только random initialization.
 
 Три регрессионные проверки аудитора прошли: реальная trace и обнаружение намеренно изменённых initial/update coordinates и feedback в копиях. Полный unit набор176PASS6.648s. Readonly export сохранил13source files4897690bytes; helper удалён, original hashes не изменились. Источники: docs/evidence/phase-7-direct-pso/{verification.json,direct-physical-proof.json,pso-kinematics-proof.json,direct-windows.csv,actual-target.json}. Эта функциональная проверка не устанавливает сравнительное преимущество PSO при иной нагрузке или бюджете.
+
+## 4.14. Физический BFO и независимая проверка хемотаксиса
+
+Сессия direct-bfo-7-0e завершилась 21.10.2026 за847s:6attempts/6observations/0failures, без pending trial. Pinned image07b03/source819e, B6/pop2/seed17,40s warmup60s measurement20RPS. Экспорт29.10 сохранил13source files4895434bytes; оригинальные хеши подтверждены.
+
+| Trial | Xms/Xmx MiB | CPU req/lim m | RAM req/lim MiB | p95, ms | J | Keep |
+|---|---|---|---|---:|---:|---|
+|1|192/448|400/1200|448/896|3.401654|0.338401654|True|
+|2|128/576|350/500|704/1280|3.871660|0.418871660|False|
+|3|128/320|600/900|768/1280|3.789765|0.543789765|False|
+|4|128/576|350/500|704/1280|4.242293|0.419242293|False|
+|5|128/320|600/900|768/1280|3.568307|0.543568307|False|
+|6|128/320|600/900|768/1280|3.588141|0.543588141|False|
+
+Все окна имеют800warmup+1200measured successes, failed/dropped0,13/13fresh steps/coverage1, restart/kernelOOMdelta0. Пять candidates физически применены и откатились по худшей J; это валидные оценки, не failed trials. Проверка actual desired/status CPU/RAM и JVM heap до/после каждого окна прошла. У trials2/4 и3/5/6 одинаковые дискретные конфигурации, но отдельные свежие окна; всего3unique configurations, без кэширования результатов.
+
+Независимый аудитор scripts/verify_chemotaxis_trace.py не вызывает производственный optimizer/search generator. Реальные global encoded coordinates и independently audited J воспроизводят initial2, chemotaxis2 и второй swim1. Seed1026, step0.0816, maximum raw coordinate error0.0. После trials4/5 улучшилась только частица1, поэтому trial6 оценивает только её. Улучшение trial5 относительно trial3 вызвано новым измерением той же дискретной конфигурации; оно показывает чувствительность выбора active к шуму, а не устойчивое преимущество. Улучшение fitness частицы не означает принятие её конфигурации safety controller относительно baseline.
+
+В этом бюджете не достигнуты reproduction и физическое dispersal. Реализация является объявленным greedy BFO вариантом, сохраняющим текущее fitness, без заявления о каноническом accumulated-health BFO. Отдельная проверка поздних стадий при большем бюджете остаётся обязательной. Три regression tests обнаруживают повреждённые копии initial/tumble/swim координат и feedback, отменяющий улучшение частицы1. Полный unit набор179PASS14.038s; strict auditor0errors.
+
+Перед экспортом29.10 Docker был выключен. Восстановлены существующие3Ready узла без пересоздания кластера и без повторения BFO. Actual-target.json фиксирует уже новые container IDs и restartCount1 после запуска среды; actual API/JVM/kernel ресурсы совпадают с последним durable решением. Это отдельное доказательство текущего состояния, не утверждение о неизменном JVM-процессе с21.10. Источники: docs/evidence/phase-7-direct-bfo/{verification.json,direct-physical-proof.json,chemotaxis-equations-proof.json,direct-windows.csv,actual-target.json}. Результат подтверждает функциональное исполнение раннего BFO, но не сравнительное превосходство при20RPS/B6.

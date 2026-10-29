@@ -1,0 +1,6 @@
+c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\verify_chemotaxis_trace.py
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\verify_chemotaxis_trace.py:68:33 - error: Argument of type "object" cannot be assigned to parameter "value" of type "int" in function "integer"
+    "object" is not assignable to "int" (reportArgumentType)
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\verify_chemotaxis_trace.py:79:34 - error: Argument of type "object" cannot be assigned to parameter "value" of type "int" in function "integer"
+    "object" is not assignable to "int" (reportArgumentType)
+2 errors, 0 warnings, 0 informations

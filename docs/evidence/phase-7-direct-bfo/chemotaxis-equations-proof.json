@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "session": "direct-bfo-7-0e",
+  "method": "bfo",
+  "physical_attempts": 6,
+  "population_evaluations": 5,
+  "segment_seed": 1026,
+  "max_raw_coordinate_error": 0.0,
+  "stages": [
+    {
+      "kind": "initial_population",
+      "cycle": 0,
+      "rows": 2,
+      "trials": [
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "chemotaxis",
+      "cycle": 1,
+      "rows": 2,
+      "trials": [
+        4,
+        5
+      ],
+      "step": 0.08159999999999999,
+      "swim_index": 0,
+      "active_particles": [
+        0,
+        1
+      ],
+      "improved_particles": [
+        1
+      ]
+    },
+    {
+      "kind": "chemotaxis",
+      "cycle": 1,
+      "rows": 1,
+      "trials": [
+        6
+      ],
+      "step": 0.08159999999999999,
+      "swim_index": 1,
+      "active_particles": [
+        1
+      ],
+      "improved_particles": []
+    }
+  ],
+  "reproduction_cycles": [],
+  "scope": "Independent equations for the declared greedy BFO/hybrid variant using actual feasible feedback. Reports only executed stages; no optimizer/search generator calls, no comparative performance claim."
+}

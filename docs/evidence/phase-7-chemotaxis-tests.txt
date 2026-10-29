@@ -1,0 +1,8 @@
+test_actual_trace_has_feedback_selected_second_swim (test_chemotaxis_physical_audit.ChemotaxisPhysicalAuditTests.test_actual_trace_has_feedback_selected_second_swim) ... ok
+test_changed_initial_tumble_or_swim_coordinate_is_detected (test_chemotaxis_physical_audit.ChemotaxisPhysicalAuditTests.test_changed_initial_tumble_or_swim_coordinate_is_detected) ... ok
+test_feedback_without_improvement_cannot_explain_recorded_second_swim (test_chemotaxis_physical_audit.ChemotaxisPhysicalAuditTests.test_feedback_without_improvement_cannot_explain_recorded_second_swim) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.212s
+
+OK
