@@ -1,0 +1,10 @@
+test_actual_two_rollouts_bind_to_journals_and_final_preflight (test_warmup_initialization.WarmupInitializationTests.test_actual_two_rollouts_bind_to_journals_and_final_preflight) ... ok
+test_changed_report_cannot_override_actual_journal (test_warmup_initialization.WarmupInitializationTests.test_changed_report_cannot_override_actual_journal) ... ok
+test_existing_operator_evidence_is_never_overwritten (test_warmup_initialization.WarmupInitializationTests.test_existing_operator_evidence_is_never_overwritten) ... ok
+test_final_preflight_with_another_cohort_is_rejected (test_warmup_initialization.WarmupInitializationTests.test_final_preflight_with_another_cohort_is_rejected) ... ok
+test_lag_boundaries_and_nonfinite_values (test_warmup_initialization.WarmupInitializationTests.test_lag_boundaries_and_nonfinite_values) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.089s
+
+OK
