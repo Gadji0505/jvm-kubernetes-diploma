@@ -1,0 +1,35 @@
+{
+  "status": "FROZEN_BEFORE_ANY_ALLOCATION_JOB",
+  "at": "2026-10-30T09:02:42.059207+00:00",
+  "plan_sha256": "68e7ad846581abd1192ddf02420ea0d367e19ba0b80586e5b809a93f389056ed",
+  "sessions": [
+    {
+      "session": "allocation-7-1",
+      "job_name": "jvm-optimizer-allocation-7-1",
+      "allocation_kib": 1024,
+      "canonical_config_sha256": "63c90fce1d22ff4a423a718fc72d27f0a2407c537559bf8d0b6d683ba1b95484",
+      "raw_config_sha256": "fe8365cedd3cbdf256196952b4f284725224e6aac8a685fa71763a7cac4961c0",
+      "manifest_sha256": "324c0da31fa6fc8c9d45f3461ca90aaf7ec6877c6bcd0516ae3ffd26bcfc7a33"
+    },
+    {
+      "session": "allocation-7-2",
+      "job_name": "jvm-optimizer-allocation-7-2",
+      "allocation_kib": 4096,
+      "canonical_config_sha256": "655c0e566d5c6430e7957e54b7a8eb5bae02264848933c99b0a83944734ef0f9",
+      "raw_config_sha256": "6398c1c4e4b7d3342ce7e659129f0f78ba54848d475ad0203a1ec6e3265afb5d",
+      "manifest_sha256": "f8a334caef014f18ed3809f0ad9347d5bb612c8d0b62553b5059469163dd84f2"
+    },
+    {
+      "session": "allocation-7-3",
+      "job_name": "jvm-optimizer-allocation-7-3",
+      "allocation_kib": 16384,
+      "canonical_config_sha256": "ed9e047f66ea74bf325bad10b8518d0884ed249d05a8c0c2f96c5d3f6f9ffbba",
+      "raw_config_sha256": "d780efb66747c9004e86b5dbe1a91bda8aca0082988881a3cae54cbd031da20d",
+      "manifest_sha256": "a1c46640433afed69d3d5925dd67487a6af69da8d4ebca607797a0149eec0047"
+    }
+  ],
+  "schedule": [
+    1.0
+  ],
+  "first_rejection_stops_entire_series": true
+}

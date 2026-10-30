@@ -1,0 +1,80 @@
+{
+  "scope": "API proxy parameter acceptance, not Service performance; guest PV is virtual capacity",
+  "pv_available_bytes": 1003026415616,
+  "host_free_bytes": 38521581568,
+  "probes": [
+    {
+      "uid": "79d2a795-c13e-498b-a085-d8493500c0e7",
+      "pod": "jvm-platform-target-68bc45c785-b889p",
+      "allocation_kib": 1024,
+      "response": {
+        "profile": "ALLOCATION",
+        "allocatedBytes": 1048576,
+        "cpuIterations": 0,
+        "retainedBytes": 0,
+        "checksum": -6748638865700202816
+      }
+    },
+    {
+      "uid": "55aefa64-3452-4684-a2a2-836c213f3aaa",
+      "pod": "jvm-platform-target-68bc45c785-mqwfv",
+      "allocation_kib": 1024,
+      "response": {
+        "profile": "ALLOCATION",
+        "allocatedBytes": 1048576,
+        "cpuIterations": 0,
+        "retainedBytes": 0,
+        "checksum": -6748638865700202816
+      }
+    },
+    {
+      "uid": "79d2a795-c13e-498b-a085-d8493500c0e7",
+      "pod": "jvm-platform-target-68bc45c785-b889p",
+      "allocation_kib": 4096,
+      "response": {
+        "profile": "ALLOCATION",
+        "allocatedBytes": 4194304,
+        "cpuIterations": 0,
+        "retainedBytes": 0,
+        "checksum": 293855826030581440
+      }
+    },
+    {
+      "uid": "55aefa64-3452-4684-a2a2-836c213f3aaa",
+      "pod": "jvm-platform-target-68bc45c785-mqwfv",
+      "allocation_kib": 4096,
+      "response": {
+        "profile": "ALLOCATION",
+        "allocatedBytes": 4194304,
+        "cpuIterations": 0,
+        "retainedBytes": 0,
+        "checksum": 293855826030581440
+      }
+    },
+    {
+      "uid": "79d2a795-c13e-498b-a085-d8493500c0e7",
+      "pod": "jvm-platform-target-68bc45c785-b889p",
+      "allocation_kib": 16384,
+      "response": {
+        "profile": "ALLOCATION",
+        "allocatedBytes": 16777216,
+        "cpuIterations": 0,
+        "retainedBytes": 0,
+        "checksum": 2563935501643634368
+      }
+    },
+    {
+      "uid": "55aefa64-3452-4684-a2a2-836c213f3aaa",
+      "pod": "jvm-platform-target-68bc45c785-mqwfv",
+      "allocation_kib": 16384,
+      "response": {
+        "profile": "ALLOCATION",
+        "allocatedBytes": 16777216,
+        "cpuIterations": 0,
+        "retainedBytes": 0,
+        "checksum": 2563935501643634368
+      }
+    }
+  ],
+  "at": "2026-10-30T09:02:22.3634483Z"
+}

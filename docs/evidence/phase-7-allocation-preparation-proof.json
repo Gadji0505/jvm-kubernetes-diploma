@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "scope": "Frozen plan/policy/manifest hashes and actual six parameter probes; no measured performance or Jobs",
+  "snapshot_sha256": "749416e2ea2ec1b54bb444e1fcb1913dadc07de90c74edf9778527dbddc0a3bc",
+  "configs": 3,
+  "probes": 6
+}
