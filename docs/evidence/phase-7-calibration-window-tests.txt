@@ -1,0 +1,9 @@
+test_changed_controller_label_is_rejected (test_calibration_window_audit.CalibrationWindowAuditTests.test_changed_controller_label_is_rejected) ... ok
+test_changed_prometheus_measurement_is_rejected (test_calibration_window_audit.CalibrationWindowAuditTests.test_changed_prometheus_measurement_is_rejected) ... ok
+test_real_cpu_and_mixed_calibrations (test_calibration_window_audit.CalibrationWindowAuditTests.test_real_cpu_and_mixed_calibrations) ... ok
+test_wrong_scale_cannot_match_recorded_header (test_calibration_window_audit.CalibrationWindowAuditTests.test_wrong_scale_cannot_match_recorded_header) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.144s
+
+OK

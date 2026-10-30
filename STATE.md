@@ -6,6 +6,8 @@
 
 ## Current Phase & Step
 
+START allocation auditor: общий verify_calibration_window и frozen/session/terminal/predecessor audit реализованы; strict0errors. Fullunit72655 завершён0:221PASS9.675s, strict0errors; note64/MOC синхронизированы. Allocation Jobs пока не созданы; послеPASS первыйcreateonce/UID observation.
+
 RESULT allocation preparation: fresh preflightPASS;6API probes подтвердили allocation1024/4096/16384KiB/cpu0/retain0 на обоих JVM. Host/PV space gatePASS. Созданы3strictstaticB1seed41/200RPS configs и pinned07b03 manifests; CLI3checksPASS,server3dryrunsPASS. Snapshot/plan/config/manifest hashes independentlyPASS (phase-7-allocation-preparation-proof.json). Ни одного allocation Job не создано. Первый ошибочный unused import завершился до файловых изменений; исправленный вызов и все последующие проверкиPASS.
 
 RESULT cohort refresh: оба production Lease/RolloutActuator operator initialization PASS/new_podsTrue/no_traffic, Xms128→192→128MiB. Документы phase-7-cohort-refresh-192/128.json/jsonl; temporary192config сохранён в evidence. Independent journal/UID/restart/OOM proofPASS, финальный phase-7-allocation-preflight.jsonPASS baseline128/512/500/1000/512/1024 и новые2PodUID. Intent не удалялся; историческийpreflight был только expectedconfig/DeploymentUID и actual recover перепроверялся live. Никаких новых Job/measurement или живых handles28224/68231 нет.
@@ -45,7 +47,7 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Obsidian Sync
 
-65Markdown notes. Note63_Фиксация_allocation_кампаний добавлена; MOC синхронизирован. Note62_Новая_cohort_штатным_rollout добавлена с actual recovery evidence; MOC синхронизирован. Note61_Аллокации_GC_и_номинальная_интенсивность добавлена, MOC/research protocol синхронизированы; foundationPASS0errors. Note60_CPU2M_насыщение_и_completion добавлена; note59 закрыта, MOC/README/thesis4.23 синхронизированы. Note59_CPU2M_калибровка_и_исходы добавлена с outcome semantics и подтверждённой подготовкой; MOC/README/thesis4.22 синхронизированы. CPU notes57_CPU_профиль_и_новая_лестница (startup и подтверждённые parameters) и58_CPU_результаты_и_нулевые_GC_события (actual results/zero-events interpretation) committedbc7645a. Note57 statuscompleted; MOC/README/thesis4.20–4.21 и research protocol draft синхронизированы/foundationPASS. Полный построчный walkthrough/defense prep ещё не закончен.
+66Markdown notes. Note64_Аудит_калибровки_и_порядок_сессий добавлена. Note63_Фиксация_allocation_кампаний добавлена; MOC синхронизирован. Note62_Новая_cohort_штатным_rollout добавлена с actual recovery evidence; MOC синхронизирован. Note61_Аллокации_GC_и_номинальная_интенсивность добавлена, MOC/research protocol синхронизированы; foundationPASS0errors. Note60_CPU2M_насыщение_и_completion добавлена; note59 закрыта, MOC/README/thesis4.23 синхронизированы. Note59_CPU2M_калибровка_и_исходы добавлена с outcome semantics и подтверждённой подготовкой; MOC/README/thesis4.22 синхронизированы. CPU notes57_CPU_профиль_и_новая_лестница (startup и подтверждённые parameters) и58_CPU_результаты_и_нулевые_GC_события (actual results/zero-events interpretation) committedbc7645a. Note57 statuscompleted; MOC/README/thesis4.20–4.21 и research protocol draft синхронизированы/foundationPASS. Полный построчный walkthrough/defense prep ещё не закончен.
 
 ## Next Immediate Action
 
