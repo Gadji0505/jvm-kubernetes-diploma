@@ -6,6 +6,12 @@
 
 ## Current Phase & Step
 
+LIVE batch observer: execsession95269 (PowerShell wrapper); НЕ создавать второйwrapper. Смотритеэтотhandle/actualWAL; старыеNoLiveотдельныхзавершённыхstepsниженельзяприменятькbatch.
+
+<!-- WARMUP_BATCH_START -->
+Batch collection: 2/30 audited, last slot2 safely completed. Сохранены raw/proofs/Obsidian; remaining28. Следующий slot разрешает только sealed executor. Основной goal не завершён.
+<!-- WARMUP_BATCH_END -->
+
 RESULT sealedwarmupslot1fullyaudited: JobUID3963ef8d-3319-4da2-b164-b6aeca6eaffd Complete/exit0/restart0; process82828closed0. ALLOCATION16MiB200RPS/warm160,measure12000successes/failedropped0;warmup32000scheduled/31809successes/191dropped. Lag6.726583s,CPU0.567396609cores/p955.527813ms/GCp992.830377ms. Fullinit/create/WAL/watch/export/generic+specializedauditPASS,hostledger.slot_audited/safeTrue.8sourcefiles13107525bytes/gzip1679516. Actualtrace regression/fullunit256PASS12.340s(handle10385closed0). Note74/MOC/README/thesis4.31sync. Code/protocolsealed,remaining29slotsnotrun. No livehandles.
 
 HISTORY firstslotstart: PREseal docs/evidence/phase-7-warmup-execution-seal.json созданпослеcommit68fa2d3; process82828 выполняетfirstslotwarmup-7-b1-alloc-w160 черезWAL/init/create/watch/audit. Неизменятьscripts/coreпослеseal. Неhosttests/buildsвовремяmeasurement. JobUID3963ef8d-3319-4da2-b164-b6aeca6eaffd recordedafterinit; pollprocess82828/sameUID, timeoutnotterminal.
@@ -79,10 +85,10 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Next Immediate Action
 
-1. Firstactualsealedslot1DONE/auditedsafeTrue; не повторятьJobUID3963ef8d-3319-4da2-b164-b6aeca6eaffd/process82828. No livehandles. PREsealphase-7-warmup-execution-seal.json/hostledgerdocs/evidence/phase-7-warmup-v2/execution.jsonl. Codecommit68fa2d3sealed,неизменятьscripts/core/protocolпокаcampaignactive; tests/docsможнодополнятьмеждуmeasurement.
-2. Следующее: запустить ТОТЖЕ executor run --bundle docs/evidence/phase-7-warmup-prepared-v2.zip --seal docs/evidence/phase-7-warmup-execution-seal.json --state-dir docs/evidence/phase-7-warmup-v2 --observe-seconds300. Онвыберетslot2CPU2M400RPS/warm160,сделаетfreshinit128→192→128/space/lag/WAL/API/watch/audit. EnvPYTHONUTF8=1/OPENBLAS_NUM_THREADS=1/PYTHONPATH .tools/python;src/optimizer-engine;src/load-generator;tests/unit. require_escalatedдляKube/Docker. Неhosttests/buildsвовремяmeasurement.
-3. Pollsameprocess/recordedUID; timeoutnotterminal. ЕслиAPIuncertainfault — executor reconcile readonlyidentityproof,затемrun(неblindsecondcreate). Initializer/expiredlag/unsafequalityfaultтребуетдиагностики/explicitrecovery,неудалятьartifactилиintent. Послекаждогоslot source/export/Pod/log/proofиWALсохраняются,толькоsafeauditedпродвигаетordinal.
-4. Исполнитьremaining29slotsпопротоколу,неподменятьихстарымиwarmedpilots;nпервогоtreatmentпока1. Затемrun-levelvariance/warmup/CIсучётомfailed/missing. Maincontrolledcomparisons/validationCI/storagearchive/fullacademicdeliverablesпо-прежнемуобязательны. Core819e/pin07b03unchanged. Unrelatedlab_energyнетрогать.
+1. Batch wrapper docs/evidence/phase-7-warmup-batch.ps1 invokesremaining29sealedruns sequentially and commits metadata/notes/rawdata BETWEEN measurements. Не запускать второй экземпляр; hostWALlock protectsconcurrency. Rootbatchhandle95269 confirmedrunning. Pollsamehandle/actualexecution.jsonl/UID; timeoutobservationnotterminal.
+2. No tests/builds илиизмененийscripts/core/protocol whilebatchactive. NewruntimeJobs допускаеттолькоexecutorfollowing auditedsafe predecessor. Wrapper stopsfault/nonterminalobservationbound; еслиостановился, inspect SAME currentUID/ledgerstage,неперезапускайтеloopсordinal2.
+3. ReadCurrent batchcount/lastledger событие; wrapper updatesnote75/MOC/STATE/commit послекаждогоaudit. После30 actualruns нужныrun-levelvariance/warmupanalysis/CI иpostcollectionregression. 30collected неfullgoaldone.
+4. Maincontrolledcomparisons/validationCI/storagearchive/finalacademicdeliverablesвпереди; engine819e/pin07b03/seal68fa2d3unchanged. Unrelatedlab_energyнетрогать.
 
 ## Runtime и команды
 
