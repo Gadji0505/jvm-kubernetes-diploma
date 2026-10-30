@@ -230,3 +230,12 @@ PASS slot 18 audited; invoke run again for the next serialized slot
 {"ordinal": 19, "uid": "019b5ea4-9ea6-445b-889a-690e20a36c77", "action": "observe", "outcome": null, "at": 1793360462.4915545}
 {"ordinal": 19, "uid": "019b5ea4-9ea6-445b-889a-690e20a36c77", "action": "terminal", "outcome": "Failed", "at": 1793360477.5938423}
 PASS slot 19 audited; invoke run again for the next serialized slot
+{"ordinal": 20, "uid": "10747208-3d27-4061-94c6-f5cf9c2cf3b5", "action": "observe", "outcome": null, "at": 1793360553.5056841}
+{"ordinal": 20, "uid": "10747208-3d27-4061-94c6-f5cf9c2cf3b5", "action": "observe", "outcome": null, "at": 1793360568.648497}
+{"ordinal": 20, "uid": "10747208-3d27-4061-94c6-f5cf9c2cf3b5", "action": "observe", "outcome": null, "at": 1793360583.7659965}
+{"ordinal": 20, "uid": "10747208-3d27-4061-94c6-f5cf9c2cf3b5", "action": "observe", "outcome": null, "at": 1793360598.9571726}
+{"ordinal": 20, "uid": "10747208-3d27-4061-94c6-f5cf9c2cf3b5", "action": "observe", "outcome": null, "at": 1793360614.1101544}
+{"ordinal": 20, "uid": "10747208-3d27-4061-94c6-f5cf9c2cf3b5", "action": "observe", "outcome": null, "at": 1793360629.2473068}
+{"ordinal": 20, "uid": "10747208-3d27-4061-94c6-f5cf9c2cf3b5", "action": "observe", "outcome": null, "at": 1793360644.3722231}
+{"ordinal": 20, "uid": "10747208-3d27-4061-94c6-f5cf9c2cf3b5", "action": "terminal", "outcome": "Failed", "at": 1793360659.47985}
+PASS slot 20 audited; invoke run again for the next serialized slot
