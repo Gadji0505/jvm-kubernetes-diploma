@@ -1,5 +1,5 @@
 {
-  "include": ["scripts/plot_pressure_pilot.py", "scripts/plot_cpu_pilot.py"],
+  "include": ["scripts/plot_pressure_pilot.py", "scripts/plot_cpu_pilot.py", "scripts/plot_cpu2_pilot.py"],
   "extraPaths": [".tools/analysis", "scripts"],
   "typeCheckingMode": "strict",
   "pythonVersion": "3.12"

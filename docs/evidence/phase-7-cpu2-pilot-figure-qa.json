@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "scope": "Visual inspection of rendered 3540x2520 PNG; four panels, thresholds, dropped-arrival caveat, rejection annotation and legends readable, no clipping; source/provenance unchanged",
+  "files": {
+    "cpu2-pilot.png": "bd7084bf522cc83b832d5a13d5e45026b534ea1468b620b65ac14eb3e41818be",
+    "cpu2-pilot.svg": "0f127fbacce058509f60fa33c8993d1bd2f17071a6cd08abf4c1335169369965",
+    "provenance.json": "ab164427478563831ca5b60a8a97a875ea8aa4ea6f2d3ea520443d144f0e0176",
+    "requirements.lock": "7cf33135f9fe395e86aa02a6d116185b7f1f1497f08b0436ee6c631b94bf355b"
+  }
+}

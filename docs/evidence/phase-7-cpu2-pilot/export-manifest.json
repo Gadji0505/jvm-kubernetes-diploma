@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "session": "cpu2-pilot-7-1",
+  "files": [
+    {
+      "path": "configuration.json",
+      "bytes": 3104,
+      "sha256": "ad20fa3b82d9fbf5245d73f066462ba8a4b27bf530d98691a9f393a2b94f09e4"
+    },
+    {
+      "path": "model.jsonl",
+      "bytes": 4773,
+      "sha256": "49aae2dcb8d45f5670fb69b59f0fb0dab7efe571e2a029e1ac93c6a07e890426"
+    },
+    {
+      "path": "model.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "operations.jsonl",
+      "bytes": 424718,
+      "sha256": "cce88e8d203b0ad2ee6b9ea0e849a06ce4c13494bff57ea391649baade0c1711"
+    },
+    {
+      "path": "operations.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "requests/trial-1-885c250c-79ab-40f2-9489-421b227bb096.requests.jsonl",
+      "bytes": 5843622,
+      "sha256": "41ae7fa774823ba32746eeb746b727a997d03a0a9fcf711d1d871c4fc7edbd3a"
+    },
+    {
+      "path": "requests/trial-2-a7bd2c45-aefa-4657-8b7b-5cbc6ce4f5e8.requests.jsonl",
+      "bytes": 11701850,
+      "sha256": "93f2955918565d3c1bb1b3a5002c17e8afbea5293d2b362834d647b4a73759bb"
+    },
+    {
+      "path": "requests/trial-3-1dd18247-11e2-44b9-9b14-ed6dd1812aac.requests.jsonl",
+      "bytes": 23055237,
+      "sha256": "ccd4fb2d4e0c99a45fa743386bcf5562b3ec8b2108a3c9767568cb42f34be0d6"
+    },
+    {
+      "path": "trials.jsonl",
+      "bytes": 13388,
+      "sha256": "8640683c133da11a768c7d67e9d47003806bb93f529af70820fdba9fa20efa86"
+    },
+    {
+      "path": "trials.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    }
+  ],
+  "raw_bytes": 41046695,
+  "archive_sha256": "8c6db199d56d58b689fc284c9eea28b6aebdc7c607a0927b59f4c9323afe0a30",
+  "archive_bytes": 5005066,
+  "transport": "exec-stdout-gzip-tar-v2",
+  "chunk_bytes": 1048576,
+  "exporter_pod_uid": "b153c2ba-0f97-4f9a-8059-488955fc65ea",
+  "pvc_uid": "38458d00-3285-4088-8437-e5c98d776e9c",
+  "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+  "sender_sha256": "1d6d3546882a8a37f8200094f69a07821572845d776328363cdb22603ae7e10c",
+  "writer_jobs_terminal": true,
+  "journal_lock_mode": "shared_nonblocking_readonly",
+  "scope": "Byte-exact terminal session export; not verification of measurements or journal semantics",
+  "exporter_removed": true
+}

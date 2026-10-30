@@ -1,0 +1,9 @@
+test_another_job_cannot_prove_this_campaign_terminal (test_cpu2_prefix_audit.Cpu2PrefixAuditTests.test_another_job_cannot_prove_this_campaign_terminal) ... ok
+test_changed_workload_header_is_rejected (test_cpu2_prefix_audit.Cpu2PrefixAuditTests.test_changed_workload_header_is_rejected) ... ok
+test_controller_acceptance_cannot_override_independent_slo_label (test_cpu2_prefix_audit.Cpu2PrefixAuditTests.test_controller_acceptance_cannot_override_independent_slo_label) ... ok
+test_real_prefix_matches_frozen_workload_and_outcomes (test_cpu2_prefix_audit.Cpu2PrefixAuditTests.test_real_prefix_matches_frozen_workload_and_outcomes) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.344s
+
+OK

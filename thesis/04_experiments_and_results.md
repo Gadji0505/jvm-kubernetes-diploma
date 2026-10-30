@@ -326,3 +326,21 @@ Request logs22850109bytes/77500arrivals=294.840116bytes/arrival. Экстрап�
 До создания отдельного Job зафиксированы200/400/800RPS при2000000CPU iterations, allocation0/retain0, staticB3seed37 и40s прогрева/60s измерения. Обе JVM приняли параметры в отдельных API-proxy probes, не включённых в Service dataset. Исходные ресурсы и warmed cohort сохранены. Canonical configuration SHA42679400a3e1d2717a1dbc1fc6a92a4093207b3d791bfb62776faec300205360; frozen plan/config/manifest/seal находятся в docs/evidence/phase-7-cpu2-plan-snapshot.zip.
 
 План предусматривает остановку при первой непринятой калибровке. Пригодное окно с нарушением SLO остаётся model observation; отсутствие/непригодность данных и safety revocation учитываются отдельно как failures. Независимый классификатор не вычисляет фиктивный J. Четыре новых tests и полный suite211tests PASS проверены до нагрузки. Это подготовка; новые performance results в данном разделе пока отсутствуют. Дальнейшие контролируемые сравнения, повторы и статистика остаются обязательными.
+
+
+## 4.23 CPU2M: наблюдаемая потеря completion
+
+Реальный Job e785a125-4502-4a77-a2de-cf5df59fdf39 завершился2026-10-29T10:47:19Z с Failed/BaselineRejected; контейнер exit3/restarts0. Серия выполнила три calibration attempts, три observations, ноль model failed_trials. Первые два окна приняты, третье отклонено только по completion_slo. Это предусмотренная остановка по ограничениям, а не успешное завершение Job.
+
+| RPS | Success / scheduled, measure | p95 / p99 ms | CPU cores | Max throttled periods | Исход |
+|---:|---:|---:|---:|---:|---|
+|200|12000/12000|5.622 / 5.988|0.751672|0%|accepted|
+|400|24000/24000|34.102 / 59.661|1.500312|64.26%|accepted|
+|800|31931/48000|92.962 / 101.672|1.927553|100%|slo_rejected|
+
+
+На800RPS начаты и успешно завершены31931/48000запросов, dropped16069, completion66.5229% при SLO99%. Error среди начатых0; p9592.962ms ниже200ms, но dropped не входят в HTTP percentile. CPUmean1.927553cores=96.3777%limit2, max throttled-period fraction1. При400RPS mean1.500312cores и max throttle0.642586 уже показывают локальные ограничения; это не доля времени без CPU.
+
+Coverage1, kernelOOM/restarts0, actual resources и warmed2JVMcohort постоянны. Generic raw/replay audit, independent frozen-prefix/SLO/Prometheus audit и final API/JVM/kernel proof PASS; данные docs/evidence/phase-7-cpu2-pilot. Сохранены все3observations, включая SLO-rejected окно; failed_trials0 не означает успешный Job. Raw10files41046695bytes экспортированы без изменения. CSV и научные PNG/SVG с completion отдельно от latency проверены; независимые repeats/CI отсутствуют.
+
+Observed goodput532.183requests/s на800RPS относится к этому генератору concurrency32 и Service route, не универсальной производительности JVM. Ascending rate смешан с elapsed time/JIT; равномерность HTTP traffic между Pod не доказана. Нарушение completion локализовано между проверенными400 и800RPS только для данных условий. Точный threshold и превосходство алгоритма не установлены. Следуют allocation/GC calibration, fixed-rate repeats/variance и контролируемые comparisons.

@@ -1,7 +1,7 @@
 ---
 tags: [experiments, calibration, slo, code, cpu]
 aliases: [Почему rejected calibration может оставаться observation]
-status: prepared-before-measurement
+status: preparation-completed-results-in-note60
 created: 2026-10-29
 ---
 
@@ -57,3 +57,5 @@ Job/Pod UID и terminal status, raw hashes/quantiles/counts, actual kernel/JVM s
 
 > [!exam]
 > Почему Job может завершиться ошибкой при failed_trials0? Если последнее пригодное окно нарушило SLO, модель получила observation, но baseline не принят; controller останавливается с BaselineRejected. Нужно показать отдельно model observations, failures, rejected calibrations и Job status.
+
+Результаты завершённого Job и независимых проверок: [[60_CPU2M_насыщение_и_completion]].

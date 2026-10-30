@@ -1,18 +1,20 @@
 # Состояние разработки
 
-Дата: 2026-10-29, Europe/Moscow. Цель активна; диплом целиком НЕ завершён.
+Дата: 2026-10-30, Europe/Moscow. Цель активна; диплом целиком НЕ завершён.
 
 Полное задание: [docs/assignment.txt](docs/assignment.txt), оригинал — C:/Users/User/.codex/attachments/92f4ebbd-b94e-4873-8a5c-e915ba693418/pasted-text-1.txt. При продолжении прочитать его, STATE, ROADMAP и git status. Предыдущие подробные записи сохранены без потерь в [архиве STATE](docs/state-history/2026-10-29-before-cpu-results.md); устаревшие LIVE/NEXT внутри архива не являются текущими указаниями.
 
 ## Current Phase & Step
 
-START фаза7 CPU2M preparation: CPU1M checkpointbc7645a/242e7bc завершён; живых handles/writers нет. До новой нагрузки реализовать и проверить независимую классификацию calibration outcomes: accepted, valid SLO rejected (всё ещё observation), invalid data/model failure, unmeasured failure и safety revocation. Подготовить frozenCPU2M/staticB3seed37/200-400-800RPS40warm60measure, preflight/probes/storage, затем отдельный Job один раз. Engine819e не менять.
+RESULT фаза7 CPU2M: Job UIDe785a125-4502-4a77-a2de-cf5df59fdf39 terminalFailed2026-10-29T10:47:19Z, BaselineRejected/exit3/restarts0. Observer43415 завершён0; старый testhandle3101 отсутствовал и не создал лог, повтор92812 завершён0. Никаких живых handles/нагрузок этой серии нет. 3attempts/3observations/0failed_trials:200/400accepted,800slo_rejected completion31931/48000=66.5229%, dropped16069, p9592.962ms, CPUmean1.927553cores, max throttle1. Все raw/export/replay/frozen-prefix/Prometheus/actual-target проверки PASS. Это реальный CPU pressure calibration, не algorithm comparison.
 
 Исходные данные: docs/evidence/phase-7-cpu-pilot,12files23565197bytes/gzip2990279bytes. Подтверждены31000warmup+46500measured successes, fixed2JVMcohort/actual12851250010005121024,13/13fresh steps/kernelOOMdelta0/restarts0. На400RPS CPUmean0.79667986cores=39.83399%limit2; throttle0 в сохранённых samples. В первом окне GC counters подтверждённо0: Measurement convention0 не является оценённым percentile0ms; график не рисует эту точку.
 
-CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/auditor/figure/note57–58 сохранены в commitbc7645a. Никаких измерительных/optimizer source edits819e не было. STATE сокращён до актуальных указаний; полная прежняя история сохранена и её byte identity проверена перед заменой файла. CPU2M preparation выполнена: свежий actualpreflight,2API probes подтвердили2M/allocation0/retain0; hostfree38435119104bytes, guestPV1003473051648bytes отдельно. Plan/config/seal/manifest ZIP закреплён до Job; canonical42679400a3e1d2717a1dbc1fc6a92a4093207b3d791bfb62776faec300205360. Job ещё не создан. Следующий шаг — foundation, commit подготовки, затем create once и UID observation.
+CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/auditor/figure/note57–58 сохранены в commitbc7645a. Никаких измерительных/optimizer source edits819e не было. STATE сокращён до актуальных указаний; полная прежняя история сохранена и её byte identity проверена перед заменой файла. CPU2M preparation выполнена: свежий actualpreflight,2API probes подтвердили2M/allocation0/retain0; hostfree38435119104bytes, guestPV1003473051648bytes отдельно. Plan/config/seal/manifest ZIP закреплён до Job; canonical42679400a3e1d2717a1dbc1fc6a92a4093207b3d791bfb62776faec300205360. Job создан один раз; preparation foundationPASS, commit0e905c1. Результаты сохранены в docs/evidence/phase-7-cpu2-pilot; observer закрыт.
 
 ## Completed
+
+- CPU2M terminal outcome доказан: 10rawfiles41046695bytes/gzip5005066; 45330warmup+67931measured successes, scheduled140000/dropped26739. Fixed2JVMcohort/resources, coverage1/restarts0/OOM0. Независимый classifier/prefix auditor, terminal UID/creation-time binding, научный CSV/PNG/SVG/provenance/visualQA; note60 и thesis4.23.
 
 - Программная основа: typed domain/SLO/objective, настоящий GP(RBF/Matérn)/EI/UCB/online ask-tell, direct static/random/PSO/BFO/hybrid с физическим budget/per-row WAL и replay; Java21 target, open-loop load generator, Prometheus collector, Service route/UID attribution.
 - Реальная инфраструктура: kind3nodes, Helm, Prometheus/Grafana/OTLP, RBAC/QoS, in-place/rollout actuator, cooperative Lease, safe rollback/recovery. Проверены actual OOM, Prometheus outage, SIGTERM/hard crash. Это functional evidence, не полное сравнительное исследование.
@@ -25,7 +27,7 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Test Status
 
-- Последний полный unit run: python -m unittest discover -s tests/unit —211PASS8.178s (docs/evidence/phase-7-cpu2-preparation-unit-suite.txt). CPU2M classifier strict0errors/targeted4PASS; первые диагностические ошибки strict сохранены и исправлены.
+- Последний полный unit run:215PASS17.915s (phase-7-cpu2-results-unit-suite.txt). После усиления terminal UID/time binding targeted4PASS0.432s, strict0errors; figure strict0errors; foundationPASS0errors.
 - TargetedCPU4+MIXED4 auditor checks:8PASS0.297s, real records и повреждённые копии; source не изменяется.
 - Strict Pyright: расширенный verify_pressure_pilot/audit_prometheus_window0errors; оба renderer через pyright-analysis.json0errors.
 - Реальные CPU genericraw/count/quantile/kernel/route/hash-chain/model/ledger audit и API/JVM/kernel finalstatePASS; frozenplan/header/PromarithmeticsPASS.
@@ -35,16 +37,14 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Obsidian Sync
 
-61Markdown notes. Note59_CPU2M_калибровка_и_исходы добавлена с outcome semantics и подтверждённой подготовкой; MOC/README/thesis4.22 синхронизированы. CPU notes57_CPU_профиль_и_новая_лестница (startup и подтверждённые parameters) и58_CPU_результаты_и_нулевые_GC_события (actual results/zero-events interpretation) committedbc7645a. Note57 statuscompleted; MOC/README/thesis4.20–4.21 и research protocol draft синхронизированы/foundationPASS. Полный построчный walkthrough/defense prep ещё не закончен.
+62Markdown notes. Note60_CPU2M_насыщение_и_completion добавлена; note59 закрыта, MOC/README/thesis4.23 синхронизированы. Note59_CPU2M_калибровка_и_исходы добавлена с outcome semantics и подтверждённой подготовкой; MOC/README/thesis4.22 синхронизированы. CPU notes57_CPU_профиль_и_новая_лестница (startup и подтверждённые parameters) и58_CPU_результаты_и_нулевые_GC_события (actual results/zero-events interpretation) committedbc7645a. Note57 statuscompleted; MOC/README/thesis4.20–4.21 и research protocol draft синхронизированы/foundationPASS. Полный построчный walkthrough/defense prep ещё не закончен.
 
 ## Next Immediate Action
 
-1. CPU1M checkpointbc7645a завершён. Не повторять его подготовку/Job/export/observer/commit; перейти кCPU2M подготовке ниже. unrelatedlab_energy не трогать. Живых handles нет.
-2. Следующий эксперимент — отдельный bounded CPU2M knee pilot: source maxCpuIterations2000000, proposed rates200/400/800RPS, staticB3seed37,40warm60measure, allocation0/retain0, тот же independentbaseline. Сначала проверить actualpreflight/headroom/terminalwriters/VPAOff и recorded2M acceptance probes, затем frozenplan/config/ZIP ДО создания NEWsession/Job; pinned07b03/source819e.
-3. До нагрузки подготовить правила audit successful prefix и возможной failed attempted calibration. Последняя ступень может нарушить SLO/quality: сохранить actual attempt count/raw/error/decision/rollback, не продолжать слепо и не ослаблять successful-sweep verifier ради PASS. Никаких fakeMeasurement/J/CI. У текущего CPU plot фиксированная серия1M; не использовать его title/labels вслепую для2M.
-4. Создать Job один раз, сохранитьUID, наблюдать именно его. Timeout наблюдения не terminal. Во время measurement не выполнять новые host builds/tests; только лёгкое ведение документации/read-only observation. После terminal stream export и independentauditactualoutcomes.
-
-Не повторять завершённые MIXED/CPU1M sweeps, initialization, export stress fixtures или закрытые observer65536/66449. Новая CPU2M Job ещё НЕ создана.
+1. CPU2M завершён: НЕ перезапускать этот Job, watcher43415 или fullunit92812. Подготовка commit0e905c1; результаты/код/notes в следующем checkpoint. Unrelatedlab_energy не трогать.
+2. Следующий научный шаг — bounded allocation/GC calibration, затем fixed-rate independent repeats/variance. Прочитать docs/research-protocol.md и реальные workload allocation/retention bounds; выбрать и зафиксировать план ДО результатов. Не повышать source max и не ослаблять SLO. CPU800 не годится как заведомо feasible initial baseline; его rejected outcome не удалять.
+3. Перед любой новой нагрузкой fresh actualpreflight/terminalwriters/VPAOff/space; pinned07b03/source819e если engine не меняется. Source/image changes требуют нового pinned runner/session. Никаких host tests/builds во время measurement.
+4. Перед main comparisons решить compressed archive/rehydration/retention capacity с hash verification, не удаляя единственную копию raw. Confirmatory freeze/equalbudgets/repeats/ablations/drift/statistics и полный академический пакет по-прежнему впереди.
 
 ## Runtime и команды
 
@@ -62,6 +62,6 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 Полная исходная цель сохраняется: законченная Java21/onlineBO+GP+hybrid система, loadgen, Kubernetes/Prometheus/Grafana/OTLP, QoS/RBAC/VPA/in-place, WAL/Lease/recovery/safety, meaningful tests, воспроизводимые controlled comparisons и весь академический/учебный пакет.
 
-Осталось: CPUpressure knee; allocation/GC/warmup и independent fixed-rate repeats/variance; protocol freeze/equalbudgets/seeds/initializationcontrols; direct+BO+VPA comparisons; JVM-only/resources-only/joint ablations; stationary/nonstationary/drift; independentvalidation/CI/effect sizes/sensitivity; scientificCSV/XLSX/figures; итоговые главы00–06/заключение/проверенные первоисточники; полный line walkthrough/defense; DOCX/PDF export с визуальнойQA; clean-environment launch/fullregression и требование-по-требованию R01–R18 audit.
+Осталось: независимое уточнение CPUpressure threshold; allocation/GC/warmup и independent fixed-rate repeats/variance; protocol freeze/equalbudgets/seeds/initializationcontrols; direct+BO+VPA comparisons; JVM-only/resources-only/joint ablations; stationary/nonstationary/drift; independentvalidation/CI/effect sizes/sensitivity; scientificCSV/XLSX/figures; итоговые главы00–06/заключение/проверенные первоисточники; полный line walkthrough/defense; DOCX/PDF export с визуальнойQA; clean-environment launch/fullregression и требование-по-требованию R01–R18 audit.
 
 Storage до main: CPU request-only projectionB97@800~2.29GB против PVCrequest1GiB; request не доказанная physical quota. Нужны actualPV/host capacity, verified compressed archives/rehydration/retention без удаления единственной копии данных. Нельзя подменять research outcomes маленькими functional traces или transport corpus. Превосходство алгоритма не доказано. Goalcomplete только после всех исходных требований и проверок.

@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "source_proof_sha256": "953cf6498852c1ab6a2f5d1ea06cbb51dde4ef79e00f811c7630b44d265a2da1",
+  "source_csv_sha256": "10d126481ded91a7eee151962858b622c65834fa0101aa4b07c063f64f133750",
+  "script_sha256": "e0933c4ea113a1aeea4b4b4fd4a469f94815a2f34c1747f8c98836003c47e3a0",
+  "typed_style_boundary_sha256": "f396b8f1afb9385128076c8968255884d048a0b1347e0ba527e04c8dff0463cc",
+  "matplotlib": "3.11.2",
+  "numeric_series": {
+    "arrival_rps": [
+      200.0,
+      400.0,
+      800.0
+    ],
+    "p95_ms": [
+      5.622249700551185,
+      34.10158964851246,
+      92.96222449928138
+    ],
+    "p99_ms": [
+      5.987527821399468,
+      59.66050462948643,
+      101.67201189958277
+    ],
+    "cpu_mean_cores": [
+      0.7516718751213983,
+      1.5003119050550322,
+      1.9275531147987626
+    ],
+    "throttled_fraction": [
+      0.0,
+      0.6425855513307984,
+      1.0
+    ],
+    "scheduled": [
+      12000.0,
+      24000.0,
+      48000.0
+    ],
+    "started": [
+      12000.0,
+      24000.0,
+      31931.0
+    ],
+    "succeeded": [
+      12000.0,
+      24000.0,
+      31931.0
+    ],
+    "failed": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dropped": [
+      0.0,
+      0.0,
+      16069.0
+    ],
+    "completion_percent": [
+      100.0,
+      100.0,
+      66.52291666666666
+    ],
+    "goodput_rps": [
+      200.0,
+      400.0,
+      532.1833333333333
+    ]
+  },
+  "categories": [
+    "accepted",
+    "accepted",
+    "slo_rejected"
+  ],
+  "figure_files": {
+    "cpu2-pilot.png": "bd7084bf522cc83b832d5a13d5e45026b534ea1468b620b65ac14eb3e41818be",
+    "cpu2-pilot.svg": "0f127fbacce058509f60fa33c8993d1bd2f17071a6cd08abf4c1335169369965"
+  },
+  "scope": "Observed CPU2M prefix; latency excludes dropped arrivals, completion includes them. No smoothing or invented CI."
+}

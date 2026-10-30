@@ -1,0 +1,12 @@
+2026-10-29T10:42:17.9195864Z {"active":1,"ready":1,"startTime":"2026-10-29T10:42:02Z","terminating":0,"uncountedTerminatedPods":{}}
+2026-10-29T10:42:48.0852033Z {"active":1,"ready":1,"startTime":"2026-10-29T10:42:02Z","terminating":0,"uncountedTerminatedPods":{}}
+2026-10-29T10:43:18.1971839Z {"active":1,"ready":1,"startTime":"2026-10-29T10:42:02Z","terminating":0,"uncountedTerminatedPods":{}}
+2026-10-29T10:43:48.2973098Z {"active":1,"ready":1,"startTime":"2026-10-29T10:42:02Z","terminating":0,"uncountedTerminatedPods":{}}
+2026-10-29T10:44:18.3993005Z {"active":1,"ready":1,"startTime":"2026-10-29T10:42:02Z","terminating":0,"uncountedTerminatedPods":{}}
+2026-10-29T10:44:48.5149262Z {"active":1,"ready":1,"startTime":"2026-10-29T10:42:02Z","terminating":0,"uncountedTerminatedPods":{}}
+2026-10-29T10:45:18.6153117Z {"active":1,"ready":1,"startTime":"2026-10-29T10:42:02Z","terminating":0,"uncountedTerminatedPods":{}}
+2026-10-29T10:45:48.7217404Z {"active":1,"ready":1,"startTime":"2026-10-29T10:42:02Z","terminating":0,"uncountedTerminatedPods":{}}
+2026-10-29T10:46:18.8437766Z {"active":1,"ready":1,"startTime":"2026-10-29T10:42:02Z","terminating":0,"uncountedTerminatedPods":{}}
+2026-10-29T10:46:48.9497896Z {"active":1,"ready":1,"startTime":"2026-10-29T10:42:02Z","terminating":0,"uncountedTerminatedPods":{}}
+2026-10-29T10:47:19.0410604Z {"active":1,"ready":0,"startTime":"2026-10-29T10:42:02Z","terminating":0,"uncountedTerminatedPods":{}}
+2026-10-29T10:47:49.1330765Z {"conditions":[{"lastProbeTime":"2026-10-29T10:47:19Z","lastTransitionTime":"2026-10-29T10:47:19Z","message":"Job has reached the specified backoff limit","reason":"BackoffLimitExceeded","status":"True","type":"FailureTarget"},{"lastProbeTime":"2026-10-29T10:47:19Z","lastTransitionTime":"2026-10-29T10:47:19Z","message":"Job has reached the specified backoff limit","reason":"BackoffLimitExceeded","status":"True","type":"Failed"}],"failed":1,"ready":0,"startTime":"2026-10-29T10:42:02Z","terminating":0,"uncountedTerminatedPods":{}}

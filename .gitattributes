@@ -10,3 +10,4 @@ docs/assignment.txt -text
 artifacts/figures/pressure-pilot/pressure-pilot.svg -text -whitespace
 docs/evidence/phase-7-pressure-auditor-tests.txt -text -whitespace
 artifacts/figures/cpu-pilot/cpu-pilot.svg -text -whitespace
+artifacts/figures/cpu2-pilot/cpu2-pilot.svg -text -whitespace
