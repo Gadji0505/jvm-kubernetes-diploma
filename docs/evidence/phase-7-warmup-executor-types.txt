@@ -1,0 +1,5 @@
+c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\execute_warmup.py
+  c:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\execute_warmup.py:196:39 - error: Argument of type "object" cannot be assigned to parameter "iterable" of type "Iterable[_T_co@tuple]" in function "__new__"
+    "object" is incompatible with protocol "Iterable[_T_co@tuple]"
+      "__iter__" is not present (reportArgumentType)
+1 error, 0 warnings, 0 informations

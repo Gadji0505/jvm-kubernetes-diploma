@@ -1,0 +1,9 @@
+test_changed_host_runtime_is_not_silently_adopted (test_warmup_executor.WarmupExecutorTests.test_changed_host_runtime_is_not_silently_adopted) ... ok
+test_dependency_hash_change_blocks_execution (test_warmup_executor.WarmupExecutorTests.test_dependency_hash_change_blocks_execution) ... ok
+test_missing_dependency_cannot_bypass_hash_checks (test_warmup_executor.WarmupExecutorTests.test_missing_dependency_cannot_bypass_hash_checks) ... ok
+test_real_bundle_code_runtime_seal_roundtrip (test_warmup_executor.WarmupExecutorTests.test_real_bundle_code_runtime_seal_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.124s
+
+OK
