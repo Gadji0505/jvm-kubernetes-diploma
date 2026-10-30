@@ -15,7 +15,7 @@ class WarmupScheduleTests(unittest.TestCase):
         self.assertEqual(list(range(1, 31)), [r.ordinal for r in runs])
         for block in range(1, 6):
             selected = [r for r in runs if r.block == block]
-            self.assertEqual({(p, w) for p in ('CPU', 'ALLOCATION') for w in (10, 40, 80)},
+            self.assertEqual({(p, w) for p in ('CPU', 'ALLOCATION') for w in (40, 80, 160)},
                 {(r.workload, r.warmup_s) for r in selected})
             for profile in ('CPU', 'ALLOCATION'):
                 self.assertEqual(1, len({r.traffic_seed for r in selected if r.workload == profile}))
@@ -27,7 +27,7 @@ class WarmupScheduleTests(unittest.TestCase):
 
     def test_physical_counts_and_fixed_feasible_pilot_profiles(self):
         runs = build()
-        self.assertEqual(930000, sum(r.scheduled_arrivals for r in runs))
+        self.assertEqual(1380000, sum(r.scheduled_arrivals for r in runs))
         self.assertEqual(540000, sum(r.arrival_rps * 60 for r in runs))
         for run in runs:
             self.assertEqual((400, 0, 2000000) if run.workload == 'CPU' else (200, 16384, 0),

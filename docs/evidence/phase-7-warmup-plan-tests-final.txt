@@ -1,0 +1,13 @@
+test_all_real_policy_variants_match_slots (test_warmup_plan.WarmupPlanTests.test_all_real_policy_variants_match_slots) ... ok
+test_archive_roundtrip_all_hashes_and_jobs_no_overwrite (test_warmup_plan.WarmupPlanTests.test_archive_roundtrip_all_hashes_and_jobs_no_overwrite) ... ok
+test_schedule_changes_cannot_silently_reorder_or_relabel (test_warmup_plan.WarmupPlanTests.test_schedule_changes_cannot_silently_reorder_or_relabel) ... ok
+test_weakened_slo_and_unscheduled_run_rejected (test_warmup_plan.WarmupPlanTests.test_weakened_slo_and_unscheduled_run_rejected) ... ok
+test_balanced_unique_complete_blocks (test_warmup_schedule.WarmupScheduleTests.test_balanced_unique_complete_blocks) ... ok
+test_invalid_seed_cannot_silently_change_design (test_warmup_schedule.WarmupScheduleTests.test_invalid_seed_cannot_silently_change_design) ... ok
+test_physical_counts_and_fixed_feasible_pilot_profiles (test_warmup_schedule.WarmupScheduleTests.test_physical_counts_and_fixed_feasible_pilot_profiles) ... ok
+test_reproducible_but_seed_changes_order (test_warmup_schedule.WarmupScheduleTests.test_reproducible_but_seed_changes_order) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.503s
+
+OK

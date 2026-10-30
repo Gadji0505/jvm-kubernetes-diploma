@@ -1,0 +1,74 @@
+test_all_real_policy_variants_match_slots (test_warmup_plan.WarmupPlanTests.test_all_real_policy_variants_match_slots) ... ERROR
+test_archive_roundtrip_all_hashes_and_jobs_no_overwrite (test_warmup_plan.WarmupPlanTests.test_archive_roundtrip_all_hashes_and_jobs_no_overwrite) ... ERROR
+test_schedule_changes_cannot_silently_reorder_or_relabel (test_warmup_plan.WarmupPlanTests.test_schedule_changes_cannot_silently_reorder_or_relabel) ... ok
+test_weakened_slo_and_unscheduled_run_rejected (test_warmup_plan.WarmupPlanTests.test_weakened_slo_and_unscheduled_run_rejected) ... ok
+
+======================================================================
+ERROR: test_all_real_policy_variants_match_slots (test_warmup_plan.WarmupPlanTests.test_all_real_policy_variants_match_slots)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\configuration.py", line 186, in _decode
+    return constructor(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 18, in __init__
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\configuration.py", line 86, in __post_init__
+    raise ValueError('Warmup must cover the rate window and one complete query step')
+ValueError: Warmup must cover the rate window and one complete query step
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_warmup_plan.py", line 27, in test_all_real_policy_variants_match_slots
+    config = configuration(base, run)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\prepare_warmup_plan.py", line 76, in configuration
+    parsed = parse_configuration(json.dumps(document, allow_nan=False).encode('utf-8'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\configuration.py", line 234, in parse_configuration
+    return cast(CampaignConfiguration, _decode(obj, kind, 'configuration'))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\configuration.py", line 184, in _decode
+    kwargs[field.name] = _decode(raw, hints[field.name], path + '.' + field.name)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\configuration.py", line 188, in _decode
+    raise ValueError(path + ': invalid or incomplete ' + cls.__name__ + ' (' + str(exc) + ')') from exc
+ValueError: configuration.execution: invalid or incomplete RunConfiguration (Warmup must cover the rate window and one complete query step)
+
+======================================================================
+ERROR: test_archive_roundtrip_all_hashes_and_jobs_no_overwrite (test_warmup_plan.WarmupPlanTests.test_archive_roundtrip_all_hashes_and_jobs_no_overwrite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\configuration.py", line 186, in _decode
+    return constructor(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 18, in __init__
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\configuration.py", line 86, in __post_init__
+    raise ValueError('Warmup must cover the rate window and one complete query step')
+ValueError: Warmup must cover the rate window and one complete query step
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_warmup_plan.py", line 62, in test_archive_roundtrip_all_hashes_and_jobs_no_overwrite
+    result = prepare(SOURCE, SCHEDULE, PROTOCOL, output)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\prepare_warmup_plan.py", line 88, in prepare
+    policy = configuration(base, run)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\prepare_warmup_plan.py", line 76, in configuration
+    parsed = parse_configuration(json.dumps(document, allow_nan=False).encode('utf-8'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\configuration.py", line 234, in parse_configuration
+    return cast(CampaignConfiguration, _decode(obj, kind, 'configuration'))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\configuration.py", line 184, in _decode
+    kwargs[field.name] = _decode(raw, hints[field.name], path + '.' + field.name)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\src\optimizer-engine\jvm_optimizer\configuration.py", line 188, in _decode
+    raise ValueError(path + ': invalid or incomplete ' + cls.__name__ + ' (' + str(exc) + ')') from exc
+ValueError: configuration.execution: invalid or incomplete RunConfiguration (Warmup must cover the rate window and one complete query step)
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.049s
+
+FAILED (errors=2)

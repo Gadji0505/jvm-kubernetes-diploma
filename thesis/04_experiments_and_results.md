@@ -408,3 +408,8 @@ XLSX outputs/allocation-analysis/allocation-calibration.xlsx содержит3or
 ## 4.29 Проект проверки прогрева и межзапусковой вариативности
 
 До новыхданных определён docs/warmup-repeat-protocol.md:5blocks×2fixedworkloads×3warmup10/40/80s,30freshdeploymentruns. WorkloadsCPU2M400RPS иALLOCATION16MiB200RPS,60smeasurement, неизменныйbaseline; порядокseed79031 сериализован, trafficseedpairedвнутриworkload/block. HTTPrequests/Pods неstatisticalrepeats. Sourcepatterns: [NISTblockeddesign](https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm), [NISTmeanCI](https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm), [Barrettetal2017warmup](https://soft-dev.org/pubs/html/barrett_bolz-tereick_killick_mount_tratt__virtual_machine_warmup_blows_hot_and_cold_v6/). Выбор30runs/5%tolerance — проектноеexploratoryрешение, неготовыйpoweranalysis. ValidSLOrejectedrunsсохраняются, safety/qualityerrorsостанавливаюткампанию, missingmetricsнеподставляются. Executiondriver/configs/sealещётребуютсядоJob. Этотразделописываетплан, не результаты.
+
+
+## 4.30 Коррекция плана до измерений и подготовка исполняемых политик
+
+Указанный в4.29исходныйплан10/40/80s отменёнДОзапусков: strict RunConfiguration потребовалwarmup>=rate_window30s+step5s. Guardнеослаблялся. Revision2использует40/80/160s,pairedreference160s;30runs/1380000plannedarrivals. Protocol/schedule-v1архивированы, новыхperformanceданныхещёнет. Подготовлены30validatedpolicies/30immutableJobmanifests,62bytehashes+canonicalhashes в63entryZIP. Serverdryrun60objectsPASS; нетреальносозданныхJobs. Исполнительinitialization/lag/UIDresume иfinalsealещётребуются. ОшибкаfirsttestsиfinalPASSсохранены; это проверкаисполняемости, не результатисследованияпрогрева.

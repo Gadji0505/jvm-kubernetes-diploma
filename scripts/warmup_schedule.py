@@ -34,7 +34,7 @@ def build(seed: int = 79031) -> tuple[Run, ...]:
     result: list[Run] = []
     for block in range(1, 6):
         treatments: list[tuple[Literal['CPU', 'ALLOCATION'], int]] = [
-            (profile, warmup) for profile in ('CPU', 'ALLOCATION') for warmup in (10, 40, 80)]
+            (profile, warmup) for profile in ('CPU', 'ALLOCATION') for warmup in (40, 80, 160)]
         rng.shuffle(treatments)
         for profile, warmup in treatments:
             cpu = profile == 'CPU'
@@ -51,10 +51,10 @@ def main() -> None:
     parser.add_argument('--seed', type=int, default=79031)
     args = parser.parse_args()
     runs = build(args.seed)
-    document = {'schema': 1, 'status': 'SCHEDULE_ONLY_NO_JOBS', 'schedule_seed': args.seed,
+    document = {'schema': 1, 'design_revision': 2, 'status': 'SCHEDULE_ONLY_NO_JOBS', 'schedule_seed': args.seed,
         'python': sys.version.split()[0], 'randomizer': 'Python random.Random.shuffle; serialized order is authoritative',
         'independent_unit': 'one fresh two-Pod deployment-level run; HTTP requests and Pods are not repetitions',
-        'blocks': 5, 'warmups_s': [10, 40, 80], 'measurement_s': 60,
+        'blocks': 5, 'warmups_s': [40, 80, 160], 'measurement_s': 60,
         'physical_attempts': len(runs), 'scheduled_arrivals': sum(r.scheduled_arrivals for r in runs),
         'runs': [asdict(run) for run in runs]}
     with args.output.open('x', encoding='utf-8', newline='\n') as file:
