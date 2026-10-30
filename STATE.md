@@ -41,7 +41,7 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Next Immediate Action
 
-1. CPU2M завершён: НЕ перезапускать этот Job, watcher43415 или fullunit92812. Подготовка commit0e905c1; результаты/код/notes в следующем checkpoint. Unrelatedlab_energy не трогать.
+1. CPU2M завершён: НЕ перезапускать этот Job, watcher43415 или fullunit92812. Подготовка commit0e905c1; результаты/код/notes committedf3f02d1. Unrelatedlab_energy не трогать.
 2. Следующий научный шаг — bounded allocation/GC calibration, затем fixed-rate independent repeats/variance. Прочитать docs/research-protocol.md и реальные workload allocation/retention bounds; выбрать и зафиксировать план ДО результатов. Не повышать source max и не ослаблять SLO. CPU800 не годится как заведомо feasible initial baseline; его rejected outcome не удалять.
 3. Перед любой новой нагрузкой fresh actualpreflight/terminalwriters/VPAOff/space; pinned07b03/source819e если engine не меняется. Source/image changes требуют нового pinned runner/session. Никаких host tests/builds во время measurement.
 4. Перед main comparisons решить compressed archive/rehydration/retention capacity с hash verification, не удаляя единственную копию raw. Confirmatory freeze/equalbudgets/repeats/ablations/drift/statistics и полный академический пакет по-прежнему впереди.
