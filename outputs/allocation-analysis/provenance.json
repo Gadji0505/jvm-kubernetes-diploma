@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "source_sha256": "8844f3cf7c448a23d60688bf1da97eb3191839b13119b6b5b3cac363351c8840",
+  "builder_sha256": "ba554c1a8090c8aa40e9f621bbe029d0b7dba6326c9c77006c91734b84ec6c24",
+  "input_hashes": {
+    "docs/evidence/phase-7-allocation-1/allocation-proof.json": "07e3a10b11cee849e88ce18f9bfa43d0c05d4af89da4922895d91890ebb0c60c",
+    "docs/evidence/phase-7-allocation-1/operations.jsonl": "56be62d642cbc693107bb55cbe148aeeb9b7e1452c5ece7bcac87f03ec89e865",
+    "docs/evidence/phase-7-allocation-2/allocation-proof.json": "bb924c8614288ba985518b12bbb277cd07fd231889312d0e10a9bceacc016864",
+    "docs/evidence/phase-7-allocation-2/operations.jsonl": "5c31a3cd2ddf7c31241795546ed3d4e4bb8ba67a130511ef8477311412eefd71",
+    "docs/evidence/phase-7-allocation-3/allocation-proof.json": "6bfa64ecba550b45d53f721f6d1b736d396cf231f5285c27901ae66465bcde06",
+    "docs/evidence/phase-7-allocation-3/operations.jsonl": "24543c37ee8b15f2ff931a14e3d7841423f730a02ee0f1296cc652ed403adb50"
+  },
+  "files": {
+    "allocation-calibration.xlsx": "9a3d42ad8541a60ad60bc0cb8aef61d25d490a0d8d3874a169120c7632f41aa8",
+    "allocation-calibration.csv": "c0d12e498a3bbcc8d1579e45691f3f24a6d8dd69bef4f4a553d1a91c8c8f8cdb",
+    "results.png": "482a4722f16c411258842cbc7435be49a54764000e1a82bddb78974b07932416",
+    "observations.png": "6061a2c6a4ce996681abc9fd63db3e3f1a92bfb521b625f87ec8420d1730dab5"
+  },
+  "recalculation": "Count/CPU limit perturbations update dependent outputs; original actuals restored",
+  "scope": "Three exploratory calibration windows; no statistical repeats/CI or native Excel recalculation claim"
+}

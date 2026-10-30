@@ -391,3 +391,8 @@ Independent raw/hash-chain/replay/route/kernel audit с pinned runtime, finalact
 Номинальная payload intensity200/800/3200MiB/s не проверенный allocator throughput; request/protocol/JVM overhead и retainedlastblock не обнуляются. Ни один профиль не удерживает большие payload arrays; блоки64KiB не тест humongous16MiB arrays. Ни ресурсная экономия, ни превосходство оптимизатора не доказаны.
 
 Далее: сохранить научные CSV/графики с provenance и визуальнойQA; провести fixed-rate repeats/variance/warmup и заморозить подтверждающий протокол equalbudgets/seeds/initialization. Main comparisons, абляции, drift, validation/CI, XLSX и полный диплом/защита остаются обязательны. Новую лестницу подгонки нагрузки без научной причины не начинать.
+
+
+## 4.27 Проверяемая табличная публикация allocation данных
+
+XLSX outputs/allocation-analysis/allocation-calibration.xlsx содержит3original measurement rows и24formula references для вывода payloadMiB,latency/CPU/GC и расчётов completion/goodput/CPUutil. Связь подтверждена perturbation/restoration inputs; сохранённые actuals сверены. CSV повторно прочитан4x12,source/outputSHA и qa.json доступны рядом. Оба листа визуально проверены, OOXML24formulas/noerrorcells. Пересчёт проверенartifact-tool, nativeExcel не запускался. Это публикация трёх калибровок, не независимые повторы или подтверждающее сравнение. ScientificPNG/SVG остаются следующим этапом.

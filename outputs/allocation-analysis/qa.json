@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "xlsx_sha256": "9a3d42ad8541a60ad60bc0cb8aef61d25d490a0d8d3874a169120c7632f41aa8",
+  "formula_count": 24,
+  "source_rows": 3,
+  "csv_rows": 3,
+  "unexpected_excel_errors": 0,
+  "recalculation": "artifact-tool perturbation and restoration verified; native Excel not tested",
+  "visual": "Both sheets inspected; source SHA display corrected and verified; numeric values readable",
+  "csv": "Comma-bearing header labels escaped and roundtrip 4x12 checked"
+}

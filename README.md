@@ -87,3 +87,5 @@ CPU2M calibration подготовлена: [план](docs/pilot-cpu2-plan.md),
 CPU2M завершён с предусмотренным BaselineRejected на800RPS: completion66.52%, p9592.96ms, CPU1.93/2cores. [Данные](docs/evidence/phase-7-cpu2-pilot/cpu2-proof.json), [график](artifacts/figures/cpu2-pilot/cpu2-pilot.png), [разбор](obsidian_vault/04_Code_Walkthrough/60_CPU2M_насыщение_и_completion.md). Это калибровка, не сравнение оптимизаторов.
 
 Allocation calibration1/4/16MiB при200RPS завершена: все3baseline приняты,36000measured successes. [Данные](docs/evidence/phase-7-allocation-summary.json). Fullunit224PASS; independent repeats и сравнение методов ещё впереди.
+
+[Allocation XLSX](outputs/allocation-analysis/allocation-calibration.xlsx) и [CSV](outputs/allocation-analysis/allocation-calibration.csv):3измерительныхокна, формулы completion/goodput/CPUutil, sourceSHA и проверенныйпересчёт.
