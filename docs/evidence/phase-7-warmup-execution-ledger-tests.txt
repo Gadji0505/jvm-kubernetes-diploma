@@ -1,0 +1,10 @@
+test_binding_change_fails_without_changing_journal (test_warmup_execution_ledger.WarmupExecutionLedgerTests.test_binding_change_fails_without_changing_journal) ... ok
+test_fault_halts_until_evidenced_remediation (test_warmup_execution_ledger.WarmupExecutionLedgerTests.test_fault_halts_until_evidenced_remediation) ... ok
+test_fsynced_attempt_replay_never_allows_second_attempt (test_warmup_execution_ledger.WarmupExecutionLedgerTests.test_fsynced_attempt_replay_never_allows_second_attempt) ... ok
+test_no_skipped_phase_or_unsafe_successor (test_warmup_execution_ledger.WarmupExecutionLedgerTests.test_no_skipped_phase_or_unsafe_successor) ... ok
+test_reused_cohort_cannot_be_independent_next_run (test_warmup_execution_ledger.WarmupExecutionLedgerTests.test_reused_cohort_cannot_be_independent_next_run) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.174s
+
+OK
