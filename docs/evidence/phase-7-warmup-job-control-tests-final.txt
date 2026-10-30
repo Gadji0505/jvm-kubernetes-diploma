@@ -1,0 +1,34 @@
+test_actual_prepared_bundle_reconstructs_slot_without_mutation (test_warmup_job_control.WarmupJobControlTests.test_actual_prepared_bundle_reconstructs_slot_without_mutation) ... ok
+test_changed_identity_command_or_config_rejected (test_warmup_job_control.WarmupJobControlTests.test_changed_identity_command_or_config_rejected) ... ok
+test_missing_recorded_job_and_unowned_job_cannot_restart (test_warmup_job_control.WarmupJobControlTests.test_missing_recorded_job_and_unowned_job_cannot_restart) ... ok
+test_nonterminal_copy_remains_observation_not_retry (test_warmup_job_control.WarmupJobControlTests.test_nonterminal_copy_remains_observation_not_retry) ... FAIL
+test_recorded_terminal_and_config_map_identity (test_warmup_job_control.WarmupJobControlTests.test_recorded_terminal_and_config_map_identity) ... FAIL
+
+======================================================================
+FAIL: test_nonterminal_copy_remains_observation_not_retry (test_warmup_job_control.WarmupJobControlTests.test_nonterminal_copy_remains_observation_not_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_warmup_job_control.py", line 36, in test_nonterminal_copy_remains_observation_not_retry
+    self.assertEqual('observe', reconcile(self.job, changed, recorded_uid=self.uid, create_intent=True).action)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\warmup_job_control.py", line 98, in reconcile
+    assert pod[key] == wanted_pod[key], f'Pod execution field differs: {key}'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Pod execution field differs: volumes
+
+======================================================================
+FAIL: test_recorded_terminal_and_config_map_identity (test_warmup_job_control.WarmupJobControlTests.test_recorded_terminal_and_config_map_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_warmup_job_control.py", line 28, in test_recorded_terminal_and_config_map_identity
+    result = reconcile(self.job, self.actual, recorded_uid=self.uid, create_intent=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\warmup_job_control.py", line 98, in reconcile
+    assert pod[key] == wanted_pod[key], f'Pod execution field differs: {key}'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Pod execution field differs: volumes
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.193s
+
+FAILED (failures=2)

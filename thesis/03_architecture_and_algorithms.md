@@ -82,3 +82,8 @@ OOM-счётчики не входят в статическое равенст�
 
 
 Для schema2 собран отдельный direct runner с source819e2b06... и manifest07b03d4f... . Offline cache/build и rootfs/config/platform на3узлах проверены; actual check Job подтвердил exit0, UID/GID10001, readonly rootfs, projected credentials и прежний Bound PVC UID. Docker и Job вернули одинаковые config/runtime descriptors. Отдельный network=none Linux probe проверил5конкретных моделей и journal reopen без Measurement. Это packaging evidence; authentication к API, traffic/telemetry и физическое обучение этим check не выполняются. Старый image801a... сохранён, исходная phase6 история не переинтерпретируется.
+
+
+## Контракт наблюдения Job исследовательского исполнителя
+
+Подготовленные30slots сверяютсясsourcepolicyfactory/render и62archivehashes. Отдельныйreconciliationконтрактотличаетdurableintent,APIcreateattempt иactualUIDreceipt. ExistingJobнаблюдаетсяпослеidentity/specпроверок; timeoutнеявляетсяterminal. NotFoundпослеattemptилиreceiptнеразрешаетпересоздание. ПроверенысохранённыереальныеJob/ConfigMap иcorruptedcopies;read-onlyAPIinspectionподтвердилоотсутствиеfirstwarmupJob. Наэтомэтапеproductioninitialization/WALlaunch/full30runexecutorещёнеинтегрированы; контрактысамаисследованиянеисполняют.

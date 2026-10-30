@@ -1,0 +1,80 @@
+test_actual_prepared_bundle_reconstructs_slot_without_mutation (test_warmup_job_control.WarmupJobControlTests.test_actual_prepared_bundle_reconstructs_slot_without_mutation) ... ERROR
+test_changed_identity_command_or_config_rejected (test_warmup_job_control.WarmupJobControlTests.test_changed_identity_command_or_config_rejected) ... ERROR
+test_missing_recorded_job_and_unowned_job_cannot_restart (test_warmup_job_control.WarmupJobControlTests.test_missing_recorded_job_and_unowned_job_cannot_restart) ... ERROR
+test_nonterminal_copy_remains_observation_not_retry (test_warmup_job_control.WarmupJobControlTests.test_nonterminal_copy_remains_observation_not_retry) ... ERROR
+test_recorded_terminal_and_config_map_identity (test_warmup_job_control.WarmupJobControlTests.test_recorded_terminal_and_config_map_identity) ... ERROR
+
+======================================================================
+ERROR: test_actual_prepared_bundle_reconstructs_slot_without_mutation (test_warmup_job_control.WarmupJobControlTests.test_actual_prepared_bundle_reconstructs_slot_without_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_warmup_job_control.py", line 20, in setUp
+    created = json.loads((ROOT / 'docs/evidence/phase-7-allocation-1-created.json').read_bytes())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py", line 341, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 20 column 1 (char 4009)
+
+======================================================================
+ERROR: test_changed_identity_command_or_config_rejected (test_warmup_job_control.WarmupJobControlTests.test_changed_identity_command_or_config_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_warmup_job_control.py", line 20, in setUp
+    created = json.loads((ROOT / 'docs/evidence/phase-7-allocation-1-created.json').read_bytes())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py", line 341, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 20 column 1 (char 4009)
+
+======================================================================
+ERROR: test_missing_recorded_job_and_unowned_job_cannot_restart (test_warmup_job_control.WarmupJobControlTests.test_missing_recorded_job_and_unowned_job_cannot_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_warmup_job_control.py", line 20, in setUp
+    created = json.loads((ROOT / 'docs/evidence/phase-7-allocation-1-created.json').read_bytes())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py", line 341, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 20 column 1 (char 4009)
+
+======================================================================
+ERROR: test_nonterminal_copy_remains_observation_not_retry (test_warmup_job_control.WarmupJobControlTests.test_nonterminal_copy_remains_observation_not_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_warmup_job_control.py", line 20, in setUp
+    created = json.loads((ROOT / 'docs/evidence/phase-7-allocation-1-created.json').read_bytes())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py", line 341, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 20 column 1 (char 4009)
+
+======================================================================
+ERROR: test_recorded_terminal_and_config_map_identity (test_warmup_job_control.WarmupJobControlTests.test_recorded_terminal_and_config_map_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\tests\unit\test_warmup_job_control.py", line 20, in setUp
+    created = json.loads((ROOT / 'docs/evidence/phase-7-allocation-1-created.json').read_bytes())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py", line 341, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 20 column 1 (char 4009)
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.021s
+
+FAILED (errors=5)

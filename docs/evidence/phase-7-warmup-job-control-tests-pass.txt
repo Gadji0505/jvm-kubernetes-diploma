@@ -1,0 +1,10 @@
+test_actual_prepared_bundle_reconstructs_slot_without_mutation (test_warmup_job_control.WarmupJobControlTests.test_actual_prepared_bundle_reconstructs_slot_without_mutation) ... ok
+test_changed_identity_command_or_config_rejected (test_warmup_job_control.WarmupJobControlTests.test_changed_identity_command_or_config_rejected) ... ok
+test_missing_recorded_job_and_unowned_job_cannot_restart (test_warmup_job_control.WarmupJobControlTests.test_missing_recorded_job_and_unowned_job_cannot_restart) ... ok
+test_nonterminal_copy_remains_observation_not_retry (test_warmup_job_control.WarmupJobControlTests.test_nonterminal_copy_remains_observation_not_retry) ... ok
+test_recorded_terminal_and_config_map_identity (test_warmup_job_control.WarmupJobControlTests.test_recorded_terminal_and_config_map_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.185s
+
+OK
