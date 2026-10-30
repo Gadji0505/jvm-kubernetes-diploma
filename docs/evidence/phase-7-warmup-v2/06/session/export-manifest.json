@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "session": "warmup-7-b1-alloc-w80",
+  "files": [
+    {
+      "path": "configuration.json",
+      "bytes": 3126,
+      "sha256": "c6e7d88fb9c82eee77461da7790dce24927d1147d1491d8e9c422133c685c0c0"
+    },
+    {
+      "path": "model.jsonl",
+      "bytes": 1805,
+      "sha256": "5ec5c40d6eb8bfe5328925a26e4b61d20cd7f1ab31a988b1547ead3a1b8a6597"
+    },
+    {
+      "path": "model.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "operations.jsonl",
+      "bytes": 143213,
+      "sha256": "3221d46e08f65a9499f2911d60990cbafd7e12ae3ab33fc68dfb0125adf47f84"
+    },
+    {
+      "path": "operations.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "requests/trial-1-aef70d7f-4739-458f-807d-f0ffe3e571ae.requests.jsonl",
+      "bytes": 8283516,
+      "sha256": "c6098e4a8caec16e37621ee0e6fb5a0dc987f7aea1dc2df1cac22fa1f751234c"
+    },
+    {
+      "path": "trials.jsonl",
+      "bytes": 6492,
+      "sha256": "2853169da91f74578f8a65a24854efdbd2454b86bc4036c08b2d3f6b54bfe824"
+    },
+    {
+      "path": "trials.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    }
+  ],
+  "raw_bytes": 8438155,
+  "archive_sha256": "632f6128b9ce975783800b338e0faf4beb4a3d4cbf1fb33ec172abef888eecc5",
+  "archive_bytes": 1076439,
+  "transport": "exec-stdout-gzip-tar-v2",
+  "chunk_bytes": 1048576,
+  "exporter_pod_uid": "41a368a7-6c51-4ba4-b6df-582457fcc5ae",
+  "pvc_uid": "38458d00-3285-4088-8437-e5c98d776e9c",
+  "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+  "sender_sha256": "1d6d3546882a8a37f8200094f69a07821572845d776328363cdb22603ae7e10c",
+  "writer_jobs_terminal": true,
+  "journal_lock_mode": "shared_nonblocking_readonly",
+  "scope": "Byte-exact terminal session export; not verification of measurements or journal semantics",
+  "exporter_removed": true
+}
