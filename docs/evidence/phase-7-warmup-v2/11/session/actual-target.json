@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "at": 1793358473.2783103,
+  "expected": {
+    "xms_mib": 128,
+    "xmx_mib": 512,
+    "cpu_request_m": 500,
+    "cpu_limit_m": 1000,
+    "memory_request_mib": 512,
+    "memory_limit_mib": 1024
+  },
+  "pods": [
+    {
+      "pod": "jvm-platform-target-68bc45c785-cmdbs",
+      "uid": "2aa42528-ccd6-4874-b7a5-96191174252d",
+      "container_id": "containerd://4534f4d0143f37d538490836f227595c4a2e92d29de2651b2777c5040ec95e41",
+      "restarts": 0,
+      "configuration": {
+        "jvmRunId": "2aa42528-ccd6-4874-b7a5-96191174252d-da972449-b94a-4520-a6d3-79421a5faede",
+        "javaVersion": "21.0.11+10-LTS",
+        "initialHeapBytes": 134217728,
+        "maximumHeapBytes": 536870912,
+        "availableProcessors": 1,
+        "collectors": [
+          "G1 Young Generation",
+          "G1 Concurrent GC",
+          "G1 Old Generation"
+        ],
+        "memoryEvents": {
+          "available": true,
+          "unavailableReason": null,
+          "cgroupPath": "/",
+          "eventsFile": "/sys/fs/cgroup/memory.events.local",
+          "scope": "cgroup_v2_local",
+          "oomEvents": 0,
+          "oomKills": 0,
+          "maxEvents": 0,
+          "observedAtEpochMillis": 1793358472195
+        }
+      },
+      "memory_max": 1073741824,
+      "cpu_quota": 100000,
+      "cpu_period": 100000
+    },
+    {
+      "pod": "jvm-platform-target-68bc45c785-sbs65",
+      "uid": "3e8a7879-65df-4817-9d41-c5dd5dcf7adc",
+      "container_id": "containerd://6a186adf3b418e845dbdb9e0ecc03e6a0ab9e3aec220376f4af89b0ba4613c76",
+      "restarts": 0,
+      "configuration": {
+        "jvmRunId": "3e8a7879-65df-4817-9d41-c5dd5dcf7adc-dbe2fd59-69d8-4a05-a470-264d8f9dfc93",
+        "javaVersion": "21.0.11+10-LTS",
+        "initialHeapBytes": 134217728,
+        "maximumHeapBytes": 536870912,
+        "availableProcessors": 1,
+        "collectors": [
+          "G1 Young Generation",
+          "G1 Concurrent GC",
+          "G1 Old Generation"
+        ],
+        "memoryEvents": {
+          "available": true,
+          "unavailableReason": null,
+          "cgroupPath": "/",
+          "eventsFile": "/sys/fs/cgroup/memory.events.local",
+          "scope": "cgroup_v2_local",
+          "oomEvents": 0,
+          "oomKills": 0,
+          "maxEvents": 0,
+          "observedAtEpochMillis": 1793358472746
+        }
+      },
+      "memory_max": 1073741824,
+      "cpu_quota": 100000,
+      "cpu_period": 100000
+    }
+  ],
+  "scope": "Actual Pod spec/status, JVM heap, kernel CPU/memory limit match final durable trial; bracketed read-only proof"
+}
