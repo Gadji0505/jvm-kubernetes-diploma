@@ -403,3 +403,8 @@ XLSX outputs/allocation-analysis/allocation-calibration.xlsx содержит3or
 ![HTTP,CPU,GCcounter иGCp99](../artifacts/figures/allocation-pilot/allocation-pilot.png)
 
 Рисунок построен из3independentlyaudited окон;18численныхточек и12CSVколонок наокно связаны сraw Prometheus/proof,6inputSHAпроверены. PNG300dpi иSVG сprovenance/dependencylock доступны artifacts/figures/allocation-pilot. Четыреновыхnegative/actualtestsPASS, fullunit228PASS9.382s,strict0errors иvisualQAPASS. Линиисоединяютточки; CI/сглаживание не добавлялись. Восходящийpayload смешан со временемwarmedJVM, независимыеповторыотсутствуют. НаблюдаемоеGCcountувеличение не следует смешивать снемонотоннымGCp99 илиGCoverhead.
+
+
+## 4.29 Проект проверки прогрева и межзапусковой вариативности
+
+До новыхданных определён docs/warmup-repeat-protocol.md:5blocks×2fixedworkloads×3warmup10/40/80s,30freshdeploymentruns. WorkloadsCPU2M400RPS иALLOCATION16MiB200RPS,60smeasurement, неизменныйbaseline; порядокseed79031 сериализован, trafficseedpairedвнутриworkload/block. HTTPrequests/Pods неstatisticalrepeats. Sourcepatterns: [NISTblockeddesign](https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm), [NISTmeanCI](https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm), [Barrettetal2017warmup](https://soft-dev.org/pubs/html/barrett_bolz-tereick_killick_mount_tratt__virtual_machine_warmup_blows_hot_and_cold_v6/). Выбор30runs/5%tolerance — проектноеexploratoryрешение, неготовыйpoweranalysis. ValidSLOrejectedrunsсохраняются, safety/qualityerrorsостанавливаюткампанию, missingmetricsнеподставляются. Executiondriver/configs/sealещётребуютсядоJob. Этотразделописываетплан, не результаты.

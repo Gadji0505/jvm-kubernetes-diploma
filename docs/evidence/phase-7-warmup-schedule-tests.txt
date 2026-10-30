@@ -1,0 +1,9 @@
+test_balanced_unique_complete_blocks (test_warmup_schedule.WarmupScheduleTests.test_balanced_unique_complete_blocks) ... ok
+test_invalid_seed_cannot_silently_change_design (test_warmup_schedule.WarmupScheduleTests.test_invalid_seed_cannot_silently_change_design) ... ok
+test_physical_counts_and_fixed_feasible_pilot_profiles (test_warmup_schedule.WarmupScheduleTests.test_physical_counts_and_fixed_feasible_pilot_profiles) ... ok
+test_reproducible_but_seed_changes_order (test_warmup_schedule.WarmupScheduleTests.test_reproducible_but_seed_changes_order) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
