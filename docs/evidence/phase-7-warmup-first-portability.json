@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "verified_staged_blobs": 115,
+  "scope": "Sealed sources, raw session and initialization/audit references match Git index bytes; CRLF sources preserved without changing working bytes"
+}

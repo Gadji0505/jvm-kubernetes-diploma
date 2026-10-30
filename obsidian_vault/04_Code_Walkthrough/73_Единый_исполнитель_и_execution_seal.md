@@ -1,7 +1,7 @@
 ---
 tags: [experiments, recovery, kubernetes, code]
 aliases: [Фиксация кода перед первым warmup Job]
-status: executor-prelaunch-verified-actual-integration-pending
+status: executor-first-actual-run-verified
 created: 2026-10-30
 ---
 
@@ -25,3 +25,5 @@ Fullunit255PASS11.754sпрошёлдодобавленияterminalPod/logreceipt
 
 > [!exam]
 > Почемуcachedverification.jsonнедостаточен? Онможетбытьустаревшимилиизменённым. Executorпересчитываетrawreplayипроверяетsourcehashes,actualtarget исвязьсinitialization. ТольконаличиефайласPASSнеразрешаетпродолжение.
+
+Первыйactualsealedslotуспешнозавершёниaudited: [[74_Первый_опыт_единого_исполнителя]]. Остальные29slotsпокаещёне выполнены.

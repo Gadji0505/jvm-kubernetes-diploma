@@ -413,3 +413,12 @@ XLSX outputs/allocation-analysis/allocation-calibration.xlsx содержит3or
 ## 4.30 Коррекция плана до измерений и подготовка исполняемых политик
 
 Указанный в4.29исходныйплан10/40/80s отменёнДОзапусков: strict RunConfiguration потребовалwarmup>=rate_window30s+step5s. Guardнеослаблялся. Revision2использует40/80/160s,pairedreference160s;30runs/1380000plannedarrivals. Protocol/schedule-v1архивированы, новыхperformanceданныхещёнет. Подготовлены30validatedpolicies/30immutableJobmanifests,62bytehashes+canonicalhashes в63entryZIP. Serverdryrun60objectsPASS; нетреальносозданныхJobs. Исполнительinitialization/lag/UIDresume иfinalsealещётребуются. ОшибкаfirsttestsиfinalPASSсохранены; это проверкаисполняемости, не результатисследованияпрогрева.
+
+
+## 4.31 Первый фактический опыт протокола повторов
+
+Первыйslotревизии2:ALLOCATION16MiB200RPS,160sпрогрева/60sизмерения,новая2JVMcohortчерезproductionинициализацию128→192→128. JobUID3963ef8d-3319-4da2-b164-b6aeca6eaffdзавершилсяComplete,executorсамвыполнилexport/rawreplay/runtime/actualtarget/initlag/outcomeаудиты,hostWALслотзакрытsafe_to_continue. Lag6.726583sсоответствует0..60s.
+
+Вmeasuredокневсе12000arrivalsуспешны,failed/dropped0;coverage1,OOM/restarts0. p955.527813ms,p996.104448ms,CPUmean0.567397cores,GCp992.830377ms. Прогрев:32000scheduled,31809successes,191dropped —онисохраненыи невыдаютсязауспешные.8rawfiles13107525bytes/gzip1679516,sourceproofdocs/evidence/phase-7-warmup-v2/01/audit.json.
+
+Этоодинrunодногоtreatment,а неготоваямежзапусковаяоценкадисперсииилиCI. Остальные29слотовожидаютисполнения. Нельзяпереноситьизмерительныйcompletion100%навесьпрогревиливыводитьпричинныйэффект160sизэтогосравнениясдругойcohort. Fullunit256PASS12.340sвключаетregressionactualmetadata/lag/WAL.

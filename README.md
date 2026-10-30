@@ -91,3 +91,5 @@ Allocation calibration1/4/16MiB при200RPS завершена: все3baseline
 [Allocation XLSX](outputs/allocation-analysis/allocation-calibration.xlsx) и [CSV](outputs/allocation-analysis/allocation-calibration.csv):3измерительныхокна, формулы completion/goodput/CPUutil, sourceSHA и проверенныйпересчёт.
 
 [График allocation calibration](artifacts/figures/allocation-pilot/allocation-pilot.png):HTTP/CPU/GCevents/GCp99, exactraw/CSVbinding иprovenance. Fullunit228PASS.
+
+Первыйsealedwarmup/repeatrunвыполненединымexecutor: [аудит](docs/evidence/phase-7-warmup-v2/01/audit.json),новыеJVM/lag6.73s/12000measuredsuccesses. Прогрев191droppedучтёнотдельно;остальные29slotsещёнезавершены. Fullunit256PASS.
