@@ -9,7 +9,7 @@
 LIVE batch observer: execsession95269 (PowerShell wrapper); НЕ создавать второйwrapper. Смотритеэтотhandle/actualWAL; старыеNoLiveотдельныхзавершённыхstepsниженельзяприменятькbatch.
 
 <!-- WARMUP_BATCH_START -->
-Batch collection: 14/30 audited, last slot14 safely completed. Сохранены raw/proofs/Obsidian; remaining16. Следующий slot разрешает только sealed executor. Основной goal не завершён.
+Batch collection: 15/30 audited, last slot15 safely completed. Сохранены raw/proofs/Obsidian; remaining15. Следующий slot разрешает только sealed executor. Основной goal не завершён.
 <!-- WARMUP_BATCH_END -->
 
 RESULT sealedwarmupslot1fullyaudited: JobUID3963ef8d-3319-4da2-b164-b6aeca6eaffd Complete/exit0/restart0; process82828closed0. ALLOCATION16MiB200RPS/warm160,measure12000successes/failedropped0;warmup32000scheduled/31809successes/191dropped. Lag6.726583s,CPU0.567396609cores/p955.527813ms/GCp992.830377ms. Fullinit/create/WAL/watch/export/generic+specializedauditPASS,hostledger.slot_audited/safeTrue.8sourcefiles13107525bytes/gzip1679516. Actualtrace regression/fullunit256PASS12.340s(handle10385closed0). Note74/MOC/README/thesis4.31sync. Code/protocolsealed,remaining29slotsnotrun. No livehandles.
