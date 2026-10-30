@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "scope": "Three ascending warmed calibration sessions; no independent repeats or causal/optimizer advantage claim",
+  "trials": [
+    {
+      "index": 1,
+      "allocation_kib": 1024,
+      "accepted": true,
+      "metrics": {
+        "coverage_fraction": 1.0,
+        "cpu_mean_cores": 0.24922876250921205,
+        "dropped": 0,
+        "ended_at": 1793351381.408449,
+        "failed": 0,
+        "gc_pause_p99_ms": 3.0352763516735575,
+        "heap_peak_mib": 149.3077392578125,
+        "latency_p95_ms": 2.4172626999700686,
+        "latency_p99_ms": 3.6185187299261132,
+        "max_staleness_s": 7.11899995803833,
+        "memory_peak_mib": 521.73046875,
+        "oom_kills": 0,
+        "restarts": 0,
+        "scheduled": 12000,
+        "started": 12000,
+        "started_at": 1793351321.408449,
+        "succeeded": 12000,
+        "throttled_fraction": 0.03669724770642202
+      },
+      "gc_events_increase": 172.37452632202965,
+      "gc_p99_estimated": true,
+      "scope": "GC increase is extrapolated Prometheus estimate, not integer reconstructed event count"
+    },
+    {
+      "index": 2,
+      "allocation_kib": 4096,
+      "accepted": true,
+      "metrics": {
+        "coverage_fraction": 1.0,
+        "cpu_mean_cores": 0.2583215569715068,
+        "dropped": 0,
+        "ended_at": 1793351669.5043182,
+        "failed": 0,
+        "gc_pause_p99_ms": 2.094874554755043,
+        "heap_peak_mib": 143.78846740722656,
+        "latency_p95_ms": 3.3066324499857904,
+        "latency_p99_ms": 4.160330230139523,
+        "max_staleness_s": 5.250999927520752,
+        "memory_peak_mib": 533.63671875,
+        "oom_kills": 0,
+        "restarts": 0,
+        "scheduled": 12000,
+        "started": 12000,
+        "started_at": 1793351609.5043182,
+        "succeeded": 12000,
+        "throttled_fraction": 0.0335195530726257
+      },
+      "gc_events_increase": 682.9215076637757,
+      "gc_p99_estimated": true,
+      "scope": "GC increase is extrapolated Prometheus estimate, not integer reconstructed event count"
+    },
+    {
+      "index": 3,
+      "allocation_kib": 16384,
+      "accepted": true,
+      "metrics": {
+        "coverage_fraction": 1.0,
+        "cpu_mean_cores": 0.6060464463394826,
+        "dropped": 0,
+        "ended_at": 1793351938.766394,
+        "failed": 0,
+        "gc_pause_p99_ms": 2.8568685535714327,
+        "heap_peak_mib": 270.9677505493164,
+        "latency_p95_ms": 5.766193600047664,
+        "latency_p99_ms": 6.299222260060483,
+        "max_staleness_s": 5.144000053405762,
+        "memory_peak_mib": 752.45703125,
+        "oom_kills": 0,
+        "restarts": 0,
+        "scheduled": 12000,
+        "started": 12000,
+        "started_at": 1793351878.766394,
+        "succeeded": 12000,
+        "throttled_fraction": 0.02040816326530612
+      },
+      "gc_events_increase": 1480.390552555501,
+      "gc_p99_estimated": true,
+      "scope": "GC increase is extrapolated Prometheus estimate, not integer reconstructed event count"
+    }
+  ],
+  "inputs_sha256": {
+    "docs\\evidence\\phase-7-allocation-1\\allocation-proof.json": "07e3a10b11cee849e88ce18f9bfa43d0c05d4af89da4922895d91890ebb0c60c",
+    "docs\\evidence\\phase-7-allocation-1\\operations.jsonl": "56be62d642cbc693107bb55cbe148aeeb9b7e1452c5ece7bcac87f03ec89e865",
+    "docs\\evidence\\phase-7-allocation-2\\allocation-proof.json": "bb924c8614288ba985518b12bbb277cd07fd231889312d0e10a9bceacc016864",
+    "docs\\evidence\\phase-7-allocation-2\\operations.jsonl": "5c31a3cd2ddf7c31241795546ed3d4e4bb8ba67a130511ef8477311412eefd71",
+    "docs\\evidence\\phase-7-allocation-3\\allocation-proof.json": "6bfa64ecba550b45d53f721f6d1b736d396cf231f5285c27901ae66465bcde06",
+    "docs\\evidence\\phase-7-allocation-3\\operations.jsonl": "24543c37ee8b15f2ff931a14e3d7841423f730a02ee0f1296cc652ed403adb50"
+  }
+}

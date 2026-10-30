@@ -84,3 +84,8 @@ CPU1000000iterations/allocation0,25–400RPS/staticseed31:77500successes, sameco
 ## Pilot checkpoint 3 (CPU2M)
 
 CPU2M200/400/800RPS:3observations0model failures, последний baseline rejected из-за completion31931/48000=66.5229%. CPUmean1.927553cores, max throttle1; p9592.962ms при dropped16069 не доказывает SLO success. Evidence phase-7-cpu2-pilot/cpu2-proof.json. Новый план allocation/GC: docs/pilot-allocation-plan.md;200RPS и1/4/16MiB, before-results stop rules. Docker restart требует fresh identities/preflight; новых allocation результатов пока нет.
+
+
+## Pilot checkpoint 4 (ALLOCATION)
+
+ТриstaticB1 sessions1/4/16MiB200RPS, samecohort,60000successes включаяwarmup, всеbaselineaccepted. Independentraw/runtime/frozenheaders/Prometheus/GC/predecessor auditPASS; summary phase-7-allocation-summary.json. CPU0.249/0.258/0.606cores,GCcount increase estimates172.37/682.92/1480.39,GCp99немонотонен. Это калибровка, не независимыеrepeats/оптимизация/confirmatory comparison. Далее scientificexports и fixed-rate variance/warmup protocol.

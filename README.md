@@ -85,3 +85,5 @@ Output должен быть новым. После экспорта нужен 
 CPU2M calibration подготовлена: [план](docs/pilot-cpu2-plan.md), [исходы и обучение](obsidian_vault/04_Code_Walkthrough/59_CPU2M_калибровка_и_исходы.md). Frozen snapshot сохранён до Job; результаты нового пилота ещё не заявлены.
 
 CPU2M завершён с предусмотренным BaselineRejected на800RPS: completion66.52%, p9592.96ms, CPU1.93/2cores. [Данные](docs/evidence/phase-7-cpu2-pilot/cpu2-proof.json), [график](artifacts/figures/cpu2-pilot/cpu2-pilot.png), [разбор](obsidian_vault/04_Code_Walkthrough/60_CPU2M_насыщение_и_completion.md). Это калибровка, не сравнение оптимизаторов.
+
+Allocation calibration1/4/16MiB при200RPS завершена: все3baseline приняты,36000measured successes. [Данные](docs/evidence/phase-7-allocation-summary.json). Fullunit224PASS; independent repeats и сравнение методов ещё впереди.
