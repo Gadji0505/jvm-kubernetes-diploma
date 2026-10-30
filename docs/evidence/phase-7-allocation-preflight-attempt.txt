@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\prepare_direct_functional.py", line 133, in <module>
+    main()
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\scripts\prepare_direct_functional.py", line 83, in main
+    assert status['ready'] is True and status['restartCount'] == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

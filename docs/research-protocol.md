@@ -79,3 +79,8 @@ MIXED50–800RPS, static independentinitial128/512heap500/1000m512/1024MiB, seed
 ## Pilot checkpoint 2 (CPU1M)
 
 CPU1000000iterations/allocation0,25–400RPS/staticseed31:77500successes, samecohort, frozen workload headers и independentPromarithmetics проверены. CPU~0.8cores при400RPS из limit2; sustained quota saturation пока не показана. При25RPS подтвержденыzeroGCcounters: percentile не оценивался, а не равен0ms. Следующая bounded calibration — CPU2M/source max2M и200/400/800RPS с сохранением safety failures/partial data. Она не заменяет repeats, GC/warmup и основное сравнение. CPU request-size projection~2.29GB дляB97@800 остаётся сценарием хранения, не измеренной серией.
+
+
+## Pilot checkpoint 3 (CPU2M)
+
+CPU2M200/400/800RPS:3observations0model failures, последний baseline rejected из-за completion31931/48000=66.5229%. CPUmean1.927553cores, max throttle1; p9592.962ms при dropped16069 не доказывает SLO success. Evidence phase-7-cpu2-pilot/cpu2-proof.json. Новый план allocation/GC: docs/pilot-allocation-plan.md;200RPS и1/4/16MiB, before-results stop rules. Docker restart требует fresh identities/preflight; новых allocation результатов пока нет.

@@ -6,6 +6,8 @@
 
 ## Current Phase & Step
 
+RESULT фаза7 allocation/GC protocol preparation: docs/pilot-allocation-plan.md фиксирует ALLOCATION1/4/16MiB при200RPS,3отдельных последовательных staticB1 sessions/seed41/40warm60measure/retain0/block64KiB, stop всей лестницы при first rejection. Новых runtime configs/Job/results нет. Docker был выключен, запущен штатный Docker Desktop; daemon29.8.2 и все3kind nodesReady подтверждены. Fresh preflight отказал на restartCount/ready gate после восстановления; guard не ослаблен. Evidence phase-7-allocation-preflight-attempt.txt и allocation-restarted-pods.json. Следующий шаг — безопасно восстановить новую cohort/recovery binding, затем actualpreflight и sealed configs/probes.
+
 RESULT фаза7 CPU2M: Job UIDe785a125-4502-4a77-a2de-cf5df59fdf39 terminalFailed2026-10-29T10:47:19Z, BaselineRejected/exit3/restarts0. Observer43415 завершён0; старый testhandle3101 отсутствовал и не создал лог, повтор92812 завершён0. Никаких живых handles/нагрузок этой серии нет. 3attempts/3observations/0failed_trials:200/400accepted,800slo_rejected completion31931/48000=66.5229%, dropped16069, p9592.962ms, CPUmean1.927553cores, max throttle1. Все raw/export/replay/frozen-prefix/Prometheus/actual-target проверки PASS. Это реальный CPU pressure calibration, не algorithm comparison.
 
 Исходные данные: docs/evidence/phase-7-cpu-pilot,12files23565197bytes/gzip2990279bytes. Подтверждены31000warmup+46500measured successes, fixed2JVMcohort/actual12851250010005121024,13/13fresh steps/kernelOOMdelta0/restarts0. На400RPS CPUmean0.79667986cores=39.83399%limit2; throttle0 в сохранённых samples. В первом окне GC counters подтверждённо0: Measurement convention0 не является оценённым percentile0ms; график не рисует эту точку.
@@ -37,14 +39,14 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Obsidian Sync
 
-62Markdown notes. Note60_CPU2M_насыщение_и_completion добавлена; note59 закрыта, MOC/README/thesis4.23 синхронизированы. Note59_CPU2M_калибровка_и_исходы добавлена с outcome semantics и подтверждённой подготовкой; MOC/README/thesis4.22 синхронизированы. CPU notes57_CPU_профиль_и_новая_лестница (startup и подтверждённые parameters) и58_CPU_результаты_и_нулевые_GC_события (actual results/zero-events interpretation) committedbc7645a. Note57 statuscompleted; MOC/README/thesis4.20–4.21 и research protocol draft синхронизированы/foundationPASS. Полный построчный walkthrough/defense prep ещё не закончен.
+63Markdown notes. Note61_Аллокации_GC_и_номинальная_интенсивность добавлена, MOC/research protocol синхронизированы; foundationPASS0errors. Note60_CPU2M_насыщение_и_completion добавлена; note59 закрыта, MOC/README/thesis4.23 синхронизированы. Note59_CPU2M_калибровка_и_исходы добавлена с outcome semantics и подтверждённой подготовкой; MOC/README/thesis4.22 синхронизированы. CPU notes57_CPU_профиль_и_новая_лестница (startup и подтверждённые parameters) и58_CPU_результаты_и_нулевые_GC_события (actual results/zero-events interpretation) committedbc7645a. Note57 statuscompleted; MOC/README/thesis4.20–4.21 и research protocol draft синхронизированы/foundationPASS. Полный построчный walkthrough/defense prep ещё не закончен.
 
 ## Next Immediate Action
 
-1. CPU2M завершён: НЕ перезапускать этот Job, watcher43415 или fullunit92812. Подготовка commit0e905c1; результаты/код/notes committedf3f02d1. Unrelatedlab_energy не трогать.
-2. Следующий научный шаг — bounded allocation/GC calibration, затем fixed-rate independent repeats/variance. Прочитать docs/research-protocol.md и реальные workload allocation/retention bounds; выбрать и зафиксировать план ДО результатов. Не повышать source max и не ослаблять SLO. CPU800 не годится как заведомо feasible initial baseline; его rejected outcome не удалять.
-3. Перед любой новой нагрузкой fresh actualpreflight/terminalwriters/VPAOff/space; pinned07b03/source819e если engine не меняется. Source/image changes требуют нового pinned runner/session. Никаких host tests/builds во время measurement.
-4. Перед main comparisons решить compressed archive/rehydration/retention capacity с hash verification, не удаляя единственную копию raw. Confirmatory freeze/equalbudgets/repeats/ablations/drift/statistics и полный академический пакет по-прежнему впереди.
+1. Allocation plan/notes подготовлены, measurement НЕ запущен. Docker29.8.2 и3Ready nodes восстановлены; freshpreflight failed restartCount/ready gate (phase-7-allocation-preflight-attempt.txt). Прочитать actual restarted-pods evidence и production initialization/rollout/recovery/maintenance helpers. Не удалять intent и не снижать restart gate.
+2. Подготовить новую actual JVM cohort штатным production actuator/Lease/recovery, сохранив defaultactual128/512heap500/1000m512/1024MiB. Условия метода должны быть concrete/reviewable; нужна проверка pending/completed intent и whole-spec binding. Не копировать старые identities после Docker restart.
+3. После actualpreflightPASS — создать3NEWconfigs staticB1seed41/ALLOCATION1024,4096,16384KiB at200RPS, параметры/probes/storage/sealedZIP доJob. Выполнять строго последовательно; firstreject останавливает всю лестницу; no hosttests/builds во время measurement. Переход между sessions требует actual state/terminalwriter check.
+4. CPU2M завершён и committedf3f02d1/ec4f0d3; не повторять Job/observer. Main comparisons/independentrepeats/GC/warmup/variance/архивирование и полный академический пакет впереди. Unrelatedlab_energy не трогать.
 
 ## Runtime и команды
 
