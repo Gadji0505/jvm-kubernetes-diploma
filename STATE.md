@@ -6,6 +6,8 @@
 
 ## Current Phase & Step
 
+RESULT cohort refresh: оба production Lease/RolloutActuator operator initialization PASS/new_podsTrue/no_traffic, Xms128→192→128MiB. Документы phase-7-cohort-refresh-192/128.json/jsonl; temporary192config сохранён в evidence. Independent journal/UID/restart/OOM proofPASS, финальный phase-7-allocation-preflight.jsonPASS baseline128/512/500/1000/512/1024 и новые2PodUID. Intent не удалялся; историческийpreflight был только expectedconfig/DeploymentUID и actual recover перепроверялся live. Никаких новых Job/measurement или живых handles28224/68231 нет.
+
 RESULT фаза7 allocation/GC protocol preparation: docs/pilot-allocation-plan.md фиксирует ALLOCATION1/4/16MiB при200RPS,3отдельных последовательных staticB1 sessions/seed41/40warm60measure/retain0/block64KiB, stop всей лестницы при first rejection. Новых runtime configs/Job/results нет. Docker был выключен, запущен штатный Docker Desktop; daemon29.8.2 и все3kind nodesReady подтверждены. Fresh preflight отказал на restartCount/ready gate после восстановления; guard не ослаблен. Evidence phase-7-allocation-preflight-attempt.txt и allocation-restarted-pods.json. Следующий шаг — безопасно восстановить новую cohort/recovery binding, затем actualpreflight и sealed configs/probes.
 
 RESULT фаза7 CPU2M: Job UIDe785a125-4502-4a77-a2de-cf5df59fdf39 terminalFailed2026-10-29T10:47:19Z, BaselineRejected/exit3/restarts0. Observer43415 завершён0; старый testhandle3101 отсутствовал и не создал лог, повтор92812 завершён0. Никаких живых handles/нагрузок этой серии нет. 3attempts/3observations/0failed_trials:200/400accepted,800slo_rejected completion31931/48000=66.5229%, dropped16069, p9592.962ms, CPUmean1.927553cores, max throttle1. Все raw/export/replay/frozen-prefix/Prometheus/actual-target проверки PASS. Это реальный CPU pressure calibration, не algorithm comparison.
@@ -29,6 +31,8 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Test Status
 
+- Cohort refresh: real operator apply/accept дваPASS, оба hash-chain journals/newUID/restartOOM0/finalactualpreflight independentlyPASS (phase-7-cohort-refresh-proof.json). Production source не менялся; новый unit regression не нужен для этих operator действий.
+
 - Последний полный unit run:215PASS17.915s (phase-7-cpu2-results-unit-suite.txt). После усиления terminal UID/time binding targeted4PASS0.432s, strict0errors; figure strict0errors; foundationPASS0errors.
 - TargetedCPU4+MIXED4 auditor checks:8PASS0.297s, real records и повреждённые копии; source не изменяется.
 - Strict Pyright: расширенный verify_pressure_pilot/audit_prometheus_window0errors; оба renderer через pyright-analysis.json0errors.
@@ -39,14 +43,14 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Obsidian Sync
 
-63Markdown notes. Note61_Аллокации_GC_и_номинальная_интенсивность добавлена, MOC/research protocol синхронизированы; foundationPASS0errors. Note60_CPU2M_насыщение_и_completion добавлена; note59 закрыта, MOC/README/thesis4.23 синхронизированы. Note59_CPU2M_калибровка_и_исходы добавлена с outcome semantics и подтверждённой подготовкой; MOC/README/thesis4.22 синхронизированы. CPU notes57_CPU_профиль_и_новая_лестница (startup и подтверждённые parameters) и58_CPU_результаты_и_нулевые_GC_события (actual results/zero-events interpretation) committedbc7645a. Note57 statuscompleted; MOC/README/thesis4.20–4.21 и research protocol draft синхронизированы/foundationPASS. Полный построчный walkthrough/defense prep ещё не закончен.
+64Markdown notes. Note62_Новая_cohort_штатным_rollout добавлена с actual recovery evidence; MOC синхронизирован. Note61_Аллокации_GC_и_номинальная_интенсивность добавлена, MOC/research protocol синхронизированы; foundationPASS0errors. Note60_CPU2M_насыщение_и_completion добавлена; note59 закрыта, MOC/README/thesis4.23 синхронизированы. Note59_CPU2M_калибровка_и_исходы добавлена с outcome semantics и подтверждённой подготовкой; MOC/README/thesis4.22 синхронизированы. CPU notes57_CPU_профиль_и_новая_лестница (startup и подтверждённые parameters) и58_CPU_результаты_и_нулевые_GC_события (actual results/zero-events interpretation) committedbc7645a. Note57 statuscompleted; MOC/README/thesis4.20–4.21 и research protocol draft синхронизированы/foundationPASS. Полный построчный walkthrough/defense prep ещё не закончен.
 
 ## Next Immediate Action
 
-1. Allocation plan/notes подготовлены, measurement НЕ запущен. Docker29.8.2 и3Ready nodes восстановлены; freshpreflight failed restartCount/ready gate (phase-7-allocation-preflight-attempt.txt). Прочитать actual restarted-pods evidence и production initialization/rollout/recovery/maintenance helpers. Не удалять intent и не снижать restart gate.
-2. Подготовить новую actual JVM cohort штатным production actuator/Lease/recovery, сохранив defaultactual128/512heap500/1000m512/1024MiB. Условия метода должны быть concrete/reviewable; нужна проверка pending/completed intent и whole-spec binding. Не копировать старые identities после Docker restart.
-3. После actualpreflightPASS — создать3NEWconfigs staticB1seed41/ALLOCATION1024,4096,16384KiB at200RPS, параметры/probes/storage/sealedZIP доJob. Выполнять строго последовательно; firstreject останавливает всю лестницу; no hosttests/builds во время measurement. Переход между sessions требует actual state/terminalwriter check.
-4. CPU2M завершён и committedf3f02d1/ec4f0d3; не повторять Job/observer. Main comparisons/independentrepeats/GC/warmup/variance/архивирование и полный академический пакет впереди. Unrelatedlab_energy не трогать.
+1. Cohort refresh завершён штатно; оба operator initialization и finalactualpreflightPASS. Не повторять rollouts128→192→128 или handles28224/68231. Состояние runtime сейчас подтверждено docs/evidence/phase-7-allocation-preflight.json; оно не гарантирует readiness после будущих внешних событий.
+2. Следующий шаг: API-proxy parameter probes1024/4096/16384KiB ALLOCATION/cpu0/retain0/block64 на обоих actualPod; save receipts отдельно от traffic. Проверить host/PV headroom512MiB. Из artifacts/runtime/phase-7-allocation-source.json создать3NEWconfigs staticB1seed41 at200RPS, затем CLIcheck/sealed plan+config+manifest ZIP доJob.
+3. По docs/pilot-allocation-plan.md запускать3sessions последовательно, никогда параллельно; firstreject останавливает всюлестницу. Междуsessions actualstate/terminalwriters/VPAOff; no hosttests/builds во время measurement. Каждый Jobcreateonce/UIDobserver/terminal/export/generic+specializedaudit. Allocation результатов пока нет.
+4. CPU2M committedf3f02d1/ec4f0d3; allocationplan cf26118. Main independentrepeats/comparisons/storage и весь академический пакет впереди. Unrelatedlab_energy не трогать.
 
 ## Runtime и команды
 

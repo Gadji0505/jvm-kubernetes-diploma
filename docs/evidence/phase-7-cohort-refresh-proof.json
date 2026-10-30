@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "scope": "Two operator maintenance rollouts; no traffic, objective or optimizer observation",
+  "operations": [
+    {
+      "xms_mib": 192,
+      "operation_id": "1672822a-511d-405a-a6bd-437a963eb2d2",
+      "event_count": 9,
+      "before_uids": [
+        "74af80c9-20d6-47a3-a1b5-2008fe45fe6b",
+        "9a1040a7-91d7-4c46-a4f9-db4254a1a3c1"
+      ],
+      "after_uids": [
+        "33054696-a88c-49ed-b571-a6a04cc92633",
+        "e151c93f-b3fb-4014-b794-9879478adc57"
+      ],
+      "journal_sha256": "a203d3ae922cca121fadd63ea3af179d507f98e867c0a37d8ec03bea228cd88b"
+    },
+    {
+      "xms_mib": 128,
+      "operation_id": "949f1783-e8e1-4bcd-acb3-a00c9164397d",
+      "event_count": 9,
+      "before_uids": [
+        "33054696-a88c-49ed-b571-a6a04cc92633",
+        "e151c93f-b3fb-4014-b794-9879478adc57"
+      ],
+      "after_uids": [
+        "55aefa64-3452-4684-a2a2-836c213f3aaa",
+        "79d2a795-c13e-498b-a085-d8493500c0e7"
+      ],
+      "journal_sha256": "c51552a810aed853a115c75c919c267611e9bc7adcf55b830ab6f31317034fdc"
+    }
+  ],
+  "final_preflight": "phase-7-allocation-preflight.json"
+}
