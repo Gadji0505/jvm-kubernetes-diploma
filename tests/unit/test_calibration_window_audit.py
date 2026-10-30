@@ -12,11 +12,17 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from verify_calibration_window import verify
 from jvm_optimizer.configuration import DirectRunConfiguration, load_configuration
-from verify_allocation_pilot import frozen
+from verify_allocation_pilot import frozen, verify as verify_allocation
 from test_online import scratch_directory
 
 
 class CalibrationWindowAuditTests(unittest.TestCase):
+    def test_real_first_allocation_session(self):
+        result = verify_allocation(ROOT / 'docs/evidence/phase-7-allocation-1',
+            ROOT / 'docs/evidence/phase-7-allocation-plan-snapshot.zip', 1)
+        self.assertTrue(result['accepted'])
+        self.assertEqual(12000, result['window']['metrics']['succeeded'])
+
     def test_actual_frozen_allocation_policies(self):
         snapshot = ROOT / 'docs/evidence/phase-7-allocation-plan-snapshot.zip'
         for index in (1, 2, 3):

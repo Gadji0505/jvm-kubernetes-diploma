@@ -344,3 +344,13 @@ Request logs22850109bytes/77500arrivals=294.840116bytes/arrival. Экстрап�
 Coverage1, kernelOOM/restarts0, actual resources и warmed2JVMcohort постоянны. Generic raw/replay audit, independent frozen-prefix/SLO/Prometheus audit и final API/JVM/kernel proof PASS; данные docs/evidence/phase-7-cpu2-pilot. Сохранены все3observations, включая SLO-rejected окно; failed_trials0 не означает успешный Job. Raw10files41046695bytes экспортированы без изменения. CSV и научные PNG/SVG с completion отдельно от latency проверены; независимые repeats/CI отсутствуют.
 
 Observed goodput532.183requests/s на800RPS относится к этому генератору concurrency32 и Service route, не универсальной производительности JVM. Ascending rate смешан с elapsed time/JIT; равномерность HTTP traffic между Pod не доказана. Нарушение completion локализовано между проверенными400 и800RPS только для данных условий. Точный threshold и превосходство алгоритма не установлены. Следуют allocation/GC calibration, fixed-rate repeats/variance и контролируемые comparisons.
+
+
+## 4.24 Начальная allocation calibration
+
+
+Sessionallocation-7-1, Job UID1ff4d9f7-8988-4166-9af7-c58fb46a8198 Complete2026-10-30T09:09:49Z. StaticB1/ALLOCATION1MiB200RPS40warm60measure,8000warmup+12000measured successes; measuredfailed/dropped0, coverage1, kernelOOM/restarts0. Результатaccepted/1observation/0model failures, unchanged128/512heap500/1000m512/1024MiB/cohort. Средний CPU0.249228763cores, HTTPp952.417263ms/p993.618519ms; GC histogram estimatep993.035276ms; memory521.730469MiB/heap149.307739MiB, maxthrottledfraction0.03669725. Это не доля потерянного walltime и не независимый repeat.
+
+Genericraw/hash/replay/kernel/route audit с pinned runtime, actualfinalstate и новый allocation-specific auditPASS.8sourcefiles6174684bytes/gzip757040 сохранены readonly streaming export; helper удалён поUID. Regression на настоящем allocationtrace добавлен: targeted7PASS0.086s. Полный suite доJob221PASS9.675s; после добавления нового regression полный suite не повторялся. Запросы API probes не входят в dataset.
+
+Evidence `docs/evidence/phase-7-allocation-1/allocation-proof.json`. Номинальные200MiB/s задают payload request intensity; фактический allocator throughput отдельным counter здесь не проверен. Один GC percentile не описывает всю latency GC и не доказывает устойчивость на16MiB. Следующийразмер4MiB допускается только после fresh actual readiness/terminalwriter/VPAOff/space gate; сохраняется тотжеJVMcohort и first-rejection stop. Ни allocation-7-2, ни7-3 ещё не запущены.

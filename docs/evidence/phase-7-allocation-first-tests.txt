@@ -1,0 +1,12 @@
+test_actual_frozen_allocation_policies (test_calibration_window_audit.CalibrationWindowAuditTests.test_actual_frozen_allocation_policies) ... ok
+test_changed_controller_label_is_rejected (test_calibration_window_audit.CalibrationWindowAuditTests.test_changed_controller_label_is_rejected) ... ok
+test_changed_frozen_config_bytes_are_rejected (test_calibration_window_audit.CalibrationWindowAuditTests.test_changed_frozen_config_bytes_are_rejected) ... ok
+test_changed_prometheus_measurement_is_rejected (test_calibration_window_audit.CalibrationWindowAuditTests.test_changed_prometheus_measurement_is_rejected) ... ok
+test_real_cpu_and_mixed_calibrations (test_calibration_window_audit.CalibrationWindowAuditTests.test_real_cpu_and_mixed_calibrations) ... ok
+test_real_first_allocation_session (test_calibration_window_audit.CalibrationWindowAuditTests.test_real_first_allocation_session) ... ok
+test_wrong_scale_cannot_match_recorded_header (test_calibration_window_audit.CalibrationWindowAuditTests.test_wrong_scale_cannot_match_recorded_header) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.086s
+
+OK

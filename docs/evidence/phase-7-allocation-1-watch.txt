@@ -1,0 +1,7 @@
+2026-10-30T09:08:19.5207956Z {"active":1,"ready":1,"startTime":"2026-10-30T09:07:58Z","terminating":0,"uncountedTerminatedPods":{}}
+2026-10-30T09:08:34.7199463Z {"active":1,"ready":1,"startTime":"2026-10-30T09:07:58Z","terminating":0,"uncountedTerminatedPods":{}}
+2026-10-30T09:08:49.8398647Z {"active":1,"ready":1,"startTime":"2026-10-30T09:07:58Z","terminating":0,"uncountedTerminatedPods":{}}
+2026-10-30T09:09:04.9425127Z {"active":1,"ready":1,"startTime":"2026-10-30T09:07:58Z","terminating":0,"uncountedTerminatedPods":{}}
+2026-10-30T09:09:20.0536230Z {"active":1,"ready":1,"startTime":"2026-10-30T09:07:58Z","terminating":0,"uncountedTerminatedPods":{}}
+2026-10-30T09:09:35.1527130Z {"active":1,"ready":1,"startTime":"2026-10-30T09:07:58Z","terminating":0,"uncountedTerminatedPods":{}}
+2026-10-30T09:09:50.2504497Z {"completionTime":"2026-10-30T09:09:49Z","conditions":[{"lastProbeTime":"2026-10-30T09:09:49Z","lastTransitionTime":"2026-10-30T09:09:49Z","message":"Reached expected number of succeeded pods","reason":"CompletionsReached","status":"True","type":"SuccessCriteriaMet"},{"lastProbeTime":"2026-10-30T09:09:49Z","lastTransitionTime":"2026-10-30T09:09:49Z","message":"Reached expected number of succeeded pods","reason":"CompletionsReached","status":"True","type":"Complete"}],"ready":0,"startTime":"2026-10-30T09:07:58Z","succeeded":1,"terminating":0,"uncountedTerminatedPods":{}}

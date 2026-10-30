@@ -6,6 +6,8 @@
 
 ## Current Phase & Step
 
+RESULT allocation-7-1 accepted: UID1ff4d9f7-8988-4166-9af7-c58fb46a8198 Complete2026-10-30T09:09:49Z. Observer4151 closed0; fullunit72655 closed0. No live handles.8sourcefiles6174684bytes/gzip757040; genericraw/replay/pinnedruntime/kernel/route, actualtarget и allocationfrozen-window auditPASS.1obs/0fail;8000warm+12000measuredsuccesses, failed/dropped0; coverage1/restartsOOM0. p952.417263ms/p993.618519ms, CPU0.249228763cores, GCp993.035276ms. Note64/thesis4.24 синхронизированы.
+
 START allocation auditor: общий verify_calibration_window и frozen/session/terminal/predecessor audit реализованы; strict0errors. Fullunit72655 завершён0:221PASS9.675s, strict0errors; note64/MOC синхронизированы. Allocation Jobs пока не созданы; послеPASS первыйcreateonce/UID observation.
 
 RESULT allocation preparation: fresh preflightPASS;6API probes подтвердили allocation1024/4096/16384KiB/cpu0/retain0 на обоих JVM. Host/PV space gatePASS. Созданы3strictstaticB1seed41/200RPS configs и pinned07b03 manifests; CLI3checksPASS,server3dryrunsPASS. Snapshot/plan/config/manifest hashes independentlyPASS (phase-7-allocation-preparation-proof.json). Ни одного allocation Job не создано. Первый ошибочный unused import завершился до файловых изменений; исправленный вызов и все последующие проверкиPASS.
@@ -51,10 +53,10 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Next Immediate Action
 
-1. Allocation configs/probes/ZIP frozen и verified, Jobs НЕ созданы. Не перегенерировать infra/optimizer/pilot-allocation-1/2/3.json, snapshot или повторять probes как будто впервые. Source819e/pinned07b03. Note63/phase-7-allocation-preparation-proof.json описывают gates.
-2. До первого Job реализовать независимый allocation single-session/frozen-header/context/outcome аудит поверх generic replay и audit_prometheus_window. Поддержать first rejection stop всей лестницы, без фиктивного J для missing windows. CPU2M-specific auditor не переносить вслепую. Реальные records предыдущих sessions и повреждённые копии пригодны для проверки общих контрактов; они не новые allocation результаты.
-3. Затем fresh readiness/terminalwriters/VPAOff/hostPV headroom, render manifests уже frozen. Sessionallocation-7-1/Job jvm-optimizer-allocation-7-1 создатьодинраз, сохранитьUID, observer. Без hosttests/builds во время measurement; послеterminal экспортNEWdir+generic/raw/runtime/frozenaudit. Толькоaccepted позволяетallocation-7-2, затем7-3. Любойrejection/infrastructurefailure останавливает всюseries.
-4. Recovery committed0d351b1; CPU2M f3f02d1/ec4f0d3; allocationplan cf26118. Main controlledcomparisons/independentrepeats/storage и весь академический пакет остаются обязательными. Unrelatedlab_energy не трогать.
+1. Allocation7-1 завершён и acceptedproofPASS в docs/evidence/phase-7-allocation-1. Не повторять Job/observer4151. Auditor checkpoint457d2f3, frozenconfigs d5628d7. Результат первогоокна/привязки сохраняется текущим checkpoint.
+2. Следующее: freshactualpreflight/terminalwriters/VPAOff/hostPV512MiB, проверить actualsamecohort с allocation7-1 proof. Затем frozen manifest artifacts/runtime/phase-7-allocation-2-job.json создатьодинраз дляsessionallocation-7-2/4MiB200RPS. Сохранитьcreated/startUID/observer/terminal/Pod/logs. Нет hosttests/builds во времяmeasurement.
+3. Послеterminal exportNEW docs/evidence/phase-7-allocation-2, generic --attempts1 --require-modesbaseline --runtime-evidence phase-7-direct-runner-image-check.json, actualtarget, verify_allocation_pilot --index2 --snapshot ...allocation-plan-snapshot.zip. Он рекурсивно проверяет accepted predecessor/samecohort/order. Толькоaccepted разрешает7-3; firstreject или infrastructurequalityfailure останавливает всюseries.
+4. Полныйunit доJob221PASS9.675s; послеactualregression targeted7PASS0.086s; strict0errors. После всейseries scientificCSV/figure/GCcount audit и независимыеfixed-rate repeats/variance обязательны. Весь основной goal остаётся незавершённым. Unrelatedlab_energy не трогать.
 
 ## Runtime и команды
 

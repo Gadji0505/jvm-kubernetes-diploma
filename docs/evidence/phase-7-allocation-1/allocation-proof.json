@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "session": "allocation-7-1",
+  "index": 1,
+  "accepted": true,
+  "window": {
+    "outcome": {
+      "category": "accepted",
+      "measurement_available": true,
+      "data_valid": true,
+      "slo_feasible": true,
+      "model_resolution": "observation",
+      "reasons": []
+    },
+    "metrics": {
+      "coverage_fraction": 1.0,
+      "cpu_mean_cores": 0.24922876250921205,
+      "dropped": 0,
+      "ended_at": 1793351381.408449,
+      "failed": 0,
+      "gc_pause_p99_ms": 3.0352763516735575,
+      "heap_peak_mib": 149.3077392578125,
+      "latency_p95_ms": 2.4172626999700686,
+      "latency_p99_ms": 3.6185187299261132,
+      "max_staleness_s": 7.11899995803833,
+      "memory_peak_mib": 521.73046875,
+      "oom_kills": 0,
+      "restarts": 0,
+      "scheduled": 12000,
+      "started": 12000,
+      "started_at": 1793351321.408449,
+      "succeeded": 12000,
+      "throttled_fraction": 0.03669724770642202
+    },
+    "prometheus": {
+      "cpu_mean_cores": 0.24922876250921205,
+      "memory_peak_mib": 521.73046875,
+      "heap_peak_mib": 149.3077392578125,
+      "throttled_fraction": 0.03669724770642202,
+      "gc_pause_p99_ms": 3.0352763516735575,
+      "coverage_fraction": 1.0,
+      "max_staleness_s": 7.11899995803833
+    },
+    "cohort": [
+      [
+        "55aefa64-3452-4684-a2a2-836c213f3aaa",
+        "containerd://25d796bd8996ee829360cbdbbcfa9a6b4cccde62a8eefce65a0323ae066b02f7",
+        "55aefa64-3452-4684-a2a2-836c213f3aaa-d6f01f36-d908-4275-91a6-24f62b754dd1"
+      ],
+      [
+        "79d2a795-c13e-498b-a085-d8493500c0e7",
+        "containerd://fbdb59939fda914bf7ba6ddaf6f0c6b9b448faa9137058e4d7ce7afe6eb2c272",
+        "79d2a795-c13e-498b-a085-d8493500c0e7-55014482-8b59-4b67-b421-666e2c8c6456"
+      ]
+    ],
+    "scope": "Measured calibration window; requires generic raw/journal audit separately"
+  },
+  "job_uid": "1ff4d9f7-8988-4166-9af7-c58fb46a8198",
+  "terminal_at": "2026-10-30T09:09:49Z",
+  "snapshot_sha256": "749416e2ea2ec1b54bb444e1fcb1913dadc07de90c74edf9778527dbddc0a3bc",
+  "predecessor_checked": false,
+  "scope": "One measured calibration and predecessor stop/cohort gates; no independent repeats or optimizer comparison"
+}
