@@ -1,0 +1,9 @@
+test_actual_three_records_bind_to_raw_and_csv (test_allocation_plot_data.AllocationPlotDataTests.test_actual_three_records_bind_to_raw_and_csv) ... ok
+test_csv_numerical_change_cannot_appear_in_figure (test_allocation_plot_data.AllocationPlotDataTests.test_csv_numerical_change_cannot_appear_in_figure) ... ok
+test_hash_mismatch_blocks_publication (test_allocation_plot_data.AllocationPlotDataTests.test_hash_mismatch_blocks_publication) ... ok
+test_summary_cannot_override_raw_measurement (test_allocation_plot_data.AllocationPlotDataTests.test_summary_cannot_override_raw_measurement) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.050s
+
+OK

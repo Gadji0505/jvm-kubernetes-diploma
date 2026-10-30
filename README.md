@@ -89,3 +89,5 @@ CPU2M завершён с предусмотренным BaselineRejected на80
 Allocation calibration1/4/16MiB при200RPS завершена: все3baseline приняты,36000measured successes. [Данные](docs/evidence/phase-7-allocation-summary.json). Fullunit224PASS; independent repeats и сравнение методов ещё впереди.
 
 [Allocation XLSX](outputs/allocation-analysis/allocation-calibration.xlsx) и [CSV](outputs/allocation-analysis/allocation-calibration.csv):3измерительныхокна, формулы completion/goodput/CPUutil, sourceSHA и проверенныйпересчёт.
+
+[График allocation calibration](artifacts/figures/allocation-pilot/allocation-pilot.png):HTTP/CPU/GCevents/GCp99, exactraw/CSVbinding иprovenance. Fullunit228PASS.

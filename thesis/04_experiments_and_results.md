@@ -396,3 +396,10 @@ Independent raw/hash-chain/replay/route/kernel audit с pinned runtime, finalact
 ## 4.27 Проверяемая табличная публикация allocation данных
 
 XLSX outputs/allocation-analysis/allocation-calibration.xlsx содержит3original measurement rows и24formula references для вывода payloadMiB,latency/CPU/GC и расчётов completion/goodput/CPUutil. Связь подтверждена perturbation/restoration inputs; сохранённые actuals сверены. CSV повторно прочитан4x12,source/outputSHA и qa.json доступны рядом. Оба листа визуально проверены, OOXML24formulas/noerrorcells. Пересчёт проверенartifact-tool, nativeExcel не запускался. Это публикация трёх калибровок, не независимые повторы или подтверждающее сравнение. ScientificPNG/SVG остаются следующим этапом.
+
+
+## 4.28 Графическое представление allocation calibration
+
+![HTTP,CPU,GCcounter иGCp99](../artifacts/figures/allocation-pilot/allocation-pilot.png)
+
+Рисунок построен из3independentlyaudited окон;18численныхточек и12CSVколонок наокно связаны сraw Prometheus/proof,6inputSHAпроверены. PNG300dpi иSVG сprovenance/dependencylock доступны artifacts/figures/allocation-pilot. Четыреновыхnegative/actualtestsPASS, fullunit228PASS9.382s,strict0errors иvisualQAPASS. Линиисоединяютточки; CI/сглаживание не добавлялись. Восходящийpayload смешан со временемwarmedJVM, независимыеповторыотсутствуют. НаблюдаемоеGCcountувеличение не следует смешивать снемонотоннымGCp99 илиGCoverhead.

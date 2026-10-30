@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "summary_sha256": "8844f3cf7c448a23d60688bf1da97eb3191839b13119b6b5b3cac363351c8840",
+  "csv_sha256": "c0d12e498a3bbcc8d1579e45691f3f24a6d8dd69bef4f4a553d1a91c8c8f8cdb",
+  "numeric_series": {
+    "allocation_mib": [
+      1.0,
+      4.0,
+      16.0
+    ],
+    "p95_ms": [
+      2.4172626999700686,
+      3.3066324499857904,
+      5.766193600047664
+    ],
+    "p99_ms": [
+      3.6185187299261132,
+      4.160330230139523,
+      6.299222260060483
+    ],
+    "cpu_mean_cores": [
+      0.24922876250921205,
+      0.2583215569715068,
+      0.6060464463394826
+    ],
+    "gc_pause_p99_ms": [
+      3.0352763516735575,
+      2.094874554755043,
+      2.8568685535714327
+    ],
+    "gc_events_increase": [
+      172.37452632202965,
+      682.9215076637757,
+      1480.390552555501
+    ]
+  },
+  "script_sha256": "37a3ef5676ef88a766bbad5c6f0cf83402674de14635bb2fa37e639c4d882e8a",
+  "data_binding_sha256": "a6fe69ee68acff6b2c54bf91614a79f1ad026e1cedc88e01134db3cb35d89c71",
+  "matplotlib": "3.11.2",
+  "figure_files": {
+    "allocation-pilot.png": "0cb9f0efde06ec50ae27e1331699c89b688b1a6d74a6d01bc44531346b6f670b",
+    "allocation-pilot.svg": "7f951daa375d817e8c0d8f68cc26da52ccd29077c6fc317f89877dbf46b62a10"
+  },
+  "scope": "Three audited exploratory windows; source unchanged, no smoothing or invented CI"
+}

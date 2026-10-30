@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "scope": "Visual inspection: four readable panels, units, GC estimate caveat and warmed-sequence/no-CI limits; no clipping; PNG3540x2520/300dpi and SVG",
+  "files": {
+    "allocation-pilot.png": "0cb9f0efde06ec50ae27e1331699c89b688b1a6d74a6d01bc44531346b6f670b",
+    "allocation-pilot.svg": "7f951daa375d817e8c0d8f68cc26da52ccd29077c6fc317f89877dbf46b62a10",
+    "provenance.json": "2212559234fb7ceadee1c2e85ed76c4498c43095861b6460789ecb732d8c2c95",
+    "requirements.lock": "7cf33135f9fe395e86aa02a6d116185b7f1f1497f08b0436ee6c631b94bf355b"
+  }
+}
