@@ -17,6 +17,13 @@ from test_online import scratch_directory
 
 
 class CalibrationWindowAuditTests(unittest.TestCase):
+    def test_real_second_allocation_checks_predecessor(self):
+        result = verify_allocation(ROOT / 'docs/evidence/phase-7-allocation-2',
+            ROOT / 'docs/evidence/phase-7-allocation-plan-snapshot.zip', 2)
+        self.assertTrue(result['accepted'])
+        self.assertTrue(result['predecessor_checked'])
+        self.assertEqual(12000, result['window']['metrics']['succeeded'])
+
     def test_real_first_allocation_session(self):
         result = verify_allocation(ROOT / 'docs/evidence/phase-7-allocation-1',
             ROOT / 'docs/evidence/phase-7-allocation-plan-snapshot.zip', 1)

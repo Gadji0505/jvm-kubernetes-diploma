@@ -6,6 +6,8 @@
 
 ## Current Phase & Step
 
+RESULT allocation7-2 accepted: JobUID62f6b81b-b3b2-492a-8aec-2075025dbfb3 Complete09:14:37Z; observer6906 closed0. 8000warm+12000measured successes/failedropped0/coverage1/restartsOOM0. CPU0.258321557cores/p953.306632ms/p994.160330ms/GCp992.094875ms. Export8files6176356bytes/gzip764051; genericraw/replay/pinnedruntime/kernel/route+actualtarget+frozenheader/Prometheus/outcome/predecessor/cohort/order auditPASS. Test8PASS0.131s; note64/thesis4.25 sync. No livehandles;7-3 notcreated.
+
 RESULT allocation-7-1 accepted: UID1ff4d9f7-8988-4166-9af7-c58fb46a8198 Complete2026-10-30T09:09:49Z. Observer4151 closed0; fullunit72655 closed0. No live handles.8sourcefiles6174684bytes/gzip757040; genericraw/replay/pinnedruntime/kernel/route, actualtarget и allocationfrozen-window auditPASS.1obs/0fail;8000warm+12000measuredsuccesses, failed/dropped0; coverage1/restartsOOM0. p952.417263ms/p993.618519ms, CPU0.249228763cores, GCp993.035276ms. Note64/thesis4.24 синхронизированы.
 
 START allocation auditor: общий verify_calibration_window и frozen/session/terminal/predecessor audit реализованы; strict0errors. Fullunit72655 завершён0:221PASS9.675s, strict0errors; note64/MOC синхронизированы. Allocation Jobs пока не созданы; послеPASS первыйcreateonce/UID observation.
@@ -53,10 +55,10 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Next Immediate Action
 
-1. Allocation7-1 завершён и acceptedproofPASS в docs/evidence/phase-7-allocation-1. Не повторять Job/observer4151. Auditor checkpoint457d2f3, frozenconfigs d5628d7. Результат первогоокна/привязки сохраняется текущим checkpoint.
-2. Следующее: freshactualpreflight/terminalwriters/VPAOff/hostPV512MiB, проверить actualsamecohort с allocation7-1 proof. Затем frozen manifest artifacts/runtime/phase-7-allocation-2-job.json создатьодинраз дляsessionallocation-7-2/4MiB200RPS. Сохранитьcreated/startUID/observer/terminal/Pod/logs. Нет hosttests/builds во времяmeasurement.
-3. Послеterminal exportNEW docs/evidence/phase-7-allocation-2, generic --attempts1 --require-modesbaseline --runtime-evidence phase-7-direct-runner-image-check.json, actualtarget, verify_allocation_pilot --index2 --snapshot ...allocation-plan-snapshot.zip. Он рекурсивно проверяет accepted predecessor/samecohort/order. Толькоaccepted разрешает7-3; firstreject или infrastructurequalityfailure останавливает всюseries.
-4. Полныйunit доJob221PASS9.675s; послеactualregression targeted7PASS0.086s; strict0errors. После всейseries scientificCSV/figure/GCcount audit и независимыеfixed-rate repeats/variance обязательны. Весь основной goal остаётся незавершённым. Unrelatedlab_energy не трогать.
+1. Allocation7-1 и7-2 завершеныaccepted/inpendentauditPASS; не повторять Jobs/observers4151/6906. Frozenconfigs d5628d7/auditor457d2f3, firstdata ba5e354. No livehandles.
+2. Следующее: freshactualpreflight/terminalwriters/VPAOff/hostPV512MiB; сравнить actualcohort с allocation7-2 proof; verify acceptedpredecessor рекурсивно. Затем frozenmanifest artifacts/runtime/phase-7-allocation-3-job.json создатьодинраз дляsessionallocation-7-3/16MiB200RPS. СохранитьUID/observer/terminal/Pod/logs; no hosttests/builds во времяmeasurement.
+3. Послеterminal stream exportNEW docs/evidence/phase-7-allocation-3, genericattempts1/pinnedruntime/actualtarget, verify_allocation_pilot --index3 --snapshot ...allocation-plan-snapshot.zip. Firstreject/infrastructurequalityfailure останавливаетseries. Не подставлятьmissingMeasurement/J; отдельнаядиагностика unexpectedoutcomes.
+4. Затем fullunit/foundation, actualGC counts/histogram independent audit, scientificCSV/figure/provenance и allocationsummary. Independentfixed-rate repeats/variance/warmup/maincontrolledcomparisons/архивирование остаются обязательны. Последнийfullunit221PASS9.675s, новыйtargeted8PASS0.131s. Unrelatedlab_energy не трогать.
 
 ## Runtime и команды
 
