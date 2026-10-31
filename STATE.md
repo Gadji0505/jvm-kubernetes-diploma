@@ -6,6 +6,8 @@
 
 ## Current Phase & Step
 
+Checkpointb869173 committed: strict bundle/operator/pair components,320unit+29HTTP PASS, note84 and source/log portability3+4PASS. No active handles; full live pair still pending. Next integrate study driver/seal, prospective telemetry and storage gates; preserve original main research scope.
+
 RESULT study operator/bundle/pair components: separate production Lease/Rollout adapter re-audits actual maintenance-only report, binds source policies and under-Lease Deployment/cohort, checks fresh accepted state and rolls back on failure. Strict44-entry parser reconstructs all20policies/manifests and preserves fixed old parser. Pair adapter derives192→128 from serialized slot, preserves journals/after-preflights, hashes whole proof into WAL; negative pre-mutation gates tested, positive full live pair NOT YET verified.320unitPASS52.600s,29HTTPintegrationPASS26.932s,19targetedPASS5.032s,strict0errors. Exec43772/34680 terminal0/no live handles. Same55terminalJobUIDs, same2targetPodUIDs/restart1/limit1K;0newJobs/0live2000mrollouts, all95oldsealedfilesSHA unchanged. Note84/MOC/thesis03 synced; logs byte-preserved for SHA receipt. NEXT integrate driver+source/runtime seal, prospective telemetry and archive/capacity gates, then execute/audit first real pair and run without host tests during traffic.
 
 Checkpoint9f421a4 committed: explicit-policy live preflight,307PASS, note83 and current-state proofs. Next is production initialization adapter; current cohort remains maintenance-only. No active measurement processes.
