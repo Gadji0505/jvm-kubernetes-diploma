@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\analysis\study_preflight.py", line 210, in <module>
+    main()
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\analysis\study_preflight.py", line 193, in main
+    report.update(audit(report['evidence'], policy, expected_policy.execution.controller.baseline,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\analysis\study_preflight.py", line 60, in audit
+    identities = cohort(before, expected, clean=not maintenance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\analysis\study_initialization.py", line 73, in cohort
+    require(pod['restarts'] == 0 and memory.oom_kills == 0 and memory.oom_events == 0, 'Fresh cohort restart/OOM failure')
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\analysis\warmup_statistics.py", line 24, in require
+    raise ValueError(message)
+ValueError: Fresh cohort restart/OOM failure

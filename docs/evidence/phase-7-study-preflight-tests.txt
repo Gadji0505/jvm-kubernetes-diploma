@@ -1,0 +1,11 @@
+test_explicit_policy_supports_both_limits_without_functional_domain (test_study_preflight.StudyPreflightTests.test_explicit_policy_supports_both_limits_without_functional_domain) ... ok
+test_isolation_route_and_owner_changes_fail (test_study_preflight.StudyPreflightTests.test_isolation_route_and_owner_changes_fail) ... ok
+test_kernel_identity_jar_and_oom_corruption_fail_in_both_modes (test_study_preflight.StudyPreflightTests.test_kernel_identity_jar_and_oom_corruption_fail_in_both_modes) ... ok
+test_mode_and_baseline_are_explicit (test_study_preflight.StudyPreflightTests.test_mode_and_baseline_are_explicit) ... ok
+test_restarted_cohort_is_maintenance_only_not_measurement_pass (test_study_preflight.StudyPreflightTests.test_restarted_cohort_is_maintenance_only_not_measurement_pass) ... ok
+test_sensor_timestamp_advances_but_counter_source_must_stay_fixed (test_study_preflight.StudyPreflightTests.test_sensor_timestamp_advances_but_counter_source_must_stay_fixed) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.309s
+
+OK

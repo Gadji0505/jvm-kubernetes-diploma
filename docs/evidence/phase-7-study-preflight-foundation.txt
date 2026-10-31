@@ -1,0 +1,8 @@
+test_ignore_does_not_hide_research_outputs (test_foundation.FoundationTests.test_ignore_does_not_hide_research_outputs) ... ok
+test_original_assignment_preserved (test_foundation.FoundationTests.test_original_assignment_preserved) ... ok
+test_required_structure_and_links (test_foundation.FoundationTests.test_required_structure_and_links) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.035s
+
+OK

@@ -1,0 +1,27 @@
+{
+  "status": "PASS_READ_ONLY_REGRESSION",
+  "reports": {
+    "phase-7-study-maintenance-preflight-v2.json": {
+      "sha256": "44831dda2f691ed79e57b3c230285912a6fc8fa53856e94d143ecda8da6d9643",
+      "verified": "PASS_MAINTENANCE_ONLY",
+      "jobs_before": 55,
+      "jobs_after": 55
+    },
+    "phase-7-study-measurement-rejected-restarts.json": {
+      "sha256": "245e14610548cd4eed6119563fa560b6bee7eeb067e98bd874a1a56a2489e160",
+      "verified": "EXPECTED_REJECTION_RESTARTS",
+      "jobs_before": 55,
+      "jobs_after": 55
+    }
+  },
+  "new_optimizer_jobs": 0,
+  "live_2000m_rollouts": 0,
+  "original_sealed_files_unchanged": 95,
+  "source_sha256": {
+    "analysis/study_preflight.py": "9e357c71c8d32d43b14920fbc9d5e54cc3521a35fc4e7687e5194b9e94b8b7b0",
+    "analysis/study_initialization.py": "fa567deacbfbe38705040af7f4cb1274dfd9c3772b2c063e4b6e3bd040fca790",
+    "scripts/prepare_direct_functional.py": "55adfae09dd2442c016eb9d70fe329dd15675285895be663d8cda24628f75479",
+    "src/optimizer-engine/jvm_optimizer/kubernetes.py": "dffb174340156ccf24d50686b2816b21e79a805f22bef600d05d07bd72e033d4"
+  },
+  "scope": "Post-capture replay; maintenance eligibility and expected rejection only. Not a pre-data execution seal or measurement readiness proof."
+}
