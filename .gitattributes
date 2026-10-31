@@ -23,3 +23,6 @@ scripts/smoke_prometheus.py -text -whitespace
 docs/evidence/phase-7-warmup-collection-integrity.json -text -whitespace
 docs/evidence/phase-7-instrumentation/** -text -whitespace
 docs/evidence/phase-7-historical-telemetry/** -text -whitespace
+outputs/historical-telemetry-audit/audit.json -text -whitespace
+outputs/warmup-diagnostics/diagnostics.json -text -whitespace
+artifacts/figures/warmup-reference-diagnostics/reference-diagnostics.svg -text -whitespace

@@ -1,0 +1,22 @@
+{
+  "scope": "Observed post-hoc reference diagnostics; no fitted curves or causal claim",
+  "source_sha256": {
+    "outputs/historical-telemetry-audit/audit.json": "b381b320db659470beba000b13329d30a727e6f43b7990c4ad7dd85133f013cf",
+    "outputs/warmup-diagnostics/diagnostics.json": "88f3b90263ef442fbcc400bee0c535d46ca58ea65b9cf4635adb1c0fed1969bd"
+  },
+  "producer_sha256": "20da27f1271235ef13bbe90a5c107334345b6d36143c0d928d3b21128ec490d1",
+  "outputs": [
+    {
+      "path": "reference-diagnostics.png",
+      "sha256": "33a11d2de805cfc838167b15b42562ded9db46dc02885042dcef7c67d8a56d9d"
+    },
+    {
+      "path": "reference-diagnostics.svg",
+      "sha256": "59e8fb0754971db7d3fc0c3fb85b8259712c026d0059226daa5237621973e9bc"
+    }
+  ],
+  "dependencies": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4"
+  }
+}

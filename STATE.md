@@ -6,6 +6,10 @@
 
 ## Current Phase & Step
 
+RESULT historical numerical audit and scientific figure: all 10 supplementary references PASS, max age4.761s, original UID/JVM/process-start bindings and counter monotonicity verified. No initial GC zero fill or boundary extrapolation; observed spans ~55s/JVM within each 60s measurement. CPU compilation increments600–990ms, ALLOCATION559–904ms (sum2JVM, approximate compiler-thread elapsed, not CPU%). Numerical outputs: outputs/historical-telemetry-audit; PNG300dpi/SVG/provenance: artifacts/figures/warmup-reference-diagnostics. Six panels visually PASS; figure endpoints match independent audit. Full unit280PASS45.022s; exec94691 terminal0/no live handles. Both strict projects0errors. Warmup remains NOT SELECTED; no new cluster traffic or optimizer runs.
+
+Historical START record: independent numerical audit of captured61bc2c5 data is now complete. Raw capture receipt retains original CAPTURED_NOT_YET_AUDITED status; independent PASS stored in outputs/historical-telemetry-audit/audit.json. Do not rewrite original receipt or older outcome files.
+
 RESULT instrumentation inventory and supplementary archive: Docker Desktop was stopped; started hidden, daemon29.8.2 / three Ready nodes verified. 55 terminal Jobs, zero active Jobs; only two target Pods Running in jvm-opt, VPA Off. Current target restartCount1 after environment restart: not a fresh experimental cohort. Both endpoints export jvm_compilation_time_ms_total; cpu.max=100000/100000. Historical Prometheus retained old run series despite configured retention1d: archived 60 query responses for all ten original 160s references with exact historical Pod/JVM IDs, original audit/operations SHA, query times/ranges and response SHA. Receipt status CAPTURED_NOT_YET_AUDITED; freshness/counters numerical audit is NEXT, not complete. No workload traffic/optimizer Job created; old 30 outcomes unchanged.
 
 RESULT reference-window diagnostics: analysis/warmup_diagnostics.py / outputs/warmup-diagnostics. Все 10 reference runs, 220 request bins и 130 original metric points сохранены с source SHA; counts/p95 каждой фазы независимо сверены. CPU measured bins p95 5.53–54.87ms, scheduler lag p95 1.098–1.135ms; client elapsed также меняется. CPU sample sum 1.297–1.634cores, max Pod throttled-period fraction0.6409; это не lost-wall-time fraction. Причина не идентифицирована, JIT/individual-GC timeline отсутствует. Порог и итоговый отказ выбора прогрева не менялись. Statistics checkpoint26c6f9c / 304 staged source blobs PASS. Новых Jobs/traffic нет.
@@ -62,6 +66,8 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Completed
 
+- Historical numerical audit + six-panel scientific figure: all10runs PASS, raw capture immutable; source/output portability90 blobs PASS. Full unit280PASS45.022s; both strict0errors; visualQA PNG/SVG PASS. Figures and note79/thesis4.34/provenance synchronized. Existing diagnostics JSON preserved byte-exact for figure provenance via explicit Git renormalization; numerical content unchanged. This is post-hoc descriptive evidence, not optimizer efficacy or selected warmup.
+
 - 2026-10-31 checkpoint61bc2c5: restored live inventory and supplementary historical telemetry captured, raw transport/source preservation tested; 70 staged blobs PASS, strict0errors. Numerical age/counter audit remains pending. Earlier checkpoints: statistics26c6f9c (304 blobs), descriptive diagnostics00f7a39 (22 blobs). New notes76–78 and thesis4.32–4.33 saved. No optimizer efficacy claim.
 
 - CPU2M terminal outcome доказан: 10rawfiles41046695bytes/gzip5005066; 45330warmup+67931measured successes, scheduled140000/dropped26739. Fixed2JVMcohort/resources, coverage1/restarts0/OOM0. Независимый classifier/prefix auditor, terminal UID/creation-time binding, научный CSV/PNG/SVG/provenance/visualQA; note60 и thesis4.23.
@@ -76,6 +82,8 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 Точные исторические commit IDs, Job UIDs и ограничения прежних этапов находятся в архиве STATE и docs/evidence. Старые BO sessions имеют другой frozen image/source; их нельзя возобновлять новым runtime или при отличной durable safe configuration без корректного восстановления.
 
 ## Test Status
+
+- Latest full unit: 280 tests PASS / 45.022s, phase-7-historical-telemetry-audit-full-unit.txt; exec94691 closed0. Seven new numerical audit cases (including altered-source semantic corruption subcases) plus independent figure-data endpoint regression are covered. Both strict projects PASS0errors (phase-7-historical-telemetry-audit-types.txt / phase-7-reference-figure-types.txt). PNG visually inspected; after typing-only producer change PNG SHA unchanged33a11d2d...6d9d, phase-7-reference-figure-visual-qa.json. Runtime integration suite was not rerun for these postcollection modules; full release verification remains required.
 
 - Historical extraction: actual API60responses archived; source-byte/schema/attribution recipe + foundation 5 tests PASS / 0.085s (phase-7-historical-telemetry-tests.txt). This proves transport/preservation, not yet age/counter numerical validity. Instrumentation snapshot/source hashes stored in phase-7-instrumentation/availability.json. Diagnostic commit00f7a39, statistics commit26c6f9c.
 
@@ -95,6 +103,8 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Obsidian Sync
 
+Added note79_Аудит_JIT_GC_и_границы_scrape; note78/MOC updated, thesis4.34/refs synchronized. Covers lookback age, exact scrape boundaries, missing GC preservation, approximate compilation elapsed versus CPU, source-bound figure and causal limitations. Original capture status remains immutable.
+
 Добавлена note78_Историческая_телеметрия_JIT_и_GC, note77/MOC дополнены: текущая observability против исторических данных, 60 post-hoc responses, lookback age, counters и явный pending numerical audit. Статус исходного анализа и правило прогрева не менялись.
 
 Добавлена note77_Временные_окна_CPU_и_throttling, MOC/thesis4.33/refs синхронизированы: компоненты клиентской задержки, неаддитивность quantiles, overlapping rate windows и пределы причинных выводов. Linux kernel primary sources проверены 2026-10-31.
@@ -106,9 +116,9 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 ## Next Immediate Action
 
 1. Все 30 slots завершены; старые handles/Jobs не возобновлять. Statistics committed26c6f9c, diagnostics committed00f7a39, supplementary capture committed61bc2c5; portability304/22/70 source blobs PASS. Не объявлять 160s достаточным прогревом. Нет запущенных измерительных процессов или незакрытых exec handles этого шага. Docker Desktop оставлен запущенным; перед любыми новыми измерениями снова проверить live state и свежую cohort.
-2. START независимый численный аудит docs/evidence/phase-7-historical-telemetry/receipt.json: проверить все response SHA/source identities, timestamp grid, age/freshness, stable process_start, counter monotonicity/resets, missing GC series без нулевых подстановок. Затем описательно сопоставить compilation/GC increments с временными HTTP bins; не заявлять причинность. Новые файлы только analysis/, frozen scripts/runtime/protocol не менять. Receipt пока CAPTURED_NOT_YET_AUDITED. Пост-hoc archive отделён от исходного sealed dataset. До новых live измерений нужны гипотезы/предварительный протокол и свежая cohort.
-3. Добавить в related work первоисточники Kruize JDConf2022 / Cereda PhD2022–2023 / смежные магистерские NCI2024 и Oulu2025, различая прямой аналог, смежную задачу и непроверенную новизну. Полный текст Oulu restricted: не приписывать ему прочитанные методы или результаты.
-4. После диагностики зафиксировать новый протокол ДО любых новых данных. Порог 5% не менять по результату; новые длительности не запускать без обоснования. Для основной кампании всё ещё нужны бюджетно равные static/random/PSO/BFO/BO/hybrid/VPA сравнения, JVM/resource/joint ablations, drift, validation, CI/variance planning, архивирование/rehydration/capacity gate, scientific plots/CSV/XLSX, thesis00–06, defense/line walkthrough, DOCX/PDF visual QA, clean launch и R01–R18 completion audit.
+2. Numerical audit/figure completed, portability90 blobs PASS; commit this checkpoint, then update related work in thesis/02_theoretical_part.md: Kruize JDConf2022 direct joint JVM/container BO precedent, Cereda PhD2022–2023 contextual/SLA autotuning, NCI2024/Oulu2025 adjacent masters. Re-open primary sources and distinguish metadata/abstract versus full-text review. No novelty/superiority claim from topic alone.
+3. Закрепить research questions и собственный проверяемый вклад относительно аналогов. Full text Oulu restricted: не приписывать ему прочитанные методы/результаты. Сверить предполагаемые отличия с текущим кодом и ещё невыполненными controlled comparisons; нельзя объявлять roadmap уже доказанным вкладом.
+4. После диагностики зафиксировать новый различающий гипотезы протокол ДО новых данных. Порог 5% старой серии не менять по результату; не запускать произвольную длинную лестницу. Проверить возможное изменение видимого CPU count/ergonomics при вмешательстве в CPU limit, прежде чем называть его чистым CFS experiment. Для основной кампании всё ещё нужны бюджетно равные static/random/PSO/BFO/BO/hybrid/VPA сравнения, JVM/resource/joint ablations, drift, validation, CI/variance planning, архивирование/rehydration/capacity gate, scientific plots/CSV/XLSX, thesis00–06, defense/line walkthrough, DOCX/PDF visual QA, clean launch и R01–R18 completion audit.
 5. Не удалять исходные результаты и не трогать unrelated lab_energy/. Полная цель активна.
 
 ## Runtime и команды

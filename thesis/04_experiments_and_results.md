@@ -461,3 +461,22 @@ XLSX outputs/allocation-analysis/allocation-calibration.xlsx содержит3or
 Диагностика показывает изменчивость задержки после запуска клиентского запроса и наличие throttling, но не идентифицирует причинный механизм. В сохранённых отчётах отсутствуют временные ряды JIT и отдельных GC pauses. Поэтому нельзя приписать колебания исключительно компиляции или CFS, а также считать произвольное увеличение прогрева доказанным решением. Новое контролируемое исследование должно заранее определить необходимые наблюдения и вмешательства. Результат выбора прогрева из раздела 4.32 не изменяется.
 
 Воспроизводимость: `python -m analysis.warmup_diagnostics`; входные SHA-256, исходные запросы Prometheus, 220 HTTP bins и 130 metric points сохранены в `outputs/warmup-diagnostics/diagnostics.json`. Программа сверяет счётчики и полные p95 каждой фазы с исходными summaries; timestamps используются для назначения запроса в интервал по плановому началу.
+
+## 4.34 Дополнительная историческая телеметрия компиляции и GC
+
+После исходного анализа отдельно извлечены исторические counters из центрального Prometheus для всех десяти опорных запусков. Это post-hoc evidence с самостоятельным provenance, а не часть заранее замороженного CollectionReport. Независимый аудит 60 ответов подтвердил исходные Pod UID/JVM run ID, соответствие treatment schedule, контрольные суммы, сетку 5 с, постоянство process start time и монотонность счётчиков. Максимальный source age составил 4.761 с. Старые outcomes и критерий выбора прогрева не изменялись.
+
+Scrape time восстановлен из evaluation time и отдельно сохранённого age. Для каждого запрошенного интервала использованы только первые и последние доступные scrapes строго внутри его границ. Внутри 60-секундного измерительного окна охвачено приблизительно 55 с на каждой JVM. Пропуски ранних GC series не заменялись нулями, приросты не экстраполировались на полные окна.
+
+| Нагрузка | Compilation Δ, мс | GC count Δ | GC sum Δ, мс |
+|---|---:|---:|---:|
+|CPU|600–990|8–10|47–66|
+|ALLOCATION|559–904|777–983|1500–1873|
+
+Таблица содержит наблюдаемые диапазоны пяти запусков на нагрузку; каждый прирост суммирован по двум JVM на их собственных внутренних spans. Диапазоны не являются доверительными интервалами. Compilation counter продолжает расти на обеих нагрузках. Согласно [Java 21 CompilationMXBean](https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/CompilationMXBean.html), показатель приблизительно суммирует elapsed time compiler threads; его нельзя интерпретировать как CPU usage или процент замедления.
+
+![HTTP p95, compilation counter и throttling в опорных окнах](../artifacts/figures/warmup-reference-diagnostics/reference-diagnostics.png)
+
+График сохраняет исходные deployment-level curves и разные временные основания метрик: HTTP bins по scheduled timestamps, compiler counter по удержанным source scrapes, throttle как overlapping 30s rate на сетке 5 с. Конечные приросты compiler curves сверены с независимым аудитом. Наличие роста compilation counter и GC activity не устанавливает причинное влияние на скачки HTTP p95. Измерения остаются зависимыми внутри одного запуска; решение о недостаточности оснований для выбора прогрева сохраняется.
+
+Воспроизводимость: `python -m analysis.audit_historical_telemetry`, затем `python -m analysis.plot_reference_diagnostics` с изолированными plotting dependencies. Все raw responses сохранены в `docs/evidence/phase-7-historical-telemetry`; numerical audit и индивидуальные scrape boundaries — в `outputs/historical-telemetry-audit/audit.json`. Семантика lookback описана в [Prometheus Querying basics](https://prometheus.io/docs/prometheus/latest/querying/basics/#staleness).

@@ -1,0 +1,1 @@
+PASS ten source-bound curves; PNG300dpi/SVG exported; visual QA required

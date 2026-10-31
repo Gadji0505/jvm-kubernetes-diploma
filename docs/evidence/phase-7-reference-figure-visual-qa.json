@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "visual_inspection": "Six panels readable; labels/legends/scales/footnotes visible, no clipping",
+  "same_png_after_typing_changes": true,
+  "png_sha256": "33a11d2de805cfc838167b15b42562ded9db46dc02885042dcef7c67d8a56d9d"
+}

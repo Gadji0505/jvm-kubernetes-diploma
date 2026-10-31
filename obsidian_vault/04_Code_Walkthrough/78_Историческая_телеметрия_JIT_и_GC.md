@@ -1,11 +1,13 @@
 ---
 tags: [jit, gc, telemetry, reproducibility, experiments]
 aliases: [Дополнительные исторические метрики прогрева]
-status: captured-numerical-audit-pending
+status: captured-and-independently-audited
 created: 2026-10-31
 ---
 
 # Историческая телеметрия JIT и GC
+
+Дополнение: численный аудит завершён отдельно — [[79_Аудит_JIT_GC_и_границы_scrape]]. Raw receipt сохраняет исходный статус CAPTURED_NOT_YET_AUDITED; независимый результат PASS записан в outputs/historical-telemetry-audit/audit.json, без переписывания первичного свидетельства.
 
 Связи: [[77_Временные_окна_CPU_и_throttling]], [[76_Статистика_прогрева_и_отказ_выбора]].
 

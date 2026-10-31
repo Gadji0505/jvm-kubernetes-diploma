@@ -1,0 +1,12 @@
+test_actual_cpu_keeps_initial_missing_gc_samples (test_historical_telemetry_audit.HistoricalTelemetryAuditTests.test_actual_cpu_keeps_initial_missing_gc_samples) ... ok
+test_all_ten_actual_runs_and_no_raw_byte_changes (test_historical_telemetry_audit.HistoricalTelemetryAuditTests.test_all_ten_actual_runs_and_no_raw_byte_changes) ... ok
+test_lookback_duplicate_scrapes_are_not_independent_points (test_historical_telemetry_audit.HistoricalTelemetryAuditTests.test_lookback_duplicate_scrapes_are_not_independent_points) ... ok
+test_matrix_rejects_nan_duplicate_and_off_grid (test_historical_telemetry_audit.HistoricalTelemetryAuditTests.test_matrix_rejects_nan_duplicate_and_off_grid) ... ok
+test_partial_interval_no_boundary_extrapolation_or_missing_zero (test_historical_telemetry_audit.HistoricalTelemetryAuditTests.test_partial_interval_no_boundary_extrapolation_or_missing_zero) ... ok
+test_semantic_corruptions_rejected_even_with_updated_transport_hash (test_historical_telemetry_audit.HistoricalTelemetryAuditTests.test_semantic_corruptions_rejected_even_with_updated_transport_hash) ... ok
+test_undeclared_query_and_changed_time_binding_rejected (test_historical_telemetry_audit.HistoricalTelemetryAuditTests.test_undeclared_query_and_changed_time_binding_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.218s
+
+OK

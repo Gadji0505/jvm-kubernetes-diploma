@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "staged_source_and_output_blobs": 90,
+  "runs": 10,
+  "scope": "Every numerical/figure source and PNG/SVG producer/output matches staged bytes; no efficacy or causal claim"
+}

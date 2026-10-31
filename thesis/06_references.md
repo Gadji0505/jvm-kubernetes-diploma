@@ -39,3 +39,8 @@
 
 - Linux Kernel Authors. CFS Bandwidth Control. [Документация](https://docs.kernel.org/scheduler/sched-bwc.html). Описание механизма quota/period; имена управляющих файлов в разделе Management относятся к cgroup v1.
 - Linux Kernel Authors. Control Group v2, CPU controller. [Документация](https://docs.kernel.org/admin-guide/cgroup-v2.html#cpu). Интерфейсы cpu.max и cpu.stat; дополняет источник 20, а не представляет отдельное эмпирическое исследование JVM.
+
+### Семантика исторической телеметрии (проверено 2026-10-31)
+
+- Oracle. CompilationMXBean, Java SE 21. [Документация](https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/CompilationMXBean.html). Приблизительное накопленное elapsed time компиляции и суммирование compiler threads.
+- Prometheus Authors. Querying basics, staleness/lookback. [Документация](https://prometheus.io/docs/prometheus/latest/querying/basics/#staleness). Применено при сопоставлении evaluation grid с отдельными age queries; дополняет источник 9 об HTTP API.
