@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "staged_source_blobs": 304,
+  "analysis_source_sha256": "73ad76875ac1195effac105c6fc21f47412a2ef98574a3910c03e06b96e7cef7",
+  "scope": "All analysis input bytes and analysis program match staged Git blobs; output line endings are not part of source hashes."
+}

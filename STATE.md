@@ -6,7 +6,9 @@
 
 ## Current Phase & Step
 
-LIVE batch observer: execsession95269 (PowerShell wrapper); НЕ создавать второйwrapper. Смотритеэтотhandle/actualWAL; старыеNoLiveотдельныхзавершённыхstepsниженельзяприменятькbatch.
+RESULT postcollection statistics: все 30 запусков сохранены и включены в анализ (26 accepted, 4 SLO rejected). Целостность коллекции PASS: 60 различных target Pod UID, 30 Job UID, raw 412212147 bytes / export archives 52412765 bytes. Analysis: analysis/warmup_statistics.py, outputs/warmup-analysis/{statistics.json,runs.csv,report.md}. Warmup НЕ ВЫБРАН: CPU/160 median half difference 23.61% > frozen 5%; ALLOCATION/160 1.92%. SLO-pass всех 160s runs не равен устойчивости измерений. Неясный в протоколе знаменатель разницы половин раскрыт; обе конвенции дают отказ CPU reference. Main comparisons/ablations/drift и диплом целиком не завершены. Измерительные Jobs в этом шаге не запускались.
+
+BATCH TERMINAL: execsession95269 завершён0; все30slots audited, последнийcommitdb06ef1. Никакихlivehandles. СтарыеLIVEзаписинижеисторические,неповторятьbatch/Jobs. Сейчаснужнынезависимаяцелостностьвсейсерии,статистика,relatedwork иfullgoalremaining.
 
 <!-- WARMUP_BATCH_START -->
 Batch collection: 30/30 audited, last slot30 safely completed. Сохранены raw/proofs/Obsidian; remaining0. Следующий slot разрешает только sealed executor. Основной goal не завершён.
@@ -69,6 +71,8 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Test Status
 
+- После сбора: full unit 256 PASS / 13.819s (phase-7-warmup-postcollection-unit.txt). После добавления статистики: full unit 264 PASS / 26.617s (phase-7-warmup-analysis-full-unit.txt). Затем добавлена sensitivity check знаменателя; финальные 12 профильных проверок и foundation PASS / 6.731s (phase-7-warmup-statistics-tests.txt); strict analysis — phase-7-warmup-statistics-types.txt. Сырые данные, frozen scripts и runtime не менялись.
+
 - Cohort refresh: real operator apply/accept дваPASS, оба hash-chain journals/newUID/restartOOM0/finalactualpreflight independentlyPASS (phase-7-cohort-refresh-proof.json). Production source не менялся; новый unit regression не нужен для этих operator действий.
 
 - Последний полный unit run:215PASS17.915s (phase-7-cpu2-results-unit-suite.txt). После усиления terminal UID/time binding targeted4PASS0.432s, strict0errors; figure strict0errors; foundationPASS0errors.
@@ -81,14 +85,17 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Obsidian Sync
 
+Добавлена note76_Статистика_прогрева_и_отказ_выбора: run-level SD/CV, парные log-интервалы, scheduled-time halves, SLO-rejected inclusion, отказ reference gate и раскрытие неоднозначности знаменателя. Note75/MOC/README/thesis4.32 синхронизированы. Старые записи ниже описывают исторические checkpoints.
+
 76Markdown notes. Note74_Первый_опыт_единого_исполнителя добавлена. Note73_Единый_исполнитель_и_execution_seal добавлена. Note72_Инициализация_JVM_и_граница_трафика добавлена. Note71_Журнал_исполнителя_и_порядок_API добавлена. Note70_Job_identity_и_возобновление_наблюдения добавлена. Note69_Подготовка_30_конфигураций_прогрева добавлена; note68 помеченаsuperseded revision1. Note68_Блоки_прогрев_и_единица_повтора добавлена. Note67_Научный_график_allocation_серии добавлена. Note66_Проверяемая_таблица_allocation_и_формулы добавлена. Note65_Allocation_серия_частота_GC_и_percentile добавлена с actual итого, MOC синхронизирован. Note64_Аудит_калибровки_и_порядок_сессий добавлена. Note63_Фиксация_allocation_кампаний добавлена; MOC синхронизирован. Note62_Новая_cohort_штатным_rollout добавлена с actual recovery evidence; MOC синхронизирован. Note61_Аллокации_GC_и_номинальная_интенсивность добавлена, MOC/research protocol синхронизированы; foundationPASS0errors. Note60_CPU2M_насыщение_и_completion добавлена; note59 закрыта, MOC/README/thesis4.23 синхронизированы. Note59_CPU2M_калибровка_и_исходы добавлена с outcome semantics и подтверждённой подготовкой; MOC/README/thesis4.22 синхронизированы. CPU notes57_CPU_профиль_и_новая_лестница (startup и подтверждённые parameters) и58_CPU_результаты_и_нулевые_GC_события (actual results/zero-events interpretation) committedbc7645a. Note57 statuscompleted; MOC/README/thesis4.20–4.21 и research protocol draft синхронизированы/foundationPASS. Полный построчный walkthrough/defense prep ещё не закончен.
 
 ## Next Immediate Action
 
-1. Batch wrapper docs/evidence/phase-7-warmup-batch.ps1 invokesremaining29sealedruns sequentially and commits metadata/notes/rawdata BETWEEN measurements. Не запускать второй экземпляр; hostWALlock protectsconcurrency. Rootbatchhandle95269 confirmedrunning. Pollsamehandle/actualexecution.jsonl/UID; timeoutobservationnotterminal.
-2. No tests/builds илиизмененийscripts/core/protocol whilebatchactive. NewruntimeJobs допускаеттолькоexecutorfollowing auditedsafe predecessor. Wrapper stopsfault/nonterminalobservationbound; еслиостановился, inspect SAME currentUID/ledgerstage,неперезапускайтеloopсordinal2.
-3. ReadCurrent batchcount/lastledger событие; wrapper updatesnote75/MOC/STATE/commit послекаждогоaudit. После30 actualruns нужныrun-levelvariance/warmupanalysis/CI иpostcollectionregression. 30collected неfullgoaldone.
-4. Maincontrolledcomparisons/validationCI/storagearchive/finalacademicdeliverablesвпереди; engine819e/pin07b03/seal68fa2d3unchanged. Unrelatedlab_energyнетрогать.
+1. Все 30 slots завершены; старые handles 95269/82828 и Jobs не возобновлять. Зафиксировать финальный local checkpoint статистики и проверить staged source byte portability. Не объявлять 160s достаточным прогревом.
+2. Разобрать исходные CPU/160 окна: временная динамика задержки, фактическая подача/успехи, CPU/throttle и доступные GC/JIT данные. Не приписывать нестабильность JIT без доказательства; исходная серия не идентифицирует причину. Вынести одноразовую collection integrity проверку в воспроизводимый read-only analysis module вне sealed scripts, если нужен повтор полного аудита.
+3. Добавить в related work первоисточники Kruize JDConf2022 / Cereda PhD2022–2023 / смежные магистерские NCI2024 и Oulu2025, различая прямой аналог, смежную задачу и непроверенную новизну. Полный текст Oulu restricted: не приписывать ему прочитанные методы или результаты.
+4. После диагностики зафиксировать новый протокол ДО любых новых данных. Порог 5% не менять по результату; новые длительности не запускать без обоснования. Для основной кампании всё ещё нужны бюджетно равные static/random/PSO/BFO/BO/hybrid/VPA сравнения, JVM/resource/joint ablations, drift, validation, CI/variance planning, архивирование/rehydration/capacity gate, scientific plots/CSV/XLSX, thesis00–06, defense/line walkthrough, DOCX/PDF visual QA, clean launch и R01–R18 completion audit.
+5. Не удалять исходные результаты и не трогать unrelated lab_energy/. Полная цель активна.
 
 ## Runtime и команды
 

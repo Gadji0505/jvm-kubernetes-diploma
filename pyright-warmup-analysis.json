@@ -1,0 +1,5 @@
+{
+  "include": ["analysis/warmup_statistics.py"],
+  "typeCheckingMode": "strict",
+  "pythonVersion": "3.12"
+}

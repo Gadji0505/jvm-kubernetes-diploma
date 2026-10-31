@@ -1,0 +1,17 @@
+test_actual_frozen_thirty_runs_are_all_retained (test_warmup_statistics.WarmupStatisticsTests.test_actual_frozen_thirty_runs_are_all_retained) ... ok
+test_changed_wal_is_rejected_before_any_statistics (test_warmup_statistics.WarmupStatisticsTests.test_changed_wal_is_rejected_before_any_statistics) ... ok
+test_ci_matches_independent_hand_calculation (test_warmup_statistics.WarmupStatisticsTests.test_ci_matches_independent_hand_calculation) ... ok
+test_denominator_sensitivity_is_not_assumed_identical (test_warmup_statistics.WarmupStatisticsTests.test_denominator_sensitivity_is_not_assumed_identical) ... ok
+test_linear_quantile_includes_high_error_latency (test_warmup_statistics.WarmupStatisticsTests.test_linear_quantile_includes_high_error_latency) ... ok
+test_pairing_uses_block_and_retains_slo_rejection (test_warmup_statistics.WarmupStatisticsTests.test_pairing_uses_block_and_retains_slo_rejection) ... ok
+test_reference_failure_prevents_any_selection (test_warmup_statistics.WarmupStatisticsTests.test_reference_failure_prevents_any_selection) ... ok
+test_short_slo_failure_and_duplicate_or_missing_pair_rules (test_warmup_statistics.WarmupStatisticsTests.test_short_slo_failure_and_duplicate_or_missing_pair_rules) ... ok
+test_split_by_schedule_includes_started_error_and_drop_accounting (test_warmup_statistics.WarmupStatisticsTests.test_split_by_schedule_includes_started_error_and_drop_accounting) ... ok
+test_ignore_does_not_hide_research_outputs (test_foundation.FoundationTests.test_ignore_does_not_hide_research_outputs) ... ok
+test_original_assignment_preserved (test_foundation.FoundationTests.test_original_assignment_preserved) ... ok
+test_required_structure_and_links (test_foundation.FoundationTests.test_required_structure_and_links) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 6.731s
+
+OK

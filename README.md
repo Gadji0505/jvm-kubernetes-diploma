@@ -92,4 +92,4 @@ Allocation calibration1/4/16MiB при200RPS завершена: все3baseline
 
 [График allocation calibration](artifacts/figures/allocation-pilot/allocation-pilot.png):HTTP/CPU/GCevents/GCp99, exactraw/CSVbinding иprovenance. Fullunit228PASS.
 
-Первыйsealedwarmup/repeatrunвыполненединымexecutor: [аудит](docs/evidence/phase-7-warmup-v2/01/audit.json),новыеJVM/lag6.73s/12000measuredsuccesses. Прогрев191droppedучтёнотдельно;остальные29slotsещёнезавершены. Fullunit256PASS.
+Завершены все 30 запусков проверки прогрева: [целостность коллекции](docs/evidence/phase-7-warmup-collection-integrity.json), [статистический отчёт](outputs/warmup-analysis/report.md), [исходные значения и SHA](outputs/warmup-analysis/statistics.json). Все четыре SLO-rejected окна включены в анализ. Опорные 160 секунд не прошли заранее принятый критерий устойчивости на CPU (медиана разницы половин 23.61% при пороге 5%); длительность прогрева для основного исследования пока не выбрана. Это калибровка измерений, а не сравнение эффективности оптимизаторов.

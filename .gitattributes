@@ -18,3 +18,6 @@ docs/evidence/phase-7-warmup-v2/** -text -whitespace
 scripts/smoke_docker.py -text -whitespace
 scripts/smoke_java.py -text -whitespace
 scripts/smoke_prometheus.py -text -whitespace
+
+# Postcollection integrity is an input whose exact bytes are bound in statistics.
+docs/evidence/phase-7-warmup-collection-integrity.json -text -whitespace
