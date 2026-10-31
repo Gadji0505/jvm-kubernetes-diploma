@@ -1,0 +1,12 @@
+test_existing_seal_is_preserved_before_any_cluster_query (test_study_executor.StudyExecutorTests.test_existing_seal_is_preserved_before_any_cluster_query) ... ok
+test_initializer_fault_is_not_reconciled_as_an_uncertain_job_create (test_study_executor.StudyExecutorTests.test_initializer_fault_is_not_reconciled_as_an_uncertain_job_create) ... ok
+test_invalid_execution_inputs_never_create_state_directory (test_study_executor.StudyExecutorTests.test_invalid_execution_inputs_never_create_state_directory) ... ok
+test_local_recipe_roundtrip_covers_analysis_legacy_core_and_data_gates (test_study_executor.StudyExecutorTests.test_local_recipe_roundtrip_covers_analysis_legacy_core_and_data_gates) ... ok
+test_missing_added_and_changed_dependencies_block_before_execution (test_study_executor.StudyExecutorTests.test_missing_added_and_changed_dependencies_block_before_execution) ... ok
+test_no_full_audit_event_from_an_unmeasured_slot (test_study_executor.StudyExecutorTests.test_no_full_audit_event_from_an_unmeasured_slot) ... ok
+test_runtime_contract_image_and_schema_corruption_are_not_accepted (test_study_executor.StudyExecutorTests.test_runtime_contract_image_and_schema_corruption_are_not_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.541s
+
+OK

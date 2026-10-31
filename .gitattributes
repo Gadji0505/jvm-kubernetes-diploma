@@ -37,3 +37,6 @@ docs/evidence/phase-7-study-telemetry-*.txt -text -whitespace
 docs/evidence/phase-7-study-storage-*.txt -text -whitespace
 docs/evidence/phase-7-study-telemetry-transport-check/** -text -whitespace
 docs/evidence/phase-7-study-storage-roundtrip.tar.gz -text -whitespace
+docs/evidence/phase-7-study-executor-*.txt -text -whitespace
+docs/evidence/phase-7-cpu-followup/** -text -whitespace
+docs/evidence/phase-7-cpu-followup-execution-seal.json -text -whitespace
