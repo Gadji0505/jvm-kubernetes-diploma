@@ -29,3 +29,7 @@ artifacts/figures/warmup-reference-diagnostics/reference-diagnostics.svg -text -
 docs/evidence/phase-7-cpu-ergonomics-current.json -text -whitespace
 docs/evidence/phase-7-cpu-followup-quota.json -text -whitespace
 docs/evidence/phase-7-cpu-followup-server-dryrun.json-stream.txt -text -whitespace
+
+# Exact console bytes are referenced by the study operator regression receipt.
+docs/evidence/phase-7-study-operator-*.txt -text -whitespace
+docs/evidence/phase-7-study-bundle-tests.txt -text -whitespace

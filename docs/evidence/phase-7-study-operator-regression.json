@@ -1,0 +1,34 @@
+{
+  "status": "PASS_COMPONENT_AND_PROTOCOL_CHECKS_ONLY",
+  "archive_sha256": "438c73423dca2fbdf875acea3d8a3b383dd0a68e3612569b3e9719b01427a08d",
+  "reconstructed_slots": 20,
+  "original_sealed_files_unchanged": 95,
+  "live_optimizer_jobs": 55,
+  "new_optimizer_jobs": 0,
+  "live_2000m_rollouts": 0,
+  "positive_live_pair_execution_verified": false,
+  "current_pods": [
+    {
+      "uid": "e0b2b7e4-aff1-49f6-9a35-25ccf6752948",
+      "restarts": 1,
+      "cpu_limit": "1"
+    },
+    {
+      "uid": "3c56d995-f851-4769-ad76-fdf55a4bb14e",
+      "restarts": 1,
+      "cpu_limit": "1"
+    }
+  ],
+  "source_sha256": {
+    "analysis/study_operator.py": "91b89b86072277f346923ab22721f05d10ace48ff2f6497305c194c0ad3a5590",
+    "analysis/study_bundle.py": "488bf34b43dd4b2a2a8d79362cb5c3c7bcfb3a3b52ae53ebe41d160472f624ce",
+    "analysis/study_initialize.py": "217539d97944088cc74365005c0b5dc2cfb0aea0e3b5b667c7cedf4cd471ab1d"
+  },
+  "logs_sha256": {
+    "phase-7-study-operator-full-unit.txt": "028c45c1873028fc654dfd2d51215bd7194e43e8dd67c3d06f3067efd187469d",
+    "phase-7-study-operator-http-regression.txt": "2d9fd68b8742ba506b60b8e8bac9eb822764ae33374fef4d094e0c08eafb5f08",
+    "phase-7-study-operator-types.txt": "c584b21ee012de391dc2799d5455db619d3fefbb192ab07ea4ba83fb0d704c14",
+    "phase-7-study-operator-tests.txt": "76040ebb16d5a4fb196733364bc659730708f72fce59a1566c842444ee375b9e"
+  },
+  "scope": "Post-test source/bundle/current-object audit; no execution seal or measured follow-up result."
+}

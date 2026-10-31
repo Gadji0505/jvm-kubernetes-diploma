@@ -1,0 +1,10 @@
+test_actual_complete_bundle_reconstructs_policies_manifests_and_contract (test_study_bundle.StudyBundleTests.test_actual_complete_bundle_reconstructs_policies_manifests_and_contract) ... ok
+test_json_ambiguity_is_rejected_before_source_binding (test_study_bundle.StudyBundleTests.test_json_ambiguity_is_rejected_before_source_binding) ... ok
+test_rehashed_manifest_and_policy_corruption_cannot_redefine_treatment (test_study_bundle.StudyBundleTests.test_rehashed_manifest_and_policy_corruption_cannot_redefine_treatment) ... ok
+test_rehashed_protocol_extra_paths_and_index_changes_are_rejected (test_study_bundle.StudyBundleTests.test_rehashed_protocol_extra_paths_and_index_changes_are_rejected) ... ok
+test_rehashed_schedule_reordering_and_boolean_metadata_are_rejected (test_study_bundle.StudyBundleTests.test_rehashed_schedule_reordering_and_boolean_metadata_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.430s
+
+OK
