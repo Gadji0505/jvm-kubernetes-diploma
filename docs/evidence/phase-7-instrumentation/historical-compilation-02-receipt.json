@@ -1,0 +1,14 @@
+{
+  "observed_at": "2026-10-31T19:07:09.141383+00:00",
+  "query": "jvm_compilation_time_ms_total{namespace=\"jvm-opt\",job=\"target\",pod=~\"jvm-platform-target-68bc45c785-cwmkv|jvm-platform-target-68bc45c785-t9k6c\",jvm_run_id=~\"86c924b4-f91a-4b45-bce8-2ef25a192ec6-b0555790-194c-4a37-bde2-4734f32de6a2|cd204a13-dad7-45cc-82fc-094f190de4c7-d9d8d9f2-7a4f-4288-965a-14c34a209231\"}",
+  "start": 1793356284.0742574,
+  "end": 1793356504.112256,
+  "step": 5,
+  "exit_code": 0,
+  "stderr": "",
+  "sha256": "53730d51d240a23f34755699efe734be650c293342ebfbb4715652e8f6f2906e",
+  "scope": "Post-hoc retrieval attempt, not part of frozen original dataset",
+  "status": "success",
+  "series": 2,
+  "samples": 90
+}

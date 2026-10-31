@@ -21,3 +21,5 @@ scripts/smoke_prometheus.py -text -whitespace
 
 # Postcollection integrity is an input whose exact bytes are bound in statistics.
 docs/evidence/phase-7-warmup-collection-integrity.json -text -whitespace
+docs/evidence/phase-7-instrumentation/** -text -whitespace
+docs/evidence/phase-7-historical-telemetry/** -text -whitespace

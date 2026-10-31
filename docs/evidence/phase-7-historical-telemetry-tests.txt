@@ -1,0 +1,10 @@
+test_actual_sixty_archived_responses_keep_source_bytes (test_historical_telemetry_capture.HistoricalCaptureTests.test_actual_sixty_archived_responses_keep_source_bytes) ... ok
+test_selector_attributes_both_original_jvms (test_historical_telemetry_capture.HistoricalCaptureTests.test_selector_attributes_both_original_jvms) ... ok
+test_ignore_does_not_hide_research_outputs (test_foundation.FoundationTests.test_ignore_does_not_hide_research_outputs) ... ok
+test_original_assignment_preserved (test_foundation.FoundationTests.test_original_assignment_preserved) ... ok
+test_required_structure_and_links (test_foundation.FoundationTests.test_required_structure_and_links) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.085s
+
+OK

@@ -6,6 +6,8 @@
 
 ## Current Phase & Step
 
+RESULT instrumentation inventory and supplementary archive: Docker Desktop was stopped; started hidden, daemon29.8.2 / three Ready nodes verified. 55 terminal Jobs, zero active Jobs; only two target Pods Running in jvm-opt, VPA Off. Current target restartCount1 after environment restart: not a fresh experimental cohort. Both endpoints export jvm_compilation_time_ms_total; cpu.max=100000/100000. Historical Prometheus retained old run series despite configured retention1d: archived 60 query responses for all ten original 160s references with exact historical Pod/JVM IDs, original audit/operations SHA, query times/ranges and response SHA. Receipt status CAPTURED_NOT_YET_AUDITED; freshness/counters numerical audit is NEXT, not complete. No workload traffic/optimizer Job created; old 30 outcomes unchanged.
+
 RESULT reference-window diagnostics: analysis/warmup_diagnostics.py / outputs/warmup-diagnostics. Все 10 reference runs, 220 request bins и 130 original metric points сохранены с source SHA; counts/p95 каждой фазы независимо сверены. CPU measured bins p95 5.53–54.87ms, scheduler lag p95 1.098–1.135ms; client elapsed также меняется. CPU sample sum 1.297–1.634cores, max Pod throttled-period fraction0.6409; это не lost-wall-time fraction. Причина не идентифицирована, JIT/individual-GC timeline отсутствует. Порог и итоговый отказ выбора прогрева не менялись. Statistics checkpoint26c6f9c / 304 staged source blobs PASS. Новых Jobs/traffic нет.
 
 RESULT postcollection statistics: все 30 запусков сохранены и включены в анализ (26 accepted, 4 SLO rejected). Целостность коллекции PASS: 60 различных target Pod UID, 30 Job UID, raw 412212147 bytes / export archives 52412765 bytes. Analysis: analysis/warmup_statistics.py, outputs/warmup-analysis/{statistics.json,runs.csv,report.md}. Warmup НЕ ВЫБРАН: CPU/160 median half difference 23.61% > frozen 5%; ALLOCATION/160 1.92%. SLO-pass всех 160s runs не равен устойчивости измерений. Неясный в протоколе знаменатель разницы половин раскрыт; обе конвенции дают отказ CPU reference. Main comparisons/ablations/drift и диплом целиком не завершены. Измерительные Jobs в этом шаге не запускались.
@@ -73,6 +75,8 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Test Status
 
+- Historical extraction: actual API60responses archived; source-byte/schema/attribution recipe + foundation 5 tests PASS / 0.085s (phase-7-historical-telemetry-tests.txt). This proves transport/preservation, not yet age/counter numerical validity. Instrumentation snapshot/source hashes stored in phase-7-instrumentation/availability.json. Diagnostic commit00f7a39, statistics commit26c6f9c.
+
 - Diagnostics: 5 tests PASS / 5.661s (phase-7-warmup-diagnostics-tests.txt); foundation 3 PASS / 0.496s; strict diagnostics 0 errors/0 warnings. Проверены реальные 10 runs, scheduled boundary, error/drop accounting, decomposition, missing summary, duplicate/missing/off-grid metrics, throttle range и frozen 30s rate window. Полный suite после этого отдельного analysis module не повторялся: измерительный source не менялся, профильные проверки покрывают новую логику.
 
 - После сбора: full unit 256 PASS / 13.819s (phase-7-warmup-postcollection-unit.txt). После добавления статистики: full unit 264 PASS / 26.617s (phase-7-warmup-analysis-full-unit.txt). Затем добавлена sensitivity check знаменателя; финальные 12 профильных проверок и foundation PASS / 6.731s (phase-7-warmup-statistics-tests.txt); strict analysis — phase-7-warmup-statistics-types.txt. Сырые данные, frozen scripts и runtime не менялись.
@@ -89,6 +93,8 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Obsidian Sync
 
+Добавлена note78_Историческая_телеметрия_JIT_и_GC, note77/MOC дополнены: текущая observability против исторических данных, 60 post-hoc responses, lookback age, counters и явный pending numerical audit. Статус исходного анализа и правило прогрева не менялись.
+
 Добавлена note77_Временные_окна_CPU_и_throttling, MOC/thesis4.33/refs синхронизированы: компоненты клиентской задержки, неаддитивность quantiles, overlapping rate windows и пределы причинных выводов. Linux kernel primary sources проверены 2026-10-31.
 
 Добавлена note76_Статистика_прогрева_и_отказ_выбора: run-level SD/CV, парные log-интервалы, scheduled-time halves, SLO-rejected inclusion, отказ reference gate и раскрытие неоднозначности знаменателя. Note75/MOC/README/thesis4.32 синхронизированы. Старые записи ниже описывают исторические checkpoints.
@@ -97,8 +103,8 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Next Immediate Action
 
-1. Все 30 slots завершены; старые handles/Jobs не возобновлять. Statistics committed26c6f9c; diagnostic checkpoint сохранить после staged-source portability. Не объявлять 160s достаточным прогревом. В этом шаге нет живых процессов измерения.
-2. Следующий исследовательский шаг: проверить доступность временных показателей JVM compilation/GC и фактических cpu.max/cpu.stat в target/exporter без генерации нагрузки, предварительно проверив live Docker/Kube и отсутствие активных writers. До новых измерений сформулировать различающие гипотезы и контролируемое вмешательство; не запускать произвольную длинную лестницу. Старые отчёты не содержат нужных JIT timelines. Полный collection integrity можно вынести в воспроизводимый read-only module вне sealed scripts при необходимости повторного полного аудита.
+1. Все 30 slots завершены; старые handles/Jobs не возобновлять. Statistics committed26c6f9c, diagnostics committed00f7a39; portability304/22 source blobs PASS. Не объявлять 160s достаточным прогревом. Нет запущенных измерительных процессов этого шага.
+2. START независимый численный аудит docs/evidence/phase-7-historical-telemetry/receipt.json: проверить все response SHA/source identities, timestamp grid, age/freshness, stable process_start, counter monotonicity/resets, missing GC series без нулевых подстановок. Затем описательно сопоставить compilation/GC increments с временными HTTP bins; не заявлять причинность. Новые файлы только analysis/, frozen scripts/runtime/protocol не менять. Receipt пока CAPTURED_NOT_YET_AUDITED. Пост-hoc archive отделён от исходного sealed dataset. До новых live измерений нужны гипотезы/предварительный протокол и свежая cohort.
 3. Добавить в related work первоисточники Kruize JDConf2022 / Cereda PhD2022–2023 / смежные магистерские NCI2024 и Oulu2025, различая прямой аналог, смежную задачу и непроверенную новизну. Полный текст Oulu restricted: не приписывать ему прочитанные методы или результаты.
 4. После диагностики зафиксировать новый протокол ДО любых новых данных. Порог 5% не менять по результату; новые длительности не запускать без обоснования. Для основной кампании всё ещё нужны бюджетно равные static/random/PSO/BFO/BO/hybrid/VPA сравнения, JVM/resource/joint ablations, drift, validation, CI/variance planning, архивирование/rehydration/capacity gate, scientific plots/CSV/XLSX, thesis00–06, defense/line walkthrough, DOCX/PDF visual QA, clean launch и R01–R18 completion audit.
 5. Не удалять исходные результаты и не трогать unrelated lab_energy/. Полная цель активна.
@@ -113,7 +119,7 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 - Pinned image docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586.
 - Runtime provenance: docs/evidence/phase-7-direct-runner-import.json и phase-7-direct-runner-image-check.json. Streaming: scripts/export_optimizer_stream.py --session NAME --output NEWdirectory --provenance ...import.json. После export обязателен generic verifier с этим image-check.
 - Defaultactualsafe128/512MiB heap,500/1000mCPU,512/1024MiB RAM на Pod; читать actual перед новым run. VPAOff при optimizerwriter. Три kind nodes разделяют одну12CPU/7.4GiB DockerVM, не независимые физические машины.
-- Docker/Kube/asyncio и .git writes требуют require_escalated. Localgit branchcodex/jvm-online-optimization; commit identity только command-local Codex/codex@localhost, gc.auto=0 во время экспериментов. Глобальные config/ACL не менять.
+- Текущий режим доступа unrestricted/approval never (2026-10-31): sandbox_permissions в tool calls не передавать. Localgit branchcodex/jvm-online-optimization; commit identity только command-local Codex/codex@localhost, gc.auto=0 во время экспериментов. Глобальные config/ACL не менять.
 
 ## Обязательства до завершения всей цели
 

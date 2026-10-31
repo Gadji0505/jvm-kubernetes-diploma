@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "staged_source_blobs": 70,
+  "capture_status": "CAPTURED_NOT_YET_AUDITED",
+  "scope": "Historical raw responses and current inventory bytes match Git index; numerical freshness/counter audit remains pending"
+}

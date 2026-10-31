@@ -1,0 +1,52 @@
+{
+  "observed_at": "2026-10-31T19:05:46.485880+00:00",
+  "scope": "Post-Docker-restart availability inventory only; no historical measurement inference",
+  "pods": [
+    {
+      "name": "jvm-platform-target-68bc45c785-nw9ls",
+      "uid": "e0b2b7e4-aff1-49f6-9a35-25ccf6752948",
+      "restart_counts": [
+        1
+      ],
+      "metric_names": [
+        "jvm_compilation_time_ms_total",
+        "jvm_threads_live_threads",
+        "process_start_time_seconds"
+      ],
+      "cgroup": {
+        "cpu.max": "100000 100000\n",
+        "cpu.stat": "usage_usec 12932855\nuser_usec 11804719\nsystem_usec 1128135\nnr_periods 308\nnr_throttled 102\nthrottled_usec 10094158\nnr_bursts 0\nburst_usec 0\n",
+        "cpu.pressure": "some avg10=1.70 avg60=2.98 avg300=0.89 total=2977504\nfull avg10=1.68 avg60=2.94 avg300=0.88 total=2932087\n"
+      },
+      "files_sha256": {
+        "jvm-platform-target-68bc45c785-nw9ls-metrics.txt": "ebb2c30e54ad1fb7a5b31269706037c62981d9853c1ddbd63e0a9567d3939f16",
+        "jvm-platform-target-68bc45c785-nw9ls-cpu.max.txt": "261369fa24cb11ef3776980c85360401b9cdc7cf51aaa7a27e7acad94d662607",
+        "jvm-platform-target-68bc45c785-nw9ls-cpu.stat.txt": "2be2035b1e5aed64adac31dda5a22228ba0eaeb285fa5fe2a34fbf9dcb8516e4",
+        "jvm-platform-target-68bc45c785-nw9ls-cpu.pressure.txt": "6c74506989c206fccae1c3090b2f1a3b021b7725f3a56290daa8208b045badb3"
+      }
+    },
+    {
+      "name": "jvm-platform-target-68bc45c785-w66bc",
+      "uid": "3c56d995-f851-4769-ad76-fdf55a4bb14e",
+      "restart_counts": [
+        1
+      ],
+      "metric_names": [
+        "jvm_compilation_time_ms_total",
+        "jvm_threads_live_threads",
+        "process_start_time_seconds"
+      ],
+      "cgroup": {
+        "cpu.max": "100000 100000\n",
+        "cpu.stat": "usage_usec 13467010\nuser_usec 12420493\nsystem_usec 1046516\nnr_periods 345\nnr_throttled 68\nthrottled_usec 4263084\nnr_bursts 0\nburst_usec 0\n",
+        "cpu.pressure": "some avg10=0.66 avg60=1.44 avg300=0.44 total=1549700\nfull avg10=0.62 avg60=1.36 avg300=0.42 total=1495021\n"
+      },
+      "files_sha256": {
+        "jvm-platform-target-68bc45c785-w66bc-metrics.txt": "77081c2bcca292d88d622bb3779a7d2dc71f4b549b96a43eaccc4ab76cfc91b6",
+        "jvm-platform-target-68bc45c785-w66bc-cpu.max.txt": "261369fa24cb11ef3776980c85360401b9cdc7cf51aaa7a27e7acad94d662607",
+        "jvm-platform-target-68bc45c785-w66bc-cpu.stat.txt": "3341cf2ab5ff00eeaa787a84c1b3b131c4871df00a45c4ee2396d16f9f1fe380",
+        "jvm-platform-target-68bc45c785-w66bc-cpu.pressure.txt": "d9f9fde64c91d2a225f165f7a33e2ff257c82b0ee8091508d570d7f63f40780b"
+      }
+    }
+  ]
+}

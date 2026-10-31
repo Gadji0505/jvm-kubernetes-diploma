@@ -1,5 +1,5 @@
 {
-  "include": ["analysis/warmup_diagnostics.py"],
+  "include": ["analysis/warmup_diagnostics.py", "analysis/capture_historical_telemetry.py"],
   "typeCheckingMode": "strict",
   "pythonVersion": "3.12"
 }
