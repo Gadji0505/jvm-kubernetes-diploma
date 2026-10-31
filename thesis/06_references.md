@@ -44,3 +44,11 @@
 
 - Oracle. CompilationMXBean, Java SE 21. [Документация](https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/CompilationMXBean.html). Приблизительное накопленное elapsed time компиляции и суммирование compiler threads.
 - Prometheus Authors. Querying basics, staleness/lookback. [Документация](https://prometheus.io/docs/prometheus/latest/querying/basics/#staleness). Применено при сопоставлении evaluation grid с отдельными age queries; дополняет источник 9 об HTTP API.
+
+### Аналоги и смежные выпускные работы (проверено 2026-10-31)
+
+- Guniguntala D., Chalasani K. Bayesian Optimization and Java Performance in Kubernetes. JDConf 2022. [Официальное описание](https://learn.microsoft.com/en-us/shows/jdconf-2022/bayesian-optimization-and-java-performance-in-kubernetes). Просмотрено описание, не воспроизведено видео или код.
+- Valladares S. Contextual GP bandits for performance autotuning. Магистерская работа, Politecnico di Milano, 02.10.2020, учебный год 2019/2020. [Запись репозитория](https://www.politesi.polimi.it/handle/10589/166259). Метаданные/аннотация; PDF недоступен.
+- Cereda S. Constraint-aware performance autotuning in live production environment. Докторская работа, Politecnico di Milano, запись от 13.12.2022; защита 13.01.2023. [Репозиторий](https://www.politesi.polimi.it/handle/10589/195585), [объявление защиты](https://www.deib.polimi.it/allegati/eventi/2568/esame_finale_13gennaio2023-cereda.pdf). Полный текст не разобран.
+- Gadikota B. T. Orchestrating Contextual Bandits Algorithm for Resource Scheduling in Kubernetes on Multiple Cloud Environments using Linear regression model. Магистерская работа, National College of Ireland, 2024; запись размещена 15.07.2025. [Репозиторий](https://norma.ncirl.ie/8098/). Метаданные/аннотация.
+- Väänänen E. Experimental evaluation of time series methods for predicting resource usage of Kubernetes pods. Магистерская работа, University of Oulu, 15.05.2025, 89 с. [Метаданные](https://oulurepo.oulu.fi/handle/10024/55961?show=full). Полный текст restricted access; методы и результаты здесь не приписываются работе без чтения.

@@ -1,0 +1,76 @@
+{
+  "checked_on": "2026-10-31",
+  "scope": "Targeted primary-source review; not an exhaustive systematic review or full-text audit of external implementations.",
+  "sources": [
+    {
+      "id": "kruize-jdconf-2022",
+      "title": "Bayesian Optimization and Java Performance in Kubernetes",
+      "authors": ["Dinakar Guniguntala", "Kusuma Chalasani"],
+      "year": 2022,
+      "kind": "conference talk description",
+      "url": "https://learn.microsoft.com/en-us/shows/jdconf-2022/bayesian-optimization-and-java-performance-in-kubernetes",
+      "reviewed": "Official episode description; video and code were not audited.",
+      "supported_scope": "Kruize targets autonomous application tuning in Kubernetes, including container sizing and JVM/application layers.",
+      "classification": "direct problem precedent",
+      "not_established": "Exact algorithm version, recovery invariants, budgets and quantitative advantage over our implementation."
+    },
+    {
+      "id": "valladares-2020",
+      "title": "Contextual GP bandits for performance autotuning",
+      "authors": ["Stefano Valladares"],
+      "date": "2020-10-02",
+      "academic_year": "2019/2020",
+      "kind": "masters thesis",
+      "institution": "Politecnico di Milano",
+      "url": "https://www.politesi.polimi.it/handle/10589/166259",
+      "reviewed": "Official repository metadata and indexed abstract; direct page returned 403; repository lists PDF as inaccessible.",
+      "supported_scope": "CGPTuner uses contextual GP bandit ideas for tuning under variable workload.",
+      "classification": "close methodological precedent",
+      "not_established": "Exact JVM/Kubernetes configuration space and independently verified performance results. Stefano Cereda is a co-supervisor, not the thesis author."
+    },
+    {
+      "id": "cereda-2022-2023",
+      "title": "Constraint-aware performance autotuning in live production environment",
+      "authors": ["Stefano Cereda"],
+      "repository_date": "2022-12-13",
+      "defense_date": "2023-01-13",
+      "kind": "doctoral thesis",
+      "institution": "Politecnico di Milano",
+      "url": "https://www.politesi.polimi.it/handle/10589/195585",
+      "defense_notice_url": "https://www.deib.polimi.it/allegati/eventi/2568/esame_finale_13gennaio2023-cereda.pdf",
+      "reviewed": "Official indexed repository metadata/abstract and defense notice; full dissertation not reviewed.",
+      "supported_scope": "Multilayer Bayesian autotuning, contextual Gaussian processes and SLA constraints; abstract names Java web applications and DBMS evaluations.",
+      "classification": "close problem and methodological precedent",
+      "not_established": "Exact equivalence to our Kubernetes control/recovery implementation or comparative performance."
+    },
+    {
+      "id": "gadikota-2024",
+      "title": "Orchestrating Contextual Bandits Algorithm for Resource Scheduling in Kubernetes on Multiple Cloud Environments using Linear regression model",
+      "authors": ["Bramha Theja Gadikota"],
+      "year": 2024,
+      "repository_deposited_on": "2025-07-15",
+      "kind": "masters thesis",
+      "institution": "National College of Ireland",
+      "url": "https://norma.ncirl.ie/8098/",
+      "reviewed": "Official repository metadata and abstract; thesis PDF and configuration manual not reviewed.",
+      "supported_scope": "Contextual bandits with linear regression for Kubernetes resource scheduling across AWS/Azure.",
+      "classification": "adjacent resource-control problem",
+      "not_established": "Joint JVM heap tuning or constrained GP-based optimization."
+    },
+    {
+      "id": "vaananen-2025",
+      "title": "Experimental evaluation of time series methods for predicting resource usage of Kubernetes pods",
+      "authors": ["Eetu Väänänen"],
+      "date": "2025-05-15",
+      "pages": 89,
+      "kind": "masters thesis",
+      "institution": "University of Oulu",
+      "url": "https://oulurepo.oulu.fi/handle/10024/55961?show=full",
+      "reviewed": "Official metadata only; full text restricted to repository workstations.",
+      "supported_scope": "The title identifies time-series resource-usage prediction for Kubernetes pods.",
+      "classification": "adjacent prediction problem",
+      "not_established": "Specific models, experimental outcomes, joint JVM optimization or implementation details."
+    }
+  ],
+  "interpretation": "Known BO/GP/PSO/BFO methods and the joint-tuning problem are not claimed as new. Our engineering implementation and calibration data are distinguishable from still-unproven comparative research hypotheses. Missing detail in an abstract does not prove absence of a feature."
+}
