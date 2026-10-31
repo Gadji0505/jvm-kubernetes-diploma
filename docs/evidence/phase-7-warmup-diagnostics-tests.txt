@@ -1,0 +1,10 @@
+test_actual_all_reference_runs_and_measurement_counts (test_warmup_diagnostics.WarmupDiagnosticTests.test_actual_all_reference_runs_and_measurement_counts) ... ok
+test_duplicate_missing_and_off_grid_metrics_are_rejected (test_warmup_diagnostics.WarmupDiagnosticTests.test_duplicate_missing_and_off_grid_metrics_are_rejected) ... ok
+test_metric_sum_then_mean_and_unit_conversion (test_warmup_diagnostics.WarmupDiagnosticTests.test_metric_sum_then_mean_and_unit_conversion) ... ok
+test_missing_raw_summary_fails_closed (test_warmup_diagnostics.WarmupDiagnosticTests.test_missing_raw_summary_fails_closed) ... ok
+test_scheduled_boundary_error_and_drop_are_preserved (test_warmup_diagnostics.WarmupDiagnosticTests.test_scheduled_boundary_error_and_drop_are_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.661s
+
+OK

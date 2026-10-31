@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "staged_source_blobs": 22,
+  "canonical_statistics_matches_staged": true,
+  "request_bin_rows": 220,
+  "scheduled_arrivals_both_phases": 660000,
+  "scope": "Source portability and CSV accounting, not causal identification"
+}

@@ -1,10 +1,12 @@
 # Состояние разработки
 
-Дата: 2026-10-30, Europe/Moscow. Цель активна; диплом целиком НЕ завершён.
+Дата: 2026-10-31, Europe/Moscow. Цель активна; диплом целиком НЕ завершён.
 
 Полное задание: [docs/assignment.txt](docs/assignment.txt), оригинал — C:/Users/User/.codex/attachments/92f4ebbd-b94e-4873-8a5c-e915ba693418/pasted-text-1.txt. При продолжении прочитать его, STATE, ROADMAP и git status. Предыдущие подробные записи сохранены без потерь в [архиве STATE](docs/state-history/2026-10-29-before-cpu-results.md); устаревшие LIVE/NEXT внутри архива не являются текущими указаниями.
 
 ## Current Phase & Step
+
+RESULT reference-window diagnostics: analysis/warmup_diagnostics.py / outputs/warmup-diagnostics. Все 10 reference runs, 220 request bins и 130 original metric points сохранены с source SHA; counts/p95 каждой фазы независимо сверены. CPU measured bins p95 5.53–54.87ms, scheduler lag p95 1.098–1.135ms; client elapsed также меняется. CPU sample sum 1.297–1.634cores, max Pod throttled-period fraction0.6409; это не lost-wall-time fraction. Причина не идентифицирована, JIT/individual-GC timeline отсутствует. Порог и итоговый отказ выбора прогрева не менялись. Statistics checkpoint26c6f9c / 304 staged source blobs PASS. Новых Jobs/traffic нет.
 
 RESULT postcollection statistics: все 30 запусков сохранены и включены в анализ (26 accepted, 4 SLO rejected). Целостность коллекции PASS: 60 различных target Pod UID, 30 Job UID, raw 412212147 bytes / export archives 52412765 bytes. Analysis: analysis/warmup_statistics.py, outputs/warmup-analysis/{statistics.json,runs.csv,report.md}. Warmup НЕ ВЫБРАН: CPU/160 median half difference 23.61% > frozen 5%; ALLOCATION/160 1.92%. SLO-pass всех 160s runs не равен устойчивости измерений. Неясный в протоколе знаменатель разницы половин раскрыт; обе конвенции дают отказ CPU reference. Main comparisons/ablations/drift и диплом целиком не завершены. Измерительные Jobs в этом шаге не запускались.
 
@@ -71,6 +73,8 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Test Status
 
+- Diagnostics: 5 tests PASS / 5.661s (phase-7-warmup-diagnostics-tests.txt); foundation 3 PASS / 0.496s; strict diagnostics 0 errors/0 warnings. Проверены реальные 10 runs, scheduled boundary, error/drop accounting, decomposition, missing summary, duplicate/missing/off-grid metrics, throttle range и frozen 30s rate window. Полный suite после этого отдельного analysis module не повторялся: измерительный source не менялся, профильные проверки покрывают новую логику.
+
 - После сбора: full unit 256 PASS / 13.819s (phase-7-warmup-postcollection-unit.txt). После добавления статистики: full unit 264 PASS / 26.617s (phase-7-warmup-analysis-full-unit.txt). Затем добавлена sensitivity check знаменателя; финальные 12 профильных проверок и foundation PASS / 6.731s (phase-7-warmup-statistics-tests.txt); strict analysis — phase-7-warmup-statistics-types.txt. Сырые данные, frozen scripts и runtime не менялись.
 
 - Cohort refresh: real operator apply/accept дваPASS, оба hash-chain journals/newUID/restartOOM0/finalactualpreflight independentlyPASS (phase-7-cohort-refresh-proof.json). Production source не менялся; новый unit regression не нужен для этих operator действий.
@@ -85,14 +89,16 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Obsidian Sync
 
+Добавлена note77_Временные_окна_CPU_и_throttling, MOC/thesis4.33/refs синхронизированы: компоненты клиентской задержки, неаддитивность quantiles, overlapping rate windows и пределы причинных выводов. Linux kernel primary sources проверены 2026-10-31.
+
 Добавлена note76_Статистика_прогрева_и_отказ_выбора: run-level SD/CV, парные log-интервалы, scheduled-time halves, SLO-rejected inclusion, отказ reference gate и раскрытие неоднозначности знаменателя. Note75/MOC/README/thesis4.32 синхронизированы. Старые записи ниже описывают исторические checkpoints.
 
 76Markdown notes. Note74_Первый_опыт_единого_исполнителя добавлена. Note73_Единый_исполнитель_и_execution_seal добавлена. Note72_Инициализация_JVM_и_граница_трафика добавлена. Note71_Журнал_исполнителя_и_порядок_API добавлена. Note70_Job_identity_и_возобновление_наблюдения добавлена. Note69_Подготовка_30_конфигураций_прогрева добавлена; note68 помеченаsuperseded revision1. Note68_Блоки_прогрев_и_единица_повтора добавлена. Note67_Научный_график_allocation_серии добавлена. Note66_Проверяемая_таблица_allocation_и_формулы добавлена. Note65_Allocation_серия_частота_GC_и_percentile добавлена с actual итого, MOC синхронизирован. Note64_Аудит_калибровки_и_порядок_сессий добавлена. Note63_Фиксация_allocation_кампаний добавлена; MOC синхронизирован. Note62_Новая_cohort_штатным_rollout добавлена с actual recovery evidence; MOC синхронизирован. Note61_Аллокации_GC_и_номинальная_интенсивность добавлена, MOC/research protocol синхронизированы; foundationPASS0errors. Note60_CPU2M_насыщение_и_completion добавлена; note59 закрыта, MOC/README/thesis4.23 синхронизированы. Note59_CPU2M_калибровка_и_исходы добавлена с outcome semantics и подтверждённой подготовкой; MOC/README/thesis4.22 синхронизированы. CPU notes57_CPU_профиль_и_новая_лестница (startup и подтверждённые parameters) и58_CPU_результаты_и_нулевые_GC_события (actual results/zero-events interpretation) committedbc7645a. Note57 statuscompleted; MOC/README/thesis4.20–4.21 и research protocol draft синхронизированы/foundationPASS. Полный построчный walkthrough/defense prep ещё не закончен.
 
 ## Next Immediate Action
 
-1. Все 30 slots завершены; старые handles 95269/82828 и Jobs не возобновлять. Зафиксировать финальный local checkpoint статистики и проверить staged source byte portability. Не объявлять 160s достаточным прогревом.
-2. Разобрать исходные CPU/160 окна: временная динамика задержки, фактическая подача/успехи, CPU/throttle и доступные GC/JIT данные. Не приписывать нестабильность JIT без доказательства; исходная серия не идентифицирует причину. Вынести одноразовую collection integrity проверку в воспроизводимый read-only analysis module вне sealed scripts, если нужен повтор полного аудита.
+1. Все 30 slots завершены; старые handles/Jobs не возобновлять. Statistics committed26c6f9c; diagnostic checkpoint сохранить после staged-source portability. Не объявлять 160s достаточным прогревом. В этом шаге нет живых процессов измерения.
+2. Следующий исследовательский шаг: проверить доступность временных показателей JVM compilation/GC и фактических cpu.max/cpu.stat в target/exporter без генерации нагрузки, предварительно проверив live Docker/Kube и отсутствие активных writers. До новых измерений сформулировать различающие гипотезы и контролируемое вмешательство; не запускать произвольную длинную лестницу. Старые отчёты не содержат нужных JIT timelines. Полный collection integrity можно вынести в воспроизводимый read-only module вне sealed scripts при необходимости повторного полного аудита.
 3. Добавить в related work первоисточники Kruize JDConf2022 / Cereda PhD2022–2023 / смежные магистерские NCI2024 и Oulu2025, различая прямой аналог, смежную задачу и непроверенную новизну. Полный текст Oulu restricted: не приписывать ему прочитанные методы или результаты.
 4. После диагностики зафиксировать новый протокол ДО любых новых данных. Порог 5% не менять по результату; новые длительности не запускать без обоснования. Для основной кампании всё ещё нужны бюджетно равные static/random/PSO/BFO/BO/hybrid/VPA сравнения, JVM/resource/joint ablations, drift, validation, CI/variance planning, архивирование/rehydration/capacity gate, scientific plots/CSV/XLSX, thesis00–06, defense/line walkthrough, DOCX/PDF visual QA, clean launch и R01–R18 completion audit.
 5. Не удалять исходные результаты и не трогать unrelated lab_energy/. Полная цель активна.

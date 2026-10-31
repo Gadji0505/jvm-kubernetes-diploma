@@ -34,3 +34,8 @@
 - NIST/SEMATECH. Randomized block designs. https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm
 - NIST/SEMATECH. Confidence Limits for the Mean. https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm
 - BarrettE.,Bolz-TereickC.F.,KillickR.,MountS.,TrattL. Virtual Machine Warmup Blows Hot and Cold. OOPSLA2017. https://soft-dev.org/pubs/html/barrett_bolz-tereick_killick_mount_tratt__virtual_machine_warmup_blows_hot_and_cold_v6/
+
+### CPU bandwidth (проверено 2026-10-31)
+
+- Linux Kernel Authors. CFS Bandwidth Control. [Документация](https://docs.kernel.org/scheduler/sched-bwc.html). Описание механизма quota/period; имена управляющих файлов в разделе Management относятся к cgroup v1.
+- Linux Kernel Authors. Control Group v2, CPU controller. [Документация](https://docs.kernel.org/admin-guide/cgroup-v2.html#cpu). Интерфейсы cpu.max и cpu.stat; дополняет источник 20, а не представляет отдельное эмпирическое исследование JVM.
