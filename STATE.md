@@ -62,6 +62,8 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Completed
 
+- 2026-10-31 checkpoint61bc2c5: restored live inventory and supplementary historical telemetry captured, raw transport/source preservation tested; 70 staged blobs PASS, strict0errors. Numerical age/counter audit remains pending. Earlier checkpoints: statistics26c6f9c (304 blobs), descriptive diagnostics00f7a39 (22 blobs). New notes76–78 and thesis4.32–4.33 saved. No optimizer efficacy claim.
+
 - CPU2M terminal outcome доказан: 10rawfiles41046695bytes/gzip5005066; 45330warmup+67931measured successes, scheduled140000/dropped26739. Fixed2JVMcohort/resources, coverage1/restarts0/OOM0. Независимый classifier/prefix auditor, terminal UID/creation-time binding, научный CSV/PNG/SVG/provenance/visualQA; note60 и thesis4.23.
 
 - Программная основа: typed domain/SLO/objective, настоящий GP(RBF/Matérn)/EI/UCB/online ask-tell, direct static/random/PSO/BFO/hybrid с физическим budget/per-row WAL и replay; Java21 target, open-loop load generator, Prometheus collector, Service route/UID attribution.
@@ -103,7 +105,7 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Next Immediate Action
 
-1. Все 30 slots завершены; старые handles/Jobs не возобновлять. Statistics committed26c6f9c, diagnostics committed00f7a39; portability304/22 source blobs PASS. Не объявлять 160s достаточным прогревом. Нет запущенных измерительных процессов этого шага.
+1. Все 30 slots завершены; старые handles/Jobs не возобновлять. Statistics committed26c6f9c, diagnostics committed00f7a39, supplementary capture committed61bc2c5; portability304/22/70 source blobs PASS. Не объявлять 160s достаточным прогревом. Нет запущенных измерительных процессов или незакрытых exec handles этого шага. Docker Desktop оставлен запущенным; перед любыми новыми измерениями снова проверить live state и свежую cohort.
 2. START независимый численный аудит docs/evidence/phase-7-historical-telemetry/receipt.json: проверить все response SHA/source identities, timestamp grid, age/freshness, stable process_start, counter monotonicity/resets, missing GC series без нулевых подстановок. Затем описательно сопоставить compilation/GC increments с временными HTTP bins; не заявлять причинность. Новые файлы только analysis/, frozen scripts/runtime/protocol не менять. Receipt пока CAPTURED_NOT_YET_AUDITED. Пост-hoc archive отделён от исходного sealed dataset. До новых live измерений нужны гипотезы/предварительный протокол и свежая cohort.
 3. Добавить в related work первоисточники Kruize JDConf2022 / Cereda PhD2022–2023 / смежные магистерские NCI2024 и Oulu2025, различая прямой аналог, смежную задачу и непроверенную новизну. Полный текст Oulu restricted: не приписывать ему прочитанные методы или результаты.
 4. После диагностики зафиксировать новый протокол ДО любых новых данных. Порог 5% не менять по результату; новые длительности не запускать без обоснования. Для основной кампании всё ещё нужны бюджетно равные static/random/PSO/BFO/BO/hybrid/VPA сравнения, JVM/resource/joint ablations, drift, validation, CI/variance planning, архивирование/rehydration/capacity gate, scientific plots/CSV/XLSX, thesis00–06, defense/line walkthrough, DOCX/PDF visual QA, clean launch и R01–R18 completion audit.
