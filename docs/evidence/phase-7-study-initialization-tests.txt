@@ -1,0 +1,11 @@
+test_all_thirty_actual_legacy_initializations_pass_without_mutation (test_study_initialization.StudyInitializationTests.test_all_thirty_actual_legacy_initializations_pass_without_mutation) ... ok
+test_final_kernel_and_processor_binding_rejected (test_study_initialization.StudyInitializationTests.test_final_kernel_and_processor_binding_rejected) ... ok
+test_fresh_oom_and_gc_are_checked_in_snapshot (test_study_initialization.StudyInitializationTests.test_fresh_oom_and_gc_are_checked_in_snapshot) ... ok
+test_metadata_only_transitions_1000_to_2000_and_back (test_study_initialization.StudyInitializationTests.test_metadata_only_transitions_1000_to_2000_and_back) ... ok
+test_report_journal_and_cohort_corruption_fail_closed (test_study_initialization.StudyInitializationTests.test_report_journal_and_cohort_corruption_fail_closed) ... ok
+test_wrong_explicit_before_or_after_configuration_rejected (test_study_initialization.StudyInitializationTests.test_wrong_explicit_before_or_after_configuration_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.314s
+
+OK

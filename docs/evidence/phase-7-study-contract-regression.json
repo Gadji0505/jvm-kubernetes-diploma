@@ -1,0 +1,885 @@
+{
+  "status": "PASS_REGRESSION_ONLY",
+  "scope": "Read-only replay of30historical1000m initializations and frozen source bytes. Variable2000m cases are unit metadata only; no new live rollout or execution seal.",
+  "source_files_sha256": {
+    "analysis/study_execution.py": "35d36d7207925da9d890006e1c9dd2b9034915a502207da39de3d8c30a260bec",
+    "analysis/study_initialization.py": "fa567deacbfbe38705040af7f4cb1274dfd9c3772b2c063e4b6e3bd040fca790",
+    "scripts/warmup_execution_ledger.py": "1f7dbfb3b5cfe7568568d67fe90fd9aaec985572a3bf0185ae0f83982a301406",
+    "scripts/warmup_initialization.py": "92c512c2c01ceca4f311776d1076139bbbcdd0a64b0326bb5bd840a903fe741e"
+  },
+  "legacy_runs": [
+    {
+      "ordinal": 1,
+      "status": "PASS",
+      "cohort": [
+        [
+          "359084c6-a9ae-4838-92d1-d4048b521b56",
+          "containerd://bfde30b2a44c5bf97d5669a7a5008e7e4c0bccb45d5042a88af76566d51ce36f",
+          "359084c6-a9ae-4838-92d1-d4048b521b56-e5378b31-46cc-452d-af59-41319feed19b"
+        ],
+        [
+          "f90915ac-5c05-4344-9a15-05dcc2c69491",
+          "containerd://98b5379f6a4ce2c31b0a8ff84ece396e6ac43f09aebb081f6321c845f2c797af",
+          "f90915ac-5c05-4344-9a15-05dcc2c69491-9c8cbf54-56fc-4cb1-b0b1-6f985754577b"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/01/initialization/operator-192-report.json": "d4fe9a026ce980c67c39714d14246331b59cb77d559f259532440aab721399c4",
+        "docs/evidence/phase-7-warmup-v2/01/initialization/operator-128-report.json": "65753db4ba2330a99c54796bc2bfc4ec0d091f82b97993e05a947100dfc1a1cf",
+        "docs/evidence/phase-7-warmup-v2/01/initialization/after-128-report.json": "84961088f6abae84646ccae1aabcf0bbebd90b037ea9d7f8e3c2dcc008e10f9b",
+        "docs/evidence/phase-7-warmup-v2/01/initialization/operator-192.jsonl": "52fe89dae6ff6c4934dcc2dbad3798dbb4224fb8b29d1679f1b64d64feecdd9d",
+        "docs/evidence/phase-7-warmup-v2/01/initialization/operator-128.jsonl": "d502a36e1698d403f23a5cda32f077c4d17c2e72ec4fe98b3ec671d48c557fb4",
+        "docs/evidence/phase-7-warmup-v2/01/initialization/operator-192-config.json": "a168eddb2f8409fc730e9dced13619493198c7c5743326e5493c7161aada74c4",
+        "docs/evidence/phase-7-warmup-v2/01/initialization/operator-128-config.json": "cf84cd8e428895ba71b5d001f6fa6e50c5380a3e1635b000c76525997b742e55"
+      }
+    },
+    {
+      "ordinal": 2,
+      "status": "PASS",
+      "cohort": [
+        [
+          "86c924b4-f91a-4b45-bce8-2ef25a192ec6",
+          "containerd://484b4cf9898c37f810e1be4bc2fd41a0d34f0cbea2cbc7103b81f2005ff5134e",
+          "86c924b4-f91a-4b45-bce8-2ef25a192ec6-b0555790-194c-4a37-bde2-4734f32de6a2"
+        ],
+        [
+          "cd204a13-dad7-45cc-82fc-094f190de4c7",
+          "containerd://d52157a3344fd4325d469cd995e9d2d4eca58108ba93c8f746f16c03dbba380c",
+          "cd204a13-dad7-45cc-82fc-094f190de4c7-d9d8d9f2-7a4f-4288-965a-14c34a209231"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/02/initialization/operator-192-report.json": "18c64f681a31bc80a1558452d722f5844a6ca5cb6fbb440c6034ad4f9b495560",
+        "docs/evidence/phase-7-warmup-v2/02/initialization/operator-128-report.json": "149dd7b8e87dc5bc26ff93129ed608a58ff4f48f0ccb94be84e887d0ed28fc2c",
+        "docs/evidence/phase-7-warmup-v2/02/initialization/after-128-report.json": "004a0817a33b1fd3dd1cb26d40f876c24b1cd1f9ff66d442c574ae9a64ef1446",
+        "docs/evidence/phase-7-warmup-v2/02/initialization/operator-192.jsonl": "4a7ebf76d2945852b810ec7d3083a17cef449456378bab03bd751e5f86d18c48",
+        "docs/evidence/phase-7-warmup-v2/02/initialization/operator-128.jsonl": "980dffde619ab5e9538dfc6377fb9c8b19f48024762472aa5c719bbbd6338943",
+        "docs/evidence/phase-7-warmup-v2/02/initialization/operator-192-config.json": "02b5ebb8cf4b2a3d45325cb0abb057c80629a60592bcabda710e5726e46b5a9b",
+        "docs/evidence/phase-7-warmup-v2/02/initialization/operator-128-config.json": "16bb352cea62471b5a59a8b736385cf0052fbb7cc0a861e8f359e670f542e38c"
+      }
+    },
+    {
+      "ordinal": 3,
+      "status": "PASS",
+      "cohort": [
+        [
+          "a920a5cc-75ac-4f22-a011-6809bd50b558",
+          "containerd://6e8fd984d20abed8abc803230a2a38b2f6c19dc4d201a7035fccb8c0a65e7aa2",
+          "a920a5cc-75ac-4f22-a011-6809bd50b558-7b7af389-cc7e-4492-b866-9aaab8faf9c4"
+        ],
+        [
+          "fd2b285f-8d9b-4152-9249-a02bf2baf957",
+          "containerd://ab684b365a72264af601a0a19165e66a668fc280d26fb556475c7a61e11ee42a",
+          "fd2b285f-8d9b-4152-9249-a02bf2baf957-2ba3c94e-a4ec-49a6-9408-b58869e4645d"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/03/initialization/operator-192-report.json": "6da37e03829f40138e7e55379df965a31fb940a8a214b6102e0c82f00685dc50",
+        "docs/evidence/phase-7-warmup-v2/03/initialization/operator-128-report.json": "0e701e895ea0d6e342fbd5ee16f0afceb6ad507fa9f3bb428b0a94488ea4a07e",
+        "docs/evidence/phase-7-warmup-v2/03/initialization/after-128-report.json": "7318214f8a4ca2d3033076bd0beda2c5865713d14a22e32d09929b41960f4088",
+        "docs/evidence/phase-7-warmup-v2/03/initialization/operator-192.jsonl": "d87d5a95d21145d1a0ae0b2f3d9df62b97766f1744e5b45c7b54e75fcbb76358",
+        "docs/evidence/phase-7-warmup-v2/03/initialization/operator-128.jsonl": "770391d70f8560b71b6c249cf60ddca008d921008b1bdb4c2de5e73a62880551",
+        "docs/evidence/phase-7-warmup-v2/03/initialization/operator-192-config.json": "d274b2262b93045ad6bc675d4ae43361e41d812406314f61fb4c4a5a2cca8769",
+        "docs/evidence/phase-7-warmup-v2/03/initialization/operator-128-config.json": "668fbe368c7f80817b0f9ec8f9619f228e7f8c7fca52905c8f000439fa8aafcb"
+      }
+    },
+    {
+      "ordinal": 4,
+      "status": "PASS",
+      "cohort": [
+        [
+          "ac74e429-e15d-4d4d-b644-2563f1ba6519",
+          "containerd://841a6950b6c6d736d65ef9abc2660bceb7e3bbd367c5d37745d2f36049f8a6e4",
+          "ac74e429-e15d-4d4d-b644-2563f1ba6519-bb501ae4-0f00-46d2-9318-0b8023635aee"
+        ],
+        [
+          "f201e64e-6666-4954-8fd4-9cecd6178b13",
+          "containerd://4a34eaf3f0abd5fe20b5767297d2180bd8d5f3ce62155faec9a4cb43641cbb25",
+          "f201e64e-6666-4954-8fd4-9cecd6178b13-a05074b2-e10a-4807-80c5-d882725a1adf"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/04/initialization/operator-192-report.json": "e46508c0ea7ec14887b54e45886557547a0ee4205bd6daa6bb5dc95987f9fe24",
+        "docs/evidence/phase-7-warmup-v2/04/initialization/operator-128-report.json": "ea57de45e0a3a4025666e4bb8b0d0431e24f24b046dedc5ff256da14fc15e636",
+        "docs/evidence/phase-7-warmup-v2/04/initialization/after-128-report.json": "fc61b0b2fd4a1e137f59280b2d3fcbdb7cfbafd6221290c188b7fdb9c7305472",
+        "docs/evidence/phase-7-warmup-v2/04/initialization/operator-192.jsonl": "18d9d0fd8665373f75648db3293dcea5f7d22c80bbe1bedd238602e0eb0b7845",
+        "docs/evidence/phase-7-warmup-v2/04/initialization/operator-128.jsonl": "8c00300479380c9b7949dd26fa93e48b6ef76d46fcc5cb9a137cb5566752ac42",
+        "docs/evidence/phase-7-warmup-v2/04/initialization/operator-192-config.json": "1967d8b2196702961fe41e3a5d51864bb67d2c4e80632ec4893aae0cd91899d9",
+        "docs/evidence/phase-7-warmup-v2/04/initialization/operator-128-config.json": "2487b211ea182dfba8a3f28d09edf40033dec26bb38c81413217ba25117fd7d6"
+      }
+    },
+    {
+      "ordinal": 5,
+      "status": "PASS",
+      "cohort": [
+        [
+          "09a532a5-0a43-4cac-9343-c477b316d777",
+          "containerd://f06d60367bf861c990c3bc515ca55342f50d733829bbde14e37ca3e21838ee75",
+          "09a532a5-0a43-4cac-9343-c477b316d777-a4620d02-a735-41a5-a1c4-96d50f91c041"
+        ],
+        [
+          "a9e4ae55-7975-430c-809c-c91e646267b2",
+          "containerd://145ac5c5a695ad43e90b70e9af81afde42c11718b8643bb8c1259bb89d6e7664",
+          "a9e4ae55-7975-430c-809c-c91e646267b2-ae44b02b-f9cd-4bea-9433-954258ae87a8"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/05/initialization/operator-192-report.json": "abcb898e3dc83dea50e821a79ffa75307e9f0aca05b80f88d4901c3d9d2b40df",
+        "docs/evidence/phase-7-warmup-v2/05/initialization/operator-128-report.json": "3a983f8322b72ab5a0bc74aacde363b2c9ff8882fd1d14891dc4a79552241d47",
+        "docs/evidence/phase-7-warmup-v2/05/initialization/after-128-report.json": "91ec8514ff4d134d62ef3606bb658a802d33cef7d3f6db2cd419610379894d04",
+        "docs/evidence/phase-7-warmup-v2/05/initialization/operator-192.jsonl": "636fb9f314f761522226fc57237c8617a749036ec8195b61f48c14d23179f02f",
+        "docs/evidence/phase-7-warmup-v2/05/initialization/operator-128.jsonl": "493601f381335cb0dcd703fb0947b661c3c181d66fbbd9ef514d4fc20170c6cb",
+        "docs/evidence/phase-7-warmup-v2/05/initialization/operator-192-config.json": "7e683c89486c111f7f3dce8277ade47f2c477906d71e8f6c9cd36526e1dba65f",
+        "docs/evidence/phase-7-warmup-v2/05/initialization/operator-128-config.json": "dc21e92a8d47680aeb6dd46ac43fcd0bfdcd364a3de5ab205b0fc2cc0cc9c415"
+      }
+    },
+    {
+      "ordinal": 6,
+      "status": "PASS",
+      "cohort": [
+        [
+          "5646931a-b133-4e3c-98e4-1ad3ac407221",
+          "containerd://683b3818771c6caedef0ab7818157fb65ac5c3d3d6978d346680b62112db9773",
+          "5646931a-b133-4e3c-98e4-1ad3ac407221-dd02d6a8-a29a-4704-b5d9-60a670a4a106"
+        ],
+        [
+          "ddb4aed7-3d73-4717-8b26-ab64d183f02a",
+          "containerd://a1800db27dc51c9d3bf84d6565428225e2bc26a9641700c22cc2370bc1f719a5",
+          "ddb4aed7-3d73-4717-8b26-ab64d183f02a-4e4e196e-a99c-447d-a12d-54311bdb46be"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/06/initialization/operator-192-report.json": "2596c687b512a116c653a3554f8fbbc08597293469d9fa2936970d5a8a4ec751",
+        "docs/evidence/phase-7-warmup-v2/06/initialization/operator-128-report.json": "42842700f1782c5ef95726e6ffa9e4a878af28bf8a290ebcb6e2cb37815ea381",
+        "docs/evidence/phase-7-warmup-v2/06/initialization/after-128-report.json": "eb206d4f7dcf33b9bae2516350e5c043aa63f56bc1f248244776b38261f2bed5",
+        "docs/evidence/phase-7-warmup-v2/06/initialization/operator-192.jsonl": "5d2e09959f326ba65d6737812a713baf682ba59845b323202c20e3b7533974d6",
+        "docs/evidence/phase-7-warmup-v2/06/initialization/operator-128.jsonl": "6ce08df0427bd486d445c97d6e518f446ea448e15c224dec6ef6bb33b1c19d5f",
+        "docs/evidence/phase-7-warmup-v2/06/initialization/operator-192-config.json": "793fade518d3c312e0decf80b0f1bb5f08eb1c030e6f67a783058a0174fad0db",
+        "docs/evidence/phase-7-warmup-v2/06/initialization/operator-128-config.json": "c6e7d88fb9c82eee77461da7790dce24927d1147d1491d8e9c422133c685c0c0"
+      }
+    },
+    {
+      "ordinal": 7,
+      "status": "PASS",
+      "cohort": [
+        [
+          "2675e2e1-9eec-44c0-837e-79b91fea26db",
+          "containerd://d8eceb80c66d19838e7ec820c33179c520971d48bb3bf29cdc2d8df20508559c",
+          "2675e2e1-9eec-44c0-837e-79b91fea26db-59cb95bf-7757-40a1-af3d-c6b6cdbe72d5"
+        ],
+        [
+          "3dd96928-9884-415c-b1c4-d6471964908d",
+          "containerd://2a9b7a246307d7910170977a1702b3b8899f8ccb083024078561ed224b3ce4df",
+          "3dd96928-9884-415c-b1c4-d6471964908d-7da97bd0-19db-4a02-8082-be53dbe2fd28"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/07/initialization/operator-192-report.json": "9b210fb5f50258d4ee634b6cd2a5073a15472376da4e673642abc13e4ac0923e",
+        "docs/evidence/phase-7-warmup-v2/07/initialization/operator-128-report.json": "b3d580c0496ad9d6b52c07bf7a95819f1775880e3e3058f15d298f7fe9ede510",
+        "docs/evidence/phase-7-warmup-v2/07/initialization/after-128-report.json": "9c525ef853a32b0c594079157c9ae767627590be48177eac6e570ab8b377dd84",
+        "docs/evidence/phase-7-warmup-v2/07/initialization/operator-192.jsonl": "0a5b3516891f59cccfb8f4b70d1e97a3cb87304f4f25c91d2e52f9c240b5fe20",
+        "docs/evidence/phase-7-warmup-v2/07/initialization/operator-128.jsonl": "b92f30a7a283021fff5d76884395f4a1c8b71579bac26b050f9cb8372b4f602c",
+        "docs/evidence/phase-7-warmup-v2/07/initialization/operator-192-config.json": "1d410ff368bf47639fd7b4d335228dfcb521cbdb55eb79c4ecf447d0364d5675",
+        "docs/evidence/phase-7-warmup-v2/07/initialization/operator-128-config.json": "3fe65af9ce07bd4947abe26d2f98cbea01f043b4934e4d4f93724eebb4fa8848"
+      }
+    },
+    {
+      "ordinal": 8,
+      "status": "PASS",
+      "cohort": [
+        [
+          "056db108-efd9-40d4-8f1e-acf71ee995f2",
+          "containerd://3aacfd5d12bdd1a6880aa65ce9b598adbfebdc899a5ea220306d97ecf3aa5068",
+          "056db108-efd9-40d4-8f1e-acf71ee995f2-ad0e0eed-c788-4cb4-a50c-6d7c941252ee"
+        ],
+        [
+          "d5c76762-b653-47fc-9097-b0d5ae57fff1",
+          "containerd://404d900ff8ae4ceae5254bceae83a73f7dcafd21088f7f75476703ead00d14af",
+          "d5c76762-b653-47fc-9097-b0d5ae57fff1-1c5e4281-c67a-43a0-aeb0-d9c637de49b5"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/08/initialization/operator-192-report.json": "0ec8a705909ab391e050bf6f068ae20eb7b21162d2d88e2a1c22ad856276d1a8",
+        "docs/evidence/phase-7-warmup-v2/08/initialization/operator-128-report.json": "d37e2b9251c1604260a32d3d2e360d551151aefd48b87104dc38f67b93d8be4c",
+        "docs/evidence/phase-7-warmup-v2/08/initialization/after-128-report.json": "5f5a9b4cc5ef1b997bc3c22658e9c19fbfece9464aacb7e893c99b0237b827fd",
+        "docs/evidence/phase-7-warmup-v2/08/initialization/operator-192.jsonl": "4f43aa5f0ab2e02d3d324d345f3b9dcbb94652fb1e13e16c215e00f03ffb7fbe",
+        "docs/evidence/phase-7-warmup-v2/08/initialization/operator-128.jsonl": "ce187b3b31283a588e71e0c28d4bfa527bea0a90cdb6d0a3aba1ce0f89d2085d",
+        "docs/evidence/phase-7-warmup-v2/08/initialization/operator-192-config.json": "497038cc9bcb6a800144c739d19dd71133fc5b2920a863afda95f87674b2a3ef",
+        "docs/evidence/phase-7-warmup-v2/08/initialization/operator-128-config.json": "f69b885302e2bbb929f22da9ac6a42cb5c70fa9415f887e89c24feac3a83cd17"
+      }
+    },
+    {
+      "ordinal": 9,
+      "status": "PASS",
+      "cohort": [
+        [
+          "6e74b62a-9f1c-4a5f-a018-e2526519caf4",
+          "containerd://b29b4384f02af9c97ef9dfa415b290db82637a8bd4457e5b6df5a3b7caa3a9cf",
+          "6e74b62a-9f1c-4a5f-a018-e2526519caf4-eaf5825a-d385-4bab-ab45-368dfe05d9da"
+        ],
+        [
+          "e32d1816-6012-4d13-aec7-38bc6dc41273",
+          "containerd://d1ec6424ccb64fa30c12d2e57eae73ef2831d9dec06f322f83e63f043a05b618",
+          "e32d1816-6012-4d13-aec7-38bc6dc41273-004d8c1b-4184-4628-a944-54bde6896042"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/09/initialization/operator-192-report.json": "750f19024c9e1ace56b6bac240584f6f22cd6bf6b9eb5119339b4c28cc2b0e8c",
+        "docs/evidence/phase-7-warmup-v2/09/initialization/operator-128-report.json": "47381630d1c33cf6b41dd56db142565b3930578b0b3d318a852c23014af65bf7",
+        "docs/evidence/phase-7-warmup-v2/09/initialization/after-128-report.json": "2f727a22b8308be1ff39d792310bbd96641bd087e1429df8a38540c5162d6f14",
+        "docs/evidence/phase-7-warmup-v2/09/initialization/operator-192.jsonl": "ee35500f8e3a17b16e2771e13dce75247429ae7c38800e8c78b1505fd675760e",
+        "docs/evidence/phase-7-warmup-v2/09/initialization/operator-128.jsonl": "af291e4000b6ea6ff15e27883d33bd2e8492a6b22120f3e20b86589a16f753e1",
+        "docs/evidence/phase-7-warmup-v2/09/initialization/operator-192-config.json": "f6836390746d7226ebdb225fc5bd0537be7c05fb4e0956d213aa342c98a08f2c",
+        "docs/evidence/phase-7-warmup-v2/09/initialization/operator-128-config.json": "f695b25f9c0a9b6677c68db3e8055c3c5e2b88e85704e1e1a222a8c47adc6a5a"
+      }
+    },
+    {
+      "ordinal": 10,
+      "status": "PASS",
+      "cohort": [
+        [
+          "6430dc56-49f8-4bd0-baf6-b30fc767b15a",
+          "containerd://07861aafd48347696d09769b01e4ad7e140062de2a250a1e21ccb4a0716803b2",
+          "6430dc56-49f8-4bd0-baf6-b30fc767b15a-63786843-929c-45ab-838d-b827279cf8da"
+        ],
+        [
+          "902109fa-678d-45ca-a5ae-01b2247b15af",
+          "containerd://65475b11be6d174453d984ca0d1123f9f1d6914e394589442b19778b5a74d4be",
+          "902109fa-678d-45ca-a5ae-01b2247b15af-d9db1ceb-5371-4e75-8135-1dda6f6a9d80"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/10/initialization/operator-192-report.json": "0a0a046715a794478913dab368a26fcae74353c4c2a412ca3fe45d784f9aec88",
+        "docs/evidence/phase-7-warmup-v2/10/initialization/operator-128-report.json": "b898b5a099f52a4bb7b810ece2d2bcd9f12d9fc8ae9238a551deb55ca6f6efee",
+        "docs/evidence/phase-7-warmup-v2/10/initialization/after-128-report.json": "85f5ad915c9cb95f5cb29a2856174e05d7f3199c15c198ee261a48bb69564cf4",
+        "docs/evidence/phase-7-warmup-v2/10/initialization/operator-192.jsonl": "145d8af646d0684fd7a04623edaf1b73f4b1bfa9ea248337cf7a2985795a7e8f",
+        "docs/evidence/phase-7-warmup-v2/10/initialization/operator-128.jsonl": "83a7f803ef697352f012519d546699d218abe2f542b25be4c617f13f1a4ac3ff",
+        "docs/evidence/phase-7-warmup-v2/10/initialization/operator-192-config.json": "1eecacb1609ec6c9009f56f6071707eaba8361945acaf016a0148c13dd3a3a4c",
+        "docs/evidence/phase-7-warmup-v2/10/initialization/operator-128-config.json": "27a17cfcddad566ef8945cdc38fd8a563594bf52231b681b104da00a29e5c40a"
+      }
+    },
+    {
+      "ordinal": 11,
+      "status": "PASS",
+      "cohort": [
+        [
+          "2aa42528-ccd6-4874-b7a5-96191174252d",
+          "containerd://4534f4d0143f37d538490836f227595c4a2e92d29de2651b2777c5040ec95e41",
+          "2aa42528-ccd6-4874-b7a5-96191174252d-da972449-b94a-4520-a6d3-79421a5faede"
+        ],
+        [
+          "3e8a7879-65df-4817-9d41-c5dd5dcf7adc",
+          "containerd://6a186adf3b418e845dbdb9e0ecc03e6a0ab9e3aec220376f4af89b0ba4613c76",
+          "3e8a7879-65df-4817-9d41-c5dd5dcf7adc-dbe2fd59-69d8-4a05-a470-264d8f9dfc93"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/11/initialization/operator-192-report.json": "5078fa7fc9a9d437880e6609992021f72dba5c279d355a34e81847fb8051a938",
+        "docs/evidence/phase-7-warmup-v2/11/initialization/operator-128-report.json": "c33b04c5d0a7bc9ed39b9ccc130b2f676a39946db91e10978948b81c741632aa",
+        "docs/evidence/phase-7-warmup-v2/11/initialization/after-128-report.json": "ea3e0d366f7f02d7a320b2914b01c10ebf9ea53f90c459053e2a27d185c36301",
+        "docs/evidence/phase-7-warmup-v2/11/initialization/operator-192.jsonl": "dccecb75862fc78fc11c4dc3be5728acc1470ac7b7e6daf70848761b2c8e50a9",
+        "docs/evidence/phase-7-warmup-v2/11/initialization/operator-128.jsonl": "1c1004e1185e3f099ce9834925009fb79d56691f68daa3259a2856fcc83fd8d8",
+        "docs/evidence/phase-7-warmup-v2/11/initialization/operator-192-config.json": "239938e26db8bd0f7d86740531f0c723c978be25fa07dbad7b3e1e3bada8b29c",
+        "docs/evidence/phase-7-warmup-v2/11/initialization/operator-128-config.json": "42d847f0a427d605bdf9859b70cf57777437faae5685f4a33c5dbd56880fb997"
+      }
+    },
+    {
+      "ordinal": 12,
+      "status": "PASS",
+      "cohort": [
+        [
+          "a928fb66-5cec-4cb7-8818-2a597b39026f",
+          "containerd://8ee59706726e811b476dab37363887ae37bf2c956c0a27b309de057439d20d59",
+          "a928fb66-5cec-4cb7-8818-2a597b39026f-6b4bd935-e97c-450d-bb78-7b4b7317a339"
+        ],
+        [
+          "f00f848a-10cc-4b74-b63e-d4699254a77d",
+          "containerd://d05e18cedb0362c7362c692424ae265e56eaee9a49a09bee1c8d35e994c22ad4",
+          "f00f848a-10cc-4b74-b63e-d4699254a77d-241d046e-3809-4135-a13c-315bb1d62a57"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/12/initialization/operator-192-report.json": "24223f035d7e55886debaf15b8603ebc5cb98e1134409eec9a3abeb22318bcb2",
+        "docs/evidence/phase-7-warmup-v2/12/initialization/operator-128-report.json": "b54381401bc2b35a32758c9a91f7ab3786ff369b3b2fbe709f1e6305a120e624",
+        "docs/evidence/phase-7-warmup-v2/12/initialization/after-128-report.json": "285350ab6294a013afa3d420da9b5c9abc87c94008416738649c47618256e9ce",
+        "docs/evidence/phase-7-warmup-v2/12/initialization/operator-192.jsonl": "92deefd179a4cb5663ad0debde15c451559b2755012d2f6265818683deabfa16",
+        "docs/evidence/phase-7-warmup-v2/12/initialization/operator-128.jsonl": "d9696997af9115d536e3ac77396719215efb239f8d03b164e5457e67ee0a1090",
+        "docs/evidence/phase-7-warmup-v2/12/initialization/operator-192-config.json": "0f1b79a7d4a9203a561426bfff5eabf31a1c2e685dffd5106b0ecb5944c21951",
+        "docs/evidence/phase-7-warmup-v2/12/initialization/operator-128-config.json": "05274943d87e6d2117aa0d617cccb04c538b57fdafaf0790fdb8b1c29b92edd0"
+      }
+    },
+    {
+      "ordinal": 13,
+      "status": "PASS",
+      "cohort": [
+        [
+          "131bfc2e-095a-4ba6-8032-dc8733f19784",
+          "containerd://cf477cd9a6fb34a1443c54a2d98825dff09efb10ca813318e57fa1d52aca9681",
+          "131bfc2e-095a-4ba6-8032-dc8733f19784-f2e35180-2dc0-4f6a-8b16-ff3871f2ab9a"
+        ],
+        [
+          "7363b503-6bf7-4ad2-9ca3-31e766bcf1c8",
+          "containerd://750e09d2c6540768518ea4df539708000b471723992d34e584cc2b12b6f6e73b",
+          "7363b503-6bf7-4ad2-9ca3-31e766bcf1c8-73d62698-df1e-4750-b851-94c9453f2cef"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/13/initialization/operator-192-report.json": "e8acd2c683df6c303f52a5d145c242f531ed91944a0cece6579e730c24eecfae",
+        "docs/evidence/phase-7-warmup-v2/13/initialization/operator-128-report.json": "9cad1ae5d693655327a57c73c0f077f5626b20353d6c1ea86cbf8548b38ab755",
+        "docs/evidence/phase-7-warmup-v2/13/initialization/after-128-report.json": "654ee6910646d5788b14611127a7f6cf060cdc0808aa8ea27bc9d9714517e02a",
+        "docs/evidence/phase-7-warmup-v2/13/initialization/operator-192.jsonl": "1c4be4b1dc2ec916517edd626f49f9b497badcca9da594e3525223d412c4c917",
+        "docs/evidence/phase-7-warmup-v2/13/initialization/operator-128.jsonl": "5efe440788652bbeabc897602ffd57203a021fbb02436f8795b14ff8b7e45a6f",
+        "docs/evidence/phase-7-warmup-v2/13/initialization/operator-192-config.json": "0897e93e8b9b7b113d0e9975bd6eed515543cdfb6511d294f50600ab0dc72764",
+        "docs/evidence/phase-7-warmup-v2/13/initialization/operator-128-config.json": "a9cc6bcd18ebe12f4148187e9e210de32330ef405e3580bc00dd991faafd9df8"
+      }
+    },
+    {
+      "ordinal": 14,
+      "status": "PASS",
+      "cohort": [
+        [
+          "7be49ff5-ff6c-4358-9609-97c739204abb",
+          "containerd://cb8723a78c5bc0380871ebb513c27db52c4d50dde36f1b03329488606a15b62a",
+          "7be49ff5-ff6c-4358-9609-97c739204abb-4357dcba-ddc8-495f-940f-3926820de873"
+        ],
+        [
+          "dc8ae33d-5df3-4731-9d38-42ab4249c7d8",
+          "containerd://639ce3cd9c84cb49634158f214efc6cd1a7bb090fd7fe1ad0f021a0cb273aa18",
+          "dc8ae33d-5df3-4731-9d38-42ab4249c7d8-d8b423a8-b903-4955-b73e-d5b41dc30b55"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/14/initialization/operator-192-report.json": "d95e5c610d6810c4545445254153d5c9a8a5b9457e8acd20ef529c0bbb17da70",
+        "docs/evidence/phase-7-warmup-v2/14/initialization/operator-128-report.json": "60d577c6a4b36e47a9fb305815fe23bd0f201e777c19f5522042f040d5bf73c3",
+        "docs/evidence/phase-7-warmup-v2/14/initialization/after-128-report.json": "a7b451c83d4b5d7e9ae20e3d480613cf9c36e6db08e13d87704397fd1c22874d",
+        "docs/evidence/phase-7-warmup-v2/14/initialization/operator-192.jsonl": "52e06ac99c033ccbe4ab7a21594c856e63d6c786215c63dd81c177ae51819e74",
+        "docs/evidence/phase-7-warmup-v2/14/initialization/operator-128.jsonl": "3c92b9c842f1d7e4c47ae958c55a56bbe0dec00a4d4f70e07d649cc737aed48c",
+        "docs/evidence/phase-7-warmup-v2/14/initialization/operator-192-config.json": "8c4d6fbe2f0a4662a43154b2db73644436fd2aaba0ae3118822dd0ee79cb09ff",
+        "docs/evidence/phase-7-warmup-v2/14/initialization/operator-128-config.json": "81f057b4f72cd7a86174ec244a6435533314490181a54a4587fc99618b7109e4"
+      }
+    },
+    {
+      "ordinal": 15,
+      "status": "PASS",
+      "cohort": [
+        [
+          "6388d79b-977c-4008-b666-7ab3cdf4d347",
+          "containerd://7e5563df3d4b79f7d5adabf559b95248e0eed9b45599ad85dc022e5f931acad4",
+          "6388d79b-977c-4008-b666-7ab3cdf4d347-fd519ea9-547e-4f25-8d7a-396e44c5eb71"
+        ],
+        [
+          "70d0d60c-7a9d-4270-b51f-e23c69dc7c5f",
+          "containerd://900bf72654b0211089970a8e2125eb2f87d08923b7999990514b8eca9cfee5e7",
+          "70d0d60c-7a9d-4270-b51f-e23c69dc7c5f-4cc319df-2138-49a7-80eb-13e9ff2d052d"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/15/initialization/operator-192-report.json": "b9750ec094eca7e58a287c1866988d4d7668d49c97ef7448e8388157bc1ca7e0",
+        "docs/evidence/phase-7-warmup-v2/15/initialization/operator-128-report.json": "b43363cfc2f65ec696470a6252578319bbeb0645b00c5d9cadeb93ab6692621f",
+        "docs/evidence/phase-7-warmup-v2/15/initialization/after-128-report.json": "63e0d61958f99d642a95bf463d302df19dd4469a901d66966fb6b746c0a7528b",
+        "docs/evidence/phase-7-warmup-v2/15/initialization/operator-192.jsonl": "333f99bdb8e0a4eeb83be3945d376b36a0062dabddab7660e911351d014c021c",
+        "docs/evidence/phase-7-warmup-v2/15/initialization/operator-128.jsonl": "e019b1419b7ecbf33d78c23c0d51b35cf600958f0789b1058d6d1878470a76de",
+        "docs/evidence/phase-7-warmup-v2/15/initialization/operator-192-config.json": "2719645a8b69ff0b18641ae39fb378d62970b4f25d60c8c39602867be1a9717b",
+        "docs/evidence/phase-7-warmup-v2/15/initialization/operator-128-config.json": "05aac90e063aa981d56ed3f35ad00938c3cad8216e1abf8a57f26253b1fdc0a0"
+      }
+    },
+    {
+      "ordinal": 16,
+      "status": "PASS",
+      "cohort": [
+        [
+          "78c87f70-2385-46c9-b754-6871c84555ab",
+          "containerd://4549bd5f7ce5b53d75857b99558f82e7cbfed5acc135a9c9d4fbe440a9ce1fa7",
+          "78c87f70-2385-46c9-b754-6871c84555ab-3fe0a35b-bd01-47f2-b118-496594c81f93"
+        ],
+        [
+          "f209c66a-13a6-4503-a5ec-0efa6913722d",
+          "containerd://760f418c1a388e648b8093a45e3d52f0eefcc5fccc2983aebb37f0fb9e946b34",
+          "f209c66a-13a6-4503-a5ec-0efa6913722d-47950c40-c0fc-49f9-8ff9-a614aa354d07"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/16/initialization/operator-192-report.json": "d8422859427d4a264f94a3385a93c66e50978af9f5b93d812bee6beac23980d7",
+        "docs/evidence/phase-7-warmup-v2/16/initialization/operator-128-report.json": "e3008380b56194b8fbd3a582bb7c6fd40f3156d6c0c168f8d15d8efda8c9b9ef",
+        "docs/evidence/phase-7-warmup-v2/16/initialization/after-128-report.json": "9a364deeb3579edd7211e1e2243c9f48976e2977e07457cd18e5259611866a9a",
+        "docs/evidence/phase-7-warmup-v2/16/initialization/operator-192.jsonl": "635fdb5a774c2fcabaefc78289350035aa0ae6d9e0c138f2b6aefcd98d3273ba",
+        "docs/evidence/phase-7-warmup-v2/16/initialization/operator-128.jsonl": "2d9949f13d067d28da747823c59488d331e040bc97b9f423a867a6da1ee4a86d",
+        "docs/evidence/phase-7-warmup-v2/16/initialization/operator-192-config.json": "de6b5a1d90aec233f8121a0be5118db7fceff471b28e13a89507b9cabc4008a6",
+        "docs/evidence/phase-7-warmup-v2/16/initialization/operator-128-config.json": "27c225d93f225628e6ecafda3c62a413408b1374e8ef1a23db641c3f81f170f5"
+      }
+    },
+    {
+      "ordinal": 17,
+      "status": "PASS",
+      "cohort": [
+        [
+          "beb27262-34d0-42c9-99e6-ca5745334d41",
+          "containerd://97317f32f19b66b652295fdce97a66c17f8172ec120e63c095e7bd7061d1da4a",
+          "beb27262-34d0-42c9-99e6-ca5745334d41-8b60bf5d-091d-4672-8474-35a584d311a1"
+        ],
+        [
+          "ebe83b80-bc14-46ac-8a6d-5d07c883d331",
+          "containerd://1f51f9b4af7468c9ecfb0a898d71fa31b30e7bd87b3e9273edc84066bc9fb557",
+          "ebe83b80-bc14-46ac-8a6d-5d07c883d331-4da2e6a2-8e1d-4846-86c6-70c7d57b6c5e"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/17/initialization/operator-192-report.json": "6fe5891ba9e3cbd6fbaa5a599aff595568614ea27c4a859a2cd31eb172b94412",
+        "docs/evidence/phase-7-warmup-v2/17/initialization/operator-128-report.json": "edfe77e1c13b85f7ef36c9c4daeaead959686da838fc0e1c269f675d9532d98e",
+        "docs/evidence/phase-7-warmup-v2/17/initialization/after-128-report.json": "e4a92842643538f26ef372876ff2df70d49144cdd7153bb7590bc631791f098b",
+        "docs/evidence/phase-7-warmup-v2/17/initialization/operator-192.jsonl": "a86fe0a85c332d24e2159180fc0088b952b1f4aae8c2bb04bcc9984dd6618973",
+        "docs/evidence/phase-7-warmup-v2/17/initialization/operator-128.jsonl": "d4b7e05be0c65b058879c36a5c59ea0b21c54e054a49fd372d0adc8187beea41",
+        "docs/evidence/phase-7-warmup-v2/17/initialization/operator-192-config.json": "7dd74745edbf86322bb2593e3e88849dd5c494b1efe96b0686cebbd9eed393ba",
+        "docs/evidence/phase-7-warmup-v2/17/initialization/operator-128-config.json": "9a5bff85e23ad5950ba05e709e16768342d0fec51e69a22241dc445e0e1cf9a8"
+      }
+    },
+    {
+      "ordinal": 18,
+      "status": "PASS",
+      "cohort": [
+        [
+          "454e92a4-9aa4-4b37-83bf-346902ce55fd",
+          "containerd://479579621fbd2af4394e1968e7eecc9c14501f975d599a116a3af2d4b60bfe2a",
+          "454e92a4-9aa4-4b37-83bf-346902ce55fd-02528b76-8272-4376-983f-47f556a39b5f"
+        ],
+        [
+          "b3fe3475-1b2b-4ba6-bff0-31e31e848cdf",
+          "containerd://5d35ea33636152acbff3592730deee24a88401967fa3846c9a57d6e8c301e2f6",
+          "b3fe3475-1b2b-4ba6-bff0-31e31e848cdf-26822c40-c1f0-4b37-891b-76b7f3a50d14"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/18/initialization/operator-192-report.json": "3ea8cfb589ecad55f92f089b914a386fcbc556af55d0b41fa798a95661d9c03f",
+        "docs/evidence/phase-7-warmup-v2/18/initialization/operator-128-report.json": "5bfae870bdc4c505bba850472e263855a3e39378e607d62d61228dc40dddabb4",
+        "docs/evidence/phase-7-warmup-v2/18/initialization/after-128-report.json": "11c02d8020422c8e4d0729157cc743fcdf5da2df380e98513169b5e0c0db90cd",
+        "docs/evidence/phase-7-warmup-v2/18/initialization/operator-192.jsonl": "e36a2b8e67fd9726e70f6296cc73a04768a14cc610d64063aac3829dd1e04e47",
+        "docs/evidence/phase-7-warmup-v2/18/initialization/operator-128.jsonl": "1a268507a86282200aff7264bfe5d0d2818868c5c09b0fc8a911af5b8ed78f77",
+        "docs/evidence/phase-7-warmup-v2/18/initialization/operator-192-config.json": "02584bb4c9fc6968870745fdf951fa9ad5993ab759743d11a17f1a7405b77e75",
+        "docs/evidence/phase-7-warmup-v2/18/initialization/operator-128-config.json": "0c306d527ff3c397c72e87b101dc4e05d0b492f3f6a0d43d12298821f422db67"
+      }
+    },
+    {
+      "ordinal": 19,
+      "status": "PASS",
+      "cohort": [
+        [
+          "38ca67f1-2ebe-4ebd-979a-a43970af1a4b",
+          "containerd://68206eb909a63691819e052b228c5812c57682a07ccf2be1f467b91a56efb24d",
+          "38ca67f1-2ebe-4ebd-979a-a43970af1a4b-033e5357-3296-49d9-aa26-4454bd9648f3"
+        ],
+        [
+          "e1261105-f511-45db-9281-e249944332ff",
+          "containerd://396f429773e5b6a64099d7ce6c57d405c5b3ed57b6f7f980e5b9e07dc8083fad",
+          "e1261105-f511-45db-9281-e249944332ff-7f953f71-64e4-4066-aec7-816a26aadfda"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/19/initialization/operator-192-report.json": "5cf5bd83082236abbd59e1894984beed5da4e8baee9ce0c912e196db2e24b2e1",
+        "docs/evidence/phase-7-warmup-v2/19/initialization/operator-128-report.json": "aeb73a6fd1be860f196e0d02ef47ce61505aa3fb40d10c6b23fcca4417f267ac",
+        "docs/evidence/phase-7-warmup-v2/19/initialization/after-128-report.json": "dfaa85f98a7dd7e4a88728bb3fe4e3e192d8e17dafd57ea18f7310568d040c60",
+        "docs/evidence/phase-7-warmup-v2/19/initialization/operator-192.jsonl": "5ea75ec0b4cc054942a1a64f417cb5e68c9bf5bae43365eb7464bef65d1e662e",
+        "docs/evidence/phase-7-warmup-v2/19/initialization/operator-128.jsonl": "993b01cba37b46b743e3b6e8274c0a3eb45bea9c6946e4511444bf9c88779f11",
+        "docs/evidence/phase-7-warmup-v2/19/initialization/operator-192-config.json": "90b23c8e31f2a08506e142fa7da87739ea4730f42ee3f256eee8f7baeb8e8852",
+        "docs/evidence/phase-7-warmup-v2/19/initialization/operator-128-config.json": "990f69ca3bd31a4a9e375e2309fcde7fce2c691821de61fdc0684b507f8d8e46"
+      }
+    },
+    {
+      "ordinal": 20,
+      "status": "PASS",
+      "cohort": [
+        [
+          "556b5963-dbae-480c-a7ab-e8691436a0cb",
+          "containerd://a16b16f882c835a13696d388e6ff48bccd678f4e3017773b45705c418d699757",
+          "556b5963-dbae-480c-a7ab-e8691436a0cb-98fa077e-dd9b-48ca-a7e8-4593cad01d3b"
+        ],
+        [
+          "ce535b72-1f5f-47df-a122-9548b9edf687",
+          "containerd://f09751db71b2e6646fc460b0cd4131c9e92f9bd3e985f7065106d1237ce10442",
+          "ce535b72-1f5f-47df-a122-9548b9edf687-1a4f1871-e3b6-49a1-8657-4f758fc36293"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/20/initialization/operator-192-report.json": "ffea039d41b4aaecfd5d36d7571486af3d0bded9a9ec9680b1c6c402ca600d3a",
+        "docs/evidence/phase-7-warmup-v2/20/initialization/operator-128-report.json": "c8e1396f56f955a85c61174c43cc7be5434ebd339737247260aa7dad4c436d34",
+        "docs/evidence/phase-7-warmup-v2/20/initialization/after-128-report.json": "37c6f00a83f953218d11be8fb656af4748dd66dbc10c467477736acdba0f5eda",
+        "docs/evidence/phase-7-warmup-v2/20/initialization/operator-192.jsonl": "9b7703f7252b87912d71d66e674a8652e953aa997a9ab3d40e257dba13a6aaaa",
+        "docs/evidence/phase-7-warmup-v2/20/initialization/operator-128.jsonl": "0b3df4adaa383990e4f5672dbd0889485ca756228b8944bed7f666a056b6bb9b",
+        "docs/evidence/phase-7-warmup-v2/20/initialization/operator-192-config.json": "289fa0d720b45faa89f1dc56a1a62907b7046519518ce7cb32a9ad0d9add1893",
+        "docs/evidence/phase-7-warmup-v2/20/initialization/operator-128-config.json": "b04b1bd285942cfa1f082cf3e36367881042f1f7098bda81836ececa2cd4dc35"
+      }
+    },
+    {
+      "ordinal": 21,
+      "status": "PASS",
+      "cohort": [
+        [
+          "1acde1ab-3540-4694-b213-2f9b410a2c4a",
+          "containerd://9eec97cdab4a143b4dfb37ac3e92018b49474a087db984e6c8aea40e555fe77c",
+          "1acde1ab-3540-4694-b213-2f9b410a2c4a-dacc4173-dce8-428f-9c44-0acdc4cbfb6f"
+        ],
+        [
+          "8ef84a9d-7f77-405a-83d8-730376c6b8ee",
+          "containerd://108d34b00148ff9e602323ed548bcf0ae4ad0babba0224e86d3d0315810c6687",
+          "8ef84a9d-7f77-405a-83d8-730376c6b8ee-b79335c3-d13e-4634-b03e-f443243cd9ad"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/21/initialization/operator-192-report.json": "eb81d42110ab4a907a7a1f0fce937b82f13b2832efd87b0a31b47c00d80202a2",
+        "docs/evidence/phase-7-warmup-v2/21/initialization/operator-128-report.json": "39a269d6d61e4da4bee439dc10b8b3f7ad7b05db77c623216cf0d1654a1b4094",
+        "docs/evidence/phase-7-warmup-v2/21/initialization/after-128-report.json": "8aefef9f2605613025d3b6616007626d1219a3fa683eb1dcd7c3c93f98c8e587",
+        "docs/evidence/phase-7-warmup-v2/21/initialization/operator-192.jsonl": "1e62ac684e0efd94bb6131fbdf756a5331635f6a2fe9f3952d61bc1c0a414a3a",
+        "docs/evidence/phase-7-warmup-v2/21/initialization/operator-128.jsonl": "d62795ab2a67ac73c651f2f172196b9519000f6f3be1a24ba1169c91e9b47c82",
+        "docs/evidence/phase-7-warmup-v2/21/initialization/operator-192-config.json": "3d52d90b10ce23b8ad06bed9695b6f5d7c8123d256513be8079bf69932fb3915",
+        "docs/evidence/phase-7-warmup-v2/21/initialization/operator-128-config.json": "44f4daad748a619031ddb98ac4d374d0aa8185f9956c1e4f24f4f073539269a7"
+      }
+    },
+    {
+      "ordinal": 22,
+      "status": "PASS",
+      "cohort": [
+        [
+          "4f1f7ad0-d3d3-416f-9d3f-75241eaaec58",
+          "containerd://a3d8834bff113baefa23c80227d4194106c342cfabb99f5805cf361088968d95",
+          "4f1f7ad0-d3d3-416f-9d3f-75241eaaec58-8f189bd6-c5e3-40e9-947e-dc97fdf49c05"
+        ],
+        [
+          "5cda9338-f9fa-48c3-b6e4-dcdaad19688f",
+          "containerd://f1580e660df0cf8fbf96b27cf0ac18fa86ba0061137765822b94bee5be494009",
+          "5cda9338-f9fa-48c3-b6e4-dcdaad19688f-7e7c4b96-696d-4fc9-97bc-1a0a41c1695e"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/22/initialization/operator-192-report.json": "a76237bc9ca3628df313c47aba79b4977a860a64c0cb8868fe6359d95d6fa125",
+        "docs/evidence/phase-7-warmup-v2/22/initialization/operator-128-report.json": "a22289bfbfac8a257256bd76a00448ee1e11f8666890c486ad725e74d66ac403",
+        "docs/evidence/phase-7-warmup-v2/22/initialization/after-128-report.json": "fcbbbf002fe3ffc8a1476bceba88a65a2239f4836b400c776ebae777baaf8b5a",
+        "docs/evidence/phase-7-warmup-v2/22/initialization/operator-192.jsonl": "2347212bbcb1a6d3936c4137cc7f4b73dfda6d7c595eedc3dc38f97b44352a57",
+        "docs/evidence/phase-7-warmup-v2/22/initialization/operator-128.jsonl": "a5b19f7764eab0cda2b3838004ed678ec1efc33022e352f4b20b41b06fb2dd05",
+        "docs/evidence/phase-7-warmup-v2/22/initialization/operator-192-config.json": "4a8aa876c39333cbe5e7bc7e9d5d4fcf133abb724a91359e83b6c95c918e8565",
+        "docs/evidence/phase-7-warmup-v2/22/initialization/operator-128-config.json": "976161323125fba61d5db00a54068260f05429f5c5ba502737e12d4b0b22e866"
+      }
+    },
+    {
+      "ordinal": 23,
+      "status": "PASS",
+      "cohort": [
+        [
+          "045d4c19-c2b7-46df-92c7-9d69645e7f24",
+          "containerd://0f90f36ec866fac80bf9282c06614e7d4a67f459f300d66e9d088f9625c05390",
+          "045d4c19-c2b7-46df-92c7-9d69645e7f24-063ebbb7-c2d7-4964-9ee4-0334aa6e8832"
+        ],
+        [
+          "63ed220b-b823-4635-a8fe-223b46b76f43",
+          "containerd://1783c28de4764a2dc06b5e850a5729f8744be15b7ebb9a7545a31d7dca44a46a",
+          "63ed220b-b823-4635-a8fe-223b46b76f43-fabb090a-c206-49f4-b653-2aa2bbfd0beb"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/23/initialization/operator-192-report.json": "37c60c0f3990b38d69855ff6622cd49e6881f2622367b67b6d3905fd7e10379b",
+        "docs/evidence/phase-7-warmup-v2/23/initialization/operator-128-report.json": "8f8390459553325ed29b5316d91bc88d65f5d29e9d6edf83070383d9beace9fc",
+        "docs/evidence/phase-7-warmup-v2/23/initialization/after-128-report.json": "f51153f7514654765dff700fdeee13ff33229ef0821ae054b5ff1692ab4badb9",
+        "docs/evidence/phase-7-warmup-v2/23/initialization/operator-192.jsonl": "b8dc6ebb25821218d4930473275fd2ea35e161a0bea39cb96a6886770af7160b",
+        "docs/evidence/phase-7-warmup-v2/23/initialization/operator-128.jsonl": "48e28a40c578d850b9f1320a91e9d85edccafbfe466be3cf04535a483997ca8a",
+        "docs/evidence/phase-7-warmup-v2/23/initialization/operator-192-config.json": "1df323b3aee5af97efe516679d6fc983e0e4b08d201739b75396acd23213bbd1",
+        "docs/evidence/phase-7-warmup-v2/23/initialization/operator-128-config.json": "a77b6abbad49af08f4ab74b1576db5d01eb54969b9fe0de626b29143b7778411"
+      }
+    },
+    {
+      "ordinal": 24,
+      "status": "PASS",
+      "cohort": [
+        [
+          "2ca8b821-df59-493f-8e4e-d56bb3e462b8",
+          "containerd://ecda7200939d2b50e3cbd5ced60bde5fc6371d07b9e95d9f3fec4024fb4046fd",
+          "2ca8b821-df59-493f-8e4e-d56bb3e462b8-b4fd1a7a-9b5e-4d08-b3b0-48d725739f70"
+        ],
+        [
+          "30bc066f-bd81-4c8e-9a98-87e007ea4a54",
+          "containerd://3b04ecd169414019efe9449a0101ac5ac45357e1a3ee2e09bc58675af1f33639",
+          "30bc066f-bd81-4c8e-9a98-87e007ea4a54-22d4f1d3-c80b-4547-b6db-f7428a904315"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/24/initialization/operator-192-report.json": "559fb57c4800cdbc16a3f6bb0f4eb19aa201ea62d54e6cbf4a48f732a26c5fe4",
+        "docs/evidence/phase-7-warmup-v2/24/initialization/operator-128-report.json": "7343c36258c4bcc874594ad256988ac2ce610b51004c80e950d1271b71a7cd1f",
+        "docs/evidence/phase-7-warmup-v2/24/initialization/after-128-report.json": "cd4da19ba3816102797d5b7e0e728e9aedcd922fc267ca613594c5a19613c783",
+        "docs/evidence/phase-7-warmup-v2/24/initialization/operator-192.jsonl": "c3b5c287e552ad264e22a163d0ae315db2ce5c8d7b114163bba9ca0c74f915df",
+        "docs/evidence/phase-7-warmup-v2/24/initialization/operator-128.jsonl": "900aab89e53301502a3a8042668d1b9e1b2bc96d2ad6fffb7e1bc140b4b54843",
+        "docs/evidence/phase-7-warmup-v2/24/initialization/operator-192-config.json": "8113333785fc54f79fdd7dd11f6645234d44330b0850df3e587ce43be0c37eb4",
+        "docs/evidence/phase-7-warmup-v2/24/initialization/operator-128-config.json": "c7006bb46b9264d4592689be2c2dc9dadf830bbf573c4e043ccfc7cc1a8fef69"
+      }
+    },
+    {
+      "ordinal": 25,
+      "status": "PASS",
+      "cohort": [
+        [
+          "8d512e3a-bb48-498e-ae9f-7b885a38b539",
+          "containerd://bfd9ba9f43c10934fb379a70b5c1e29817c974321c3d219c323d2445b82f336b",
+          "8d512e3a-bb48-498e-ae9f-7b885a38b539-fc3989be-534f-4539-b14f-a736fd59e879"
+        ],
+        [
+          "a3f7bbf2-d3d3-42c3-b5ff-cf1ed53ebe8b",
+          "containerd://e6ed19b0f68b0ff161bdfda3208f9f08aaeacacf4f3099c81f5541215dadd47e",
+          "a3f7bbf2-d3d3-42c3-b5ff-cf1ed53ebe8b-64ff0258-ed28-4d33-87dd-7ca722af7341"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/25/initialization/operator-192-report.json": "397afb3c966be1ffdf82e8f73a539d5663d328c8fa8d5b4e824f09279f0a7131",
+        "docs/evidence/phase-7-warmup-v2/25/initialization/operator-128-report.json": "24ea30c3a3c71990319c45fcf5efdbce6834d1a592363ee38a35027bf2f298ed",
+        "docs/evidence/phase-7-warmup-v2/25/initialization/after-128-report.json": "55a1bc110b479a4f2bb8459cb7fe1acf329cd5359e80ad5fc2a141c830e7da6e",
+        "docs/evidence/phase-7-warmup-v2/25/initialization/operator-192.jsonl": "7f5d04b622e95d5cfbb7aaa6d2b8007dff3fb0dda8a12cb699fe4ba52f9b95a0",
+        "docs/evidence/phase-7-warmup-v2/25/initialization/operator-128.jsonl": "5455b726b57ffe32b04664bb20d7f3cdd1cd4d3e487aa2134c7bdd3ea0821414",
+        "docs/evidence/phase-7-warmup-v2/25/initialization/operator-192-config.json": "fdd8eee9c904b4b843395cdade1e44997d0d8545eeac2baea035aa628454a990",
+        "docs/evidence/phase-7-warmup-v2/25/initialization/operator-128-config.json": "49b3c909ceccfaf7eba586d807b27084014324392f8ee42c6e1d9f861982b522"
+      }
+    },
+    {
+      "ordinal": 26,
+      "status": "PASS",
+      "cohort": [
+        [
+          "1327a0bd-a634-4932-b175-4bd565866891",
+          "containerd://a07c44e3c1276f59d7475b6c4370e4919b88a732198d24c0b1232b378fc70e56",
+          "1327a0bd-a634-4932-b175-4bd565866891-4315c88f-5fb4-4002-9dde-72b832614e24"
+        ],
+        [
+          "9239cbb5-13b0-4495-9061-fc99f007d3a1",
+          "containerd://242a3c8cb632c5d58c85f28d5ca44ee40cde0a5f2881add1f85c0a6c98c00118",
+          "9239cbb5-13b0-4495-9061-fc99f007d3a1-1fd131f3-4b36-4d38-b0eb-2be3df2af63d"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/26/initialization/operator-192-report.json": "f4dd957e4916be736ba45f50fe10f1a2c21266815f7277e7c8cb94a9490bc106",
+        "docs/evidence/phase-7-warmup-v2/26/initialization/operator-128-report.json": "3f99ae30181f40bbf089f1c05c4328af712ac96269145076896916412e377021",
+        "docs/evidence/phase-7-warmup-v2/26/initialization/after-128-report.json": "70d8ae9e1153312cc8da050502d76a863614f1c0bafa07020ea7b0a6191b095d",
+        "docs/evidence/phase-7-warmup-v2/26/initialization/operator-192.jsonl": "67dd81a411f8940c8020f724b54688aa2eeafcebd8556022cdae56e5f19b09e4",
+        "docs/evidence/phase-7-warmup-v2/26/initialization/operator-128.jsonl": "40eb9ce2e6934babbb25dfcc138b14a6a2ca3c753f2af139c26f1c381d05032f",
+        "docs/evidence/phase-7-warmup-v2/26/initialization/operator-192-config.json": "6f7f9a982482d42c69b4bb4fc4e1e9e75116a74a9d22725cb822b5b3931886b4",
+        "docs/evidence/phase-7-warmup-v2/26/initialization/operator-128-config.json": "fe8970447e50614e4eef8b82bd7ade19cb27de49733c2f51f7c310cd9a47d1c3"
+      }
+    },
+    {
+      "ordinal": 27,
+      "status": "PASS",
+      "cohort": [
+        [
+          "4198c81b-67b5-49f2-b9d0-e8838380500b",
+          "containerd://c6c13912af75200a788fcf219a43bbf9c764d4d24d39fb0564cc703b5fea3818",
+          "4198c81b-67b5-49f2-b9d0-e8838380500b-e1db73aa-4b3c-4bf5-81d9-c0c9981b7317"
+        ],
+        [
+          "d7a1ce35-cd06-4f28-a936-d089cf43b04b",
+          "containerd://e20988aa6af64f512e57061e614abd874869a81e787d231e01d5c420e069c5a7",
+          "d7a1ce35-cd06-4f28-a936-d089cf43b04b-2e4900d3-37ef-4d3f-99f8-50639f67f17b"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/27/initialization/operator-192-report.json": "9271c005a566b5f2616706383464b71c94df8729eecd48ecc096b4b556b0c5fa",
+        "docs/evidence/phase-7-warmup-v2/27/initialization/operator-128-report.json": "62c6063eeed47d14251f797b2a065cd38854c1d24a690dec128021153e23599e",
+        "docs/evidence/phase-7-warmup-v2/27/initialization/after-128-report.json": "98be2820a6035bb22ad18422652d4e89434d7627c2c4e7f5868d4d854bbd2d4d",
+        "docs/evidence/phase-7-warmup-v2/27/initialization/operator-192.jsonl": "93b202cc8e5f2ff6c28d9c6b869b6b7ac44d650fc13680b9f834ad015b2a770f",
+        "docs/evidence/phase-7-warmup-v2/27/initialization/operator-128.jsonl": "240a06aa326552c757ce4782a7affacf346c1821bcf02172aa7139f602fd38d2",
+        "docs/evidence/phase-7-warmup-v2/27/initialization/operator-192-config.json": "f3b37429632a7f1f44b29622a45eb4b2a4664ba31061c24ce2551ecad32eedc4",
+        "docs/evidence/phase-7-warmup-v2/27/initialization/operator-128-config.json": "4eca055dbee78107d0756c7aec02b8562c214712018b521e872a27e7eea9966b"
+      }
+    },
+    {
+      "ordinal": 28,
+      "status": "PASS",
+      "cohort": [
+        [
+          "7e7ebd33-aed8-4304-817e-848b8447094e",
+          "containerd://55ace02cc93cc5d94d4bb5195e3e821d20ab92603705d9877c699896f7b136bf",
+          "7e7ebd33-aed8-4304-817e-848b8447094e-141b81a2-2633-49c4-aa39-f8dc9309fe01"
+        ],
+        [
+          "d9f1cebb-284e-4a2c-8dcf-f13746bace28",
+          "containerd://f1c753b35272b7ea4389475614c9964b16b1736007784630bfd83df2a79a60b4",
+          "d9f1cebb-284e-4a2c-8dcf-f13746bace28-1d21fa3b-7748-4d0b-adab-cb38fb47a49d"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/28/initialization/operator-192-report.json": "bd4680d1573239951b2b95ad45aba330be76a93526b0f22e4882bdb8f0e5ddaf",
+        "docs/evidence/phase-7-warmup-v2/28/initialization/operator-128-report.json": "e6e1d0ec6d467d9f15e7c0853dee4554e5e09f44d6365e01e6bd9fc77684d663",
+        "docs/evidence/phase-7-warmup-v2/28/initialization/after-128-report.json": "2cf49e3006ca26bf0ab5f386971759ac6f583d8eae770859900e91fbe00af91f",
+        "docs/evidence/phase-7-warmup-v2/28/initialization/operator-192.jsonl": "87c52cbf5f52afdb1f4d502cd82e7e9fe5595d4bb4fbdc777275194349e57386",
+        "docs/evidence/phase-7-warmup-v2/28/initialization/operator-128.jsonl": "1343ed5a8f5e8eacb9b205f3c61026620d10cae48572da7863aa212056604d9f",
+        "docs/evidence/phase-7-warmup-v2/28/initialization/operator-192-config.json": "141c1033bfed6bd424d8a5ccd5a89720f21ba1812739b95535b6326f2b4f10fd",
+        "docs/evidence/phase-7-warmup-v2/28/initialization/operator-128-config.json": "dee62a7370bdd85ee5065d0008dab30f702f6b2e4f525e82d083de837a3fe5fa"
+      }
+    },
+    {
+      "ordinal": 29,
+      "status": "PASS",
+      "cohort": [
+        [
+          "9f126d07-c30e-4307-96bb-b95b4cc36595",
+          "containerd://a2c47619a3b06a409964d412eb2c5b77fd3a42172b840be4703e63152d288f79",
+          "9f126d07-c30e-4307-96bb-b95b4cc36595-5a80e37b-2a82-4db0-9f26-97e4c50f744f"
+        ],
+        [
+          "f8c279de-84be-46eb-8ed6-dc17a753601c",
+          "containerd://28b35c381e656e8871cc2ae9360e434b7803c60e1b620e1e62d972f1ad2c065e",
+          "f8c279de-84be-46eb-8ed6-dc17a753601c-6d2483ee-20db-485b-b9c0-c640823a1344"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/29/initialization/operator-192-report.json": "253d917cb9d59652c6f0934f73beedf17f3e76aa621a8515e65d1f58fc1f86db",
+        "docs/evidence/phase-7-warmup-v2/29/initialization/operator-128-report.json": "28eb8c0376e00eb501560d0c8aa7c1957f65df6fb2d4d8bc02aff127b167e33a",
+        "docs/evidence/phase-7-warmup-v2/29/initialization/after-128-report.json": "0105fd454fd4b1c15eff108c0922ce96051bf435e69b773143aa0e8f32b47f0a",
+        "docs/evidence/phase-7-warmup-v2/29/initialization/operator-192.jsonl": "f7459dd4eebef32224bd05a09b012e5dd68f8322a9995aefc09d23206f49f82a",
+        "docs/evidence/phase-7-warmup-v2/29/initialization/operator-128.jsonl": "17c9b5eac408af279570468a3c4209ff8bf0f7b00745aad65dfaded046897e4e",
+        "docs/evidence/phase-7-warmup-v2/29/initialization/operator-192-config.json": "fa5b7ea4b83380efdc4eba7b3be848ca143706592abffa044ad60d978f96c5d0",
+        "docs/evidence/phase-7-warmup-v2/29/initialization/operator-128-config.json": "0e734519fda1be9e27ab84a258a05b35bf4a03e1453f227ecfeca4e7025423f9"
+      }
+    },
+    {
+      "ordinal": 30,
+      "status": "PASS",
+      "cohort": [
+        [
+          "3c56d995-f851-4769-ad76-fdf55a4bb14e",
+          "containerd://305dc2703907360b42716506d07a77bfa332f1f4c89bbf26183f4c4bd58d48e6",
+          "3c56d995-f851-4769-ad76-fdf55a4bb14e-0393e608-8959-4a55-83f6-fc4519fa83fc"
+        ],
+        [
+          "e0b2b7e4-aff1-49f6-9a35-25ccf6752948",
+          "containerd://a54308a7f5adce28197022c7948356a1f166feb925af3c9aa70c0ee8a7c79085",
+          "e0b2b7e4-aff1-49f6-9a35-25ccf6752948-20154962-c255-4f7b-9357-0ba02f8d68d5"
+        ]
+      ],
+      "available_processors": [
+        1,
+        1
+      ],
+      "files_sha256": {
+        "docs/evidence/phase-7-warmup-v2/30/initialization/operator-192-report.json": "4b3b399648367d184dca385b6dd2405144cf06e90cce67d223f64b194699eab6",
+        "docs/evidence/phase-7-warmup-v2/30/initialization/operator-128-report.json": "7f1e9ec97421196e0b2cc3002bf60a09c8fa37902bbc0ba9853325017e611f74",
+        "docs/evidence/phase-7-warmup-v2/30/initialization/after-128-report.json": "d843f4b7fb5bc3dce1bc17f41b9a41f6140963483b13ec5a2882c42656526eb1",
+        "docs/evidence/phase-7-warmup-v2/30/initialization/operator-192.jsonl": "3f9423eabf1c26b4e55f8658065c7b23e435f8f51664e473420b366b2e37a87e",
+        "docs/evidence/phase-7-warmup-v2/30/initialization/operator-128.jsonl": "7dceb313a71fac33760d464823f0fdde2d8e9896cd7e8a2238122097b35261ba",
+        "docs/evidence/phase-7-warmup-v2/30/initialization/operator-192-config.json": "192c47691f84f592dd10fe770524a27d981e747b001130d64f6ef24872d35673",
+        "docs/evidence/phase-7-warmup-v2/30/initialization/operator-128-config.json": "47d27fc04a01a7fb09d98a24c1ba6b147d71c9225fd600b2a41af275af24f7e6"
+      }
+    }
+  ],
+  "new_limit_live_rollouts": 0,
+  "legacy_preflight_cpu_axis_high": 1500,
+  "pending": "New explicit-policy preflight, live executor, prospective telemetry, compression/capacity and seal gates"
+}

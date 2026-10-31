@@ -1,6 +1,6 @@
 {
-  "include": ["analysis/prepare_cpu_followup.py"],
+  "include": ["analysis/prepare_cpu_followup.py", "analysis/study_execution.py", "analysis/study_initialization.py"],
   "typeCheckingMode": "strict",
   "pythonVersion": "3.12",
-  "extraPaths": [".tools/python", "src/optimizer-engine", "src/load-generator"]
+  "extraPaths": ["scripts", ".tools/python", "src/optimizer-engine", "src/load-generator"]
 }
