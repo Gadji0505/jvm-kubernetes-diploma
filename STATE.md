@@ -6,6 +6,8 @@
 
 ## Current Phase & Step
 
+Checkpointfda2a95 committed: prospective telemetry, local archive/rehydration and current host/PV budget with real read-only evidence;334unit PASS/strict0 and27staged byte bindings PASS. No live handles or new study Jobs. Next is analysis/execute_study.py integration and full source/runtime seal before the first live pair/run.
+
 RESULT prospective telemetry/storage components verified. study_telemetry:6byte-exact queries, source scope/age/counter audit, dynamic120s/60s halves, missing GC remains unknown/null. Actual idle API transport6responses/maxage4.3400001526s, explicitly NOT a study run;10oldreference increments cross-checked. study_storage/files: real11file26073194B→3332118B archive/CRC/footer/SHA roundtrip with both copies retained, corruption rejection and missing redundant copy rehydration. Current host free27509526528B vs required20835615744B, PVfree1002963656704B; PVC1GiB not treated as physical quota. Final334unitPASS46.098s/strict0errors; first full334 had1wiki-link failure, fixed and final full runPASS. Exec59307terminal1,3445terminal0,28332terminal0/no livehandles. Note85/MOC/thesis03+4.36 synced.95old sealed files and55terminalJobUIDs unchanged,0newstudyJobs/0live2000mrollouts. NEXT assemble actual sealed driver; do not call old audit() because it writes slot_audited before new required data gates.
 
 Checkpointb869173 committed: strict bundle/operator/pair components,320unit+29HTTP PASS, note84 and source/log portability3+4PASS. No active handles; full live pair still pending. Next integrate study driver/seal, prospective telemetry and storage gates; preserve original main research scope.
