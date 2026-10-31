@@ -6,6 +6,8 @@
 
 ## Current Phase & Step
 
+RESULT bounded CPU follow-up prepared, NOT execution-ready. docs/cpu-followup-protocol.md: 5blocks×warmup160/640s×CPUlimit1000/2000m =20fresh runs, CPU2M400RPS/measure120s/staticB1, unchanged SLO. Planned4160000arrivals/10400s traffic windows, not measured outcomes. Actual current inventory: two JVM availableProcessors1/quota100000/100000/no explicit ActiveProcessorCount, restartCount1;3nodesReady/55terminalJobs/VPAOff. New ZIP44entries/20policies/20manifests, SHA438c73423dca2fbdf875acea3d8a3b383dd0a68e3612569b3e9719b01427a08d. Production parsing/tests6PASS0.238s, strict0errors; serverdryrun40objectsPASS, zero new Jobs. Old executor/WAL has hard30 and init proof hard1000m: do not reuse or bypass. New20-slot/variable-limit executor, archive/capacity gate and pre-data seal required.
+
 Checkpoint750aeeb committed: targeted related-work review and contribution/evidence framing complete. Next action: bounded new measurement protocol after Java21 CPU-ergonomics/current-observability verification. No active exec handles or new experiments in this documentation step.
 
 RESULT related-work review/contribution contract: docs/related-work.md and docs/research-contribution.md, five primary-source records in docs/evidence/related-work-sources-2026-10-31.json. Direct Kruize problem precedent, close Valladares2020 masters (author Valladares; Cereda co-supervisor) and Cereda2022/2023 PhD, adjacent NCI2024/Oulu2025 masters. Metadata/abstract/description distinguished from unreviewed full text; no absence-of-feature or superiority claim. RQ1 joint ablation, RQ2 acquisition search budgets, RQ3 drift linked to still-required comparisons/validation. Note80/introduction/theory/references synchronized. Foundation3PASS0.040s, 18 local links PASS. No code/runtime/sealed protocol changes or new measurements.
@@ -72,6 +74,8 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Completed
 
+- Bounded follow-up design/preparation: actual CPU inventory and namespace quota, finite20-slot schedule/policies/bundle, all20production configs validated;6testsPASS0.238s, strict0errors,40serverdryrunobjects. Note81/MOC/theory/thesis4.35 synchronized. This is preparation, not completed experiments or warmup selection.
+
 - Related-work/contribution framing: five official source cards with reading/access limits, docs matrix and RQ/evidence contract, thesis01/02/06 and Obsidian defense note80. Local source links18PASS; foundation3PASS0.040s. Quantitative benefits and first-of-kind novelty explicitly unproven; full main research scope retained.
 
 - Historical numerical audit + six-panel scientific figure: all10runs PASS, raw capture immutable; source/output portability90 blobs PASS. Full unit280PASS45.022s; both strict0errors; visualQA PNG/SVG PASS. Figures and note79/thesis4.34/provenance synchronized. Existing diagnostics JSON preserved byte-exact for figure provenance via explicit Git renormalization; numerical content unchanged. This is post-hoc descriptive evidence, not optimizer efficacy or selected warmup.
@@ -90,6 +94,10 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 Точные исторические commit IDs, Job UIDs и ограничения прежних этапов находятся в архиве STATE и docs/evidence. Старые BO sessions имеют другой frozen image/source; их нельзя возобновлять новым runtime или при отличной durable safe configuration без корректного восстановления.
 
 ## Test Status
+
+- Final follow-up preparation regression:6PASS0.247s, including actual runner max_requests and Job7200s deadline versus760s longest traffic window. Byte portability PASS:7 staged sources,43 internal hashed inputs,20canonical policy/ConfigMap matches (phase-7-cpu-followup-portability.json). Earlier0.238s entry below is the first targeted pass, not the final run. No execution seal or performance data produced.
+
+- New prepare_cpu_followup:6PASS0.238s; all20policies parsed, balanced schedule/counts/seeds, source immutability, SLO/runner/treatment corruption and no-overwrite/no-retry ZIP guards. Strict0errors, foundation3PASS0.040s. Server create dryrun exit0/admitted40; initial json.loads failed because kubectl emitted40concatenated JSON documents, preserved stream parsed without repeating API create, proof phase-7-cpu-followup-server-dryrun-proof.json. No follow-up Jobs exist. Last full core unit remains280PASS; source/runtime unchanged.
 
 - Docs-only related-work step: unittest test_foundation3PASS0.040s (phase-7-related-work-foundation.txt). Local reference/schema review PASS: 18 links/five sources (phase-7-related-work-review.json); attribution checked against official metadata/abstracts/descriptions. Source code unchanged, so full unit280PASS45.022s remains the latest core regression; it was not unnecessarily rerun for text edits.
 
@@ -113,6 +121,8 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Obsidian Sync
 
+Added note81_CPU_limit_и_эргономика_JVM, MOC/theory/thesis4.35 updated. Covers actual availableProcessors versus quota/request, Java21 source, system-level intervention, fixed20-run budget and why old30-slot/1000m executor cannot run the new bundle. Stage status explicitly PREPARED_NOT_EXECUTION_READY.
+
 Note80_Аналоги_и_проверяемый_вклад added under05_Defense_Prep; MOC linked. Covers known precedents, own code evidence, RQ1–RQ3, cheap versus physical budgets, requests versus money, and answers without unproven novelty/performance claims.
 
 Added note79_Аудит_JIT_GC_и_границы_scrape; note78/MOC updated, thesis4.34/refs synchronized. Covers lookback age, exact scrape boundaries, missing GC preservation, approximate compilation elapsed versus CPU, source-bound figure and causal limitations. Original capture status remains immutable.
@@ -128,9 +138,9 @@ Added note79_Аудит_JIT_GC_и_границы_scrape; note78/MOC updated, the
 ## Next Immediate Action
 
 1. Все 30 slots завершены; старые handles/Jobs не возобновлять. Statistics committed26c6f9c, diagnostics committed00f7a39, supplementary capture committed61bc2c5; portability304/22/70 source blobs PASS. Не объявлять 160s достаточным прогревом. Нет запущенных измерительных процессов или незакрытых exec handles этого шага. Docker Desktop оставлен запущенным; перед любыми новыми измерениями снова проверить live state и свежую cohort.
-2. Related-work/framing committed750aeeb. NEXT design a bounded, hypothesis-discriminating measurement protocol from the completed CPU/JIT/throttle evidence. First verify Java21 CPU-count/ergonomics semantics and actual target/runtime observability before defining CPU-limit interventions. No new workloads until protocol/config/order/seal and initialization/capacity gates are fixed.
+2. NEXT implement/verify execution support for prepared20-slot variable-CPU-limit study; source bundle docs/evidence/phase-7-cpu-followup-prepared.zip, protocol docs/cpu-followup-protocol.md. Old scripts/warmup_execution_ledger.py hardcodes30sessions and warmup_initialization.py cohort/verify_reports fixes CPU1000; no sentinel/padded runs or weakened old seal guards. Prefer reusable parameterized study contracts while preserving original30-run source/version provenance; document any extraction/refactor and test failure/resume paths before live execution.
 3. Keep docs/research-contribution.md RQ1–RQ3 and all original main comparisons/ablations/validation obligations. Review is targeted, not exhaustive; external video/code/full texts were not reproduced, Oulu/Valladares full text unavailable. Do not infer missing recovery features in competitors or claim comparative advantage from this overview.
-4. После диагностики зафиксировать новый различающий гипотезы протокол ДО новых данных. Порог 5% старой серии не менять по результату; не запускать произвольную длинную лестницу. Проверить возможное изменение видимого CPU count/ergonomics при вмешательстве в CPU limit, прежде чем называть его чистым CFS experiment. Для основной кампании всё ещё нужны бюджетно равные static/random/PSO/BFO/BO/hybrid/VPA сравнения, JVM/resource/joint ablations, drift, validation, CI/variance planning, архивирование/rehydration/capacity gate, scientific plots/CSV/XLSX, thesis00–06, defense/line walkthrough, DOCX/PDF visual QA, clean launch и R01–R18 completion audit.
+4. Before first follow-up Job: compression/rehydration source-SHA gate, actual host/PV capacity for projected1.248GB raw plus copies (PVCrequest1GiB is not a proven quota; protocol min6GiB host headroom), fresh actual cohort/restartOOM0, lag0..60, isolated writers/VPAOff and new full source/runtime execution seal. Counters/ages must be archived per-run before slot_audited, not retrieved after retention. Existing current cohort restart1 needs safe operator initialization, not bypassed preflight. Old5% result unchanged; no new arbitrary arms/ladder. Main full-scope obligations remain: budget-equal comparisons, JVM/resource/joint ablations, drift/validation/CI, scientific CSV/XLSX/figures, thesis00–06, defense/line walkthrough, DOCX/PDF visualQA, clean launch and R01–R18 audit.
 5. Не удалять исходные результаты и не трогать unrelated lab_energy/. Полная цель активна.
 
 ## Runtime и команды

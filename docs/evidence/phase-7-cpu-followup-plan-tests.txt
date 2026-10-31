@@ -1,0 +1,11 @@
+test_all_twenty_policies_use_real_parser_and_preserve_contract (test_cpu_followup_plan.CpuFollowupPlanTests.test_all_twenty_policies_use_real_parser_and_preserve_contract) ... ok
+test_altered_or_boolean_schedule_fields_fail_closed (test_cpu_followup_plan.CpuFollowupPlanTests.test_altered_or_boolean_schedule_fields_fail_closed) ... ok
+test_balanced_blocks_seeds_and_no_replica_pseudoreplication (test_cpu_followup_plan.CpuFollowupPlanTests.test_balanced_blocks_seeds_and_no_replica_pseudoreplication) ... ok
+test_exclusive_bundle_and_source_hashes_and_job_no_retry (test_cpu_followup_plan.CpuFollowupPlanTests.test_exclusive_bundle_and_source_hashes_and_job_no_retry) ... ok
+test_seed_is_deterministic_and_invalid_values_rejected (test_cpu_followup_plan.CpuFollowupPlanTests.test_seed_is_deterministic_and_invalid_values_rejected) ... ok
+test_weakened_slo_and_changed_runner_rejected (test_cpu_followup_plan.CpuFollowupPlanTests.test_weakened_slo_and_changed_runner_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.247s
+
+OK

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "staged_source_blobs": 7,
+  "internal_hashed_inputs": 43,
+  "canonical_policies_and_configmaps": 20,
+  "archive_sha256": "438c73423dca2fbdf875acea3d8a3b383dd0a68e3612569b3e9719b01427a08d",
+  "scope": "Prepared input byte portability and internal configuration consistency only; not execution readiness."
+}

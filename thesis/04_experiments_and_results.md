@@ -480,3 +480,13 @@ Scrape time восстановлен из evaluation time и отдельно с
 График сохраняет исходные deployment-level curves и разные временные основания метрик: HTTP bins по scheduled timestamps, compiler counter по удержанным source scrapes, throttle как overlapping 30s rate на сетке 5 с. Конечные приросты compiler curves сверены с независимым аудитом. Наличие роста compilation counter и GC activity не устанавливает причинное влияние на скачки HTTP p95. Измерения остаются зависимыми внутри одного запуска; решение о недостаточности оснований для выбора прогрева сохраняется.
 
 Воспроизводимость: `python -m analysis.audit_historical_telemetry`, затем `python -m analysis.plot_reference_diagnostics` с изолированными plotting dependencies. Все raw responses сохранены в `docs/evidence/phase-7-historical-telemetry`; numerical audit и индивидуальные scrape boundaries — в `outputs/historical-telemetry-audit/audit.json`. Семантика lookback описана в [Prometheus Querying basics](https://prometheus.io/docs/prometheus/latest/querying/basics/#staleness).
+
+## 4.35 Подготовленный факторный follow-up: результаты пока отсутствуют
+
+Read-only inventory текущей среды подтвердил availableProcessors=1 и quota100000/100000 на обоих target контейнерах при CPU limit1000m, без явного ActiveProcessorCount. Это существующая cohort после рестарта среды; она не является новым performance trial. Проверены три Ready nodes, отсутствие активных optimizer Jobs и VPA Off.
+
+До новых данных разработан отдельный finite protocol: пять блоков, warmup160/640s × CPU limit1000/2000m,20freshdeployment runs. CPU2M400RPS, measurement120s, heap/memory/request/G1 и SLO сохраняются. Planned arrivals4160000; длительность traffic windows10400s. Изменение CPU limit трактуется как комплексное вмешательство, включающее возможное изменение JVM ergonomics, а не как чистый CFS effect. Новые120s окна не объединяются со старыми60s повторами.
+
+Подготовлены20policies и20manifests в44-entry ZIP с source SHA; production parser и шесть tests PASS, strict0errors, server dry-run40objects PASS. Ни одного follow-up Job не создано. Bundle имеет статус PREPARED_NOT_EXECUTION_READY: до исполнения нужны20-slot executor, variable-limit initialization audit, storage/archive gate и source/runtime seal. Старая30-slot/1000m state machine не должна применяться к новому плану путём обхода проверок.
+
+Протокол: `docs/cpu-followup-protocol.md`; подготовка: `analysis/prepare_cpu_followup.py`; archive `docs/evidence/phase-7-cpu-followup-prepared.zip`. Четыре парных контраста и обработка failed/missing заранее определены в протоколе. Этот раздел описывает подготовку; performance outcomes и выводы о факторах отсутствуют. Предыдущий отказ выбора warmup остаётся действительным.

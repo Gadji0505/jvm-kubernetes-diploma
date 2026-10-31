@@ -26,3 +26,6 @@ docs/evidence/phase-7-historical-telemetry/** -text -whitespace
 outputs/historical-telemetry-audit/audit.json -text -whitespace
 outputs/warmup-diagnostics/diagnostics.json -text -whitespace
 artifacts/figures/warmup-reference-diagnostics/reference-diagnostics.svg -text -whitespace
+docs/evidence/phase-7-cpu-ergonomics-current.json -text -whitespace
+docs/evidence/phase-7-cpu-followup-quota.json -text -whitespace
+docs/evidence/phase-7-cpu-followup-server-dryrun.json-stream.txt -text -whitespace

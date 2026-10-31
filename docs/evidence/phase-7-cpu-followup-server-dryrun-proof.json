@@ -1,0 +1,12 @@
+{
+  "status": "PASS_SERVER_DRYRUN_ONLY",
+  "archive_sha256": "438c73423dca2fbdf875acea3d8a3b383dd0a68e3612569b3e9719b01427a08d",
+  "admitted_objects": 40,
+  "created_followup_jobs": 0,
+  "response_file": "phase-7-cpu-followup-server-dryrun.json-stream.txt",
+  "response_sha256": "20c36fc8663ecc6872d4749f51962b36f3468ba5873212390a8d9ebcf8465ec5",
+  "parser_note": "kubectl emitted 40 concatenated JSON objects, not one List; initial single-document decode failed after API exit0; preserved stream decoded without repeating API creates.",
+  "stderr": "not separately retained by initial read-only call",
+  "execution_ready": false,
+  "scope": "Schema/admission dryrun, not physical execution, initialization or storage/seal validation"
+}

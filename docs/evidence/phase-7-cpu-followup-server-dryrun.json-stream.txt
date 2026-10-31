@@ -1,0 +1,2920 @@
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":2000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3001,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3001,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":160.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3001,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b1-w160-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b1-w160-c2000-config",
+        "namespace": "jvm-opt",
+        "uid": "0e3070fe-0c0a-4fd9-bae1-1d702f6bdcaf"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b1-w160-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b1-w160-c2000",
+        "namespace": "jvm-opt",
+        "uid": "e42456f1-35ea-4709-905f-24885b22b3e7"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "e42456f1-35ea-4709-905f-24885b22b3e7"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "e42456f1-35ea-4709-905f-24885b22b3e7",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b1-w160-c2000",
+                    "controller-uid": "e42456f1-35ea-4709-905f-24885b22b3e7",
+                    "job-name": "jvm-opt-cpu-followup-b1-w160-c2000",
+                    "jvm-opt/session": "cpu-followup-b1-w160-c2000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b1-w160-c2000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b1-w160-c2000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":1000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3001,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3001,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":640.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3001,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b1-w640-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b1-w640-c1000-config",
+        "namespace": "jvm-opt",
+        "uid": "5b71b56e-20b4-45b1-8a33-df41c910d3d9"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b1-w640-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b1-w640-c1000",
+        "namespace": "jvm-opt",
+        "uid": "5bb3d2c2-94f2-4a1c-a8eb-c6f05be8a007"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "5bb3d2c2-94f2-4a1c-a8eb-c6f05be8a007"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "5bb3d2c2-94f2-4a1c-a8eb-c6f05be8a007",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b1-w640-c1000",
+                    "controller-uid": "5bb3d2c2-94f2-4a1c-a8eb-c6f05be8a007",
+                    "job-name": "jvm-opt-cpu-followup-b1-w640-c1000",
+                    "jvm-opt/session": "cpu-followup-b1-w640-c1000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b1-w640-c1000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b1-w640-c1000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":2000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3001,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3001,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":640.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3001,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b1-w640-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b1-w640-c2000-config",
+        "namespace": "jvm-opt",
+        "uid": "d70223e9-e97d-4ff5-8698-f50980d64574"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b1-w640-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b1-w640-c2000",
+        "namespace": "jvm-opt",
+        "uid": "3bb01b9f-6af1-4b7c-85a6-aaa967b81a5c"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "3bb01b9f-6af1-4b7c-85a6-aaa967b81a5c"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "3bb01b9f-6af1-4b7c-85a6-aaa967b81a5c",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b1-w640-c2000",
+                    "controller-uid": "3bb01b9f-6af1-4b7c-85a6-aaa967b81a5c",
+                    "job-name": "jvm-opt-cpu-followup-b1-w640-c2000",
+                    "jvm-opt/session": "cpu-followup-b1-w640-c2000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b1-w640-c2000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b1-w640-c2000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":1000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3001,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3001,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":160.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3001,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b1-w160-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b1-w160-c1000-config",
+        "namespace": "jvm-opt",
+        "uid": "7cb856cd-9787-4b35-8e44-04e8e41aa6f1"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b1-w160-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b1-w160-c1000",
+        "namespace": "jvm-opt",
+        "uid": "1290246b-1d1a-4f72-a404-db074c5e9577"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "1290246b-1d1a-4f72-a404-db074c5e9577"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "1290246b-1d1a-4f72-a404-db074c5e9577",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b1-w160-c1000",
+                    "controller-uid": "1290246b-1d1a-4f72-a404-db074c5e9577",
+                    "job-name": "jvm-opt-cpu-followup-b1-w160-c1000",
+                    "jvm-opt/session": "cpu-followup-b1-w160-c1000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b1-w160-c1000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b1-w160-c1000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":2000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3002,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3002,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":160.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3002,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b2-w160-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b2-w160-c2000-config",
+        "namespace": "jvm-opt",
+        "uid": "30834261-dbb6-4231-9db1-1eb4a6340d79"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b2-w160-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b2-w160-c2000",
+        "namespace": "jvm-opt",
+        "uid": "4a5e2fb3-661e-4e9d-ab10-40cc310ec5d1"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "4a5e2fb3-661e-4e9d-ab10-40cc310ec5d1"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "4a5e2fb3-661e-4e9d-ab10-40cc310ec5d1",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b2-w160-c2000",
+                    "controller-uid": "4a5e2fb3-661e-4e9d-ab10-40cc310ec5d1",
+                    "job-name": "jvm-opt-cpu-followup-b2-w160-c2000",
+                    "jvm-opt/session": "cpu-followup-b2-w160-c2000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b2-w160-c2000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b2-w160-c2000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":1000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3002,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3002,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":640.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3002,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b2-w640-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b2-w640-c1000-config",
+        "namespace": "jvm-opt",
+        "uid": "df841688-4fd8-4e96-b0bd-ead880bc66b4"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b2-w640-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b2-w640-c1000",
+        "namespace": "jvm-opt",
+        "uid": "20aa6d8e-0e46-473b-8550-bbd5ef7bfe40"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "20aa6d8e-0e46-473b-8550-bbd5ef7bfe40"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "20aa6d8e-0e46-473b-8550-bbd5ef7bfe40",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b2-w640-c1000",
+                    "controller-uid": "20aa6d8e-0e46-473b-8550-bbd5ef7bfe40",
+                    "job-name": "jvm-opt-cpu-followup-b2-w640-c1000",
+                    "jvm-opt/session": "cpu-followup-b2-w640-c1000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b2-w640-c1000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b2-w640-c1000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":2000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3002,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3002,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":640.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3002,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b2-w640-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b2-w640-c2000-config",
+        "namespace": "jvm-opt",
+        "uid": "011e5297-b7cf-47c1-bcad-b46d5410d5f4"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b2-w640-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b2-w640-c2000",
+        "namespace": "jvm-opt",
+        "uid": "d7ea386c-cbb3-4652-8ea7-8f21a7c2a4da"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "d7ea386c-cbb3-4652-8ea7-8f21a7c2a4da"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "d7ea386c-cbb3-4652-8ea7-8f21a7c2a4da",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b2-w640-c2000",
+                    "controller-uid": "d7ea386c-cbb3-4652-8ea7-8f21a7c2a4da",
+                    "job-name": "jvm-opt-cpu-followup-b2-w640-c2000",
+                    "jvm-opt/session": "cpu-followup-b2-w640-c2000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b2-w640-c2000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b2-w640-c2000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":1000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3002,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3002,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":160.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3002,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b2-w160-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b2-w160-c1000-config",
+        "namespace": "jvm-opt",
+        "uid": "267a5bfd-d7f0-4dfa-bf41-c78826130b38"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b2-w160-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b2-w160-c1000",
+        "namespace": "jvm-opt",
+        "uid": "c53e700a-6760-49d2-b14f-d53dd9065c93"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "c53e700a-6760-49d2-b14f-d53dd9065c93"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "c53e700a-6760-49d2-b14f-d53dd9065c93",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b2-w160-c1000",
+                    "controller-uid": "c53e700a-6760-49d2-b14f-d53dd9065c93",
+                    "job-name": "jvm-opt-cpu-followup-b2-w160-c1000",
+                    "jvm-opt/session": "cpu-followup-b2-w160-c1000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b2-w160-c1000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b2-w160-c1000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":2000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3003,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3003,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":160.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3003,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b3-w160-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b3-w160-c2000-config",
+        "namespace": "jvm-opt",
+        "uid": "07a18e88-9f4d-4e94-aac2-389c7eaff548"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b3-w160-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b3-w160-c2000",
+        "namespace": "jvm-opt",
+        "uid": "72e57189-841c-44f0-8509-1b73dd434f23"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "72e57189-841c-44f0-8509-1b73dd434f23"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "72e57189-841c-44f0-8509-1b73dd434f23",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b3-w160-c2000",
+                    "controller-uid": "72e57189-841c-44f0-8509-1b73dd434f23",
+                    "job-name": "jvm-opt-cpu-followup-b3-w160-c2000",
+                    "jvm-opt/session": "cpu-followup-b3-w160-c2000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b3-w160-c2000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b3-w160-c2000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":2000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3003,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3003,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":640.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3003,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b3-w640-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b3-w640-c2000-config",
+        "namespace": "jvm-opt",
+        "uid": "f0c81781-c895-4cc2-870f-6e5dc1ef591c"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b3-w640-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b3-w640-c2000",
+        "namespace": "jvm-opt",
+        "uid": "e28db595-103e-41e1-87a1-599c493929a3"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "e28db595-103e-41e1-87a1-599c493929a3"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "e28db595-103e-41e1-87a1-599c493929a3",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b3-w640-c2000",
+                    "controller-uid": "e28db595-103e-41e1-87a1-599c493929a3",
+                    "job-name": "jvm-opt-cpu-followup-b3-w640-c2000",
+                    "jvm-opt/session": "cpu-followup-b3-w640-c2000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b3-w640-c2000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b3-w640-c2000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":1000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3003,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3003,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":640.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3003,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b3-w640-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b3-w640-c1000-config",
+        "namespace": "jvm-opt",
+        "uid": "9ba3e075-84d1-44e9-a286-c367e1eb74cd"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b3-w640-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b3-w640-c1000",
+        "namespace": "jvm-opt",
+        "uid": "997838e7-5c3b-4ab9-b148-3b136ea7b657"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "997838e7-5c3b-4ab9-b148-3b136ea7b657"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "997838e7-5c3b-4ab9-b148-3b136ea7b657",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b3-w640-c1000",
+                    "controller-uid": "997838e7-5c3b-4ab9-b148-3b136ea7b657",
+                    "job-name": "jvm-opt-cpu-followup-b3-w640-c1000",
+                    "jvm-opt/session": "cpu-followup-b3-w640-c1000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b3-w640-c1000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b3-w640-c1000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":1000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3003,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3003,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":160.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3003,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b3-w160-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b3-w160-c1000-config",
+        "namespace": "jvm-opt",
+        "uid": "0179e41f-060a-4b5d-bf26-42f04c845860"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b3-w160-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b3-w160-c1000",
+        "namespace": "jvm-opt",
+        "uid": "96ca4df8-1831-4455-8919-c5661dde599b"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "96ca4df8-1831-4455-8919-c5661dde599b"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "96ca4df8-1831-4455-8919-c5661dde599b",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b3-w160-c1000",
+                    "controller-uid": "96ca4df8-1831-4455-8919-c5661dde599b",
+                    "job-name": "jvm-opt-cpu-followup-b3-w160-c1000",
+                    "jvm-opt/session": "cpu-followup-b3-w160-c1000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b3-w160-c1000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b3-w160-c1000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":2000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3004,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3004,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":160.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3004,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b4-w160-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b4-w160-c2000-config",
+        "namespace": "jvm-opt",
+        "uid": "706fedcb-9647-425b-9eb6-4966d957671d"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b4-w160-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b4-w160-c2000",
+        "namespace": "jvm-opt",
+        "uid": "8da7c3fd-6bd6-4153-8752-da4d5f968f99"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "8da7c3fd-6bd6-4153-8752-da4d5f968f99"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "8da7c3fd-6bd6-4153-8752-da4d5f968f99",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b4-w160-c2000",
+                    "controller-uid": "8da7c3fd-6bd6-4153-8752-da4d5f968f99",
+                    "job-name": "jvm-opt-cpu-followup-b4-w160-c2000",
+                    "jvm-opt/session": "cpu-followup-b4-w160-c2000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b4-w160-c2000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b4-w160-c2000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":1000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3004,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3004,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":640.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3004,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b4-w640-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b4-w640-c1000-config",
+        "namespace": "jvm-opt",
+        "uid": "8e91352d-ecbf-4606-a8b2-fccb3905012f"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b4-w640-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b4-w640-c1000",
+        "namespace": "jvm-opt",
+        "uid": "8c4adac6-72c8-4819-90e5-801bbc3da125"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "8c4adac6-72c8-4819-90e5-801bbc3da125"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "8c4adac6-72c8-4819-90e5-801bbc3da125",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b4-w640-c1000",
+                    "controller-uid": "8c4adac6-72c8-4819-90e5-801bbc3da125",
+                    "job-name": "jvm-opt-cpu-followup-b4-w640-c1000",
+                    "jvm-opt/session": "cpu-followup-b4-w640-c1000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b4-w640-c1000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b4-w640-c1000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":2000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3004,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3004,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":640.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3004,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:18Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b4-w640-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b4-w640-c2000-config",
+        "namespace": "jvm-opt",
+        "uid": "a0a004eb-8a79-4959-98f1-8a560f855eac"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:19Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b4-w640-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b4-w640-c2000",
+        "namespace": "jvm-opt",
+        "uid": "4c9089a1-04cd-4aea-8eba-112b22fcb16e"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "4c9089a1-04cd-4aea-8eba-112b22fcb16e"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "4c9089a1-04cd-4aea-8eba-112b22fcb16e",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b4-w640-c2000",
+                    "controller-uid": "4c9089a1-04cd-4aea-8eba-112b22fcb16e",
+                    "job-name": "jvm-opt-cpu-followup-b4-w640-c2000",
+                    "jvm-opt/session": "cpu-followup-b4-w640-c2000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b4-w640-c2000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b4-w640-c2000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":1000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3004,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3004,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":160.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3004,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:19Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b4-w160-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b4-w160-c1000-config",
+        "namespace": "jvm-opt",
+        "uid": "596f516f-9192-421a-87d5-fe89e86e360b"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:19Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b4-w160-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b4-w160-c1000",
+        "namespace": "jvm-opt",
+        "uid": "13af30f6-4a78-4c73-a1a9-1260e8a7c38b"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "13af30f6-4a78-4c73-a1a9-1260e8a7c38b"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "13af30f6-4a78-4c73-a1a9-1260e8a7c38b",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b4-w160-c1000",
+                    "controller-uid": "13af30f6-4a78-4c73-a1a9-1260e8a7c38b",
+                    "job-name": "jvm-opt-cpu-followup-b4-w160-c1000",
+                    "jvm-opt/session": "cpu-followup-b4-w160-c1000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b4-w160-c1000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b4-w160-c1000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":2000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3005,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3005,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":160.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3005,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:19Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b5-w160-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b5-w160-c2000-config",
+        "namespace": "jvm-opt",
+        "uid": "b8a5d84a-91a6-4c4b-bb82-d259beb48f4f"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:19Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b5-w160-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b5-w160-c2000",
+        "namespace": "jvm-opt",
+        "uid": "ff87b2a1-9668-4820-bc9a-89127792c21c"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "ff87b2a1-9668-4820-bc9a-89127792c21c"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "ff87b2a1-9668-4820-bc9a-89127792c21c",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b5-w160-c2000",
+                    "controller-uid": "ff87b2a1-9668-4820-bc9a-89127792c21c",
+                    "job-name": "jvm-opt-cpu-followup-b5-w160-c2000",
+                    "jvm-opt/session": "cpu-followup-b5-w160-c2000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b5-w160-c2000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b5-w160-c2000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":2000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3005,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3005,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":640.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3005,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:19Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b5-w640-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b5-w640-c2000-config",
+        "namespace": "jvm-opt",
+        "uid": "c2f5f7d0-f041-4151-a938-ebcb93b41604"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:19Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b5-w640-c2000"
+        },
+        "name": "jvm-opt-cpu-followup-b5-w640-c2000",
+        "namespace": "jvm-opt",
+        "uid": "7587c3e5-eee0-4bb0-9cbb-3aeca3e9f578"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "7587c3e5-eee0-4bb0-9cbb-3aeca3e9f578"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "7587c3e5-eee0-4bb0-9cbb-3aeca3e9f578",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b5-w640-c2000",
+                    "controller-uid": "7587c3e5-eee0-4bb0-9cbb-3aeca3e9f578",
+                    "job-name": "jvm-opt-cpu-followup-b5-w640-c2000",
+                    "jvm-opt/session": "cpu-followup-b5-w640-c2000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b5-w640-c2000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b5-w640-c2000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":1000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3005,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3005,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":160.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3005,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:19Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b5-w160-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b5-w160-c1000-config",
+        "namespace": "jvm-opt",
+        "uid": "bdf249ea-a242-4796-ba48-9dcf51ffdd6d"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:19Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b5-w160-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b5-w160-c1000",
+        "namespace": "jvm-opt",
+        "uid": "9dc0a273-71f2-4ee3-ba96-245575244a9b"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "9dc0a273-71f2-4ee3-ba96-245575244a9b"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "9dc0a273-71f2-4ee3-ba96-245575244a9b",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b5-w160-c1000",
+                    "controller-uid": "9dc0a273-71f2-4ee3-ba96-245575244a9b",
+                    "job-name": "jvm-opt-cpu-followup-b5-w160-c1000",
+                    "jvm-opt/session": "cpu-followup-b5-w160-c1000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b5-w160-c1000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b5-w160-c1000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}
+{
+    "apiVersion": "v1",
+    "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":1000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3005,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":3005,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":400.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":400.0}],\"warmup_s\":640.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"static\",\"population\":2,\"seed\":3005,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":1}}"
+    },
+    "immutable": true,
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:19Z",
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b5-w640-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b5-w640-c1000-config",
+        "namespace": "jvm-opt",
+        "uid": "65b1c642-69ca-4a21-ab37-c244867f50c3"
+    }
+}
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-10-31T19:49:19Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "jvm-optimizer",
+            "jvm-opt/session": "cpu-followup-b5-w640-c1000"
+        },
+        "name": "jvm-opt-cpu-followup-b5-w640-c1000",
+        "namespace": "jvm-opt",
+        "uid": "4b7ec1c4-36d5-4890-832a-5cedefd255f5"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "4b7ec1c4-36d5-4890-832a-5cedefd255f5"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/name": "jvm-optimizer",
+                    "batch.kubernetes.io/controller-uid": "4b7ec1c4-36d5-4890-832a-5cedefd255f5",
+                    "batch.kubernetes.io/job-name": "jvm-opt-cpu-followup-b5-w640-c1000",
+                    "controller-uid": "4b7ec1c4-36d5-4890-832a-5cedefd255f5",
+                    "job-name": "jvm-opt-cpu-followup-b5-w640-c1000",
+                    "jvm-opt/session": "cpu-followup-b5-w640-c1000"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "new",
+                            "/config/run.json",
+                            "--state-dir",
+                            "/data/cpu-followup-b5-w640-c1000",
+                            "--trials",
+                            "1",
+                            "--scales",
+                            "1.0"
+                        ],
+                        "image": "docker.io/library/jvm-opt-optimizer@sha256:07b03d4f1f43ea3499c2882930173535636eb51cf85baad3f73cff8f7b109586",
+                        "imagePullPolicy": "Never",
+                        "name": "optimizer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "kubernetes.io/arch": "amd64"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "jvm-optimizer",
+                "serviceAccountName": "jvm-optimizer",
+                "terminationGracePeriodSeconds": 300,
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "jvm-optimizer-state"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "jvm-opt-cpu-followup-b5-w640-c1000-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {}
+}

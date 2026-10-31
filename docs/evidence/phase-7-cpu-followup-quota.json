@@ -1,0 +1,52 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "ResourceQuota",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "jvm-platform",
+                    "meta.helm.sh/release-namespace": "jvm-opt"
+                },
+                "creationTimestamp": "2026-10-19T13:03:43Z",
+                "labels": {
+                    "app.kubernetes.io/managed-by": "Helm"
+                },
+                "name": "jvm-research-budget",
+                "namespace": "jvm-opt",
+                "resourceVersion": "273424",
+                "uid": "835955f2-14ad-4703-be16-6925eb2d2292"
+            },
+            "spec": {
+                "hard": {
+                    "limits.cpu": "8",
+                    "limits.memory": "8Gi",
+                    "pods": "8",
+                    "requests.cpu": "4",
+                    "requests.memory": "4Gi"
+                }
+            },
+            "status": {
+                "hard": {
+                    "limits.cpu": "8",
+                    "limits.memory": "8Gi",
+                    "pods": "8",
+                    "requests.cpu": "4",
+                    "requests.memory": "4Gi"
+                },
+                "used": {
+                    "limits.cpu": "2",
+                    "limits.memory": "2147483648",
+                    "pods": "2",
+                    "requests.cpu": "1",
+                    "requests.memory": "1073741824"
+                }
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
