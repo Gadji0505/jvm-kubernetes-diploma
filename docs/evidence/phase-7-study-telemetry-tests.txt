@@ -1,0 +1,11 @@
+test_all_ten_real_archives_match_old_observed_increments_without_mutation (test_study_telemetry.StudyTelemetryTests.test_all_ten_real_archives_match_old_observed_increments_without_mutation) ... ok
+test_capture_preconditions_precede_any_request_or_new_file (test_study_telemetry.StudyTelemetryTests.test_capture_preconditions_precede_any_request_or_new_file) ... ok
+test_new120s_windows_have60s_halves_and_no_boundary_extrapolation (test_study_telemetry.StudyTelemetryTests.test_new120s_windows_have60s_halves_and_no_boundary_extrapolation) ... ok
+test_rehashed_staleness_foreign_uid_reset_missing_grid_and_unpaired_gc_fail (test_study_telemetry.StudyTelemetryTests.test_rehashed_staleness_foreign_uid_reset_missing_grid_and_unpaired_gc_fail) ... ok
+test_wholly_absent_gc_is_unknown_not_zero_and_other_pods_are_retained (test_study_telemetry.StudyTelemetryTests.test_wholly_absent_gc_is_unknown_not_zero_and_other_pods_are_retained) ... ok
+test_wrong_slot_policy_cannot_start_capture (test_study_telemetry.StudyTelemetryTests.test_wrong_slot_policy_cannot_start_capture) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.614s
+
+OK

@@ -1,5 +1,5 @@
 {
-  "include": ["analysis/prepare_cpu_followup.py", "analysis/study_execution.py", "analysis/study_initialization.py", "analysis/study_preflight.py", "analysis/study_operator.py", "analysis/study_bundle.py", "analysis/study_initialize.py"],
+  "include": ["analysis/prepare_cpu_followup.py", "analysis/study_execution.py", "analysis/study_initialization.py", "analysis/study_preflight.py", "analysis/study_operator.py", "analysis/study_bundle.py", "analysis/study_initialize.py", "analysis/study_telemetry.py", "analysis/study_storage.py", "analysis/study_files.py"],
   "typeCheckingMode": "strict",
   "pythonVersion": "3.12",
   "extraPaths": ["scripts", ".tools/python", "src/optimizer-engine", "src/load-generator"]

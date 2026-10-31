@@ -1,0 +1,44 @@
+{
+  "status": "PASS_COMPONENTS_ONLY_NOT_STUDY_EXECUTION_READY",
+  "at": 1793488938.7226002,
+  "new_study_jobs": 0,
+  "live_2000m_rollouts": 0,
+  "original_sealed_files_unchanged": 95,
+  "unchanged_terminal_jobs": 55,
+  "source_sha256": {
+    "analysis/study_telemetry.py": "01e0fe7735c55b00ed4daa01b1ff86e71d1c761a9c3ba9b9e94e4ea1a79a32d7",
+    "analysis/study_storage.py": "5ce0843e11bb479c17710314e2ad5ad2bc84d750acff29fd29501bdf07626a80",
+    "analysis/study_files.py": "6b606f1086c181078309edccd85f16e7fdc138732c543d46f2818aa26515556c"
+  },
+  "evidence_sha256": {
+    "docs/evidence/phase-7-study-capacity-current.json": "45415327a45159202cccb2283c32974d82f3fcb45b711a473bee3c2722c35b55",
+    "docs/evidence/phase-7-study-telemetry-transport-check/receipt.json": "45e21c01ceef3c843cb4c85af6d13efe7513f568ef7479ac11228c24360b031f",
+    "docs/evidence/phase-7-study-telemetry-transport-check/transport-proof.json": "f6bfac3de8049bc1a3b4e6d1beb00799135a187d3f37ff681ebd9858d4592625",
+    "docs/evidence/phase-7-study-storage-roundtrip.json": "af25d78b577388f0a9f914a03b968a44fe47214940290847109fbc95b92066a9",
+    "docs/evidence/phase-7-study-storage-roundtrip.tar.gz": "0e6b6b843247bd50853e267244cda5b238430fca2b9f8f3a6f45ed78418174ee",
+    "docs/evidence/phase-7-study-telemetry-full-unit-final.txt": "c954952110c8296e4dd5871e427b760ec1ea19762e9a3d50afac9b426290c30f",
+    "docs/evidence/phase-7-study-telemetry-types.txt": "c584b21ee012de391dc2799d5455db619d3fefbb192ab07ea4ba83fb0d704c14"
+  },
+  "source_session_files": {
+    "docs/evidence/phase-7-warmup-v2/02/session/actual-target.json": "8fa1222f59ea348e2fa50f83a6cd092e330cbb1a5d5301af6683a66d80cd68a5",
+    "docs/evidence/phase-7-warmup-v2/02/session/configuration.json": "16bb352cea62471b5a59a8b736385cf0052fbb7cc0a861e8f359e670f542e38c",
+    "docs/evidence/phase-7-warmup-v2/02/session/export-manifest.json": "fc62c9b8cb623bc42fc84b55acc5902d3a6c52e75ef92ccfe9be73a3560fecc5",
+    "docs/evidence/phase-7-warmup-v2/02/session/model.jsonl": "12c727ee438420df7211384d918f1faac43857c25f50de24c3137a2400cb7f0e",
+    "docs/evidence/phase-7-warmup-v2/02/session/model.jsonl.lock": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "docs/evidence/phase-7-warmup-v2/02/session/operations.jsonl": "cf165572cee2b594c5f561e65ba13eaaa9e2ecf11e1cded4cc798282672c1062",
+    "docs/evidence/phase-7-warmup-v2/02/session/operations.jsonl.lock": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "docs/evidence/phase-7-warmup-v2/02/session/requests/trial-1-c2df0a67-5b14-4187-b436-48f174d1cb1c.requests.jsonl": "10371225021e0cd08674b8ed3cd411dedd45c84480d7762137608e62a7df6fd7",
+    "docs/evidence/phase-7-warmup-v2/02/session/trials.jsonl": "388759548988175966dd60a2c458b9e2c148a00bdc9270035fbb188706be6ecc",
+    "docs/evidence/phase-7-warmup-v2/02/session/trials.jsonl.lock": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "docs/evidence/phase-7-warmup-v2/02/session/verification.json": "8cdb0a3c3ab1a093aeaa38bee1960afa1123c902374bcec33286fd0fb58537fd"
+  },
+  "query_files": {
+    "docs/evidence/phase-7-study-telemetry-transport-check/values.json": "5801f1fdce335e7c45b023d4d0d3d166f145aab6b0db758259ed821e96a418eb",
+    "docs/evidence/phase-7-study-telemetry-transport-check/jvm_compilation_time_ms_total-age.json": "ec4f5eb7e2b833ed98c23c4326a29b554304e8cc40843c395aba3b4a71969f6f",
+    "docs/evidence/phase-7-study-telemetry-transport-check/jvm_gc_pause_seconds_count-age.json": "40d7b60633aecfabcd1d2ace72a50ecc6aa7fbd43bdc497d35652d52e79b3605",
+    "docs/evidence/phase-7-study-telemetry-transport-check/jvm_gc_pause_seconds_sum-age.json": "40d7b60633aecfabcd1d2ace72a50ecc6aa7fbd43bdc497d35652d52e79b3605",
+    "docs/evidence/phase-7-study-telemetry-transport-check/process_start_time_seconds-age.json": "c700ce0aaa1732d79d43302bd2802c5073b91ee866bed5de374d1e56a084a856",
+    "docs/evidence/phase-7-study-telemetry-transport-check/jvm_threads_live_threads-age.json": "c700ce0aaa1732d79d43302bd2802c5073b91ee866bed5de374d1e56a084a856"
+  },
+  "scope": "Real idle query transport, actual old-session archive roundtrip, bounded current capacity snapshot and unit regression. No new measured run, full live pair or execution seal."
+}

@@ -1,0 +1,11 @@
+test_actual_terminal_session_compresses_and_rehydrates_every_source_byte (test_study_storage.StudyStorageTests.test_actual_terminal_session_compresses_and_rehydrates_every_source_byte) ... ok
+test_capacity_output_and_vhd_preconditions_precede_api_access (test_study_storage.StudyStorageTests.test_capacity_output_and_vhd_preconditions_precede_api_access) ... ok
+test_existing_archive_is_preserved_without_recompression (test_study_storage.StudyStorageTests.test_existing_archive_is_preserved_without_recompression) ... ok
+test_invalid_budget_values_do_not_become_small_safe_estimates (test_study_storage.StudyStorageTests.test_invalid_budget_values_do_not_become_small_safe_estimates) ... ok
+test_invalid_or_incomplete_source_and_nested_output_fail_without_new_files (test_study_storage.StudyStorageTests.test_invalid_or_incomplete_source_and_nested_output_fail_without_new_files) ... ok
+test_suffix_budget_accounts_for_all_arrivals_copies_metadata_and_reserved_headroom (test_study_storage.StudyStorageTests.test_suffix_budget_accounts_for_all_arrivals_copies_metadata_and_reserved_headroom) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.373s
+
+OK

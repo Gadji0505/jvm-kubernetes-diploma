@@ -1,10 +1,12 @@
 # Состояние разработки
 
-Дата: 2026-10-31, Europe/Moscow. Цель активна; диплом целиком НЕ завершён.
+Дата: 2026-11-01, Europe/Moscow. Цель активна; диплом целиком НЕ завершён. Даты/epochs прежних evidence не переписываются.
 
 Полное задание: [docs/assignment.txt](docs/assignment.txt), оригинал — C:/Users/User/.codex/attachments/92f4ebbd-b94e-4873-8a5c-e915ba693418/pasted-text-1.txt. При продолжении прочитать его, STATE, ROADMAP и git status. Предыдущие подробные записи сохранены без потерь в [архиве STATE](docs/state-history/2026-10-29-before-cpu-results.md); устаревшие LIVE/NEXT внутри архива не являются текущими указаниями.
 
 ## Current Phase & Step
+
+RESULT prospective telemetry/storage components verified. study_telemetry:6byte-exact queries, source scope/age/counter audit, dynamic120s/60s halves, missing GC remains unknown/null. Actual idle API transport6responses/maxage4.3400001526s, explicitly NOT a study run;10oldreference increments cross-checked. study_storage/files: real11file26073194B→3332118B archive/CRC/footer/SHA roundtrip with both copies retained, corruption rejection and missing redundant copy rehydration. Current host free27509526528B vs required20835615744B, PVfree1002963656704B; PVC1GiB not treated as physical quota. Final334unitPASS46.098s/strict0errors; first full334 had1wiki-link failure, fixed and final full runPASS. Exec59307terminal1,3445terminal0,28332terminal0/no livehandles. Note85/MOC/thesis03+4.36 synced.95old sealed files and55terminalJobUIDs unchanged,0newstudyJobs/0live2000mrollouts. NEXT assemble actual sealed driver; do not call old audit() because it writes slot_audited before new required data gates.
 
 Checkpointb869173 committed: strict bundle/operator/pair components,320unit+29HTTP PASS, note84 and source/log portability3+4PASS. No active handles; full live pair still pending. Next integrate study driver/seal, prospective telemetry and storage gates; preserve original main research scope.
 
@@ -88,6 +90,8 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Completed
 
+- Prospective telemetry/storage library components and actual read-only prerequisite proofs:334unitPASS46.098s/strict0,6real idle Prometheus responses,10old references reproduced,11file26MB archive roundtrip and current host/PV budget PASS. Note85/MOC/thesis03/4.36 synchronized. This does not close sealed driver or first live pair; no new study Jobs/rollouts.
+
 - Study operator and strict bundle components:320unit/29HTTPintegration PASS,19targeted/strict0; all20serialized policies/manifests reconstructed, actual maintenance report replay and under-Lease/rollback protocol exercised. Pair adapter pre-mutation gates PASS; positive full live pair and campaign readiness remain unverified. Note84/MOC/thesis03 synchronized. No new measured Jobs or live2000m rollout; original95sealed files unchanged.
 
 - Explicit-policy read-only preflight with separate maintenance/measurement classification: seven new tests including actual capture replay, full307PASS/strict0/foundation3PASS. Current1K cohort maintenance-only, actual measurement rejected as expected;95old sealed file hashes unchanged,0new Jobs. Note83/MOC/architecture synchronized. Live initializer integration and execution gates remain open.
@@ -114,6 +118,8 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 Точные исторические commit IDs, Job UIDs и ограничения прежних этапов находятся в архиве STATE и docs/evidence. Старые BO sessions имеют другой frozen image/source; их нельзя возобновлять новым runtime или при отличной durable safe configuration без корректного восстановления.
 
 ## Test Status
+
+- Latest final full suite: bundled Python -m unittest discover -s tests/unit -v with UTF8/BLAS1/explicit PYTHONPATH:334PASS46.098s, phase-7-study-telemetry-full-unit-final.txt, exec3445closed0. Initial same334 suite retained in phase-7-study-telemetry-full-unit.txt with1broken-wiki-link FAIL; fixed before final rerun. Targeted initial telemetry6PASS0.614s/storage6PASS1.373s (final suite includes added archive/captured-proof cases); extended strict0errors. Actual query/roundtrip/capacity receipts and all95legacy hashes verified in phase-7-study-data-gates-regression.json.
 
 - Latest: bundled Python -m unittest discover -s tests/unit -v, UTF8/BLAS1/explicit PYTHONPATH:320PASS52.600s, phase-7-study-operator-full-unit.txt, exec43772closed0. Python -m unittest test_study_operator_http test_rollout_http test_coordination_http -v:29PASS26.932s, exec34680closed0.19targetedPASS5.032s; Pyright extended followup project0errors/0warnings. Receipt phase-7-study-operator-regression.json verifies all95old source hashes, unchanged55JobUIDs/2PodUIDs,0newJobs. Full live pair not yet run.
 
@@ -147,6 +153,8 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Obsidian Sync
 
+- Added85_Телеметрия_до_аудита_и_проверка_архива: selector/source-age/counter semantics,120s windows, missing-GC null, idle transport boundary, compression/CRC/rehydration, conservative suffix/copy budget, real captured sizes, incomplete driver and defense questions. MOC/thesis03+4.36 updated; final334unit includes foundationPASS.
+
 - Added84_Пакет_исследования_и_оператор_свежей_JVM: strict bundle reconstruction vs hashes, source-bound preflight policies, production Lease/CAS/rollback lifecycle, pair192→128 sequence, equations, scope limits and defense questions. MOC/thesis03 synced before full320unit run (foundation included).
 
 - Added83_Явная_политика_и_допуск_к_измерению: explicit policy domain, maintenance-only vs measurement eligibility, production snapshot/kernel proof, observed timestamp defect and monotonic fix, actual captures, limitations and defense answers. MOC and thesis03 synchronized; foundation3PASS.
@@ -170,7 +178,7 @@ Added note79_Аудит_JIT_GC_и_границы_scrape; note78/MOC updated, the
 ## Next Immediate Action
 
 1. Все 30 slots завершены; старые handles/Jobs не возобновлять. Statistics committed26c6f9c, diagnostics committed00f7a39, supplementary capture committed61bc2c5; portability304/22/70 source blobs PASS. Не объявлять 160s достаточным прогревом. Нет запущенных измерительных процессов или незакрытых exec handles этого шага. Docker Desktop оставлен запущенным; перед любыми новыми измерениями снова проверить live state и свежую cohort.
-2. NEXT integrate new live driver around analysis/study_bundle.load_slots/contract, study_initialize.initialize_pair and StudyExecutionLedger. These components now exist and pass tests, but full positive live pair is still unverified. Preserve old95sealed files. New driver must verify full source/runtime dependencies (include analysis helpers) and lock host WAL before new API actions; pair partial evidence requires explicit recovery, never rerun. After driver/seal/storage/prospective telemetry gates, first serialized slot is CPU2000m/warm160s; initial policy remains actual1000m. During execution observe sameJobUID across long windows, not blind wrapper relaunch. No measured run/source edits after seal without explicit stop/new evidence.
+2. NEXT implement analysis/execute_study.py as actual20-slot driver. Use study_bundle.load_slots/contract, StudyExecutionLedger, study_initialize.initialize_pair, study_telemetry.capture_slot, study_storage.capacity/archive_session/verify_archive. Generic frozen execute_warmup.objects()/observe() accept new Slot subclass and ledger subclass; reuse only after review, NOT its audit() because it records slot_audited before prospective telemetry/archive. New audit must complete raw/session/runtime/actual/frozen-window/cohort/lag/terminal proof, then capture_slot+archive roundtrip, then whole-proof SHA and slot_audited. Source/runtime seal must include all analysis dependencies plus original scripts/engine/loadgen and pinned provenance/bundle/protocol; do not alter old95files. Budget next suffix with >=300 or larger observed bytes/arrival; actual Docker VHD exists at C:/Users/User/AppData/Local/Docker/wsl/disk/docker_data.vhdx. Storage prereq proof/restore retained at artifacts/runtime/study-storage-prerequisite and docs/evidence/phase-7-study-storage-roundtrip.*. First real pair still unverified; after code/tests/commit/seal gates, serialized slot1 CPU2000/warm160, initial actual1000m. Observe same UID across long windows; no tests/builds while measured Job is live. No source edits after new seal without explicit stop/new evidence.
 3. Keep docs/research-contribution.md RQ1–RQ3 and all original main comparisons/ablations/validation obligations. Review is targeted, not exhaustive; external video/code/full texts were not reproduced, Oulu/Valladares full text unavailable. Do not infer missing recovery features in competitors or claim comparative advantage from this overview.
 4. Assemble live driver around verified components and strict44-entry bundle validation; preserve intent/attempt/UID reconciliation and same-UID observation across long640+120s windows. Before first Job: prospective per-run counters/age collector, compression/rehydration source-SHA gate, actual host/PV capacity for projected1.248GB raw plus copies (PVCrequest1GiB not proven quota; min6GiB host headroom), fresh cohort/restartOOM0, lag0..60, writers/VPAOff and full source/runtime seal. No live2000m result yet. Old5% decision unchanged; no extra arms/ladder. Main full scope remains: fair comparisons/ablations/drift/validation/CI, scientific CSV/XLSX/figures, thesis00–06, defense/line walkthrough, DOCX/PDF visualQA, clean launch and R01–R18 audit.
 5. Не удалять исходные результаты и не трогать unrelated lab_energy/. Полная цель активна.
