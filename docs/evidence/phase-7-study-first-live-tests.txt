@@ -1,0 +1,8 @@
+test_actual_2000m_jvms_and_120s_frozen_measurement (test_study_first_live.FirstLiveStudyTests.test_actual_2000m_jvms_and_120s_frozen_measurement) ... ok
+test_actual_first_uid_full_gates_and_wal_replay (test_study_first_live.FirstLiveStudyTests.test_actual_first_uid_full_gates_and_wal_replay) ... ok
+test_actual_prospective_capture_and_archive_are_all_bound (test_study_first_live.FirstLiveStudyTests.test_actual_prospective_capture_and_archive_are_all_bound) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.315s
+
+OK

@@ -498,3 +498,11 @@ Read-only inventory текущей среды подтвердил availableProc
 Проверка local compression/rehydration старой terminal CPU-сессии включила11files/26073194raw bytes. Получен архив3332118bytes; CRC/footer и SHA каждого восстановленного файла совпали с исходным, исходная копия сохранена. Артефакты: `docs/evidence/phase-7-study-storage-roundtrip.json` и `.tar.gz`.
 
 Free-space snapshot перед новой серией дал27509526528B host free при расчётной потребности20835615744B; PV filesystem reported1002963656704B free. Budget учитывает suffix arrivals, rate>=300B/arrival,32MiB metadata/run,6copies,25%margin и отдельный резерв6GiB. Это явная инженерная projection и текущая проверка доступности, а не гарантия будущих размеров/ёмкости. Requested PVC1GiB не объявляется физической quota. Новые checks ещё должны быть включены в source/runtime-sealed driver до первого follow-up Job; сравнительные performance outcomes пока отсутствуют.
+
+## 4.37 Первый фактический follow-up run
+
+После code checkpointbe6312e создан actual pre-data seal с117source/input hashes. Slot1/block1: CPU2000m на каждом Pod, warmup160s, measurement120s, CPU2M400RPS/staticB1/seed3001. Job UID9f9db509-5223-4fb8-956c-e812015ba80d Complete/exit0. Fresh192→128 initialization, journals/config/kernel/identity checks PASS; обе JVM фактически показывают availableProcessors2 против1 в исходной1000m cohort. Инициализация до actual warmup заняла8.5945s.
+
+Warmup64000/64000 и measurement48000/48000успешных arrivals,failed/dropped0. В measurement p955.41219ms,p995.76118ms,CPUmean1.49709cores(sum2Pod),max throttled-period fraction0,coverage1,OOM/restarts0. Supplementary capture до slot_audited сохранил6responses,max source age4.944s; observed compilation delta1158ms,GC count20,GC sum56ms(sum2JVM) на spans около115s/JVM, без экстраполяции на120s границы.
+
+Archive roundtrip11files/33111777raw bytes/4264643gzip bytes прошёл CRC/footer/SHA проверки с сохранением source. Whole proof связывает primary, supplementary и archival gates; host process58755 завершился0/SLOT_AUDITED. Триactual-trace regression tests PASS0.315s после завершения Job. Источники: `docs/evidence/phase-7-cpu-followup/01` и actual execution seal. Это один deployment-level run; остаются19planned repeats и анализ. Преимущество optimizer или выбранный universal warmup этим результатом не устанавливаются.

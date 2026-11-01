@@ -40,3 +40,4 @@ docs/evidence/phase-7-study-storage-roundtrip.tar.gz -text -whitespace
 docs/evidence/phase-7-study-executor-*.txt -text -whitespace
 docs/evidence/phase-7-cpu-followup/** -text -whitespace
 docs/evidence/phase-7-cpu-followup-execution-seal.json -text -whitespace
+docs/evidence/phase-7-study-first-live-*.txt -text -whitespace

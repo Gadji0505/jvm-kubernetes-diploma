@@ -6,6 +6,12 @@
 
 ## Current Phase & Step
 
+RESULT first actual followup slot1 AUDITED. JobUID9f9db509-5223-4fb8-956c-e812015ba80d Complete/exit0/restart0; exec58755terminal0/SLOT_AUDITED, no livehandles.2000m/warm160/measure120/staticB1:64000warm+48000measured successes,failedropped0,p955.4121857999ms,CPUmean1.4970885703,maxthrottle0,coverage1,OOMrestarts0. Actual processors2each. Lag8.594498634s. Primary+prospective6query telemetry(maxage4.944s/60s halves)+11file33111777B→4264643B archive/CRC/SHA PASS before WAL slot_audited. Post-terminal3actual-trace testsPASS0.315s; note87/MOC/README/thesis4.37 synced. Source117file seal SHA77303724ff613b96199596eb0b63aa5a3ccbcc80c8e4feef4db06607842b84a unchanged.1/20collected,19remain. NEXT preserve/commit exact first-run evidence then run slot2 CPU1000/warm640 with same frozen driver; do not rerun slot1.
+
+RESULT actual pre-data seal published successfully after be6312e: statusFROZEN_BEFORE_ANY_CPU_FOLLOWUP_JOB,117bound files,55previous terminalJobs, actual pinned image checked on all3nodes, archive prerequisite PASS. START first live run command now; inspect returned process/JobUID before any resume. No tests/builds or source edits from this point while Job may be live.
+
+Checkpointbe6312e committed: integrated driver341unitPASS/strict0/note86. START actual pre-data seal and first live slot. Only state/docs/evidence may change after seal; all117recipe sources/inputs stay fixed. No active measured Job yet; source/runtime/image/archive gates run next.
+
 RESULT integrated20-slot executor implemented/tested;341unitPASS44.197s,7targetedPASS1.541s,strict0errors, exec69917terminal0/no livehandles. New recipe includes analysis/scripts/engine/loadgen; only generic old get/objects/observe reused. Primary+prospective telemetry+archive gates precede slot_audited; prior chains/previous cohort revalidated, faults require explicit remediation. Note86/MOC/README/thesis03/execution commands synced. All95old sealed files unchanged. NEXT commit, publish actual pre-data CPU-followup seal, then run first real2000m/warm160/measure120 slot with no host tests/builds while live. First positive live pair/Job still unverified at this checkpoint.
 
 Checkpointfda2a95 committed: prospective telemetry, local archive/rehydration and current host/PV budget with real read-only evidence;334unit PASS/strict0 and27staged byte bindings PASS. No live handles or new study Jobs. Next is analysis/execute_study.py integration and full source/runtime seal before the first live pair/run.
@@ -94,6 +100,8 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Completed
 
+- Actual followup slot1 full path: source/runtime seal→fresh2000m pair→singleUID Job→primary+prospective telemetry+archive→slot_audited. All112000phase arrivals successful,0errors/drops/OOM/restarts,measuredp955.412ms.3actualtrace testsPASS0.315s afterterminal; note87/MOC/README/thesis4.37 synced. One run only, no comparative/warmup-selection claim;19newseriesruns and all main research remain.
+
 - Integrated study executor code and metadata guards:341unitPASS44.197s/strict0,7newcases, note86/MOC/README/thesis/execution guide. Local source recipe and all95old file SHA verified. Actual seal/positive live path remain next, not claimed by unit metadata.
 
 - Prospective telemetry/storage library components and actual read-only prerequisite proofs:334unitPASS46.098s/strict0,6real idle Prometheus responses,10old references reproduced,11file26MB archive roundtrip and current host/PV budget PASS. Note85/MOC/thesis03/4.36 synchronized. This does not close sealed driver or first live pair; no new study Jobs/rollouts.
@@ -124,6 +132,8 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 Точные исторические commit IDs, Job UIDs и ограничения прежних этапов находятся в архиве STATE и docs/evidence. Старые BO sessions имеют другой frozen image/source; их нельзя возобновлять новым runtime или при отличной durable safe configuration без корректного восстановления.
 
 ## Test Status
+
+- Post-slot1: test_study_first_live3PASS0.315s after exec58755terminal0; recorded binding/WAL/prior chains, actual2000m/120s,6query+archive proofs checked without API writes/new trials. Pre-data341unitPASS44.197s/strict0 remains source checkpoint. No tests ran during measured Job. Source code/config/protocol sealed117files unchanged.
 
 - Latest full suite:341PASS44.197s, phase-7-study-executor-full-unit.txt, exec69917closed0.7targetedPASS1.541s; extended Pyright0errors/0warnings. Local recipe source coverage and old95hashes verified in phase-7-study-executor-regression.json. No measured Job or live handle at this test checkpoint.
 
@@ -161,6 +171,8 @@ CPU preparation (plan/probes/frozenZIP/config/start metadata) и outcomes/audito
 
 ## Obsidian Sync
 
+- Added87_Первый_реальный_followup_и_эргономика_CPU: actual first2000m run, processors2,112000successes, measurement p95/CPU/quality, partial-observed compiler/GC increments, archive bounds, single-run inference limits. MOC/README/thesis4.37 synchronized; source/runtime seal unchanged.
+
 - Added86_Исполнитель_20_запусков_и_полный_аудит: full recipe/seal, same-UID resume, primary/cache/source chains, required supplementary/archival gates, recovery limits and defense question. MOC/README/thesis03 and docs/cpu-followup-execution.md synced; foundation included in341PASS.
 
 - Added85_Телеметрия_до_аудита_и_проверка_архива: selector/source-age/counter semantics,120s windows, missing-GC null, idle transport boundary, compression/CRC/rehydration, conservative suffix/copy budget, real captured sizes, incomplete driver and defense questions. MOC/thesis03+4.36 updated; final334unit includes foundationPASS.
@@ -188,7 +200,7 @@ Added note79_Аудит_JIT_GC_и_границы_scrape; note78/MOC updated, the
 ## Next Immediate Action
 
 1. Все 30 slots завершены; старые handles/Jobs не возобновлять. Statistics committed26c6f9c, diagnostics committed00f7a39, supplementary capture committed61bc2c5; portability304/22/70 source blobs PASS. Не объявлять 160s достаточным прогревом. Нет запущенных измерительных процессов или незакрытых exec handles этого шага. Docker Desktop оставлен запущенным; перед любыми новыми измерениями снова проверить live state и свежую cohort.
-2. NEXT after code checkpoint publish actual seal: bundled Python -m analysis.execute_study seal --bundle docs/evidence/phase-7-cpu-followup-prepared.zip --seal docs/evidence/phase-7-cpu-followup-execution-seal.json. Recipe117files/341unitPASS; source driver implemented, not pending. Then run same module mode run with --state-dir docs/evidence/phase-7-cpu-followup --docker-storage C:/Users/User/AppData/Local/Docker/wsl/disk/docker_data.vhdx --observe-seconds1200. First serialized slot CPU2000m/warm160s/measure120s, expected initial1000m. Keep exact live process/JobUID in STATE; poll same handle, no blind rerun. All primary+telemetry+archive gates precede slot_audited. No tests/builds while measured Job live, no source/pyright-config/protocol changes after117-file seal. Source/initializer failure requires explicit diagnosis, retained evidence and source-version discipline; do not overwrite artifacts or replace trials. Main full research scope remains active.
+2. NEXT source117-file seal already published; do NOT recreate it or rerun slot1. First slot audited/exec58755terminal0; preserve/commit its exact data and prefix integrity receipt. Then bundled Python -m analysis.execute_study run --bundle docs/evidence/phase-7-cpu-followup-prepared.zip --seal docs/evidence/phase-7-cpu-followup-execution-seal.json --state-dir docs/evidence/phase-7-cpu-followup --docker-storage C:/Users/User/AppData/Local/Docker/wsl/disk/docker_data.vhdx --observe-seconds1200 starts slot2 CPU1000m/warm640s/measure120s, initial actual2000m. If top STATE has a newer LIVE handle, poll that same handle/UID instead of starting a second writer. No tests/builds during measured Jobs; no analysis/scripts/engine/loadgen/pyright-config/protocol source edits until this sealed campaign ends or explicitly stops. Preserve all20planned slots and original main research scope.
 3. Keep docs/research-contribution.md RQ1–RQ3 and all original main comparisons/ablations/validation obligations. Review is targeted, not exhaustive; external video/code/full texts were not reproduced, Oulu/Valladares full text unavailable. Do not infer missing recovery features in competitors or claim comparative advantage from this overview.
 4. Assemble live driver around verified components and strict44-entry bundle validation; preserve intent/attempt/UID reconciliation and same-UID observation across long640+120s windows. Before first Job: prospective per-run counters/age collector, compression/rehydration source-SHA gate, actual host/PV capacity for projected1.248GB raw plus copies (PVCrequest1GiB not proven quota; min6GiB host headroom), fresh cohort/restartOOM0, lag0..60, writers/VPAOff and full source/runtime seal. No live2000m result yet. Old5% decision unchanged; no extra arms/ladder. Main full scope remains: fair comparisons/ablations/drift/validation/CI, scientific CSV/XLSX/figures, thesis00–06, defense/line walkthrough, DOCX/PDF visualQA, clean launch and R01–R18 audit.
 5. Не удалять исходные результаты и не трогать unrelated lab_energy/. Полная цель активна.
