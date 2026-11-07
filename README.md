@@ -2,6 +2,8 @@
 
 Исследовательская система online Bayesian Optimization и гибридного поиска конфигураций JVM и контейнерных ресурсов. Полное задание: [assignment.txt](docs/assignment.txt), план: [ROADMAP.md](ROADMAP.md), требования: [requirements.md](docs/requirements.md). Текущее состояние и точное действие для продолжения: [STATE.md](STATE.md).
 
+Для передачи проекта см. [оставшиеся работы](docs/REMAINING_WORK.md) и [готовый промпт для другого ИИ](docs/AI_HANDOFF_PROMPT.md).
+
 ## Реализованные компоненты
 
 Java21/Spring Boot target-service выполняет настраиваемую CPU/allocation/retention нагрузку и экспортирует Micrometer/OTLP, JVM identity и точные cgroup v2 memory events. Python engine содержит GP, EI/UCB, PSO/BFO/hybrid acquisition search, общий online controller, Kubernetes/Prometheus adapters, open-loop load generator и durable журналы. InPlaceActuator и RolloutActuator поддерживают rollback и восстановление. Helm/RBAC/QoS, Prometheus, OTel Collector, Grafana и отдельная инфраструктура VPA проверены на лабораторном стенде.
