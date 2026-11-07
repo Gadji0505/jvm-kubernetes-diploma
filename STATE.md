@@ -1,10 +1,24 @@
 # Состояние разработки
 
-Дата: 2026-11-01, Europe/Moscow. Цель активна; диплом целиком НЕ завершён. Даты/epochs прежних evidence не переписываются.
+## Снимок для передачи от 2026-11-07
+
+Проект остаётся на паузе. По сохранённым файлам слот №2 прошёл полный аудит (`PASS`, `accepted`), последнее событие WAL — `slot_audited`, ordinal 2, sequence 21, `safe_to_continue:true`. Сохранено 2 из 20 калибровочных прогонов. Следующий слот после явного возобновления и сверки кластера — №3. Записи LIVE ниже отражают более ранние наблюдения. Черновик учебного маршрута сохранён, проверка его ссылок отложена до возобновления.
+
+[Список оставшихся работ](docs/REMAINING_WORK.md) · [Промпт для передачи проекта другому ИИ](docs/AI_HANDOFF_PROMPT.md)
+
+Дата: 2026-11-01, Europe/Moscow. Цель ПРИОСТАНОВЛЕНА пользователем; диплом целиком НЕ завершён. Даты/epochs прежних evidence не переписываются.
 
 Полное задание: [docs/assignment.txt](docs/assignment.txt), оригинал — C:/Users/User/.codex/attachments/92f4ebbd-b94e-4873-8a5c-e915ba693418/pasted-text-1.txt. При продолжении прочитать его, STATE, ROADMAP и git status. Предыдущие подробные записи сохранены без потерь в [архиве STATE](docs/state-history/2026-10-29-before-cpu-results.md); устаревшие LIVE/NEXT внутри архива не являются текущими указаниями.
 
 ## Current Phase & Step
+
+PAUSED by explicit user goal control. No new experiments/tests/source work. Existing exec96511 and slot2 JobUID94e6d1bc-2f51-4b37-abed-7c8cfac0650d were not cancelled; last verified nonterminal observation1793491876.9301858. The already-running command may finish its audit autonomously. On explicit resume inspect this same handle/Job/WAL before any new invocation. Novice learning route is a text draft, link check and commit pending; do not mark it verified. Earlier ACTIVE/NEXT records below are suspended instructions until user resumes.
+
+Parallel text-only START: add novice learning route under obsidian_vault/00_MOC from existing project notes/actual first-run evidence. No source/runtime edits; link/foundation checks and Git commit deferred until slot2 is terminal. Active scientific action remains observe exec96511/sameUID.
+
+LIVE execsession96511: slot2 JobUID94e6d1bc-2f51-4b37-abed-7c8cfac0650d, namejvm-opt-cpu-followup-b1-w640-c1000, nonterminal observed1793491424.0285974. Full192→128 pair and both after-preflights PASS; current phasejob_receipt. Poll this exact handle/sameUID; do not invoke another run while it or WAL writer is live. Slot1 committed05e08df/audited, its58755handle closed0. No tests/builds/source edits. Next action is observe existing slot2, not start it again.
+
+Checkpoint05e08df committed: actual slot1 full data, seal, note87 and169staged bindings plus seal/WAL-prefix PASS. START slot2 CPU1000m/warm640s/measure120s/seed3001 using unchanged117-file seal and same driver. No active process from slot1; its58755handle terminal0. Record new process/JobUID below when launched; no tests/builds during next measured Job.
 
 RESULT first actual followup slot1 AUDITED. JobUID9f9db509-5223-4fb8-956c-e812015ba80d Complete/exit0/restart0; exec58755terminal0/SLOT_AUDITED, no livehandles.2000m/warm160/measure120/staticB1:64000warm+48000measured successes,failedropped0,p955.4121857999ms,CPUmean1.4970885703,maxthrottle0,coverage1,OOMrestarts0. Actual processors2each. Lag8.594498634s. Primary+prospective6query telemetry(maxage4.944s/60s halves)+11file33111777B→4264643B archive/CRC/SHA PASS before WAL slot_audited. Post-terminal3actual-trace testsPASS0.315s; note87/MOC/README/thesis4.37 synced. Source117file seal SHA77303724ff613b96199596eb0b63aa5a3ccbcc80c8e4feef4db06607842b84a unchanged.1/20collected,19remain. NEXT preserve/commit exact first-run evidence then run slot2 CPU1000/warm640 with same frozen driver; do not rerun slot1.
 
