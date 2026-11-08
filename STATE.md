@@ -2,6 +2,8 @@
 
 ## Возобновление 2026-11-08
 
+CHECKPOINT исправления: отдельная ветка `codex/timing-bracket-repair` в worktree `artifacts/runtime/timing-bracket-repair`, origin commit **95e9ce8**. Контролируемая регрессия, 340 unit, 37 HTTP, strict Pyright и 3 Linux clock tests прошли. Старые runtime guards прошли 12 тестов отдельно на текущей исходной ветке. Образ-кандидат `jvm-opt-optimizer:timing-bracket-candidate`, local image ID `sha256:29fb8da060bef75baffc892193e76c31dc1905281f14831aaf65cb8a05ffd965`, source SHA совпал. NEXT: рабочая копия исправления, `docs/timing-bracket-repair.md`, функциональный опыт в kind с новым pinned образом и затем отдельный seal для слотов 7–20. Текущая ветка хранит исходный WAL и seal. Слот №6 остаётся с ошибкой и без принятой метрики.
+
 START академического шага во время слота №6: подготовить рабочее заключение по проверенным результатам разработки и калибровки, обновить оглавление и связать формулировки с материалами защиты. Проверку фундамента выполнить после измерения.
 
 RESULT slot №6: `cpu-followup-b2-w640-c1000`, Job UID **cb4925d4-9346-4b9e-89dc-3b6f830ac60c** terminal Failed, handle **54964** exit 1. WAL seq 60 job_terminal, seq 61 execution_fault `Incomplete/invalid trial`. В исходном operations WAL TelemetryError: observed_after 1794142550.6922581, load_drain 1794142550.6938264, −1.568317ms. Экспорт 1 физической попытки, 0 observations, 1 failed trial; `controller_measurement` отсутствует. Запросы и журналы сохранены, архив и SHA сверены в `06/retained-fault.json`. Пять прежних цепочек PASS. В анализе слот №6 faulted без p95 и SLO. Слот №7 не запускался.
