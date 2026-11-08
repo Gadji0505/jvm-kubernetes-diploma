@@ -1,5 +1,5 @@
 * text=auto eol=lf
-docs/assignment.txt -text
+docs/assignment.txt -text whitespace=cr-at-eol
 *.png binary
 *.jpg binary
 *.pdf binary
