@@ -9,8 +9,9 @@
 1. Введение — [01_intro.md](01_intro.md).
 2. Теоретические основы — [02_theoretical_part.md](02_theoretical_part.md).
 3. Архитектура и алгоритмы — [03_architecture_and_algorithms.md](03_architecture_and_algorithms.md).
-
-Главы экспериментальной оценки и заключения входят в полный ROADMAP; они будут написаны по сохранённым исходным измерениям. Библиография — [06_references.md](06_references.md).
+4. Эксперименты и результаты — [04_experiments_and_results.md](04_experiments_and_results.md).
+5. Заключение, рабочая редакция — [05_conclusion.md](05_conclusion.md).
+6. Список источников — [06_references.md](06_references.md).
 
 ## Обозначения
 

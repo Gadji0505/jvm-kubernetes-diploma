@@ -1,0 +1,21 @@
+ordinal,block,session,warmup_s,cpu_limit_m,environment,outcome,job_uid,phase,fault,p95_ms,p99_ms,audit_sha256,cpu_mean_cores,throttled_fraction,coverage_fraction,oom_kills,restarts,telemetry_maximum_age_s,telemetry_audit_sha256,available_processors,measure_scheduled,measure_started,measure_succeeded,measure_failed,measure_dropped,warmup_scheduled,warmup_started,warmup_succeeded,warmup_failed,warmup_dropped,first_half_p95_ms,last_half_p95_ms,half_difference_last_denominator,half_difference_first_denominator
+1,1,cpu-followup-b1-w160-c2000,160,2000,original,accepted,9f9db509-5223-4fb8-956c-e812015ba80d,slot_audited,,5.4121857999234635,5.761183397668504,0df313dc4f290caa231134bd02e274b4a48e5806526e904ddf1a285a3e8adba2,1.4970885702956662,0.0,1.0,0,0,4.944000005722046,01610c4f3ac44a7172e49b7a9504e9c4db0348b09159753c85e1aa0f1ad246c2,"2,2",48000,48000,48000,0,0,64000,64000,64000,0,0,5.416206549313074,5.407744498522504,0.0015648022558909513,0.0015623574753889091
+2,1,cpu-followup-b1-w640-c1000,640,1000,original,accepted,94e6d1bc-2f51-4b37-abed-7c8cfac0650d,slot_audited,,34.163769000500096,51.102910510096706,6cfc2469b17172976edbd3b4682b285a6267ae08c3ed1fb5daa74e33777bc6cd,1.4613605412083701,0.6959459459459459,1.0,0,0,4.946999788284302,99aeda33eeff1eaa2bfd497ca988df0e420ae340d54d143c59637010502798eb,"1,1",48000,48000,48000,0,0,256000,253962,253900,62,2038,28.53016920111332,38.24914150136891,0.2540964821369325,0.34065596427925593
+3,1,cpu-followup-b1-w640-c2000,640,2000,continuation,accepted,d4bffd92-b7ee-4182-8c57-d187668136cd,slot_audited,,5.397140349938212,5.754293579968502,a6900a380a6cad745b936ce7b5d1eebe239de9f93b1b56eda270cdd92fb66ecd,1.4656795110835616,0.004975124378109453,1.0,0,0,4.233999967575073,6cd740323d8e7b4f0c1b80eb1ee9f9b601019e30ed9007c209a86355d7dbe3bd,"2,2",48000,48000,48000,0,0,256000,255875,255875,0,125,5.392911450000071,5.39880884985422,0.0010923520387849939,0.0010935465766175323
+4,1,cpu-followup-b1-w160-c1000,160,1000,continuation,accepted,e062c751-f41d-4881-a6cc-89f00047dc56,slot_audited,,21.978936399976757,41.57300695990413,f29dcb3e0072455307ef66e9df9f552fcc3077e0e8d497c9301eefef1053fabe,1.4620247872247771,0.5794871794871794,1.0,0,0,2.2170000076293945,db07f49ace8d93ec5a10b4280ad69822e1b7cf961da0069c8f01c5e2353fc86d,"1,1",48000,48000,48000,0,0,64000,62563,62561,2,1437,25.704808149917646,18.31440269997484,0.4035297012417971,0.2875106247375935
+5,2,cpu-followup-b2-w160-c2000,160,2000,continuation,accepted,41070ca1-2191-4d2f-b307-1aa536ebd909,slot_audited,,5.3927187000377685,5.744598739915717,dea91e7f8f54e47eb344c6316f9de93519aeff73a6a5547f9f13875a44bbfe00,1.494660001573645,0.010204081632653062,1.0,0,0,4.408999919891357,def4bcae444ba34394aabc6c61a1fc47a85b0e88fa41e9cd0899e51f2c57eb1c,"2,2",48000,48000,48000,0,0,64000,63105,63056,49,895,5.38510885010659,5.400371099744206,0.002826148306426246,0.0028341580574202663
+6,2,cpu-followup-b2-w640-c1000,640,1000,continuation,faulted,cb4925d4-9346-4b9e-89dc-3b6f830ac60c,job_terminal,ValueError: Incomplete/invalid trial,,,,,,,,,,,,,,,,,,,,,,,,,
+7,2,cpu-followup-b2-w640-c2000,640,2000,continuation,not_started,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8,2,cpu-followup-b2-w160-c1000,160,1000,continuation,not_started,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9,3,cpu-followup-b3-w160-c2000,160,2000,continuation,not_started,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10,3,cpu-followup-b3-w640-c2000,640,2000,continuation,not_started,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11,3,cpu-followup-b3-w640-c1000,640,1000,continuation,not_started,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12,3,cpu-followup-b3-w160-c1000,160,1000,continuation,not_started,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13,4,cpu-followup-b4-w160-c2000,160,2000,continuation,not_started,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14,4,cpu-followup-b4-w640-c1000,640,1000,continuation,not_started,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15,4,cpu-followup-b4-w640-c2000,640,2000,continuation,not_started,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16,4,cpu-followup-b4-w160-c1000,160,1000,continuation,not_started,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17,5,cpu-followup-b5-w160-c2000,160,2000,continuation,not_started,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18,5,cpu-followup-b5-w640-c2000,640,2000,continuation,not_started,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19,5,cpu-followup-b5-w160-c1000,160,1000,continuation,not_started,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20,5,cpu-followup-b5-w640-c1000,640,1000,continuation,not_started,,,,,,,,,,,,,,,,,,,,,,,,,,,,
