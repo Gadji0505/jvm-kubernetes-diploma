@@ -1,0 +1,95 @@
+{
+  "status": "MEASUREMENT_NOT_STARTED_RECOVERY_REQUIRED",
+  "observed_at": 1794139143.524551,
+  "scope": "Allowlisted projection of actual maintenance preflight; runtime mismatch independently measured.",
+  "maintenance_preflight_sha256": "efd8ff9ca45f01277735f3df879707b4bc03f1ab2eed8c5b96f081113213e5d9",
+  "maintenance_status": "PASS_MAINTENANCE_ONLY",
+  "measurement_eligible": false,
+  "baseline": {
+    "xms_mib": 128,
+    "xmx_mib": 512,
+    "cpu_request_m": 500,
+    "cpu_limit_m": 1000,
+    "memory_request_mib": 512,
+    "memory_limit_mib": 1024
+  },
+  "deployment_uid": "e54c279e-5c1e-4399-ba01-fec94cab87f3",
+  "pods": [
+    {
+      "identity": {
+        "name": "jvm-platform-target-68bc45c785-4mxq5",
+        "uid": "3c84ed4c-ae6c-42ac-a652-f77ff03ee665",
+        "jvm_run_id": "3c84ed4c-ae6c-42ac-a652-f77ff03ee665-4f209313-f0f1-4a1a-9bf3-59aa42fe8d22",
+        "container_id": "containerd://811194bf38720ff87443441e1109014a89ddc2422b4afb4cce10a37300f2bd2d"
+      },
+      "restarts": 3,
+      "initial_heap_bytes": 134217728,
+      "maximum_heap_bytes": 536870912,
+      "available_processors": 1,
+      "applied_resources": {
+        "cpu_request_m": 500,
+        "cpu_limit_m": 1000,
+        "memory_request_bytes": 536870912,
+        "memory_limit_bytes": 1073741824
+      }
+    },
+    {
+      "identity": {
+        "name": "jvm-platform-target-68bc45c785-bhzwb",
+        "uid": "5afa9e81-d55f-48af-8ac6-0d9b2f6c063b",
+        "jvm_run_id": "5afa9e81-d55f-48af-8ac6-0d9b2f6c063b-051f767a-049b-4e41-b120-9f877000f03a",
+        "container_id": "containerd://5b55ec49de6a1561e502ee483a0b1fbccbb8c7bb22192cda526a0666e184bbf9"
+      },
+      "restarts": 3,
+      "initial_heap_bytes": 134217728,
+      "maximum_heap_bytes": 536870912,
+      "available_processors": 1,
+      "applied_resources": {
+        "cpu_request_m": 500,
+        "cpu_limit_m": 1000,
+        "memory_request_bytes": 536870912,
+        "memory_limit_bytes": 1073741824
+      }
+    }
+  ],
+  "previous_cohort": [
+    [
+      "3c84ed4c-ae6c-42ac-a652-f77ff03ee665",
+      "containerd://f85a291815326f67beed6cf3e9d79bf5ab11ddfd73fba45e40b4ba38b0567759",
+      "3c84ed4c-ae6c-42ac-a652-f77ff03ee665-f0924989-5eab-4f4e-9d95-8e00ad883aae"
+    ],
+    [
+      "5afa9e81-d55f-48af-8ac6-0d9b2f6c063b",
+      "containerd://9dcfa2fdd10ca889d9aadab294ce9b037d04af8545ed2f2f0a2ba58743597161",
+      "5afa9e81-d55f-48af-8ac6-0d9b2f6c063b-f1263776-5a1e-4174-8c0f-890479c52ce7"
+    ]
+  ],
+  "kernel": {
+    "3c84ed4c-ae6c-42ac-a652-f77ff03ee665": {
+      "cpu_max": "100000 100000\n",
+      "memory_max": "1073741824\n",
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "jar_sha256": "7d6964c3e62e585d6f13e420704d324c2d5afcc980be3f99d3d70ac195ba4350"
+    },
+    "5afa9e81-d55f-48af-8ac6-0d9b2f6c063b": {
+      "cpu_max": "100000 100000\n",
+      "memory_max": "1073741824\n",
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "jar_sha256": "7d6964c3e62e585d6f13e420704d324c2d5afcc980be3f99d3d70ac195ba4350"
+    }
+  },
+  "optimizer_terminal_jobs": 57,
+  "previous_job_uid": "94e6d1bc-2f51-4b37-abed-7c8cfac0650d",
+  "previous_job_outcome": "Complete",
+  "wal_prefix_sha256": "f7b18d4f5cb129cc0d77d5c45889c021e0289825863afd8be8409ba28d0c7dcd",
+  "last_wal_sequence": 21,
+  "seal_sha256": "77303724ff613b96199596eb0b63aa5a3ccbccc80c8e4feef4db06607842b84a",
+  "sealed_source_input_hashes_verified": 117,
+  "recorded_proof_chains_replayed": [
+    1,
+    2
+  ],
+  "recorded_host_dependencies_sha256": "f001586eb2f90e0cb2a09a078a6468598cc731b0131cd5101e64f15568c5d2ae",
+  "bundled_host_dependencies_sha256": "a8ca54c115b4280ad6c7c619015d62310c06b27535e838462a3f33251a08621c",
+  "isolated_wheel_replay_host_dependencies_sha256": "067ec2c8b6449791841afbfed5e89315bc3ee5a8e0213e8b5f15f7b920aabd6a"
+}
