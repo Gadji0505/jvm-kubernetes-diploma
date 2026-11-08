@@ -1,0 +1,28 @@
+{
+  "runtime": {
+    "aiohttp": "3.14.5",
+    "blas_num_threads": "1",
+    "build_provenance_sha256": "b1a6e1896585cd61f738b18c68b981b9072076d7acfeba506e695280a228f163",
+    "dependencies_sha256": "2fde2a1bf25613c85adde30008934d762119ea276c8cf075eaf05f57cf84f332",
+    "engine_version": "0.1.0",
+    "libc": [
+      "glibc",
+      "2.36"
+    ],
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "python": "3.12.14",
+    "source_sha256": "9793d84628e73f87bd9277ef1d68127ba85489e378acfaef1a843372ea2dbd8b",
+    "system": "Linux"
+  },
+  "controller_http_tests": 37,
+  "original_runtime_gate_tests": 12,
+  "scope": "Local build and offline checks. No kind import or traffic.",
+  "image_tag": "jvm-opt-optimizer:timing-bracket-candidate",
+  "linux_clock_tests": 3,
+  "image_id": "sha256:29fb8da060bef75baffc892193e76c31dc1905281f14831aaf65cb8a05ffd965",
+  "status": "PASS_OFFLINE_CANDIDATE_ONLY",
+  "source_matches_host": true,
+  "candidate_unit_tests": 340,
+  "config_sha256": "a153732ca7be1cbcc65507cee5d08a55114e8e1433266a2bde8d01d44fbcf78b"
+}

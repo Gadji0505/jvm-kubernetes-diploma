@@ -70,6 +70,41 @@ class LoadSummary:
     peak_inflight: int
 
 
+@dataclass(frozen=True, slots=True)
+class ClockSample:
+    """An epoch reading bounded by two reads of the same monotonic clock."""
+
+    wall: float
+    monotonic_before: float
+    monotonic_after: float
+
+    def __post_init__(self) -> None:
+        finite("wall clock", self.wall)
+        finite("monotonic clock before", self.monotonic_before, -float("inf"))
+        finite("monotonic clock after", self.monotonic_after, self.monotonic_before)
+
+    @classmethod
+    def capture(cls) -> ClockSample:
+        before = time.perf_counter()
+        return cls(time.time(), before, time.perf_counter())
+
+    @property
+    def monotonic(self) -> float:
+        return self.monotonic_before + (self.monotonic_after - self.monotonic_before) / 2
+
+    def project(self, monotonic: float) -> float:
+        return self.wall + (monotonic - self.monotonic)
+
+    def offset_change_bound(self, after: ClockSample) -> float:
+        """Bound the observed endpoint offset change including read uncertainty."""
+        if after.monotonic_before < self.monotonic_after:
+            raise ValueError("Clock samples overlap or are reversed")
+        epoch_delta = after.wall - self.wall
+        min_delta = after.monotonic_before - self.monotonic_after
+        max_delta = after.monotonic_after - self.monotonic_before
+        return max(abs(epoch_delta - min_delta), abs(epoch_delta - max_delta))
+
+
 class _Accumulator:
     def __init__(self, phase: str, output: TextIO, wall_start: float,
                  monotonic_start: float, duration: float) -> None:
@@ -80,7 +115,7 @@ class _Accumulator:
         self.peak_inflight = 0
 
     def wall(self, monotonic: float) -> float:
-        return self.wall_start + monotonic - self.monotonic_start
+        return self.wall_start + (monotonic - self.monotonic_start)
 
     def record(self, sample: RequestSample) -> None:
         self.scheduled += 1
@@ -110,9 +145,9 @@ class _Accumulator:
 
 async def _run_phase(session: aiohttp.ClientSession, endpoint: str, stages: Sequence[TrafficStage],
                      options: RunnerOptions, phase: str, output: TextIO,
-                     timeline: tuple[float, float]) -> LoadSummary:
+                     timeline: ClockSample) -> LoadSummary:
     clock = time.perf_counter()
-    wall = timeline[0] + clock - timeline[1]
+    wall = timeline.project(clock)
     duration = sum(s.duration_s for s in stages)
     accumulator = _Accumulator(phase, output, wall, clock, duration)
     active: set[asyncio.Task[None]] = set()
@@ -169,7 +204,8 @@ async def _run_phase(session: aiohttp.ClientSession, endpoint: str, stages: Sequ
 
 
 async def run_load(base_url: str, stages: Sequence[TrafficStage], options: RunnerOptions,
-                   raw_log: Path, warmup_s: float = 5.0) -> tuple[LoadSummary | None, LoadSummary]:
+                   raw_log: Path, warmup_s: float = 5.0, *,
+                   clock: ClockSample | None = None) -> tuple[LoadSummary | None, LoadSummary]:
     parsed = urlsplit(base_url)
     if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password:
         raise ValueError("Base URL must be HTTP(S) without embedded credentials")
@@ -184,10 +220,10 @@ async def run_load(base_url: str, stages: Sequence[TrafficStage], options: Runne
     raw_log.parent.mkdir(parents=True, exist_ok=True)
     timeout = aiohttp.ClientTimeout(total=options.timeout_s, ceil_threshold=float("inf"))
     with raw_log.open("x", encoding="utf-8", newline="\n") as output:
-        timeline = (time.time(), time.perf_counter())
+        timeline = clock if clock is not None else ClockSample.capture()
         output.write(json.dumps({"kind": "header", "schema": 1, "options": asdict(options),
                                  "stages": [asdict(s) for s in stages], "warmup_s": warmup_s,
-                                 "wall_anchor": timeline[0]}, allow_nan=False) + "\n")
+                                 "wall_anchor": timeline.wall}, allow_nan=False) + "\n")
         try:
             connector = aiohttp.TCPConnector(limit=options.concurrency)
             async with aiohttp.ClientSession(connector=connector, timeout=timeout, trust_env=False,

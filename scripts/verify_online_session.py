@@ -17,7 +17,9 @@ from jvm_optimizer.configuration import (DirectRunConfiguration, execution_confi
     load_configuration, make_optimizer)
 from jvm_optimizer.journal import Journal
 from jvm_optimizer.memory_events import MemoryEvents
+from jvm_optimizer.telemetry import traffic_runtime_bounds
 from jvm_optimizer.trials import TrialLedger
+from jvm_load.runner import ClockSample
 
 
 def quantile(values: list[float], probability: float) -> float:
@@ -118,8 +120,6 @@ def main() -> None:
                 assert raw[-1]['measured'] == event['load']
                 assert measurement['latency_p95_ms'] == event['load']['p95_ms']
                 before, after = event['runtime_before'], event['runtime_after']
-                assert before['completed_at'] <= event['load']['started_at']
-                assert after['started_at'] >= event['load']['drain_end_at']
                 assert [value['identity'] for value in before['pods']] == [value['identity'] for value in after['pods']]
                 kills = sum(MemoryEvents.from_dict(old['memory_events']).delta(MemoryEvents.from_dict(new['memory_events']))
                             for old, new in zip(before['pods'], after['pods'], strict=True))
@@ -128,8 +128,18 @@ def main() -> None:
                 route_before, route_after = event['route_before'], event['route_after']
                 assert set(route_before) == set(route_after) == {'service', 'slices', 'endpoints', 'loopback_proxy', 'observed_at'}
                 assert all(route_before[key] == route_after[key] for key in route_before if key != 'observed_at')
-                assert route_before['observed_at'] <= event['load']['started_at']
-                assert route_after['observed_at'] >= event['load']['drain_end_at']
+                lower = max(before['completed_at'], route_before['observed_at'])
+                upper = min(after['started_at'], route_after['observed_at'])
+                if 'traffic_clock' in event:
+                    clocks = event['traffic_clock']
+                    assert set(clocks) == {'before', 'after'}
+                    start, end = (ClockSample(**clocks[key]) for key in ('before', 'after'))
+                    assert lower <= start.wall == raw[0]['wall_anchor'] and end.wall <= upper
+                    lower, upper = traffic_runtime_bounds(start, end, config.window)
+                    assert lower == event['report']['runtime']['observed_before']
+                    assert upper == event['report']['runtime']['observed_after']
+                assert lower <= event['load']['started_at']
+                assert event['load']['drain_end_at'] <= upper
                 assert route_before['loopback_proxy'] is False
                 item.update({'measurement': measurement, 'traffic': phases,
                     'complete_steps': event['report']['complete_steps'], 'expected_steps': event['report']['expected_steps']})

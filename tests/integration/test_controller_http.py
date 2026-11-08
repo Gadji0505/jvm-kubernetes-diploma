@@ -373,6 +373,14 @@ class ControllerHttpTests(ControllerFixture):
             log = self.scratch / 'requests' / f'trial-{record.proposal.trial_id}-{record.operation_id}.requests.jsonl'
             items = [json.loads(line) for line in log.read_text(encoding='utf-8').splitlines()]
             self.assertEqual('summary', items[-1]['kind'])
+            event = next(event for event in controller.operations.events
+                         if event['kind'] == 'controller_measurement' and event['operation_id'] == record.operation_id)
+            clocks = event['traffic_clock']
+            runtime = event['report']['runtime']
+            self.assertEqual(items[0]['wall_anchor'], clocks['before']['wall'])
+            self.assertEqual(items[-1]['measured'], event['load'])
+            self.assertLessEqual(runtime['observed_before'], event['load']['started_at'])
+            self.assertLessEqual(event['load']['drain_end_at'], runtime['observed_after'])
         self.assertEqual(self.controller._expected_safe(), await self.current())
 
 

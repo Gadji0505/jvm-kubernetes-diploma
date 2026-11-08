@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from typing import Mapping
 from uuid import UUID
 
-from jvm_load.runner import LoadSummary
+from jvm_load.runner import ClockSample, LoadSummary
 from .domain import Measurement, finite, integer
 from .prometheus import PrometheusClient, QueryResult
 
@@ -115,6 +115,19 @@ class WindowPolicy:
         integer("rate window", self.rate_window_s)
         if self.alignment_tolerance_s >= self.step_s / 2:
             raise ValueError("Timestamp alignment tolerance must be less than half a step")
+
+    @property
+    def clock_offset_budget_s(self) -> float:
+        """Budget at most a quarter of one grid step and never above 50 ms."""
+        return min(self.step_s / 4, 0.05)
+
+
+def traffic_runtime_bounds(start: ClockSample, end: ClockSample, policy: WindowPolicy) -> tuple[float, float]:
+    offset_bound = start.offset_change_bound(end)
+    if offset_bound > policy.clock_offset_budget_s:
+        raise TelemetryError(f"Traffic clock offset change bound {offset_bound:.9f}s exceeds "
+                             f"{policy.clock_offset_budget_s:.9f}s")
+    return start.wall, start.project(end.monotonic_before)
 
 
 @dataclass(frozen=True, slots=True)
