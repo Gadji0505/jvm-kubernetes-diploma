@@ -2,6 +2,8 @@
 
 ## Возобновление 2026-11-08
 
+CHECKPOINT live-проверки: ветка `codex/timing-bracket-repair` на origin **1939f6f**. Кандидат закреплён на трёх узлах. Отдельный Job **299968d3-6be1-48dc-a295-abc169a705a2** Complete, 1200/1200 measured, p95 5.864ms, часы/журналы/фактическая JVM подтверждены. Объекты оставшихся слотов №7–20 прошли 28 server dry-run, ConfigMap и параметры сохранены, изменён только digest Job image. NEXT в worktree исправления: `docs/timing-bracket-repair.md` и план `docs/evidence/phase-7-cpu-followup-timing-suffix-plan.json`. Реализовать отдельный журнал с неизменным префиксом и сохранённым отказом №6, валидировать новые runtime inputs, опубликовать seal до запуска №7. Исходный WAL seq 61 сохранён.
+
 CHECKPOINT исправления: отдельная ветка `codex/timing-bracket-repair` в worktree `artifacts/runtime/timing-bracket-repair`, origin commit **95e9ce8**. Контролируемая регрессия, 340 unit, 37 HTTP, strict Pyright и 3 Linux clock tests прошли. Старые runtime guards прошли 12 тестов отдельно на текущей исходной ветке. Образ-кандидат `jvm-opt-optimizer:timing-bracket-candidate`, local image ID `sha256:29fb8da060bef75baffc892193e76c31dc1905281f14831aaf65cb8a05ffd965`, source SHA совпал. NEXT: рабочая копия исправления, `docs/timing-bracket-repair.md`, функциональный опыт в kind с новым pinned образом и затем отдельный seal для слотов 7–20. Текущая ветка хранит исходный WAL и seal. Слот №6 остаётся с ошибкой и без принятой метрики.
 
 START академического шага во время слота №6: подготовить рабочее заключение по проверенным результатам разработки и калибровки, обновить оглавление и связать формулировки с материалами защиты. Проверку фундамента выполнить после измерения.
