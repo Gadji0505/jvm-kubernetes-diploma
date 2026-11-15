@@ -40,3 +40,6 @@ coursework_*_extracted.txt
 !docs/evidence/phase-7-cpu-followup/**/*.log
 # Redundant restored copies are regenerated from the retained archive.
 docs/evidence/phase-7-cpu-followup/*/archive/rehydrated/
+!docs/evidence/phase-7-cpu-followup-timing-suffix/**/*.log
+docs/evidence/phase-7-cpu-followup-timing-suffix/*.jsonl.lock
+docs/evidence/phase-7-cpu-followup-timing-suffix/*/archive/rehydrated/

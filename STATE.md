@@ -2,6 +2,10 @@
 
 ## Возобновление 2026-11-08
 
+START журнала слотов №7–20: реализовать отдельный WAL, проверить негативные переходы и неизменный отказ №6, привязать новый образ и оператор к допуску до измерения. Работать в `codex/timing-bracket-repair`.
+
+RESULT: `recovery.timing_suffix` использует отдельный WAL, наследует все проверки жизненного цикла и принимает только №7 как первый новый слот. Исходный WAL seq 61 и failure state №6 побайтно сохранены. Проверки replay, выбора слота, запрета повторного UID, исторического аудита и структуры: 12 PASS. Strict Pyright 0. Seal `7412915b0fa9efa74a4fb39a6a3c0da0d217f34161f7e384c7e6c5b63b7d713a` фиксирует 125 файлов, runtime, три CRI и текущую capacity; фактическая команда завершилась TIMING_SUFFIX_SEALED_NO_MEASUREMENT. Данные прежних пяти аудитов и архив недопустимого №6 повторно проверены. NEXT: commit/push, затем `recovery.timing_suffix run` из этого worktree. Слот №7 — `cpu-followup-b2-w640-c2000`, 640s/2000m/120s.
+
 START функциональной проверки Linux-образа: сверить idle стенд и WAL, импортировать ранее проверенный локальный образ, проверить digest на трёх узлах. Выполнить отдельную static B1 проверку на действующей конфигурации, вне 20 слотов, с проверкой clock journal и исходного WAL.
 
 RESULT functional probe: pinned CRI на трёх узлах, preflight/dry-run PASS. Job `jvm-opt-timing-bracket-probe` UID **299968d3-6be1-48dc-a295-abc169a705a2**, Complete, observer **93805** exit 0. 20 RPS, 40s/60s, B1, 1200/1200 measured, p95 5.864ms, clock offset bound 5.351ms, projected post-drain margin 10.390ms, exit 0/restarts 0. Replay/counters/actual target PASS; первый WAL по-прежнему заканчивается seq 61. Функциональный Job не относится к 20 калибровочным слотам. [Доказательство](docs/evidence/timing-bracket-live-probe/proof.json).

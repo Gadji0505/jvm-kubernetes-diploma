@@ -160,7 +160,9 @@ def cached_primary(directory: Path, prepared: StudySlot, ledger: StudyExecutionL
     return proof
 
 
-def primary_audit(prepared: StudySlot, directory: Path, ledger: StudyExecutionLedger) -> dict[str, Any]:
+def primary_audit(prepared: StudySlot, directory: Path, ledger: StudyExecutionLedger, *,
+                  runtime_evidence: Path = RUNTIME, image_provenance: Path = PROVENANCE,
+                  require_clock: bool = False) -> dict[str, Any]:
     state = ledger.current
     require(state is not None and state.phase=='job_terminal' and state.fault is None,'Unfaulted terminal slot required')
     if state is None:
@@ -183,6 +185,10 @@ def primary_audit(prepared: StudySlot, directory: Path, ledger: StudyExecutionLe
     require(len(pod['status']['containerStatuses'])==1,'Unexpected runner containers')
     status = pod['status']['containerStatuses'][0]
     require(status['restartCount']==0,'Runner restarted')
+    if require_clock:
+        image = document(image_provenance.read_bytes())
+        require(status['imageID'] in image['nodes'][pod['spec']['nodeName']]['repo_digests'],
+                'Actual runner image differs from continuation attestation')
     terminated = status['state']['terminated']
     exact_file(directory/'job-pods.json',canonical(pods)+b'\n')
     if not (directory/'job-logs.txt').exists():
@@ -190,8 +196,8 @@ def primary_audit(prepared: StudySlot, directory: Path, ledger: StudyExecutionLe
     export = directory/'session'
     if not export.exists():
         require(not (directory/'export.log').exists(),'Partial export needs explicit diagnosis')
-        run_helper('export_optimizer_stream.py',['--session',state.session,'--output',str(export),'--provenance',str(PROVENANCE)],directory/'export.log')
-    run_helper('verify_online_session.py',[str(export),'--attempts','1','--require-modes','baseline','--runtime-evidence',str(RUNTIME)],
+        run_helper('export_optimizer_stream.py',['--session',state.session,'--output',str(export),'--provenance',str(image_provenance)],directory/'export.log')
+    run_helper('verify_online_session.py',[str(export),'--attempts','1','--require-modes','baseline','--runtime-evidence',str(runtime_evidence)],
         directory/f'raw-audit-{time.time_ns()}.log')
     run_helper('verify_online_target_state.py',[str(export)],directory/f'actual-target-{time.time_ns()}.log')
     exported,verified,actual=(document((export/name).read_bytes()) for name in ('export-manifest.json','verification.json','actual-target.json'))
@@ -204,6 +210,7 @@ def primary_audit(prepared: StudySlot, directory: Path, ledger: StudyExecutionLe
         path=(export/file['path']).resolve()
         require(path.is_relative_to(export.resolve()) and sha(path)==file['sha256'],'Exported bytes changed')
     event=measurement_event(export/'operations.jsonl')
+    require(not require_clock or 'traffic_clock' in event, 'Continuation clock evidence missing')
     with Journal(export/'operations.jsonl') as journal:
         events=journal.events
     starts=[e for e in events if e['kind']=='cli_session_started']
@@ -235,8 +242,11 @@ def primary_audit(prepared: StudySlot, directory: Path, ledger: StudyExecutionLe
     return cached_primary(directory,prepared,ledger)
 
 
-def finish_audit(prepared: StudySlot, directory: Path, ledger: StudyExecutionLedger) -> dict[str, Any]:
-    primary=primary_audit(prepared,directory,ledger)
+def finish_audit(prepared: StudySlot, directory: Path, ledger: StudyExecutionLedger, *,
+                 runtime_evidence: Path = RUNTIME, image_provenance: Path = PROVENANCE,
+                 require_clock: bool = False) -> dict[str, Any]:
+    primary=primary_audit(prepared,directory,ledger,runtime_evidence=runtime_evidence,
+                          image_provenance=image_provenance,require_clock=require_clock)
     telemetry=capture_slot(prepared,directory/'session',directory/'telemetry')
     archived=verify_archive(directory/'session',directory/'archive',prepared.run.session) if (directory/'archive').exists() else archive_session(
         directory/'session',directory/'archive',prepared.run.session)
@@ -251,10 +261,11 @@ def finish_audit(prepared: StudySlot, directory: Path, ledger: StudyExecutionLed
     return proof
 
 
-def prior_checks(state_dir: Path, ledger: StudyExecutionLedger, slots: tuple[StudySlot,...]) -> int:
+def prior_checks(state_dir: Path, ledger: StudyExecutionLedger, slots: tuple[StudySlot,...], *,
+                 first_ordinal: int = 1) -> int:
     rate=300
     for state in ledger.states:
-        if state.phase!='slot_audited':
+        if state.ordinal < first_ordinal or state.phase!='slot_audited':
             continue
         directory=state_dir/f'{state.ordinal:02}'
         proof=document((directory/'audit.json').read_bytes())

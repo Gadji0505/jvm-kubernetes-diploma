@@ -23,4 +23,18 @@
 
 `python -m recovery.timing_suffix_plan` восстанавливает исходные условия №7–20 из bundle с зафиксированными хешами. Новый образ подставляется только в поле контейнера Job, а ConfigMap и остальные поля Job сверяются побайтно после канонической сериализации. Все 28 объектов прошли проверку server dry-run. [План](evidence/phase-7-cpu-followup-timing-suffix-plan.json), [проверка API](evidence/phase-7-cpu-followup-timing-suffix-dry-run.json).
 
-План имеет статус `PREPARED_NOT_EXECUTION_READY`. Следующий шаг — отдельный журнал оставшихся условий, который привязывается к прежнему WAL и отказу №6. Протокол хранит глобальные номера слотов, запрещает повтор Job UID из старого префикса и сохраняет инициализацию, SLO, полный аудит и последовательность запуска.
+План имеет статус `PREPARED_NOT_EXECUTION_READY`. Допуск к запуску хранится отдельно в `phase-7-cpu-followup-timing-suffix-execution-seal.json`. `recovery.timing_suffix` открывает прежний WAL для чтения и сверяет доказательство отказа №6. В новом WAL первый переход относится к слоту №7. Он связывает продолжение с хешем прежнего журнала и не меняет статус №6. Общий валидатор проверяет порядковые номера и уникальность идентификаторов во всех 20 слотах.
+
+Перед публикацией seal проверяются состояние предыдущей когорты, закреплённые образы на трёх узлах, изоляция и вместимость. Для каждой новой попытки действуют исходные два роллаута, SLO и полный аудит. Аудитор нового образа дополнительно проверяет реальные образ и событие часов. При таймауте наблюдения команда возвращает `LIVE_SAME_UID_RESUME`, следующий вызов продолжает тот же Job.
+
+```powershell
+$env:PYTHONUTF8 = '1'
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:PYTHONPATH = '.tools/python;src/optimizer-engine;src/load-generator'
+$studyPython = 'C:/Users/User/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'
+$dockerData = "$env:LOCALAPPDATA/Docker/wsl/disk/docker_data.vhdx"
+& $studyPython -m recovery.timing_suffix seal --docker-storage $dockerData
+& $studyPython -m recovery.timing_suffix run --docker-storage $dockerData --observe-seconds 1200
+```
+
+Команды выполняются из рабочей копии ветки исправления. Первый вызов публикует seal один раз. После него перед запуском сверяется фактическое состояние кластера. Неопределённые попытки создания или наблюдения разбираются по сохранённому UID с помощью `reconcile`; недопустимое измерение требует отдельного разбора.
