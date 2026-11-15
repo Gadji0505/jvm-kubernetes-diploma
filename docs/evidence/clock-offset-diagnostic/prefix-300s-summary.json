@@ -1,0 +1,28 @@
+{
+  "samples": 301,
+  "sha256": "e1bb1e687c0a83cca6198302850141eb7581c36faff32a0fdac336e7441ab6a3",
+  "measurements": {
+    "first": {
+      "endpoint_shift_interval_ms": [
+        -13.298582950028504,
+        -13.295155949890614
+      ],
+      "endpoint_read_uncertainty_ms": 0.0034270001378899906,
+      "maximum_read_width_ms": 0.0056710000535531435,
+      "endpoint_rate_ppm": -44.32289432307211,
+      "maximum_endpoint_line_residual_bound_ms": 2.2836837920129187,
+      "maximum_offset_bound_ms": 13.298760506131657
+    },
+    "narrowest": {
+      "endpoint_shift_interval_ms": [
+        -13.29758290648897,
+        -13.297241906002455
+      ],
+      "endpoint_read_uncertainty_ms": 0.0003410004865145311,
+      "maximum_read_width_ms": 0.0002099995981552638,
+      "endpoint_rate_ppm": -44.32470022210966,
+      "maximum_endpoint_line_residual_bound_ms": 2.282374686672542,
+      "maximum_offset_bound_ms": 13.297781485562155
+    }
+  }
+}

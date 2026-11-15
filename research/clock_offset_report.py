@@ -31,10 +31,19 @@ def main() -> None:
         samples = [ClockSample(**row[key]) for row in rows]
         intervals = [interval(samples[0], sample) for sample in samples[1:]]
         minimum, maximum = intervals[-1]
+        elapsed = samples[-1].monotonic - samples[0].monotonic
+        rate = (minimum + maximum) / (2 * elapsed)
+        residuals = [
+            max(abs(low - predicted), abs(high - predicted))
+            for sample, (low, high) in zip(samples[1:], intervals, strict=True)
+            for predicted in [rate * (sample.monotonic - samples[0].monotonic)]
+        ]
         summary[key] = dict(
             endpoint_shift_interval_ms=[minimum * 1000, maximum * 1000],
             endpoint_read_uncertainty_ms=(maximum - minimum) * 1000,
             maximum_read_width_ms=max(s.monotonic_after - s.monotonic_before for s in samples) * 1000,
+            endpoint_rate_ppm=rate * 1_000_000,
+            maximum_endpoint_line_residual_bound_ms=max(residuals) * 1000,
             maximum_offset_bound_ms=max(max(abs(low), abs(high)) for low, high in intervals) * 1000)
     print(json.dumps(dict(samples=len(rows), sha256=hashlib.sha256(raw).hexdigest(),
                           measurements=summary), indent=2, allow_nan=False))
