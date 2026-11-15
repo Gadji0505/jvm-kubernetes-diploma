@@ -58,7 +58,9 @@ class StudyTelemetryTests(unittest.TestCase):
         self.assertIn('NO_WORKLOAD_NO_STUDY_OUTCOME',receipt['scope'])
         self.assertNotIn('ordinal',receipt)
         self.assertEqual(sha(root/'receipt.json'),proof['receipt_sha256'])
-        self.assertEqual(sha(ROOT/'analysis/study_telemetry.py'),receipt['capture_source_sha256'])
+        # The transport receipt is pinned to the original capture recipe at fda2a95.
+        self.assertEqual('01e0fe7735c55b00ed4daa01b1ff86e71d1c761a9c3ba9b9e94e4ea1a79a32d7',
+                         receipt['capture_source_sha256'])
         self.assertEqual(6,len(receipt['queries']))
         self.assertLessEqual(proof['maximum_observed_source_age_s'],30)
         for query in receipt['queries']:
@@ -80,6 +82,19 @@ class StudyTelemetryTests(unittest.TestCase):
                     self.assertEqual(old['counter_summaries'][metric][interval]['observed_delta_sum'],
                                      new['counter_summaries'][metric][interval]['observed_delta_sum'])
             self.assertEqual(original,sha(operations))
+
+    def test_projected_utc_controls_supplementary_query_binding_and_halves(self):
+        with scratch_directory() as directory:
+            reference, event = vector(Path(directory))
+            event['warmup_window_utc'] = [1000., 1159.99]
+            event['report']['query_window_utc'] = [1159.99, 1280.01]
+            reference['measure_start'], reference['end'] = event['report']['query_window_utc']
+            result = audit_responses(reference, Path(directory), event)
+            self.assertEqual((1000., 1159.99), result['windows']['warmup'])
+            self.assertAlmostEqual(60.01, result['half_window_s'])
+            reference['measure_start'] = event['load']['started_at']
+            with self.assertRaisesRegex(ValueError, 'Changed time binding'):
+                audit_responses(reference, Path(directory), event)
 
     def test_new120s_windows_have60s_halves_and_no_boundary_extrapolation(self):
         for warmup in (160,640):

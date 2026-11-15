@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from jvm_load.runner import ClockSample
-from research.clock_projection import fit_projection
+from jvm_load.clock_projection import fit_projection
 
 
 class ClockProjectionTests(unittest.TestCase):
@@ -14,6 +14,7 @@ class ClockProjectionTests(unittest.TestCase):
             samples = [ClockSample(1000 + t * rate, t, t) for t in (0, 500, 1000)]
             projection = fit_projection(samples, max_gap_s=500, residual_budget_s=.001)
             self.assertAlmostEqual(projection.to_utc(750), 1000 + 750 * rate)
+            self.assertAlmostEqual(projection.traffic_time_to_utc(1750), 1000 + 750 * rate)
             with self.assertRaisesRegex(ValueError, 'bracketed'):
                 projection.to_utc(1001)
 

@@ -19,6 +19,7 @@ from jvm_optimizer.journal import Journal
 from jvm_optimizer.memory_events import MemoryEvents
 from jvm_optimizer.telemetry import traffic_runtime_bounds
 from jvm_optimizer.trials import TrialLedger
+from jvm_load.clock_projection import MAX_SAMPLE_GAP_S, fit_projection
 from jvm_load.runner import ClockSample
 
 
@@ -151,7 +152,20 @@ def main() -> None:
                     assert set(clocks) == {'before', 'after'}
                     start, end = (ClockSample(**clocks[key]) for key in ('before', 'after'))
                     assert lower <= start.wall == raw[0]['wall_anchor'] and end.wall <= upper
-                    lower, upper = traffic_runtime_bounds(start, end, config.window)
+                    query_window = event['report'].get('query_window_utc')
+                    if query_window is None:
+                        lower, upper = traffic_runtime_bounds(start, end, config.window)
+                    else:
+                        evidence = clock_by_operation[record.operation_id]
+                        samples = [start, *(ClockSample(**reading) for reading in evidence['intermediate_clocks']), end]
+                        projection = fit_projection(samples, max_gap_s=MAX_SAMPLE_GAP_S,
+                                                    residual_budget_s=config.window.clock_offset_budget_s)
+                        project = projection.traffic_time_to_utc
+                        assert query_window == [project(event['load'][key]) for key in ('started_at', 'offered_end_at')]
+                        warmup = event['warmup']
+                        assert event['warmup_window_utc'] == (
+                            [project(warmup[key]) for key in ('started_at', 'offered_end_at')] if warmup else None)
+                        lower, upper = start.wall, start.project(end.monotonic_before)
                     assert lower == event['report']['runtime']['observed_before']
                     assert upper == event['report']['runtime']['observed_after']
                 assert lower <= event['load']['started_at']

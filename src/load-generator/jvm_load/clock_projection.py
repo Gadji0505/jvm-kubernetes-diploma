@@ -5,7 +5,9 @@ import math
 from dataclasses import dataclass
 from typing import Sequence
 
-from jvm_load.runner import ClockSample
+from .runner import ClockSample
+
+MAX_SAMPLE_GAP_S = 2.0
 
 
 @dataclass(frozen=True, slots=True)
@@ -19,6 +21,10 @@ class ClockProjection:
         if not self.start.monotonic <= monotonic <= self.end.monotonic:
             raise ValueError('UTC projection requires a bracketed monotonic timestamp')
         return self.start.wall + (monotonic - self.start.monotonic) * self.rate
+
+    def traffic_time_to_utc(self, timestamp: float) -> float:
+        """Convert the load generator's epoch-anchored monotonic timeline."""
+        return self.to_utc(self.start.monotonic + (timestamp - self.start.wall))
 
 
 def fit_projection(samples: Sequence[ClockSample], *, max_gap_s: float,

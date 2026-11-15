@@ -68,13 +68,25 @@ def capture_queries(reference: dict[str, Any], directory: Path) -> dict[str, Any
     return receipt
 
 
+def phase_windows_utc(event: dict[str, Any]) -> tuple[float, float, float, float]:
+    measured = event['report'].get('query_window_utc')
+    if measured is None:
+        warmup = event['warmup']
+        load = event['load']
+        return (stamp(warmup['started_at']), stamp(warmup['offered_end_at']),
+                stamp(load['started_at']), stamp(load['offered_end_at']))
+    start, warm_end = map(stamp, event['warmup_window_utc'])
+    measure, end = map(stamp, measured)
+    return start, warm_end, measure, end
+
+
 def audit_responses(reference: dict[str, Any], directory: Path, event: dict[str, Any],
                     *, max_age_s: float = 30.0) -> dict[str, Any]:
     """Counter source timestamps, scope and phase geometry; no rate extrapolation."""
     start, end, measure = stamp(reference['start']), stamp(reference['end']), stamp(reference['measure_start'])
-    warm_end = stamp(event['warmup']['offered_end_at'])
-    require(start == stamp(event['warmup']['started_at']) < warm_end <= measure < end
-            and end == stamp(event['load']['offered_end_at']) and measure == stamp(event['load']['started_at'])
+    expected_start, warm_end, expected_measure, expected_end = phase_windows_utc(event)
+    require(start == expected_start < warm_end <= measure < end
+            and end == expected_end and measure == expected_measure
             and reference['step'] == 5, 'Changed time binding')
     require(type(max_age_s) in (int, float) and math.isfinite(max_age_s) and 0 < max_age_s <= 30, 'Invalid freshness budget')
     pods = event['report']['scope']['pods']
@@ -182,9 +194,10 @@ def capture_slot(prepared: StudySlot, session: Path, directory: Path) -> dict[st
             and load['offered_end_at'] - load['started_at'] == 120
             and warmup['scheduled'] == prepared.run.warmup_s * 400 and load['scheduled'] == 48000, 'Frozen traffic geometry differs')
     scope = event['report']['scope']['pods']
+    start, _, measure, end = phase_windows_utc(event)
     reference = dict(ordinal=prepared.ordinal, session=prepared.run.session, archive_sha256=prepared.archive_sha256,
         operations_sha256=sha(operations), policy_sha256=sha(session / 'configuration.json'),
-        start=warmup['started_at'], end=load['offered_end_at'], measure_start=load['started_at'], step=5,
+        start=start, end=end, measure_start=measure, step=5,
         pods=[p['name'] for p in scope], jvm_run_ids=[p['jvm_run_id'] for p in scope])
     if directory.exists():
         receipt = document((directory / 'receipt.json').read_bytes())  # Missing/partial receipt is a stop, not a new query.

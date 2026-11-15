@@ -381,6 +381,16 @@ class ControllerHttpTests(ControllerFixture):
                         and event['operation_id'] == record.operation_id]
             self.assertEqual(1, len(evidence))
             self.assertEqual(clocks, evidence[0]['traffic_clock'])
+            anchors = [clocks['before'], clocks['after']]
+            before_mid, after_mid = [
+                reading['monotonic_before'] + (reading['monotonic_after'] - reading['monotonic_before']) / 2
+                for reading in anchors]
+            rate = (anchors[1]['wall'] - anchors[0]['wall']) / (after_mid - before_mid)
+            for phase, window in (('load', event['report']['query_window_utc']),
+                                  ('warmup', event['warmup_window_utc'])):
+                for boundary, actual in zip(('started_at', 'offered_end_at'), window, strict=True):
+                    expected = anchors[0]['wall'] + (event[phase][boundary] - anchors[0]['wall']) * rate
+                    self.assertAlmostEqual(expected, actual, places=6)
             runtime = event['report']['runtime']
             self.assertEqual(items[0]['wall_anchor'], clocks['before']['wall'])
             self.assertEqual(items[-1]['measured'], event['load'])
@@ -434,10 +444,8 @@ class ControllerHttpTests(ControllerFixture):
 
     async def test_clock_rejection_preserves_raw_clock_evidence(self):
         from unittest.mock import patch
-        from jvm_optimizer.telemetry import TelemetryError
-
         controller = await self.make_controller()
-        with patch('jvm_optimizer.controller.traffic_runtime_bounds', side_effect=TelemetryError('clock rejected')):
+        with patch('jvm_optimizer.controller.fit_projection', side_effect=ValueError('clock rejected')):
             with self.assertRaises(BaselineRejected):
                 await controller.run([1])
         events = controller.operations.events

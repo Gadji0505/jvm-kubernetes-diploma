@@ -10,6 +10,7 @@ from typing import Literal, Sequence, cast
 from urllib.parse import urlsplit
 from uuid import uuid4
 
+from jvm_load.clock_projection import MAX_SAMPLE_GAP_S, fit_projection
 from jvm_load.runner import ClockSample, RunnerOptions, run_load
 from jvm_load.schedule import TrafficStage
 
@@ -24,7 +25,7 @@ from .optimizer import TrialOptimizer
 from .rollout import RolloutActuator, RolloutPolicy, configured_spec, spec_hash
 from .runtime import EngineRuntime
 from .service_route import ServiceIdentity, ServiceRef, ServiceRouteReader
-from .telemetry import MetricScope, TelemetryCollector, TelemetryError, traffic_runtime_bounds
+from .telemetry import MetricScope, TelemetryCollector, TelemetryError
 from .trials import Route, TrialLedger, TrialRecord
 
 
@@ -40,9 +41,9 @@ class StopRequested(RuntimeError):
     """A graceful stop interrupted traffic; recovery must run before releasing Lease."""
 
 
-async def _sample_traffic_clock(samples: list[ClockSample]) -> None:
+async def _sample_traffic_clock(samples: list[ClockSample], interval_s: float) -> None:
     while True:
-        await asyncio.sleep(1)
+        await asyncio.sleep(interval_s)
         samples.append(min((ClockSample.capture() for _ in range(8)),
                            key=lambda sample: sample.monotonic_after - sample.monotonic_before))
 
@@ -402,11 +403,13 @@ class OnlineController:
         self.ledger.applied(record.operation_id, before.identities, tuple(p.restarts for p in before.pods), before.memory_events)
         self.ledger.measuring(record.operation_id)
         raw_log = self.raw_directory / f"trial-{record.proposal.trial_id}-{record.operation_id}.requests.jsonl"
+        stages = self.program.scaled(scale)
+        traffic_duration_s = self.program.warmup_s + sum(stage.duration_s for stage in stages)
         clock_before = ClockSample.capture()
         intermediate_clocks: list[ClockSample] = []
-        sampler = asyncio.create_task(_sample_traffic_clock(intermediate_clocks))
+        sampler = asyncio.create_task(_sample_traffic_clock(intermediate_clocks, min(1.0, traffic_duration_s / 3)))
         try:
-            warmup, load = await run_load(self.service_url, self.program.scaled(scale), self.program.runner,
+            warmup, load = await run_load(self.service_url, stages, self.program.runner,
                                          raw_log, warmup_s=self.program.warmup_s, clock=clock_before)
         finally:
             clock_after = ClockSample.capture()
@@ -428,14 +431,23 @@ class OnlineController:
         if not (max(before.completed_at, route_before.observed_at) <= clock_before.wall
                 and clock_after.wall <= min(after.started_at, route_after.observed_at)):
             raise TelemetryError("Runtime or route snapshot is outside its local clock boundary")
-        lower, upper = traffic_runtime_bounds(clock_before, clock_after, self.collector.policy)
-        runtime = replace(before.window_to(after), observed_before=lower, observed_after=upper)
-        report = await self.collector.collect(scope, load, runtime)
+        try:
+            projection = fit_projection([clock_before, *intermediate_clocks, clock_after],
+                max_gap_s=MAX_SAMPLE_GAP_S, residual_budget_s=self.collector.policy.clock_offset_budget_s)
+            query_window = (projection.traffic_time_to_utc(load.started_at),
+                            projection.traffic_time_to_utc(load.offered_end_at))
+            warmup_window = ((projection.traffic_time_to_utc(warmup.started_at),
+                              projection.traffic_time_to_utc(warmup.offered_end_at)) if warmup is not None else None)
+        except ValueError as error:
+            raise TelemetryError(f"Traffic UTC projection rejected: {error}") from error
+        runtime = replace(before.window_to(after), observed_before=clock_before.wall,
+                          observed_after=clock_before.project(clock_after.monotonic_before))
+        report = await self.collector.collect(scope, load, runtime, query_window_utc=query_window)
         # Retain raw telemetry and traffic provenance before recording the decision.
         self.operations.append({"kind": "controller_measurement", "operation_id": record.operation_id,
             "raw_log": str(raw_log.resolve()), "warmup": asdict(warmup) if warmup is not None else None,
             "load": asdict(load), "report": asdict(report), "runtime_before": asdict(before), "runtime_after": asdict(after),
-            "traffic_clock": traffic_clock,
+            "traffic_clock": traffic_clock, "warmup_window_utc": warmup_window,
             "route_before": asdict(route_before), "route_after": asdict(route_after)})
         await self._guard(lease)
         self.ledger.decide(record.operation_id, report.measurement)
