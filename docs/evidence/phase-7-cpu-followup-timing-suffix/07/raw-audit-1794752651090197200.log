@@ -1,0 +1,2 @@
+PASS three real journal hash chains/replay, independent raw traffic counts/quantiles, exact kernel delta, route bracket; source files unchanged
+{"attempts": 1, "observations": 0, "failed_trials": 1, "trials": [{"trial": 1, "mode": "baseline", "route": "baseline", "keep_candidate": false}]}

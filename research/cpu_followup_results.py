@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import ExitStack
 import csv
 import io
 import math
@@ -16,6 +17,7 @@ from analysis.study_telemetry import measurement_event
 from analysis.warmup_statistics import ROOT, T95_DF4, percentile, require, sha
 from jvm_optimizer.journal import Journal, canonical
 from recovery.cpu_followup import BOUNDARY, BUNDLE, CONTINUATION, ORIGINAL, STATE, WAL, frozen, prefix_sha
+from recovery.timing_suffix import FIRST, OUTPUT, SEAL, SuffixLedger
 
 
 COUNTS = ('scheduled', 'started', 'succeeded', 'failed', 'dropped')
@@ -108,13 +110,26 @@ def collect() -> dict[str, Any]:
             and binding['archive_sha256'] == sha(BUNDLE)
             and continuation['wal_prefix_sha256'] == prefix_sha(WAL.read_bytes()), 'Recorded provenance differs')
     rows: list[dict[str, Any]] = []
-    with Journal(WAL) as journal:
+    with ExitStack() as stack:
+        journal = stack.enter_context(Journal(WAL))
         ledger = StudyExecutionLedger(journal, binding, contract(slots))
         frozen.prior_checks(STATE, ledger, slots)
+        suffix_wal = OUTPUT / 'execution.jsonl'
+        suffix_sha = None
+        if suffix_wal.is_file():
+            seal = document(SEAL.read_bytes())['static']
+            for relative, digest in seal['files_sha256'].items():
+                path = (ROOT / relative).resolve()
+                require(path.is_relative_to(ROOT) and sha(path) == digest, 'Changed suffix input: ' + relative)
+            suffix = stack.enter_context(Journal(suffix_wal))
+            ledger = SuffixLedger(suffix, ledger, sha(SEAL))
+            frozen.prior_checks(OUTPUT, ledger, slots, first_ordinal=FIRST)
+            suffix_sha = sha(suffix_wal)
         for slot in slots:
             row: dict[str, Any] = dict(ordinal=slot.ordinal, block=slot.run.block, session=slot.run.session,
                 warmup_s=slot.run.warmup_s, cpu_limit_m=slot.run.cpu_limit_m,
-                environment='original' if slot.ordinal <= BOUNDARY else 'continuation',
+                environment=('timing_repair' if suffix_sha is not None and slot.ordinal >= FIRST else
+                             'original' if slot.ordinal <= BOUNDARY else 'continuation'),
                 outcome='not_started')
             rows.append(row)
             if slot.ordinal > len(ledger.states):
@@ -124,8 +139,12 @@ def collect() -> dict[str, Any]:
                        outcome='faulted' if state.fault else 'pending')
             if state.phase != 'slot_audited':
                 continue
-            folder = STATE / f'{slot.ordinal:02}'
-            if slot.ordinal > BOUNDARY:
+            folder = (OUTPUT if slot.ordinal >= FIRST else STATE) / f'{slot.ordinal:02}'
+            if slot.ordinal >= FIRST:
+                receipt = document((folder / 'suffix-binding.json').read_bytes())
+                require(receipt == dict(ordinal=slot.ordinal, session=slot.run.session,
+                                        execution_seal_sha256=sha(SEAL)), 'Timing suffix binding differs')
+            elif slot.ordinal > BOUNDARY:
                 receipt = document((folder / 'continuation-binding.json').read_bytes())
                 require(receipt == dict(ordinal=slot.ordinal, session=slot.run.session,
                                         continuation_seal_sha256=sha(CONTINUATION)), 'Continuation binding differs')
@@ -147,13 +166,15 @@ def collect() -> dict[str, Any]:
             row.update({f'measure_{key}': metrics[key] for key in COUNTS})
             row.update({f'warmup_{key}': warmup[key] for key in COUNTS})
             row.update(half_latency(raw_logs[0], metrics))
-        return dict(scope='Calibration only; before/after interruption within block 1',
+        return dict(scope='Calibration with host interruption in block 1 and timing repair in block 2',
                     audited_runs=sum('audit_sha256' in row for row in rows), planned_runs=len(slots),
                     wal_sha256=sha(WAL), original_seal_sha256=sha(ORIGINAL),
+                    suffix_wal_sha256=suffix_sha, suffix_seal_sha256=sha(SEAL) if suffix_sha is not None else None,
                     continuation_seal_sha256=sha(CONTINUATION), analysis_source_sha256=sha(Path(__file__)),
                     rows=rows, treatments=statistics_by_treatment(rows),
                     contrasts=contrasts(rows, (1, 2, 3, 4, 5)),
-                    sensitivity_without_block_1=contrasts(rows, (2, 3, 4, 5)))
+                    sensitivity_without_block_1=contrasts(rows, (2, 3, 4, 5)),
+                    sensitivity_after_timing_repair=contrasts(rows, (3, 4, 5)))
 
 
 def main() -> None:
