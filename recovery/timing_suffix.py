@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import subprocess
+import tempfile
 import time
 from dataclasses import asdict, replace
 from pathlib import Path
@@ -12,7 +13,7 @@ from analysis import execute_study as study
 from analysis.study_bundle import StudySlot, contract, document, load_slots
 from analysis.study_execution import StudyExecutionLedger
 from analysis.study_files import exact_file
-from analysis.study_initialize import initialize_pair
+from analysis.study_initialize import initialize_pair, run_module
 from analysis.study_preflight import inventory, isolated
 from analysis.study_storage import capacity, verify_archive
 from analysis.warmup_statistics import ROOT, require, sha
@@ -26,7 +27,9 @@ from scripts.warmup_job_control import reconcile, verify_config_map
 
 
 OUTPUT = EVIDENCE / 'phase-7-cpu-followup-timing-suffix'
-SEAL = EVIDENCE / 'phase-7-cpu-followup-timing-suffix-execution-seal.json'
+PREVIOUS_SEAL = EVIDENCE / 'phase-7-cpu-followup-timing-suffix-execution-seal.json'
+MAINTENANCE = EVIDENCE / 'timing-suffix-maintenance-2026-11-15.json'
+SEAL = EVIDENCE / 'phase-7-cpu-followup-timing-suffix-reattested-seal.json'
 DRY_RUN = EVIDENCE / 'phase-7-cpu-followup-timing-suffix-dry-run.json'
 FAULT = STATE / '06/retained-fault.json'
 FIRST = INVALID_ORDINAL + 1
@@ -78,6 +81,7 @@ def inputs() -> tuple[dict[str, Any], tuple[StudySlot, ...], dict[str, Any]]:
     code = sorted(p for directory in ('analysis', 'recovery', 'scripts', 'src/optimizer-engine', 'src/load-generator')
                   for p in (ROOT / directory).rglob('*.py'))
     files = [PLAN, DRY_RUN, WAL, FAULT, BUNDLE, CONTINUATION, IMPORT, OFFLINE, PROBE / 'proof.json',
+             PREVIOUS_SEAL, MAINTENANCE,
              ROOT / 'docs/cpu-followup-protocol.md', ROOT / 'docs/timing-bracket-repair.md',
              EVIDENCE / 'phase-7-cpu-followup-execution-seal.json',
              EVIDENCE / 'phase-6-oom-target-import.json', study.PREREQUISITE,
@@ -112,7 +116,10 @@ def retained_failure(original: StudyExecutionLedger, slot: StudySlot) -> None:
 
 def live_gate(ledger: StudyExecutionLedger, slots: tuple[StudySlot, ...], image: str) -> dict[str, str]:
     isolated(inventory())
-    study.guard_previous_cohort(ledger)
+    if len(ledger.states) == INVALID_ORDINAL:
+        validate_maintenance(slots)
+    else:
+        study.guard_previous_cohort(ledger)
     for slot in slots[len(ledger.states):]:
         require(get('job', study.job_name(slot)) is None and get('configmap', study.config_map_name(slot)) is None,
                 'Future Job or ConfigMap already exists')
@@ -126,6 +133,28 @@ def live_gate(ledger: StudyExecutionLedger, slots: tuple[StudySlot, ...], image:
                 'Pinned runner differs on ' + node)
         checked[node] = current['id']
     return checked
+
+
+def validate_maintenance(slots: tuple[StudySlot, ...]) -> None:
+    expected = document(MAINTENANCE.read_bytes())
+    require(expected['seal_sha256'] == sha(PREVIOUS_SEAL) and expected['historical_wal_sha256'] == sha(WAL)
+            and expected['observed_dependencies_sha256'] == EngineRuntime.discover().dependencies_sha256,
+            'Recorded maintenance provenance differs')
+    with tempfile.TemporaryDirectory(dir=ROOT / 'artifacts/runtime') as temporary:
+        scratch = Path(temporary)
+        previous = scratch / 'previous.json'
+        next_policy = scratch / 'next.json'
+        report = scratch / 'report.json'
+        exact_file(previous, slots[INVALID_ORDINAL - 1].configuration.canonical_bytes)
+        exact_file(next_policy, slots[FIRST - 1].configuration.canonical_bytes)
+        run_module('analysis.study_preflight', ['--policy', str(next_policy), '--expected-policy', str(previous),
+                    '--maintenance', '--report', str(report)], scratch / 'preflight.log')
+        actual = document(report.read_bytes())
+    fields = ('uid', 'container_id', 'restarts')
+    require(actual['status'] == 'PASS_MAINTENANCE_ONLY' and actual['measurement_eligible'] is False
+            and actual['deployment_uid'] == expected['deployment_uid']
+            and sorted(tuple(p[k] for k in fields) for p in actual['pods'])
+            == sorted(tuple(p[k] for k in fields) for p in expected['pods']), 'Maintenance cohort changed')
 
 
 def execute_slot(ledger: SuffixLedger, slot: StudySlot, seconds: int) -> str:
