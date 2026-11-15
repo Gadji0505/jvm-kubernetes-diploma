@@ -7,16 +7,16 @@ import re
 import subprocess
 import tempfile
 import time
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Iterator
 
 from analysis import execute_study as study
-from analysis.study_bundle import contract, document, load_slots
+from analysis.study_bundle import StudySlot, contract, document, load_slots
 from analysis.study_execution import StudyExecutionLedger
 from analysis.study_files import exact_file
-from analysis.study_initialize import run_module
+from analysis.study_initialize import initialize_pair, run_module
 from analysis.study_preflight import inventory, isolated
 from analysis.study_storage import capacity, verify_archive
 from analysis.warmup_statistics import ROOT, require, sha
@@ -25,7 +25,7 @@ from jvm_optimizer.runtime import EngineRuntime
 from recovery.cpu_followup import BUNDLE, CONTINUATION, STATE, WAL
 from recovery.timing_suffix import OUTPUT as PREVIOUS_OUTPUT, SEAL as PREVIOUS_SEAL, SuffixLedger
 from recovery.utc_suffix_plan import DRY_RUN, EVIDENCE, FIRST, PLAN, PROBE, prepare
-from scripts.execute_warmup import get
+from scripts.execute_warmup import get, objects, observe
 from scripts.warmup_execution_ledger import STAGES, State, stamp
 
 OUTPUT = EVIDENCE / 'phase-7-cpu-followup-utc-suffix'
@@ -130,10 +130,10 @@ def prior_rate(history: SuffixLedger) -> int:
     return rate
 
 
-def live_gate() -> dict[str, str]:
+def live_gate(ordinal: int = FIRST) -> dict[str, str]:
     isolated(inventory())
     plan = document(PLAN.read_bytes())
-    for row in plan['slots']:
+    for row in plan['slots'][ordinal - FIRST:]:
         for kind, key in (('configmap', 'config_map'), ('job', 'job')):
             require(get(kind, row[key]['metadata']['name']) is None, 'Future object already exists')
     import_report = document((PROBE / 'image-import.json').read_bytes())
@@ -175,10 +175,85 @@ def seal(docker_storage: Path) -> None:
                                         for path in (cohort, space)})) + b'\n')
 
 
+def execute_slot(ledger: UtcSuffixLedger, slot: StudySlot, predecessor: StudySlot, seconds: int) -> str:
+    state = ledger.current
+    if state is None or state.ordinal != slot.ordinal or state.fault is not None:
+        raise ValueError('Unfaulted active slot required')
+    directory = OUTPUT / f'{slot.ordinal:02}'
+    try:
+        directory.mkdir(exist_ok=True)
+        exact_file(directory / 'suffix-binding.json', canonical(dict(
+            ordinal=slot.ordinal, session=slot.run.session, execution_seal_sha256=sha(SEAL))) + b'\n')
+        if state.phase == 'initialization_requested':
+            initial = OUTPUT / f'initial-input-{slot.ordinal:02}.json'
+            exact_file(initial, predecessor.configuration.canonical_bytes + b'\n')
+            initialize_pair(BUNDLE, slot.ordinal, initial, directory / 'initialization', ledger)
+        state = ledger.current
+        if state is None:
+            raise ValueError('Missing initialized state')
+        if state.phase not in ('job_receipt', 'job_terminal'):
+            objects(slot, directory, ledger)
+        state = ledger.current
+        if state is not None and state.phase == 'job_receipt' and not observe(slot, directory, ledger, seconds):
+            return 'LIVE_SAME_UID_RESUME'
+        study.finish_audit(slot, directory, ledger, runtime_evidence=PROBE / 'runtime-check.json',
+                           image_provenance=PROBE / 'image-import.json', require_clock=True)
+        return 'SLOT_AUDITED'
+    except Exception as error:
+        if ledger.current is not None and ledger.current.fault is None:
+            ledger.record('execution_fault', dict(reason=type(error).__name__ + ': ' + str(error)))
+        raise
+
+
+def run(docker_storage: Path, seconds: int, *, reconcile_only: bool = False) -> str:
+    sealed = document(SEAL.read_bytes())
+    require(canonical(sealed['static']) == canonical(static_recipe()), 'UTC seal or current recipe differs')
+    for name, digest in sealed['receipts_sha256'].items():
+        path = (OUTPUT / name).resolve()
+        require(path.parent == OUTPUT and sha(path) == digest, 'Sealed live receipt changed')
+    plan = document(PLAN.read_bytes())
+    original = load_slots(BUNDLE)
+    slots = (*original[:FIRST - 1], *(replace(slot, job=row['job'], config_map=row['config_map'])
+        for slot, row in zip(original[FIRST - 1:], plan['slots'], strict=True)))
+    with historical_ledger() as history, Journal(OUTPUT / 'execution.jsonl') as journal:
+        ledger = UtcSuffixLedger(journal, history, sha(SEAL))
+        for recorded in ledger.states[FIRST - 1:]:
+            receipt = OUTPUT / f'{recorded.ordinal:02}/suffix-binding.json'
+            if recorded.phase == 'initialization_requested' and not receipt.exists():
+                continue
+            require(document(receipt.read_bytes()) == dict(ordinal=recorded.ordinal, session=recorded.session,
+                    execution_seal_sha256=sha(SEAL)), 'Existing slot belongs to another execution seal')
+        state = ledger.current
+        if state is None:
+            raise ValueError('Missing UTC suffix state')
+        if reconcile_only:
+            require(state.ordinal >= FIRST, 'Historical fault cannot be remediated')
+            study.reconcile_fault(OUTPUT, slots[state.ordinal - 1], ledger)
+            return 'RECONCILED_NO_WRITE'
+        if state.ordinal == FIRST - 1 or state.phase == 'slot_audited':
+            if state.ordinal >= FIRST:
+                require(state.safe_to_continue and state.fault is None, 'Previous slot did not pass audit')
+            ordinal = state.ordinal + 1
+            if ordinal > len(slots):
+                return 'UTC_SUFFIX_AUDITED'
+            require(live_gate(ordinal) == sealed['node_images'], 'Sealed CRI changed')
+            study.guard_previous_cohort(ledger)
+            rate = max(prior_rate(history), study.prior_checks(OUTPUT, ledger, slots, first_ordinal=FIRST))
+            capacity(OUTPUT / f'capacity-{ordinal:02}-{time.time_ns()}.json', docker_storage,
+                     ordinal, observed_bytes_per_arrival=rate)
+            state = ledger.record(STAGES[0], dict(session=slots[ordinal - 1].run.session))
+        return execute_slot(ledger, slots[state.ordinal - 1], original[state.ordinal - 2], seconds)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=('seal',))
+    parser.add_argument('mode', choices=('seal', 'run', 'reconcile'))
     parser.add_argument('--docker-storage', required=True, type=Path)
+    parser.add_argument('--observe-seconds', type=int, default=1200)
     args = parser.parse_args()
-    seal(args.docker_storage)
-    print('UTC_SUFFIX_SEALED_NO_MEASUREMENT', flush=True)
+    require(1 <= args.observe_seconds <= 7200, 'Bounded observation required')
+    if args.mode == 'seal':
+        seal(args.docker_storage)
+        print('UTC_SUFFIX_SEALED_NO_MEASUREMENT', flush=True)
+    else:
+        print(run(args.docker_storage, args.observe_seconds, reconcile_only=args.mode == 'reconcile'), flush=True)
