@@ -139,6 +139,7 @@ class TelemetryReport:
     complete_steps: int
     queries: tuple[tuple[str, str], ...]
     results: tuple[tuple[str, QueryResult], ...]
+    query_window_utc: tuple[float, float] | None = None
 
 
 def histogram_quantile(buckets: Mapping[float, float], q: float) -> float:
@@ -266,13 +267,17 @@ class TelemetryCollector:
         return histogram_quantile(aggregate, 0.99) * 1000
 
     async def collect(self, scope: MetricScope, load: LoadSummary,
-                      runtime: RuntimeWindow) -> TelemetryReport:
+                      runtime: RuntimeWindow, *,
+                      query_window_utc: tuple[float, float] | None = None) -> TelemetryReport:
         runtime.validate(scope, load)
         if load.phase != "measure" or load.p95_ms is None or load.p99_ms is None:
             raise TelemetryError("Completed measured traffic and actual latency samples are required")
-        start, end = load.started_at, load.offered_end_at
-        if end <= start or load.drain_end_at < end:
+        load_start, load_end = load.started_at, load.offered_end_at
+        if load_end <= load_start or load.drain_end_at < load_end:
             raise TelemetryError("Offered and drain window boundaries are inconsistent")
+        start, end = query_window_utc if query_window_utc is not None else (load_start, load_end)
+        if not (math.isfinite(start) and math.isfinite(end) and 0 <= start < end):
+            raise TelemetryError("Prometheus requires finite, ordered UTC boundaries")
         steps = math.floor((end - start) / self.policy.step_s) + 1
         if steps < 2:
             raise TelemetryError("Telemetry window is too short for the query resolution")
@@ -312,7 +317,7 @@ class TelemetryCollector:
             return sum(matrices[name][(p.name, index)] for p in scope.pods)
 
         measurement = Measurement(
-            started_at=start, ended_at=end, scheduled=load.scheduled, started=load.started,
+            started_at=load_start, ended_at=load_end, scheduled=load.scheduled, started=load.started,
             succeeded=load.succeeded, failed=load.failed, dropped=load.dropped,
             latency_p95_ms=load.p95_ms, latency_p99_ms=load.p99_ms,
             cpu_mean_cores=sum(total("cpu", i) for i in complete) / len(complete),
@@ -324,4 +329,4 @@ class TelemetryCollector:
             restarts=runtime.restarts, oom_kills=runtime.oom_kills,
         )
         return TelemetryReport(scope, runtime, measurement, steps, len(complete),
-                               tuple(queries.items()), tuple(results.items()))
+                               tuple(queries.items()), tuple(results.items()), query_window_utc)

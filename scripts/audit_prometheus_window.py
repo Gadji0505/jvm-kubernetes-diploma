@@ -57,6 +57,12 @@ def histogram_p99(buckets: dict[float, float]) -> float:
 def verify(report: dict[str, object], step: float, tolerance: float, max_age: float) -> dict[str, float]:
     measurement = obj(report['measurement'])
     start, end = number(measurement['started_at']), number(measurement['ended_at'])
+    query_window = report.get('query_window_utc')
+    if query_window is not None:
+        left, right = array(query_window)
+        start, end = number(left), number(right)
+        if not 0 <= start < end:
+            raise ValueError('Invalid recorded UTC boundaries')
     steps = math.floor((end - start) / step) + 1
     scope = obj(report['scope'])
     pods = {str(obj(p)['name']): obj(p) for p in array(scope['pods'])}

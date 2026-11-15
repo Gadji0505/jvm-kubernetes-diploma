@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import sys
 import unittest
-from dataclasses import replace
+from dataclasses import asdict, replace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -101,6 +101,21 @@ class TelemetryHttpTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(1, value.coverage_fraction)
         self.assertEqual(3, report.complete_steps)
         self.assertEqual(12, len(report.results))
+
+    async def test_projected_query_boundaries_preserve_load_duration(self) -> None:
+        from scripts.audit_prometheus_window import verify
+
+        load = replace(self.load, started_at=999.9, offered_end_at=1059.9)
+        async with PrometheusClient(self.url) as client:
+            collector = TelemetryCollector(client, self.policy)
+            report = await collector.collect(self.scope, load, self.runtime, query_window_utc=(1000, 1060))
+            with self.assertRaisesRegex(TelemetryError, 'ordered UTC'):
+                await collector.collect(self.scope, load, self.runtime, query_window_utc=(1060, 1000))
+        self.assertEqual((999.9, 1059.9), (report.measurement.started_at, report.measurement.ended_at))
+        self.assertEqual((1000, 1060), report.query_window_utc)
+        self.assertEqual(3, report.complete_steps)
+        import json
+        verify(json.loads(json.dumps(asdict(report))), 30, .002, 15)
 
     async def test_missing_samples_reduce_common_coverage(self) -> None:
         self.mode = "missing_step"
