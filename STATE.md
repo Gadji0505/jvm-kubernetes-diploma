@@ -1,5 +1,7 @@
 # Состояние разработки
 
+LIVE №9. `jvm-opt-cpu-followup-b3-w160-c2000`, UID `c30589b4-9084-480c-adf6-2447c67115f1`, наблюдатель 93588. 400 RPS, прогрев 160 с, измерение 120 с, CPU limit 2000m. Следующий шаг — дождаться terminal audit этого UID и сохранить пакет №9.
+
 RESULT №8. Job UID `683697b0-1926-4c1a-9f18-adc6f560cef9` Complete. Наблюдатель 76032 завершился с кодом 0 и `SLOT_AUDITED`. WAL seq 11 фиксирует `safe_to_continue=true`. При 400 RPS завершились 48 000 из 48 000 запросов, p95 29,579 мс, покрытие Prometheus 100%, OOM и рестарты 0. [Аудит №8](docs/evidence/phase-7-cpu-followup-utc-suffix/08/audit.json). Следующий слот №9: 160 с прогрева, лимит CPU 2000m.
 
 LIVE №8. `jvm-opt-cpu-followup-b2-w160-c1000`, UID `683697b0-1926-4c1a-9f18-adc6f560cef9`, active=1. Свежая когорта прошла инициализацию, WAL seq 9 содержит Job receipt. 400 RPS, прогрев 160 с, измерение 120 с, CPU limit 1000m. Наблюдатель handle 76032. Следующий шаг — дождаться терминального аудита того же UID, затем сохранить весь пакет. При потере наблюдателя сверить UID и продолжить через `recovery.utc_suffix run`.
