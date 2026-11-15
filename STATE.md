@@ -1,5 +1,7 @@
 # Состояние разработки
 
+RESULT №13. UID `e44b6571-b580-4575-aadb-550b64cecfa4`, WAL seq 61: `slot_audited`, `safe_to_continue=true`. 48 000 успешных запросов. Принято 11 из 20, 2 сбоя сохранены. Следующий слот №14.
+
 RESULT №12. UID `36f16bf5-6e19-4c1e-bc80-d2077523d341` Complete, handle 96877 exit 0, WAL seq 51: `slot_audited`, `safe_to_continue=true`. 48 000/48 000 запросов, p95 30,155 мс, покрытие 100%, OOM и рестарты 0. Принято 10 из 20. Далее №13: 160 с прогрева, 120 с измерения, 400 RPS и CPU limit 2000m.
 
 LIVE №12. `jvm-opt-cpu-followup-b3-w160-c1000`, UID `36f16bf5-6e19-4c1e-bc80-d2077523d341`, active=1, WAL seq 49, наблюдатель 96877. 400 RPS, 160 с прогрева и 120 с измерения, CPU limit 1000m. Следующий шаг — наблюдать этот UID до терминального аудита.
