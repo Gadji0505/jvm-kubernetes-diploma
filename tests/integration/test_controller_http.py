@@ -3,7 +3,6 @@ from __future__ import annotations
 import asyncio
 import copy
 import json
-import math
 import sys
 import uuid
 from dataclasses import replace
@@ -24,7 +23,7 @@ from jvm_optimizer.coordination import KubernetesLease
 from jvm_optimizer.domain import Axis, ChangeLimits, SearchSpace
 from jvm_optimizer.objective import SLO
 from jvm_optimizer.online import OnlineOptimizer, OnlineOptions
-from jvm_optimizer.prometheus import ClientOptions, PrometheusClient
+from jvm_optimizer.prometheus import ClientOptions, PrometheusClient, range_grid
 from jvm_optimizer.rollout import RolloutActuator, RolloutPolicy
 from jvm_optimizer.search import SearchOptions
 from jvm_optimizer.service_route import ServiceRef
@@ -69,6 +68,7 @@ class ControllerFixture(protocol.ActuationFixture):
                 roles = self.collector.queries(scope)
                 role = next(k for k, v in roles.items() if v == expression)
                 start, end, step = (float(request.query[k]) for k in ('start', 'end', 'step'))
+                first_ms, interval_ms, steps = range_grid(start, end, step)
                 number = (100 * 1024 ** 2 if role == 'memory' else 50 * 1024 ** 2 if role == 'heap'
                           else 0.05 if role == 'cpu' else 0.01 if role.endswith('_age') else 0.1 if role == 'throttle' else 1)
                 records = []
@@ -76,7 +76,8 @@ class ControllerFixture(protocol.ActuationFixture):
                     labels = {'pod': pod.name}
                     if role == 'identity':
                         labels.update({'pod_uid': pod.uid, 'jvm_run_id': pod.jvm_run_id, 'instance': pod.name + ':8080'})
-                    records.append({'metric': labels, 'values': [[start + i * step, str(number)] for i in range(math.floor((end - start) / step) + 1)]})
+                    values = [[(first_ms + i * interval_ms) / 1000, str(number)] for i in range(steps)]
+                    records.append({'metric': labels, 'values': values})
                 data = {'resultType': 'matrix', 'result': records}
             else:
                 end = float(request.query['time'])

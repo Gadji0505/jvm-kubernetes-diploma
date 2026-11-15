@@ -14,6 +14,21 @@ from .domain import finite, integer
 from .journal import mapping
 
 
+def timestamp_milliseconds(seconds: float) -> int:
+    """Match Prometheus numeric UTC parsing for nonnegative epoch timestamps."""
+    fraction, whole = math.modf(seconds)
+    return int(whole) * 1000 + math.floor(fraction * 1000 + 0.5)
+
+
+def range_grid(start: float, end: float, step: float) -> tuple[int, int, int]:
+    """Return first evaluation, interval, and inclusive point count."""
+    first, last = timestamp_milliseconds(start), timestamp_milliseconds(end)
+    interval = int(step * 1_000_000_000) // 1_000_000
+    if interval < 1 or last < first:
+        raise ValueError("Invalid Prometheus millisecond range grid")
+    return first, interval, (last - first) // interval + 1
+
+
 class PrometheusError(RuntimeError):
     """Query transport, API or data contract failure; never a numeric zero."""
 
@@ -161,7 +176,7 @@ class PrometheusClient:
         for name, number in (("start", start), ("end", end)):
             finite(name, number)
         finite("step", step_s, 1e-9)
-        if end <= start or math.floor((end - start) / step_s) + 1 > self.options.max_range_steps:
+        if end <= start or range_grid(start, end, step_s)[2] > self.options.max_range_steps:
             raise ValueError("Range window or resolution exceeds the allowed query budget")
         params = self._params(expression)
         params.update({"start": str(start), "end": str(end), "step": str(step_s)})

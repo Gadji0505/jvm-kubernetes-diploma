@@ -10,7 +10,7 @@ for directory in (".tools/python", "src/optimizer-engine", "src/load-generator")
     sys.path.insert(0, str(ROOT / directory))
 from aiohttp import web
 from jvm_load.runner import LoadSummary
-from jvm_optimizer.prometheus import PrometheusClient
+from jvm_optimizer.prometheus import PrometheusClient, range_grid
 from jvm_optimizer.telemetry import MetricScope, PodIdentity, RuntimeWindow, TelemetryCollector, TelemetryError, WindowPolicy
 
 
@@ -44,7 +44,8 @@ class TelemetryHttpTests(unittest.IsolatedAsyncioTestCase):
                         if self.mode == "wrong_uid":
                             metric["pod_uid"] = "different-uid"
                     values = []
-                    for step, timestamp in enumerate((1000, 1030, 1060)):
+                    offset = .123 if self.mode == "rounded_utc" else 0
+                    for step, timestamp in enumerate((1000 + offset, 1030 + offset, 1060 + offset)):
                         if self.mode == "missing_step" and role == "memory" and index == 1 and step == 1:
                             continue
                         number = (0.2 if index == 0 else 0.3) if role == "cpu" else 0.1 if role == "throttle" else 1
@@ -63,6 +64,7 @@ class TelemetryHttpTests(unittest.IsolatedAsyncioTestCase):
                 data = {"resultType": "matrix", "result": records}
             else:
                 records = []
+                timestamp = 1060.123 if self.mode == "rounded_utc" else 1060
                 for i, pod in enumerate(self.pods):
                     count = 0 if self.mode == "zero_gc" else (i + 1) * 10
                     if "_bucket" in expression:
@@ -70,9 +72,9 @@ class TelemetryHttpTests(unittest.IsolatedAsyncioTestCase):
                             value = count * proportion
                             if self.mode == "inconsistent_gc" and bound == "+Inf":
                                 value += 1
-                            records.append({"metric": {"pod": pod.name, "le": bound}, "value": [1060, str(value)]})
+                            records.append({"metric": {"pod": pod.name, "le": bound}, "value": [timestamp, str(value)]})
                     elif self.mode != "missing_gc":
-                        records.append({"metric": {"pod": pod.name}, "value": [1060, str(count)]})
+                        records.append({"metric": {"pod": pod.name}, "value": [timestamp, str(count)]})
                 data = {"resultType": "vector", "result": records}
             return web.json_response({"status": "success", "data": data})
 
@@ -116,6 +118,31 @@ class TelemetryHttpTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(3, report.complete_steps)
         import json
         verify(json.loads(json.dumps(asdict(report))), 30, .002, 15)
+
+    async def test_projected_range_counts_rounded_endpoint(self) -> None:
+        import json
+
+        from scripts.audit_prometheus_window import verify
+
+        self.mode = "rounded_utc"
+        async with PrometheusClient(self.url) as client:
+            collector = TelemetryCollector(client, self.policy)
+            report = await collector.collect(self.scope, self.load, self.runtime,
+                                             query_window_utc=(1000.12349, 1060.12301))
+        self.assertEqual(3, report.expected_steps)
+        self.assertEqual(3, report.complete_steps)
+        verify(json.loads(json.dumps(asdict(report))), 30, .002, 15)
+
+    def test_grid_replays_live_prometheus_response(self) -> None:
+        import json
+
+        receipt = ROOT / "docs/evidence/clock-offset-diagnostic/prometheus-millisecond-grid.json"
+        cases = json.loads(receipt.read_bytes())["cases"]
+        self.assertEqual(4, len(cases))
+        for case in cases:
+            first, interval, count = range_grid(float(case["start"]), float(case["end"]), float(case["step"]))
+            timestamps = [timestamp for timestamp, _ in case["response"]["data"]["result"][0]["values"]]
+            self.assertEqual(timestamps, [(first + i * interval) / 1000 for i in range(count)])
 
     async def test_missing_samples_reduce_common_coverage(self) -> None:
         self.mode = "missing_step"

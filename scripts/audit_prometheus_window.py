@@ -63,7 +63,18 @@ def verify(report: dict[str, object], step: float, tolerance: float, max_age: fl
         start, end = number(left), number(right)
         if not 0 <= start < end:
             raise ValueError('Invalid recorded UTC boundaries')
-    steps = math.floor((end - start) / step) + 1
+        def milliseconds(seconds: float) -> int:
+            fraction, whole = math.modf(seconds)
+            return int(whole) * 1000 + math.floor(fraction * 1000 + 0.5)
+
+        first, last = milliseconds(start), milliseconds(end)
+        interval = int(step * 1_000_000_000) // 1_000_000
+        if interval < 1:
+            raise ValueError('Invalid millisecond query step')
+        steps = (last - first) // interval + 1
+        start, end, step = first / 1000, last / 1000, interval / 1000
+    else:
+        steps = math.floor((end - start) / step) + 1
     scope = obj(report['scope'])
     pods = {str(obj(p)['name']): obj(p) for p in array(scope['pods'])}
     if len(pods) != len(array(scope['pods'])) or not pods:

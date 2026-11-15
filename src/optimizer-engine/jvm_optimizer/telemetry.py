@@ -11,7 +11,7 @@ from uuid import UUID
 
 from jvm_load.runner import ClockSample, LoadSummary
 from .domain import Measurement, finite, integer
-from .prometheus import PrometheusClient, QueryResult
+from .prometheus import PrometheusClient, QueryResult, range_grid, timestamp_milliseconds
 
 
 class TelemetryError(RuntimeError):
@@ -197,7 +197,7 @@ class TelemetryCollector:
         }
 
     def _aligned(self, result: QueryResult, scope: MetricScope, start: float,
-                 steps: int, identity: bool = False) -> dict[tuple[str, int], float]:
+                 step: float, steps: int, identity: bool = False) -> dict[tuple[str, int], float]:
         if result.kind != "matrix" or result.warnings or result.infos:
             raise TelemetryError("An unannotated matrix result is required for a measurement window")
         expected = {p.name: p for p in scope.pods}
@@ -211,8 +211,8 @@ class TelemetryCollector:
             if identity and not series.label("instance"):
                 raise TelemetryError("The JVM scrape endpoint instance is missing")
             for sample in series.samples:
-                index = round((sample.timestamp - start) / self.policy.step_s)
-                if not 0 <= index < steps or abs(sample.timestamp - start - index * self.policy.step_s) > self.policy.alignment_tolerance_s:
+                index = round((sample.timestamp - start) / step)
+                if not 0 <= index < steps or abs(sample.timestamp - start - index * step) > self.policy.alignment_tolerance_s:
                     raise TelemetryError("Metric timestamp does not align with the requested query grid")
                 finite("telemetry value", sample.value)
                 key = (pod, index)
@@ -278,13 +278,22 @@ class TelemetryCollector:
         start, end = query_window_utc if query_window_utc is not None else (load_start, load_end)
         if not (math.isfinite(start) and math.isfinite(end) and 0 <= start < end):
             raise TelemetryError("Prometheus requires finite, ordered UTC boundaries")
-        steps = math.floor((end - start) / self.policy.step_s) + 1
+        grid_start, grid_step = start, self.policy.step_s
+        if query_window_utc is not None:
+            first_ms, interval_ms, steps = range_grid(start, end, self.policy.step_s)
+            grid_start, grid_step = first_ms / 1000, interval_ms / 1000
+            last_ms = timestamp_milliseconds(end)
+            gc_at, gc_duration_ms = last_ms / 1000, last_ms - first_ms
+        else:
+            steps = math.floor((end - start) / grid_step) + 1
+            gc_at, gc_duration_ms = end, math.ceil((end - start) * 1000)
         if steps < 2:
             raise TelemetryError("Telemetry window is too short for the query resolution")
         queries = self.queries(scope)
         results_list = await asyncio.gather(*(self.client.query_range(q, start, end, self.policy.step_s) for q in queries.values()))
         results = dict(zip(queries, results_list, strict=True))
-        matrices = {key: self._aligned(value, scope, start, steps, key == "identity") for key, value in results.items()}
+        matrices = {key: self._aligned(value, scope, grid_start, grid_step, steps, key == "identity")
+                    for key, value in results.items()}
         ages = tuple(k for k in matrices if k.endswith("_age"))
         complete: list[int] = []
         seen_ages: list[float] = []
@@ -301,16 +310,16 @@ class TelemetryCollector:
             complete.append(index)
         if not complete:
             raise TelemetryError("No fully attributed, fresh telemetry step exists; missing data cannot be zero")
-        window = f"[{math.ceil((end - start) * 1000)}ms]"
+        window = f"[{gc_duration_ms}ms]"
         gc_query = "sum by(pod)(increase(jvm_gc_pause_seconds_count" + scope.selector(True) + window + "))"
-        gc_result = await self.client.query(gc_query, end)
-        counts = self._pod_values(gc_result, scope, end)
+        gc_result = await self.client.query(gc_query, gc_at)
+        counts = self._pod_values(gc_result, scope, gc_at)
         queries["gc_count"], results["gc_count"] = gc_query, gc_result
         gc_p99 = 0.0
         if sum(counts.values()) > 0:
             bucket_query = "sum by(pod,le)(increase(jvm_gc_pause_seconds_bucket" + scope.selector(True) + window + "))"
-            buckets = await self.client.query(bucket_query, end)
-            gc_p99 = self._gc_quantile(buckets, scope, counts, end)
+            buckets = await self.client.query(bucket_query, gc_at)
+            gc_p99 = self._gc_quantile(buckets, scope, counts, gc_at)
             queries["gc_buckets"], results["gc_buckets"] = bucket_query, buckets
 
         def total(name: str, index: int) -> float:

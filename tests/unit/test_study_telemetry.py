@@ -87,11 +87,11 @@ class StudyTelemetryTests(unittest.TestCase):
         with scratch_directory() as directory:
             reference, event = vector(Path(directory))
             event['warmup_window_utc'] = [1000., 1159.99]
-            event['report']['query_window_utc'] = [1159.99, 1280.01]
+            event['report']['query_window_utc'] = [1159.99, 1279.9999]
             reference['measure_start'], reference['end'] = event['report']['query_window_utc']
             result = audit_responses(reference, Path(directory), event)
             self.assertEqual((1000., 1159.99), result['windows']['warmup'])
-            self.assertAlmostEqual(60.01, result['half_window_s'])
+            self.assertAlmostEqual(60.00495, result['half_window_s'])
             reference['measure_start'] = event['load']['started_at']
             with self.assertRaisesRegex(ValueError, 'Changed time binding'):
                 audit_responses(reference, Path(directory), event)

@@ -23,6 +23,7 @@ from analysis.study_files import exact_file
 from analysis.warmup_statistics import ROOT, require, sha
 from jvm_optimizer.configuration import load_configuration
 from jvm_optimizer.journal import Journal, canonical
+from jvm_optimizer.prometheus import range_grid
 
 
 def query_plan(reference: dict[str, Any]) -> list[tuple[str, str]]:
@@ -107,13 +108,21 @@ def audit_responses(reference: dict[str, Any], directory: Path, event: dict[str,
         require(receipt['series'] == len(raw['data']['result'])
                 and receipt['samples'] == sum(len(s['values']) for s in raw['data']['result']), 'Changed query counts')
         documents[name] = raw
-    values = matrix(documents['values'], start, end)
+    grid_start, grid_end = start, end
+    if event['report'].get('query_window_utc') is not None:
+        first_ms, interval_ms, steps = range_grid(start, end, 5)
+        grid_start = first_ms / 1000
+        # Preserve the inclusive final point when the legacy matrix subtracts floats.
+        grid_end = math.nextafter((first_ms + (steps - 1) * interval_ms) / 1000, math.inf)
+    else:
+        steps = math.floor((end - start) / 5) + 1
+    values = matrix(documents['values'], grid_start, grid_end)
     ages: dict[str, Any] = {}
     for name in METRICS:
-        age_matrix = matrix(documents[name + '-age'], start, end)
+        age_matrix = matrix(documents[name + '-age'], grid_start, grid_end)
         ages[name] = {key(dict(labels)): samples for labels, samples in age_matrix.items()}
         require(len(ages[name]) == len(age_matrix), 'Duplicate age identity')
-    full_grid = set(range(math.floor((end - start) / 5) + 1))
+    full_grid = set(range(steps))
     midpoint = measure + (end - measure) / 2
     windows = dict(warmup=(start, warm_end), measure=(measure, end), first_half=(measure, midpoint), last_half=(midpoint, end))
     seen: dict[str, set[Any]] = {name:set() for name in METRICS}
