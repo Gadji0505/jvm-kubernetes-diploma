@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "job_uid": "7e22d2c9-7b15-40c7-a668-ad418347c454",
+  "warmup": {
+    "actual_start_rps": 400.0,
+    "completion_fraction": 1.0,
+    "drain_end_at": 1794759874.9280455,
+    "dropped": 0,
+    "error_fraction": 0.0,
+    "failed": 0,
+    "goodput_rps": 400.0,
+    "offered_end_at": 1794759874.9232934,
+    "p95_ms": 5.640477050104664,
+    "p99_ms": 6.261428709356099,
+    "peak_inflight": 19,
+    "phase": "warmup",
+    "scheduled": 256000,
+    "started": 256000,
+    "started_at": 1794759234.9232934,
+    "succeeded": 256000
+  },
+  "measured": {
+    "actual_start_rps": 400.0,
+    "completion_fraction": 1.0,
+    "drain_end_at": 1794759995.0958729,
+    "dropped": 0,
+    "error_fraction": 0.0,
+    "failed": 0,
+    "goodput_rps": 400.0,
+    "offered_end_at": 1794759995.092125,
+    "p95_ms": 5.534022850723641,
+    "p99_ms": 5.931337610816266,
+    "peak_inflight": 5,
+    "phase": "measure",
+    "scheduled": 48000,
+    "started": 48000,
+    "started_at": 1794759875.092125,
+    "succeeded": 48000
+  },
+  "measurement_utc": [
+    1794759875.06371,
+    1794759995.0583837
+  ],
+  "warmup_utc": [
+    1794759234.9232934,
+    1794759874.894886
+  ],
+  "samples": 761,
+  "rate": 0.9999556135644255,
+  "residual_bound_s": 0.0012445014510156227,
+  "max_gap_s": 1.029436718999932,
+  "wal_sha_match": true,
+  "audit": {
+    "outcome": {
+      "category": "accepted",
+      "measurement_available": true,
+      "data_valid": true,
+      "slo_feasible": true,
+      "model_resolution": "observation",
+      "reasons": []
+    },
+    "metrics": {
+      "coverage_fraction": 1.0,
+      "cpu_mean_cores": 1.4786157805601923,
+      "dropped": 0,
+      "ended_at": 1794759995.092125,
+      "failed": 0,
+      "gc_pause_p99_ms": 2.088163214285714,
+      "heap_peak_mib": 177.87464904785156,
+      "latency_p95_ms": 5.534022850723641,
+      "latency_p99_ms": 5.931337610816266,
+      "max_staleness_s": 5.516999959945679,
+      "memory_peak_mib": 556.7578125,
+      "oom_kills": 0,
+      "restarts": 0,
+      "scheduled": 48000,
+      "started": 48000,
+      "started_at": 1794759875.092125,
+      "succeeded": 48000,
+      "throttled_fraction": 0.0
+    },
+    "prometheus": {
+      "cpu_mean_cores": 1.4786157805601923,
+      "memory_peak_mib": 556.7578125,
+      "heap_peak_mib": 177.87464904785156,
+      "throttled_fraction": 0.0,
+      "gc_pause_p99_ms": 2.088163214285714,
+      "coverage_fraction": 1.0,
+      "max_staleness_s": 5.516999959945679
+    },
+    "cohort": [
+      [
+        "acf620bd-4136-4d01-87cd-03edc44804ae",
+        "containerd://5d47503a2b9333546580ef01f39952a67bbe30b3f70d78f70f038921e4a69fb4",
+        "acf620bd-4136-4d01-87cd-03edc44804ae-3670a579-6b01-4f43-94b5-27f080b5481d"
+      ],
+      [
+        "bd2eadad-0b7c-4845-bb6d-f2f68e51ac0b",
+        "containerd://13d677025343a22e6baa55d85d0efbb8bc2402e9602986bd807d42baccc216ec",
+        "bd2eadad-0b7c-4845-bb6d-f2f68e51ac0b-61b889fa-b5de-4696-96cf-3a21450bce8c"
+      ]
+    ],
+    "scope": "Measured calibration window; requires generic raw/journal audit separately"
+  }
+}
