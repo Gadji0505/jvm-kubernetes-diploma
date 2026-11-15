@@ -49,6 +49,7 @@ def main() -> None:
     parser.add_argument('--method', required=True, choices=('static', 'random', 'pso', 'bfo', 'hybrid'))
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--report', type=Path, required=True)
+    parser.add_argument('--template', type=Path, help='Use the traffic and strategy of a direct campaign template')
     args = parser.parse_args()
     if args.config.exists() or args.report.exists():
         raise ValueError('New functional campaign files must not overwrite existing evidence')
@@ -112,11 +113,17 @@ def main() -> None:
     prometheus = json.loads(kubectl('-n', 'monitoring', 'get', 'service', 'jvm-monitoring-prometheus', '-o', 'json'))
     endpoints = json.loads(kubectl('-n', 'monitoring', 'get', 'endpointslice', '-l', 'kubernetes.io/service-name=jvm-monitoring-prometheus', '-o', 'json'))
     assert any(endpoint.get('conditions', {}).get('ready', True) for item in endpoints['items'] for endpoint in item['endpoints'])
-    execution = json.loads((ROOT / 'infra/optimizer/functional.json').read_bytes())
+    if args.template is None:
+        execution = json.loads((ROOT / 'infra/optimizer/functional.json').read_bytes())
+        strategy = {'method': args.method, 'total_trials': 6, 'population': 2, 'seed': 17}
+    else:
+        template = json.loads(args.template.read_bytes())
+        if template['schema'] != 2 or template['strategy']['method'] != args.method:
+            raise ValueError('Template must be a direct campaign with the requested method')
+        execution, strategy = template['execution'], template['strategy']
     execution['controller']['baseline'] = configurations[0].to_dict()
-    document = parse_configuration(json.dumps({'schema': 2, 'execution': execution,
-        'strategy': {'method': args.method, 'total_trials': 6, 'population': 2, 'seed': 17}}).encode('utf-8'))
-    report = {'status': 'PASS', 'at': time.time(), 'method': args.method, 'physical_budget': 6,
+    document = parse_configuration(json.dumps({'schema': 2, 'execution': execution, 'strategy': strategy}).encode('utf-8'))
+    report = {'status': 'PASS', 'at': time.time(), 'method': args.method, 'physical_budget': strategy['total_trials'],
         'baseline': configurations[0].to_dict(), 'pods': observations, 'deployment_uid': deployment['metadata']['uid'],
         'service_uid': service['metadata']['uid'], 'prometheus_service_uid': prometheus['metadata']['uid'],
         'config_sha256': hashlib.sha256(document.canonical_bytes).hexdigest(),
@@ -126,7 +133,8 @@ def main() -> None:
     with args.report.open('x', encoding='utf-8', newline='\n') as output:
         json.dump(report, output, indent=2)
         output.write('\n')
-    print('PASS actual baseline', configurations[0].to_dict(), '; new', args.method, 'B6/pop2/40s warmup+60s measure')
+    print('PASS actual baseline', configurations[0].to_dict(), '; new', args.method,
+          'budget', strategy['total_trials'])
 
 
 if __name__ == '__main__':

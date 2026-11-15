@@ -9,7 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 NODES = {'jvm-opt-control-plane', 'jvm-opt-worker', 'jvm-opt-worker2'}
 IMAGES = {'jvm-opt-optimizer:0.1.0-runner', 'jvm-opt-optimizer:0.1.0-direct',
-          'jvm-opt-optimizer:timing-bracket-candidate', 'jvm-opt-target:0.1.0-oom'}
+          'jvm-opt-optimizer:timing-bracket-candidate', 'jvm-opt-optimizer:utc-projection-candidate',
+          'jvm-opt-target:0.1.0-oom'}
 
 
 def command(*args: str) -> str:

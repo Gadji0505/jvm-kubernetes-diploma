@@ -1,0 +1,9 @@
+{
+  "scope": "Functional UTC projection probe outside the study",
+  "created_at": "2026-11-15T16:13:50.6337508Z",
+  "config_sha256": "21fe3ab58d50c294908321623598523a694e7ee41767dafd3c35a0029e6dfd76",
+  "job_plan_sha256": "1e1a90d5c94e905e9fc01fa2cd3fe55e70c3ced839883eae4435168448999c50",
+  "preflight_sha256": "1b42319f24c5739e69ef51325d0ef06de62ecaad7972e5404c5116a65a803dbd",
+  "original_wal_sha256": "2cabf3108490fd82019cf07ac887278aa898450ebf3cf51469a75fc6351303c0",
+  "suffix_wal_sha256": "429b40ef675f0c8b89fa28ef4f3d76cb114c46e833074dbd75ba907fb813e697"
+}
