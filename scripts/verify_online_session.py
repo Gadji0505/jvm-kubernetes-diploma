@@ -63,6 +63,17 @@ def main() -> None:
         ledger.verify_model(model)
         assert len(ledger.records) == args.attempts and ledger.pending is model.pending is None
         measured = {event['operation_id']: event for event in operations.events if event.get('kind') == 'controller_measurement'}
+        clock_records = [event for event in operations.events if event['kind'] == 'controller_traffic_clock']
+        clock_by_operation = {event['operation_id']: event for event in clock_records}
+        assert len(clock_by_operation) == len(clock_records)
+        trials_by_operation = {record.operation_id: record.proposal.trial_id for record in ledger.records}
+        for operation, evidence in clock_by_operation.items():
+            assert trials_by_operation[operation] == evidence['trial_id']
+            clocks = evidence['traffic_clock']
+            assert isinstance(clocks, dict) and set(clocks) == {'before', 'after'}
+            start, end = (ClockSample(**clocks[key]) for key in ('before', 'after'))
+            assert evidence['offset_change_bound_s'] == start.offset_change_bound(end)
+            assert evidence['offset_budget_s'] == config.window.clock_offset_budget_s
         finalized = {event['operation_id']: event for event in operations.events if event.get('kind') == 'controller_trial_finalized'}
         rows: list[dict[str, object]] = []
         for record in ledger.records:
@@ -132,6 +143,8 @@ def main() -> None:
                 upper = min(after['started_at'], route_after['observed_at'])
                 if 'traffic_clock' in event:
                     clocks = event['traffic_clock']
+                    if record.operation_id in clock_by_operation:
+                        assert clocks == clock_by_operation[record.operation_id]['traffic_clock']
                     assert set(clocks) == {'before', 'after'}
                     start, end = (ClockSample(**clocks[key]) for key in ('before', 'after'))
                     assert lower <= start.wall == raw[0]['wall_anchor'] and end.wall <= upper

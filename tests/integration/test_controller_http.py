@@ -376,6 +376,11 @@ class ControllerHttpTests(ControllerFixture):
             event = next(event for event in controller.operations.events
                          if event['kind'] == 'controller_measurement' and event['operation_id'] == record.operation_id)
             clocks = event['traffic_clock']
+            evidence = [event for event in controller.operations.events
+                        if event['kind'] == 'controller_traffic_clock'
+                        and event['operation_id'] == record.operation_id]
+            self.assertEqual(1, len(evidence))
+            self.assertEqual(clocks, evidence[0]['traffic_clock'])
             runtime = event['report']['runtime']
             self.assertEqual(items[0]['wall_anchor'], clocks['before']['wall'])
             self.assertEqual(items[-1]['measured'], event['load'])
@@ -426,6 +431,20 @@ class ControllerHttpTests(ControllerFixture):
         self.assertIsNone(self.model.pending)
         self.assertEqual(self.baseline, await self.current())
 
+
+    async def test_clock_rejection_preserves_raw_clock_evidence(self):
+        from unittest.mock import patch
+        from jvm_optimizer.telemetry import TelemetryError
+
+        controller = await self.make_controller()
+        with patch('jvm_optimizer.controller.traffic_runtime_bounds', side_effect=TelemetryError('clock rejected')):
+            with self.assertRaises(BaselineRejected):
+                await controller.run([1])
+        events = controller.operations.events
+        evidence = [event for event in events if event['kind'] == 'controller_traffic_clock']
+        self.assertEqual(1, len(evidence))
+        self.assertEqual(self.ledger.records[0].operation_id, evidence[0]['operation_id'])
+        self.assertFalse(any(event['kind'] == 'controller_measurement' for event in events))
 
     async def test_baseline_process_change_after_window_disables_exploration(self):
         controller = await self.make_controller()

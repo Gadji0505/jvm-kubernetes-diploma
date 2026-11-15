@@ -399,6 +399,11 @@ class OnlineController:
         warmup, load = await run_load(self.service_url, self.program.scaled(scale), self.program.runner,
                                      raw_log, warmup_s=self.program.warmup_s, clock=clock_before)
         clock_after = ClockSample.capture()
+        traffic_clock = {"before": asdict(clock_before), "after": asdict(clock_after)}
+        self.operations.append({"kind": "controller_traffic_clock", "operation_id": record.operation_id,
+            "trial_id": record.proposal.trial_id, "traffic_clock": traffic_clock,
+            "offset_change_bound_s": clock_before.offset_change_bound(clock_after),
+            "offset_budget_s": self.collector.policy.clock_offset_budget_s})
         after = await self.reader.snapshot()
         route_after = await self.route_reader.prove(after, self.service_identity)
         self.operations.append({"kind": "controller_route_after", "operation_id": record.operation_id, "proof": asdict(route_after)})
@@ -414,7 +419,7 @@ class OnlineController:
         self.operations.append({"kind": "controller_measurement", "operation_id": record.operation_id,
             "raw_log": str(raw_log.resolve()), "warmup": asdict(warmup) if warmup is not None else None,
             "load": asdict(load), "report": asdict(report), "runtime_before": asdict(before), "runtime_after": asdict(after),
-            "traffic_clock": {"before": asdict(clock_before), "after": asdict(clock_after)},
+            "traffic_clock": traffic_clock,
             "route_before": asdict(route_before), "route_after": asdict(route_after)})
         await self._guard(lease)
         self.ledger.decide(record.operation_id, report.measurement)
