@@ -1,5 +1,7 @@
 # Состояние разработки
 
+RESULT №9. Job UID `c30589b4-9084-480c-adf6-2447c67115f1` Complete, handle 93588 завершился с кодом 0 и `SLOT_AUDITED`. WAL seq 21: `safe_to_continue=true`. 48 000 из 48 000 запросов, p95 5,468 мс, покрытие 100%, OOM и рестарты 0. Приняты 7 из 20. Следующий слот №10: 640 с прогрева, CPU limit 2000m, 400 RPS и 120 с измерения.
+
 LIVE №9. `jvm-opt-cpu-followup-b3-w160-c2000`, UID `c30589b4-9084-480c-adf6-2447c67115f1`, наблюдатель 93588. 400 RPS, прогрев 160 с, измерение 120 с, CPU limit 2000m. Следующий шаг — дождаться terminal audit этого UID и сохранить пакет №9.
 
 RESULT №8. Job UID `683697b0-1926-4c1a-9f18-adc6f560cef9` Complete. Наблюдатель 76032 завершился с кодом 0 и `SLOT_AUDITED`. WAL seq 11 фиксирует `safe_to_continue=true`. При 400 RPS завершились 48 000 из 48 000 запросов, p95 29,579 мс, покрытие Prometheus 100%, OOM и рестарты 0. [Аудит №8](docs/evidence/phase-7-cpu-followup-utc-suffix/08/audit.json). Следующий слот №9: 160 с прогрева, лимит CPU 2000m.
