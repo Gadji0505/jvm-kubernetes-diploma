@@ -444,6 +444,11 @@ class ControllerHttpTests(ControllerFixture):
         evidence = [event for event in events if event['kind'] == 'controller_traffic_clock']
         self.assertEqual(1, len(evidence))
         self.assertEqual(self.ledger.records[0].operation_id, evidence[0]['operation_id'])
+        samples = evidence[0]['intermediate_clocks']
+        self.assertTrue(samples)
+        anchors = evidence[0]['traffic_clock']
+        self.assertLess(anchors['before']['monotonic_after'], samples[0]['monotonic_before'])
+        self.assertLess(samples[-1]['monotonic_after'], anchors['after']['monotonic_before'])
         self.assertFalse(any(event['kind'] == 'controller_measurement' for event in events))
 
     async def test_baseline_process_change_after_window_disables_exploration(self):
@@ -475,6 +480,10 @@ class ControllerHttpTests(ControllerFixture):
         record = records[-1]
         raw = self.scratch / 'requests' / f'trial-{record.proposal.trial_id}-{record.operation_id}.requests.jsonl'
         self.assertEqual('interrupted', json.loads(raw.read_text(encoding='utf-8').splitlines()[-1])['kind'])
+        evidence = next(event for event in controller.operations.events
+                        if event['kind'] == 'controller_traffic_clock' and event['operation_id'] == record.operation_id)
+        self.assertLess(evidence['traffic_clock']['before']['monotonic_after'],
+                        evidence['traffic_clock']['after']['monotonic_before'])
         self.assertIsNone(self.model.pending)
 
 

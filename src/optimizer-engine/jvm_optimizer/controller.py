@@ -40,6 +40,13 @@ class StopRequested(RuntimeError):
     """A graceful stop interrupted traffic; recovery must run before releasing Lease."""
 
 
+async def _sample_traffic_clock(samples: list[ClockSample]) -> None:
+    while True:
+        await asyncio.sleep(1)
+        samples.append(min((ClockSample.capture() for _ in range(8)),
+                           key=lambda sample: sample.monotonic_after - sample.monotonic_before))
+
+
 @dataclass(frozen=True, slots=True)
 class TrafficProgram:
     stages: tuple[TrafficStage, ...]
@@ -396,14 +403,23 @@ class OnlineController:
         self.ledger.measuring(record.operation_id)
         raw_log = self.raw_directory / f"trial-{record.proposal.trial_id}-{record.operation_id}.requests.jsonl"
         clock_before = ClockSample.capture()
-        warmup, load = await run_load(self.service_url, self.program.scaled(scale), self.program.runner,
-                                     raw_log, warmup_s=self.program.warmup_s, clock=clock_before)
-        clock_after = ClockSample.capture()
-        traffic_clock = {"before": asdict(clock_before), "after": asdict(clock_after)}
-        self.operations.append({"kind": "controller_traffic_clock", "operation_id": record.operation_id,
-            "trial_id": record.proposal.trial_id, "traffic_clock": traffic_clock,
-            "offset_change_bound_s": clock_before.offset_change_bound(clock_after),
-            "offset_budget_s": self.collector.policy.clock_offset_budget_s})
+        intermediate_clocks: list[ClockSample] = []
+        sampler = asyncio.create_task(_sample_traffic_clock(intermediate_clocks))
+        try:
+            warmup, load = await run_load(self.service_url, self.program.scaled(scale), self.program.runner,
+                                         raw_log, warmup_s=self.program.warmup_s, clock=clock_before)
+        finally:
+            clock_after = ClockSample.capture()
+            sampler.cancel()
+            traffic_clock = {"before": asdict(clock_before), "after": asdict(clock_after)}
+            try:
+                self.operations.append({"kind": "controller_traffic_clock", "operation_id": record.operation_id,
+                    "trial_id": record.proposal.trial_id, "traffic_clock": traffic_clock,
+                    "intermediate_clocks": [asdict(sample) for sample in intermediate_clocks],
+                    "offset_change_bound_s": clock_before.offset_change_bound(clock_after),
+                    "offset_budget_s": self.collector.policy.clock_offset_budget_s})
+            finally:
+                await asyncio.gather(sampler, return_exceptions=True)
         after = await self.reader.snapshot()
         route_after = await self.route_reader.prove(after, self.service_identity)
         self.operations.append({"kind": "controller_route_after", "operation_id": record.operation_id, "proof": asdict(route_after)})

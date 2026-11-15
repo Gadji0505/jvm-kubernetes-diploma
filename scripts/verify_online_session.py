@@ -74,6 +74,9 @@ def main() -> None:
             start, end = (ClockSample(**clocks[key]) for key in ('before', 'after'))
             assert evidence['offset_change_bound_s'] == start.offset_change_bound(end)
             assert evidence['offset_budget_s'] == config.window.clock_offset_budget_s
+            samples = [start, *(ClockSample(**sample) for sample in evidence.get('intermediate_clocks', [])), end]
+            assert all(left.monotonic_after <= right.monotonic_before
+                       for left, right in zip(samples[:-1], samples[1:], strict=True))
         finalized = {event['operation_id']: event for event in operations.events if event.get('kind') == 'controller_trial_finalized'}
         rows: list[dict[str, object]] = []
         for record in ledger.records:
