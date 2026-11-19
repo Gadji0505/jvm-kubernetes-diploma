@@ -1,5 +1,7 @@
 # Состояние разработки
 
+RECOVERY 2026-11-19. Docker восстановлен, все три узла Ready. Обе JVM перезапустились (restartCount=1), поэтому требуется привязать границу смены среды перед №19. Preflight `docs/evidence/utc-suffix-restart-2026-11-19.json` дал PASS_MAINTENANCE_ONLY, measurement_eligible=false. Активных optimizer Jobs и держателя Lease не найдено. Следующий шаг — добавить проверяемую аттестацию продолжения после рестарта, сохраняя исходный execution seal и WAL, затем штатно создать свежую когорту для №19.
+
 RESULT №18 при возобновлении 2026-11-19. Сохранённый terminal Job имеет UID `bbbdd9d2-8d78-4fa4-9ed4-fca4ccd87928`, WAL seq 111 подтверждает `slot_audited` и `safe_to_continue=true`. 48 000/48 000 запросов, p95 6,492 мс, покрытие 100%, OOM и рестарты 0. Принято 16 из 20, осталось №19–20. Docker Desktop сейчас выключен, API kind недоступен. Следующий шаг — восстановить Docker и проверить фактическую когорту до запуска №19.
 
 LIVE №18. `jvm-opt-cpu-followup-b5-w640-c2000`, UID `bbbdd9d2-8d78-4fa4-9ed4-fca4ccd87928`, наблюдатель 20152. 400 RPS, 640 с прогрева, 120 с измерения, CPU limit 2000m. Следующий шаг — аудит того же UID.
