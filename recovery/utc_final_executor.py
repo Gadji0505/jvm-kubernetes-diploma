@@ -49,6 +49,9 @@ def run(mode: str, storage: Path, seconds: int) -> str:
     rows = {row['ordinal']: row for row in plan['slots']}
     slots = tuple(replace(s, job=rows[s.ordinal]['job'], config_map=rows[s.ordinal]['config_map'])
                   if s.ordinal in rows else s for s in original)
+    final_wal = OUTPUT / 'execution.jsonl'
+    first_start = not final_wal.exists() or len(final_wal.read_bytes().splitlines()) == 1
+    newest = capture(storage) if first_start and mode == 'run' else None
     with historical_ledger() as old, Journal(PREVIOUS_OUTPUT / 'execution.jsonl') as prior_wal:
         prior = UtcSuffixLedger(prior_wal, old, sha(SEAL))
         with Journal(OUTPUT / 'execution.jsonl') as journal:
@@ -68,7 +71,7 @@ def run(mode: str, storage: Path, seconds: int) -> str:
                 require(live_gate(ordinal) == document((fresh / 'proof.json').read_bytes())['node_images'],
                         'Pinned images changed')
                 if ordinal == 19:
-                    newest = capture(storage)
+                    require(newest is not None, 'Fresh restart verification required')
                     verify_current(document((newest / 'maintenance.json').read_bytes()),
                                    document(ATTESTATION.read_bytes()))
                 else:

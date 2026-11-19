@@ -1,5 +1,7 @@
 # Состояние разработки
 
+FIX до №19. Первый run остановился до initialization_requested из-за повторного открытия заблокированных исторических WAL при capture. Свежий capture перенесён перед открытием журналов. 5 тестов PASS, повторный live-seal прошёл. Прежний seal и header-only WAL сохранены отдельно. Следующий шаг — commit/push, затем `recovery.utc_final_executor run`. Измерительный Job №19 не создавался.
+
 RESULT финального исполнителя. `recovery.utc_final_executor seal/run/reconcile` подключён к FinalLedger и штатным initialization/objects/observe/audit. 5 тестов журналов и допуска PASS. Свежий live-допуск прошёл, финальный seal выпущен. Следующий шаг — отправить seal на GitHub и запустить №19.
 
 START финального исполнителя. Подключить seal/run/reconcile для №19–20, сохраняя исходные WAL и штатную инициализацию свежих JVM.
