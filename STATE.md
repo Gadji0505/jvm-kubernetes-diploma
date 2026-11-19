@@ -1,5 +1,7 @@
 # Состояние разработки
 
+LIVE №19. `jvm-opt-cpu-followup-b5-w160-c1000`, UID `05ba3850-6a6b-44f9-85d9-5b12089c3099`, наблюдатель 82769. Свежая JVM-пара инициализирована, Job receipt записан в финальном WAL. 400 RPS, прогрев 160 с, измерение 120 с, CPU limit 1000m. Следующее действие — наблюдать тот же UID до терминального аудита, сохранить пакет №19 и перейти к №20.
+
 FIX до №19. Первый run остановился до initialization_requested из-за повторного открытия заблокированных исторических WAL при capture. Свежий capture перенесён перед открытием журналов. 5 тестов PASS, повторный live-seal прошёл. Прежний seal и header-only WAL сохранены отдельно. Следующий шаг — commit/push, затем `recovery.utc_final_executor run`. Измерительный Job №19 не создавался.
 
 RESULT финального исполнителя. `recovery.utc_final_executor seal/run/reconcile` подключён к FinalLedger и штатным initialization/objects/observe/audit. 5 тестов журналов и допуска PASS. Свежий live-допуск прошёл, финальный seal выпущен. Следующий шаг — отправить seal на GitHub и запустить №19.
