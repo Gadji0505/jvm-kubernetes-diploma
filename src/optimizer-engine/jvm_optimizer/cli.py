@@ -15,6 +15,7 @@ from pathlib import Path
 from types import FrameType
 from typing import Callable, Literal, Sequence, cast
 
+from .campaign_schedule import BoundCampaign, load_plan
 from .configuration import (CampaignConfiguration, DirectRunConfiguration, execution_configuration,
                             load_configuration, make_optimizer, validate_trial_budget)
 from .controller import BaselineRejected, OnlineController, controller_binding
@@ -41,6 +42,9 @@ class Arguments:
     trials: int | None
     scales: tuple[float, ...] | None
     reset_failure_budget: bool
+    campaign_plan: Path | None
+    campaign_plan_sha256: str | None
+    campaign_arm: str | None
 
 
 class StopSignals:
@@ -85,6 +89,9 @@ def _arguments(argv: Sequence[str] | None) -> Arguments:
     parser.add_argument('--trials', type=int, help='Total recorded attempt budget, including calibration and interrupted attempts')
     parser.add_argument('--scales', type=float, nargs='+', help='Full arrival-scale schedule, including already-recorded prefix')
     parser.add_argument('--reset-failure-budget', action='store_true', help='Explicit durable reset and mandatory fresh calibration')
+    parser.add_argument('--campaign-plan', type=Path, help='Pinned research schedule for the complete block')
+    parser.add_argument('--campaign-plan-sha256')
+    parser.add_argument('--campaign-arm', help='Research campaign session in the pinned schedule')
     raw = parser.parse_args(list(argv) if argv is not None else None)
     mode = cast(Mode, raw.mode)
     state = cast(Path | None, raw.state_dir)
@@ -108,13 +115,40 @@ def _arguments(argv: Sequence[str] | None) -> Arguments:
         parser.error('Loopback API mode cannot carry credentials')
     if mode == 'check' and raw.reset_failure_budget:
         parser.error('An offline check cannot reset execution history')
+    plan, plan_sha, arm = cast(Path | None, raw.campaign_plan), cast(str | None, raw.campaign_plan_sha256), cast(str | None, raw.campaign_arm)
+    if any(value is not None for value in (plan, plan_sha, arm)):
+        if plan is None or plan_sha is None or arm is None:
+            parser.error('Campaign execution requires plan, plan SHA-256 and arm together')
+        if trials is not None or scales is not None or raw.reset_failure_budget:
+            parser.error('A pinned campaign does not accept schedule overrides or a failure-budget reset')
+        if mode != 'check' and state is not None and state.resolve().name != arm:
+            parser.error('Pinned campaign state directory must be named for the campaign arm')
     return Arguments(mode, cast(Path, raw.config), state, cast(str, raw.api_server), token, ca,
-                     proxy, trials, scales, cast(bool, raw.reset_failure_budget))
+                     proxy, trials, scales, cast(bool, raw.reset_failure_budget), plan, plan_sha, arm)
 
 
-def _schedule(args: Arguments, operations: Journal, config: CampaignConfiguration) -> tuple[float, ...]:
+def _campaign(args: Arguments, config: CampaignConfiguration) -> BoundCampaign | None:
+    if args.campaign_plan is None or args.campaign_plan_sha256 is None or args.campaign_arm is None:
+        return None
+    campaign = load_plan(args.campaign_plan, args.campaign_plan_sha256, args.campaign_arm)
+    campaign.validate_config(config)
+    return campaign
+
+
+def _verify_campaign_binding(operations: Journal, mode: Mode, campaign: BoundCampaign | None) -> None:
+    starts = [event for event in operations.events if event.get('kind') == 'cli_session_started']
+    if campaign is not None:
+        campaign.verify_history(starts, allow_empty=mode == 'new')
+    elif any(event.get('campaign') is not None for event in starts):
+        raise ValueError('Campaign binding differs from the recorded execution history')
+
+
+def _schedule(args: Arguments, operations: Journal, config: CampaignConfiguration,
+              campaign: BoundCampaign | None) -> tuple[float, ...]:
     if args.mode == 'recover':
         return ()
+    if campaign is not None:
+        return campaign.scales
     if args.scales is not None:
         return args.scales
     if args.trials is not None:
@@ -137,7 +171,8 @@ def _write_configuration(path: Path, config: CampaignConfiguration) -> None:
         os.fsync(output.fileno())
 
 
-async def execute(args: Arguments, document: CampaignConfiguration, stop: asyncio.Event) -> dict[str, object]:
+async def execute(args: Arguments, document: CampaignConfiguration, stop: asyncio.Event,
+                  campaign: BoundCampaign | None = None) -> dict[str, object]:
     if args.state_dir is None:
         raise ValueError('Execution requires an explicit state directory')
     config = execution_configuration(document)
@@ -162,9 +197,10 @@ async def execute(args: Arguments, document: CampaignConfiguration, stop: asynci
     ca = args.ca_file if args.ca_file is not None else (None if args.allow_loopback_api else Path('/var/run/secrets/kubernetes.io/serviceaccount/ca.crt'))
     with ExitStack() as stack:
         operations = stack.enter_context(Journal(operation_path))
+        _verify_campaign_binding(operations, args.mode, campaign)
         if args.mode == 'new':
             _write_configuration(snapshot, document)
-        schedule = _schedule(args, operations, document)
+        schedule = _schedule(args, operations, document, campaign)
         if schedule:
             validate_trial_budget(document, len(schedule))
         for factor in schedule:
@@ -178,17 +214,29 @@ async def execute(args: Arguments, document: CampaignConfiguration, stop: asynci
                     or any(e.get('kind') not in startup_kinds for e in operations.events)):
                 raise ValueError('Missing controller journal after attempted execution; recovery needs the original history')
             binding = None
-        operations.append({'kind': 'cli_session_started', 'schema': 1, 'mode': args.mode, 'at': time.time(),
-            'config_sha256': hashlib.sha256(document.canonical_bytes).hexdigest(), 'runtime': asdict(runtime),
-            'schedule': list(schedule), 'reset_failure_budget': args.reset_failure_budget})
+        ledger = (stack.enter_context(TrialLedger(trial_path, binding, space=config.space, slo=config.slo,
+                                                  policy=config.objective)) if binding is not None else None)
+        if campaign is not None and ledger is not None:
+            ledger.verify_model(model)
+            proposals = [record.proposal for record in ledger.records]
+            if ledger.pending is None and model.pending is not None:
+                proposals.append(model.pending)
+            campaign.verify_prefix(document, proposals)
+        start_event: dict[str, object] = {'kind': 'cli_session_started', 'schema': 1, 'mode': args.mode,
+            'at': time.time(), 'config_sha256': hashlib.sha256(document.canonical_bytes).hexdigest(),
+            'runtime': asdict(runtime), 'schedule': list(schedule), 'reset_failure_budget': args.reset_failure_budget}
+        if campaign is not None:
+            start_event['campaign'] = campaign.binding()
+        operations.append(start_event)
         try:
             async with KubernetesClient(args.api_server, config.kubernetes_options, token_file=token, ca_file=ca,
                                         allow_loopback_http=args.allow_loopback_api) as client, PrometheusClient(config.prometheus_url, config.prometheus_options) as prometheus:
                 collector = TelemetryCollector(prometheus, config.window)
-                if binding is None:
+                if ledger is None:
                     binding = await controller_binding(client, config.workload, model, collector, config.service_url,
                         config.traffic, config.controller, traffic_service=config.service, engine_runtime=runtime)
-                ledger = stack.enter_context(TrialLedger(trial_path, binding, space=config.space, slo=config.slo, policy=config.objective))
+                    ledger = stack.enter_context(TrialLedger(trial_path, binding, space=config.space,
+                                                              slo=config.slo, policy=config.objective))
                 controller = OnlineController(client, config.workload, model, ledger, operations, collector,
                     config.service_url, config.traffic, config.controller, state / 'requests',
                     traffic_service=config.service, engine_runtime=runtime)
@@ -214,21 +262,24 @@ async def execute(args: Arguments, document: CampaignConfiguration, stop: asynci
             raise
 
 
-async def _run(args: Arguments, config: CampaignConfiguration) -> dict[str, object]:
+async def _run(args: Arguments, config: CampaignConfiguration, campaign: BoundCampaign | None) -> dict[str, object]:
     stop = asyncio.Event()
     with StopSignals(stop):
-        return await execute(args, config, stop)
+        return await execute(args, config, stop, campaign)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     try:
         args = _arguments(argv)
         config = load_configuration(args.config)
+        campaign = _campaign(args, config)
         if args.mode == 'check':
             result: dict[str, object] = {'status': 'configuration_valid', 'scope': 'offline_no_network_no_state',
                 'config_sha256': hashlib.sha256(config.canonical_bytes).hexdigest(), 'runtime': asdict(EngineRuntime.discover())}
+            if campaign is not None:
+                result['campaign'] = campaign.binding()
         else:
-            result = asyncio.run(_run(args, config))
+            result = asyncio.run(_run(args, config, campaign))
         print(json.dumps(result, ensure_ascii=False, allow_nan=False, sort_keys=True), flush=True)
         return 0
     except (ValueError, OSError) as exc:

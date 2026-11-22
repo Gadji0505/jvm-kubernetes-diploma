@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 for directory in ('.tools/python', 'src/optimizer-engine', 'src/load-generator'):
     sys.path.insert(0, str(ROOT / directory))
 
+from jvm_optimizer.campaign_schedule import BoundCampaign, load_plan
 from jvm_optimizer.configuration import (CampaignConfiguration, execution_configuration,
     load_configuration, validate_trial_budget)
 from jvm_optimizer.telemetry import validate_dns
@@ -19,7 +20,8 @@ from jvm_optimizer.telemetry import validate_dns
 def render(config: CampaignConfiguration, *, image: str, job: str, session: str,
            mode: str, claim: str = 'jvm-optimizer-state', create_claim: bool = False,
            trials: int | None = None, scales: tuple[float, ...] | None = None,
-           reset_failure_budget: bool = False) -> dict[str, object]:
+           reset_failure_budget: bool = False, campaign: BoundCampaign | None = None,
+           active_deadline_seconds: int = 7200) -> dict[str, object]:
     """Each Job is a single attempt, never an automatic destructive retry.
 
     A session identifies the same durable subdirectory across new/resume/recover;
@@ -48,6 +50,16 @@ def render(config: CampaignConfiguration, *, image: str, job: str, session: str,
         validate_trial_budget(config, len(scales))
         for scale in scales:
             execution.traffic.scaled(scale)
+    if type(active_deadline_seconds) is not int or active_deadline_seconds < 1:
+        raise ValueError('Positive Job deadline required')
+    if campaign is not None:
+        if session != campaign.arm.session or trials is not None or scales is not None or reset_failure_budget:
+            raise ValueError('Campaign Job session and execution options must match the pinned plan')
+        campaign.validate_config(config)
+        if mode in ('new', 'resume'):
+            traffic_s = execution.traffic.warmup_s + sum(stage.duration_s for stage in execution.traffic.stages)
+            if active_deadline_seconds <= len(campaign.scales) * traffic_s:
+                raise ValueError('Campaign deadline must exceed the traffic time for the full budget')
     namespace = execution.workload.namespace
     labels = {'app.kubernetes.io/name': 'jvm-optimizer', 'jvm-opt/session': session}
     metadata: dict[str, object] = {'name': job, 'namespace': namespace, 'labels': labels}
@@ -61,6 +73,13 @@ def render(config: CampaignConfiguration, *, image: str, job: str, session: str,
         args += ['--scales', *(str(scale) for scale in scales)]
     if reset_failure_budget:
         args += ['--reset-failure-budget']
+    data = {'run.json': config.canonical_bytes.decode('utf-8')}
+    if campaign is not None:
+        data['campaign-plan.json'] = campaign.source.decode('utf-8')
+        if sum(len(value.encode('utf-8')) for value in data.values()) > 1024 * 1024:
+            raise ValueError('Configuration and plan exceed the ConfigMap data limit')
+        args += ['--campaign-plan', '/config/campaign-plan.json', '--campaign-plan-sha256',
+                 campaign.plan_sha256, '--campaign-arm', session]
     items: list[dict[str, object]] = []
     if create_claim:
         items.append({'apiVersion': 'v1', 'kind': 'PersistentVolumeClaim',
@@ -70,9 +89,9 @@ def render(config: CampaignConfiguration, *, image: str, job: str, session: str,
     items += [
         {'apiVersion': 'v1', 'kind': 'ConfigMap',
          'metadata': {'name': config_name, 'namespace': namespace, 'labels': labels}, 'immutable': True,
-         'data': {'run.json': config.canonical_bytes.decode('utf-8')}},
+         'data': data},
         {'apiVersion': 'batch/v1', 'kind': 'Job', 'metadata': metadata,
-         'spec': {'backoffLimit': 0, 'activeDeadlineSeconds': 7200,
+         'spec': {'backoffLimit': 0, 'activeDeadlineSeconds': active_deadline_seconds,
             'template': {'metadata': {'labels': labels}, 'spec': {
                 'serviceAccountName': 'jvm-optimizer', 'automountServiceAccountToken': True,
                 'nodeSelector': {'kubernetes.io/arch': 'amd64'},
@@ -103,11 +122,19 @@ def main() -> None:
     parser.add_argument('--trials', type=int)
     parser.add_argument('--scales', type=float, nargs='+')
     parser.add_argument('--reset-failure-budget', action='store_true')
+    parser.add_argument('--campaign-plan', type=Path)
+    parser.add_argument('--campaign-plan-sha256')
+    parser.add_argument('--active-deadline-seconds', type=int, default=7200)
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
+    if (args.campaign_plan is None) != (args.campaign_plan_sha256 is None):
+        parser.error('Campaign plan and pinned SHA-256 must be supplied together')
+    campaign = (load_plan(args.campaign_plan, args.campaign_plan_sha256, args.session)
+                if args.campaign_plan is not None else None)
     manifest = render(load_configuration(args.config), image=args.image, job=args.job, session=args.session,
         mode=args.mode, claim=args.claim, create_claim=args.create_claim, trials=args.trials,
-        scales=tuple(args.scales) if args.scales is not None else None, reset_failure_budget=args.reset_failure_budget)
+        scales=tuple(args.scales) if args.scales is not None else None, reset_failure_budget=args.reset_failure_budget,
+        campaign=campaign, active_deadline_seconds=args.active_deadline_seconds)
     content = json.dumps(manifest, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
     if args.output is None:
         print(content, end='')

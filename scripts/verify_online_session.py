@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 for directory in ('.tools/python', 'src/optimizer-engine', 'src/load-generator'):
     sys.path.insert(0, str(ROOT / directory))
 
+from jvm_optimizer.campaign_schedule import load_plan
 from jvm_optimizer.configuration import (DirectRunConfiguration, execution_configuration,
     load_configuration, make_optimizer)
 from jvm_optimizer.journal import Journal
@@ -38,7 +39,11 @@ def main() -> None:
     parser.add_argument('--require-modes', nargs='+', default=['baseline'])
     parser.add_argument('--runtime-evidence', type=Path,
         help='Pinned runner check JSON containing runtime; required for direct campaigns')
+    parser.add_argument('--campaign-plan', type=Path)
+    parser.add_argument('--campaign-plan-sha256')
     args = parser.parse_args()
+    if (args.campaign_plan is None) != (args.campaign_plan_sha256 is None):
+        parser.error('Campaign plan and pinned SHA-256 must be supplied together')
     directory = args.directory.resolve()
     exported = json.loads((directory / 'export-manifest.json').read_bytes())
     assert exported['status'] == 'PASS' and exported['exporter_removed'] is True
@@ -53,6 +58,10 @@ def main() -> None:
         assert required in hashes
     document = load_configuration(directory / 'configuration.json')
     config = execution_configuration(document)
+    campaign = (load_plan(args.campaign_plan, args.campaign_plan_sha256, exported['session'])
+                if args.campaign_plan is not None else None)
+    if campaign is not None:
+        campaign.validate_config(document)
     binding = TrialLedger.read_binding(directory / 'trials.jsonl')
     if isinstance(document, DirectRunConfiguration) and args.runtime_evidence is None:
         parser.error('Direct campaign audit requires explicit --runtime-evidence')
@@ -63,6 +72,12 @@ def main() -> None:
         document) as model, TrialLedger(directory / 'trials.jsonl',
         binding, space=config.space, slo=config.slo, policy=config.objective) as ledger:
         ledger.verify_model(model)
+        starts = [event for event in operations.events if event.get('kind') == 'cli_session_started']
+        if campaign is not None:
+            campaign.verify_history(starts)
+            campaign.verify_prefix(document, (record.proposal for record in ledger.records))
+        elif any(event.get('campaign') is not None for event in starts):
+            parser.error('Pinned campaign export requires its original plan and SHA-256')
         assert len(ledger.records) == args.attempts and ledger.pending is model.pending is None
         measured = {event['operation_id']: event for event in operations.events if event.get('kind') == 'controller_measurement'}
         clock_records = [event for event in operations.events if event['kind'] == 'controller_traffic_clock']
@@ -185,6 +200,9 @@ def main() -> None:
         report = {'status': 'PASS', 'scope': 'Functional real-cluster trace audit; not an algorithm comparison or uniform per-Pod traffic proof',
             'session': exported['session'], 'binding': binding, 'attempts': len(ledger.records),
             'observations': len(model.observations), 'failed_trials': len(model.failed_trials), 'trials': rows}
+        if campaign is not None:
+            report.update(campaign=campaign.binding(), planned_attempts=len(campaign.scales),
+                          unused_attempts=len(campaign.scales) - len(ledger.records))
     assert all(hashlib.sha256((directory / name).read_bytes()).hexdigest() == digest for name, digest in hashes.items())
     (directory / 'verification.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')
     print('PASS three real journal hash chains/replay, independent raw traffic counts/quantiles, exact kernel delta, route bracket; source files unchanged')
