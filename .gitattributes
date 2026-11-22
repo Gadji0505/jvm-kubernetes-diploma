@@ -45,3 +45,7 @@ docs/evidence/timing-bracket-live-probe/** -text -whitespace
 docs/evidence/phase-7-cpu-followup-timing-suffix-*.json -text -whitespace
 docs/evidence/phase-7-cpu-followup-timing-suffix/** -text -whitespace
 docs/evidence/timing-bracket-candidate-check.json -text whitespace=cr-at-eol
+
+# Preserve raw bytes referenced by final CPU study audit hashes.
+docs/evidence/phase-7-cpu-followup-final/** -text -whitespace
+docs/evidence/utc-final-restart-boundary/** -text -whitespace
