@@ -50,3 +50,6 @@ docs/evidence/timing-bracket-candidate-check.json -text whitespace=cr-at-eol
 docs/evidence/phase-7-cpu-followup-final/** -text -whitespace
 docs/evidence/utc-final-restart-boundary/** -text -whitespace
 docs/evidence/phase-7-cpu-followup-slot20/** -text -whitespace
+docs/evidence/phase-7-cpu-followup-utc-suffix/**/session/export-manifest.json -text -whitespace
+outputs/cpu-followup-final/runs.csv -text whitespace=cr-at-eol
+outputs/cpu-followup-final/cpu-followup.svg -text -whitespace

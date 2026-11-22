@@ -4,9 +4,11 @@ from __future__ import annotations
 import argparse
 from contextlib import ExitStack
 import csv
+import hashlib
 import io
 import math
 import statistics
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -16,10 +18,15 @@ from analysis.study_files import exact_file
 from analysis.study_telemetry import measurement_event
 from analysis.warmup_statistics import ROOT, T95_DF4, percentile, require, sha
 from jvm_optimizer.journal import Journal, canonical
-from recovery.cpu_followup import BOUNDARY, BUNDLE, CONTINUATION, ORIGINAL, STATE, WAL, frozen, prefix_sha
+from recovery.cpu_followup import BOUNDARY, BUNDLE, CONTINUATION, ORIGINAL, STATE, WAL, prefix_sha
 from recovery.timing_suffix import FIRST, OUTPUT, SEAL, SuffixLedger
+from recovery.utc_final import FINAL_SEAL, OUTPUT as FINAL_OUTPUT, FinalLedger
+from recovery.utc_slot20 import OUTPUT as SLOT20_OUTPUT, Slot20Ledger
+from recovery.utc_suffix import OUTPUT as UTC_OUTPUT, SEAL as UTC_SEAL, UtcSuffixLedger
+from recovery.utc_suffix_plan import FIRST as UTC_FIRST
 
 
+TIMING_SEAL_REVISION = 'c2be3d3789c1bda42e0eeca32f3706179ab88156'
 COUNTS = ('scheduled', 'started', 'succeeded', 'failed', 'dropped')
 TREATMENTS = ((160, 1000), (640, 1000), (160, 2000), (640, 2000))
 CONTRASTS = (
@@ -113,23 +120,51 @@ def collect() -> dict[str, Any]:
     with ExitStack() as stack:
         journal = stack.enter_context(Journal(WAL))
         ledger = StudyExecutionLedger(journal, binding, contract(slots))
-        frozen.prior_checks(STATE, ledger, slots)
         suffix_wal = OUTPUT / 'execution.jsonl'
         suffix_sha = None
         if suffix_wal.is_file():
             seal = document(SEAL.read_bytes())['static']
             for relative, digest in seal['files_sha256'].items():
                 path = (ROOT / relative).resolve()
-                require(path.is_relative_to(ROOT) and sha(path) == digest, 'Changed suffix input: ' + relative)
+                require(path.is_relative_to(ROOT), 'Unsafe historical input path')
+                if not path.is_file() or sha(path) != digest:
+                    recorded = subprocess.check_output(
+                        ['git', 'show', f'{TIMING_SEAL_REVISION}:{relative}'], cwd=ROOT)
+                    require(hashlib.sha256(recorded).hexdigest() == digest, 'Changed suffix input: ' + relative)
             suffix = stack.enter_context(Journal(suffix_wal))
             ledger = SuffixLedger(suffix, ledger, sha(SEAL))
-            frozen.prior_checks(OUTPUT, ledger, slots, first_ordinal=FIRST)
             suffix_sha = sha(suffix_wal)
+        segments = [(1, STATE, journal, 'original')]
+        if suffix_sha is not None:
+            segments.append((FIRST, OUTPUT, suffix, 'timing_repair'))
+        continuations = (
+            (UTC_FIRST, UTC_OUTPUT, 'utc_projection'),
+            (19, FINAL_OUTPUT, 'restart_before_19'),
+            (20, SLOT20_OUTPUT, 'restart_before_20'),
+        )
+        for first, folder, label in continuations:
+            path = folder / 'execution.jsonl'
+            if not path.is_file():
+                break
+            current_journal = stack.enter_context(Journal(path))
+            require(bool(current_journal.events), 'Empty continuation journal')
+            if first == UTC_FIRST:
+                ledger = UtcSuffixLedger(current_journal, ledger, sha(UTC_SEAL))
+            elif first == 19:
+                ledger = FinalLedger(current_journal, ledger, sha(FINAL_SEAL))
+            else:
+                locator = document((folder / 'live-binding.json').read_bytes())['gate']
+                require(isinstance(locator, str) and locator.isascii() and locator.isdecimal(),
+                        'Invalid final live evidence path')
+                ledger = Slot20Ledger(current_journal, ledger, folder / 'live' / locator / 'proof.json')
+            segments.append((first, folder, current_journal, label))
         for slot in slots:
+            start, root, evidence_journal, environment = next(segment for segment in reversed(segments)
+                                                              if segment[0] <= slot.ordinal)
+            if start == 1 and slot.ordinal > BOUNDARY:
+                environment = 'continuation'
             row: dict[str, Any] = dict(ordinal=slot.ordinal, block=slot.run.block, session=slot.run.session,
-                warmup_s=slot.run.warmup_s, cpu_limit_m=slot.run.cpu_limit_m,
-                environment=('timing_repair' if suffix_sha is not None and slot.ordinal >= FIRST else
-                             'original' if slot.ordinal <= BOUNDARY else 'continuation'),
+                warmup_s=slot.run.warmup_s, cpu_limit_m=slot.run.cpu_limit_m, environment=environment,
                 outcome='not_started')
             rows.append(row)
             if slot.ordinal > len(ledger.states):
@@ -138,18 +173,43 @@ def collect() -> dict[str, Any]:
             row.update(job_uid=state.job_uid, phase=state.phase, fault=state.fault,
                        outcome='faulted' if state.fault else 'pending')
             if state.phase != 'slot_audited':
+                fault = root / f'{slot.ordinal:02}' / 'retained-fault.json'
+                if fault.is_file():
+                    retained = document(fault.read_bytes())
+                    require(retained['job_uid'] == state.job_uid and retained['measurement_eligible'] is False
+                            and retained['wal_sha256'] == sha(evidence_journal.path), 'Retained fault differs')
+                    row['retained_fault_sha256'] = sha(fault)
                 continue
-            folder = (OUTPUT if slot.ordinal >= FIRST else STATE) / f'{slot.ordinal:02}'
-            if slot.ordinal >= FIRST:
+            folder = root / f'{slot.ordinal:02}'
+            if start == FIRST:
                 receipt = document((folder / 'suffix-binding.json').read_bytes())
                 require(receipt == dict(ordinal=slot.ordinal, session=slot.run.session,
                                         execution_seal_sha256=sha(SEAL)), 'Timing suffix binding differs')
-            elif slot.ordinal > BOUNDARY:
+            elif start == 1 and slot.ordinal > BOUNDARY:
                 receipt = document((folder / 'continuation-binding.json').read_bytes())
                 require(receipt == dict(ordinal=slot.ordinal, session=slot.run.session,
                                         continuation_seal_sha256=sha(CONTINUATION)), 'Continuation binding differs')
             path = folder / 'audit.json'
-            audited = document(path.read_bytes())['window']
+            audit_event, = [event for event in evidence_journal.events
+                            if event.get('ordinal') == slot.ordinal and event['kind'] == 'slot_audited']
+            require(audit_event['payload']['proof_sha256'] == sha(path), 'Run audit differs from its journal')
+            audit = document(path.read_bytes())
+            require(audit['telemetry_sha256'] == sha(folder / 'telemetry/audit.json')
+                    and audit['primary_sha256'] == sha(folder / 'primary.json')
+                    and audit['archival_proof_sha256'] == sha(folder / 'archive/roundtrip.json')
+                    and audit['archival_data_sha256'] == sha(folder / 'archive/session.tar.gz'),
+                    'Run evidence differs from audit')
+            primary = document((folder / 'primary.json').read_bytes())
+            require(primary['job_uid'] == state.job_uid and primary['status'] == 'PASS', 'Run identity differs')
+            for relative, digest in primary['files_sha256'].items():
+                source = (folder / relative).resolve()
+                require(source.is_relative_to(folder.resolve()) and sha(source) == digest,
+                        f'Slot {slot.ordinal}: audited input differs: {relative}')
+            for entry in document((folder / 'session/export-manifest.json').read_bytes())['files']:
+                source = (folder / 'session' / entry['path']).resolve()
+                require(source.is_relative_to((folder / 'session').resolve()) and sha(source) == entry['sha256'],
+                        'Raw session input differs from its export manifest')
+            audited = audit['window']
             metrics = audited['metrics']
             warmup = measurement_event(folder / 'session/operations.jsonl')['warmup']
             target = document((folder / 'session/actual-target.json').read_bytes())
@@ -166,11 +226,12 @@ def collect() -> dict[str, Any]:
             row.update({f'measure_{key}': metrics[key] for key in COUNTS})
             row.update({f'warmup_{key}': warmup[key] for key in COUNTS})
             row.update(half_latency(raw_logs[0], metrics))
-        return dict(scope='Calibration with host interruption in block 1 and timing repair in block 2',
+        return dict(scope='Blocked calibration with retained faults and documented host restarts',
                     audited_runs=sum('audit_sha256' in row for row in rows), planned_runs=len(slots),
                     wal_sha256=sha(WAL), original_seal_sha256=sha(ORIGINAL),
                     suffix_wal_sha256=suffix_sha, suffix_seal_sha256=sha(SEAL) if suffix_sha is not None else None,
                     continuation_seal_sha256=sha(CONTINUATION), analysis_source_sha256=sha(Path(__file__)),
+                    journal_sha256={label: sha(current.path) for _, _, current, label in segments},
                     rows=rows, treatments=statistics_by_treatment(rows),
                     contrasts=contrasts(rows, (1, 2, 3, 4, 5)),
                     sensitivity_without_block_1=contrasts(rows, (2, 3, 4, 5)),
