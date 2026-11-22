@@ -17,6 +17,7 @@ from jvm_optimizer.configuration import (DirectRunConfiguration, execution_confi
     load_configuration, make_optimizer)
 from jvm_optimizer.journal import Journal
 from jvm_optimizer.memory_events import MemoryEvents
+from jvm_optimizer.online import OnlineOptimizer
 from jvm_optimizer.telemetry import traffic_runtime_bounds
 from jvm_optimizer.trials import TrialLedger
 from jvm_load.clock_projection import MAX_SAMPLE_GAP_S, fit_projection
@@ -88,6 +89,10 @@ def main() -> None:
                 'keep_candidate': record.keep_candidate, 'failure': record.decision.failure, 'revocation': record.revocation,
                 'predicted_mean': record.proposal.predicted_mean, 'predicted_std': record.proposal.predicted_std,
                 'reference_objective': record.reference_objective}
+            if isinstance(model, OnlineOptimizer):
+                work = model.work_for(record.proposal.trial_id)
+                if work is not None:
+                    item['proposal_work'] = asdict(work)
             if record.proposal.mode == 'bayesian':
                 assert record.proposal.predicted_mean is not None and math.isfinite(record.proposal.predicted_mean)
                 assert record.proposal.predicted_std is not None and math.isfinite(record.proposal.predicted_std)

@@ -5,7 +5,7 @@ import sys
 import uuid
 from contextlib import contextmanager
 import unittest
-from dataclasses import replace
+from dataclasses import asdict, replace
 from pathlib import Path
 
 import numpy as np
@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src/optimizer-engi
 from jvm_optimizer.domain import LoadContext
 from jvm_optimizer.journal import Journal
 from jvm_optimizer.objective import SLO
-from jvm_optimizer.online import DriftState, OnlineOptimizer, OnlineOptions
+from jvm_optimizer.online import DriftState, OnlineOptimizer, OnlineOptions, Proposal, ProposalWork
 from jvm_optimizer.search import SearchOptions
 from test_domain import CONFIG, MEASUREMENT
 
@@ -131,6 +131,54 @@ class OnlineTests(unittest.TestCase):
             updated = engine._objective_model.predict(old_features).mean[0]
             self.assertNotAlmostEqual(old_prediction, updated, places=4)
             self.assertEqual(4, engine._objective_model._x.shape[0])
+
+    def test_work_is_bound_to_durable_proposals_and_survives_replay(self) -> None:
+        options = replace(OPTIONS, initial_points=2, repeat_every=4)
+        with scratch_directory() as directory:
+            path = Path(directory) / "work.jsonl"
+            with OnlineOptimizer(path, options=options) as engine:
+                for baseline, expected_mode in ((CONFIG, "baseline"), (None, "initial"), (None, "bayesian")):
+                    proposal = engine.ask(CONTEXT, baseline=baseline)
+                    self.assertEqual(expected_mode, proposal.mode)
+                    work = engine.work_for(proposal.trial_id)
+                    assert work is not None
+                    self.assertEqual(options.search.budget if expected_mode == "bayesian" else 0,
+                                     work.acquisition_evaluations)
+                    self.assertEqual(int(expected_mode == "bayesian"), work.proposal_prediction_rows)
+                    self.assertGreaterEqual(work.elapsed_ns, 0)
+                    self.assertEqual(proposal, engine.ask(CONTEXT))
+                    self.assertIs(work, engine.work_for(proposal.trial_id))
+                    engine.tell(proposal.trial_id, MEASUREMENT)
+                repeat = engine.ask(CONTEXT)
+                self.assertEqual("remeasure", repeat.mode)
+                repeat_work = engine.work_for(repeat.trial_id)
+                assert repeat_work is not None
+                self.assertEqual((0, 1), (repeat_work.acquisition_evaluations, repeat_work.proposal_prediction_rows))
+            with OnlineOptimizer(path, options=options) as restored:
+                self.assertEqual(repeat, restored.pending)
+                self.assertEqual(work, restored.work_for(proposal.trial_id))
+                self.assertEqual(repeat_work, restored.work_for(repeat.trial_id))
+            with Journal(path) as journal:
+                self.assertEqual(4, sum(event.get("kind") == "proposal" for event in journal.events))
+
+    def test_legacy_work_is_unknown_and_over_budget_record_is_rejected(self) -> None:
+        with scratch_directory() as directory:
+            path = Path(directory) / "old.jsonl"
+            with OnlineOptimizer(path, options=OPTIONS):
+                pass
+            with Journal(path) as journal:
+                proposal = Proposal(1, CONFIG, CONTEXT, 0, "baseline")
+                journal.append({"kind": "proposal", "proposal": asdict(proposal)})
+            with OnlineOptimizer(path, options=OPTIONS) as restored:
+                self.assertEqual(proposal, restored.pending)
+                self.assertIsNone(restored.work_for(1))
+                restored.tell(1, MEASUREMENT)
+            with Journal(path) as journal:
+                proposal = Proposal(2, CONFIG, CONTEXT, 0, "bayesian", 1.0, 0.5)
+                work = ProposalWork(OPTIONS.search.budget + 1, 1, 10)
+                journal.append({"kind": "proposal", "proposal": asdict(proposal), "work": asdict(work)})
+            with self.assertRaisesRegex(ValueError, "exceeds the configured budget"):
+                OnlineOptimizer(path, options=OPTIONS)
 
     def test_pending_ask_is_idempotent_and_context_bound(self) -> None:
         with scratch_directory() as directory, OnlineOptimizer(Path(directory) / "history.jsonl", options=OPTIONS) as engine:

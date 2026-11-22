@@ -5,6 +5,7 @@ import hashlib
 import math
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
+from time import perf_counter_ns
 from typing import Literal, cast
 
 import numpy as np
@@ -117,6 +118,35 @@ class Proposal:
 
 
 @dataclass(frozen=True, slots=True)
+class ProposalWork:
+    """Counts and elapsed time for constructing one durable BO proposal."""
+
+    acquisition_evaluations: int
+    proposal_prediction_rows: int
+    elapsed_ns: int
+
+    @classmethod
+    def from_dict(cls, raw: dict[str, object]) -> ProposalWork:
+        if set(raw) != {"acquisition_evaluations", "proposal_prediction_rows", "elapsed_ns"}:
+            raise ValueError("Invalid proposal work schema")
+        return cls(cast(int, raw["acquisition_evaluations"]),
+                   cast(int, raw["proposal_prediction_rows"]), cast(int, raw["elapsed_ns"]))
+
+    def validate(self, proposal: Proposal, budget: int) -> None:
+        integer("acquisition evaluations", self.acquisition_evaluations, 0)
+        integer("proposal prediction rows", self.proposal_prediction_rows, 0)
+        integer("proposal elapsed nanoseconds", self.elapsed_ns, 0)
+        if self.acquisition_evaluations > budget:
+            raise ValueError("Acquisition work exceeds the configured budget")
+        if self.proposal_prediction_rows != int(proposal.predicted_mean is not None):
+            raise ValueError("Prediction work does not match the proposal")
+        if proposal.mode == "bayesian" and self.acquisition_evaluations == 0:
+            raise ValueError("Bayesian proposal requires acquisition evaluations")
+        if proposal.mode in ("baseline", "initial") and self.acquisition_evaluations:
+            raise ValueError("Baseline and initial design do not evaluate acquisition")
+
+
+@dataclass(frozen=True, slots=True)
 class Observation:
     proposal: Proposal
     measurement: Measurement
@@ -133,6 +163,7 @@ class OnlineOptimizer:
         self.space, self.slo, self.policy = space, slo, policy
         self.options, self.gp_parameters = options, gp_parameters
         self.pending: Proposal | None = None
+        self._work_by_trial: dict[int, ProposalWork] = {}
         self.observations: list[Observation] = []
         self.failed_trials: list[tuple[Proposal, str]] = []
         self.epoch = 0
@@ -188,7 +219,11 @@ class OnlineOptimizer:
                   for j in range(constraints.shape[1])]
         self._objective_model, self._constraint_models = objective, models
 
-    def _propose(self, context: LoadContext, epoch: int, region: SearchSpace) -> Proposal:
+    def work_for(self, trial_id: int) -> ProposalWork | None:
+        """Return recorded work, or None for trials written by older runners."""
+        return self._work_by_trial.get(trial_id)
+
+    def _propose(self, context: LoadContext, epoch: int, region: SearchSpace) -> tuple[Proposal, int]:
         data = self._recent(epoch)
         seed = self.options.seed + self._next_trial * 1009
         rng = np.random.default_rng(seed)
@@ -208,7 +243,7 @@ class OnlineOptimizer:
             return Proposal(self._next_trial, config, context, epoch, "remeasure")
 
         if eligible_feasible and self._next_trial % self.options.repeat_every == 0:
-            return repeated(min(eligible_feasible, key=lambda o: o.assessment.objective).proposal.configuration)
+            return repeated(min(eligible_feasible, key=lambda o: o.assessment.objective).proposal.configuration), 0
         seen = {o.proposal.configuration for o in data}
         seen.update(p.configuration for p, _ in self.failed_trials if p.epoch == epoch)
 
@@ -239,12 +274,12 @@ class OnlineOptimizer:
             raise RuntimeError("Candidate selection budget exhausted without a prior eligible configuration")
 
         if catalog is not None and all(c in seen for c in catalog):
-            return repeat_available()
+            return repeat_available(), 0
 
         if len(data) < self.options.initial_points:
             config = random_unique()
             return (repeat_available() if config is None else
-                    Proposal(self._next_trial, config, context, epoch, "initial"))
+                    Proposal(self._next_trial, config, context, epoch, "initial")), 0
         self._fit(data)
         model = self._objective_model
         if model is None:
@@ -272,10 +307,11 @@ class OnlineOptimizer:
         result = maximize(score, 6, replace(self.options.search, seed=seed), project)
         config = region.decode(result.position.tolist()) if result.score > -1e99 else random_unique()
         if config is None:
-            return repeat_available()
+            return repeat_available(), result.evaluations
         prediction = model.predict([self._features(config, context)])
-        return Proposal(self._next_trial, config, context, epoch, "bayesian",
-                        float(prediction.mean[0]), float(prediction.std[0]))
+        proposal = Proposal(self._next_trial, config, context, epoch, "bayesian",
+                            float(prediction.mean[0]), float(prediction.std[0]))
+        return proposal, result.evaluations
 
     def ask(self, context: LoadContext, *, baseline: Configuration | None = None,
             region: SearchSpace | None = None) -> Proposal:
@@ -301,9 +337,16 @@ class OnlineOptimizer:
             active_region.validate(self.pending.configuration)
             return self.pending
         epoch = self.epoch_for(context)
-        proposal = (self._propose(context, epoch, active_region) if baseline is None else
-                    Proposal(self._next_trial, baseline, context, epoch, "baseline"))
-        self._journal.append({"kind": "proposal", "proposal": asdict(proposal)})
+        started = perf_counter_ns()
+        if baseline is None:
+            proposal, evaluations = self._propose(context, epoch, active_region)
+        else:
+            proposal = Proposal(self._next_trial, baseline, context, epoch, "baseline")
+            evaluations = 0
+        work = ProposalWork(evaluations, int(proposal.predicted_mean is not None), perf_counter_ns() - started)
+        work.validate(proposal, self.options.search.budget)
+        self._journal.append({"kind": "proposal", "proposal": asdict(proposal), "work": asdict(work)})
+        self._work_by_trial[proposal.trial_id] = work
         if epoch > self.epoch:
             self._drift = DriftState()
         self.pending, self.epoch, self._last_context = proposal, epoch, context
@@ -358,7 +401,7 @@ class OnlineOptimizer:
 
     def _replay(self, event: dict[str, object]) -> None:
         kind = event.get("kind")
-        if kind == "proposal" and set(event) == {"kind", "proposal"}:
+        if kind == "proposal" and set(event) in ({"kind", "proposal"}, {"kind", "proposal", "work"}):
             if self.pending is not None:
                 raise ValueError("Journal proposes a trial before resolving the previous one")
             proposal = Proposal.from_dict(mapping(event["proposal"], "proposal"))
@@ -367,6 +410,10 @@ class OnlineOptimizer:
             self.space.validate(proposal.configuration)
             if proposal.trial_id != self._next_trial or proposal.epoch not in (self.epoch, self.epoch + 1):
                 raise ValueError("Invalid trial sequence or epoch")
+            if "work" in event:
+                work = ProposalWork.from_dict(mapping(event["work"], "proposal work"))
+                work.validate(proposal, self.options.search.budget)
+                self._work_by_trial[proposal.trial_id] = work
             if proposal.epoch > self.epoch:
                 self._drift = DriftState()
             self.pending, self.epoch, self._last_context = proposal, proposal.epoch, proposal.context
