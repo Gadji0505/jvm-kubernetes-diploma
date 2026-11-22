@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import cast
 
 from jvm_optimizer.campaign_schedule import CampaignArm, METHODS, identity, order_key, parse_plan
-from jvm_optimizer.configuration import CampaignConfiguration, DirectRunConfiguration, RunConfiguration, load_configuration
+from jvm_optimizer.configuration import CampaignConfiguration, DirectRunConfiguration, RunConfiguration, load_configuration, parse_configuration
 from jvm_optimizer.direct import DirectMethod, DirectOptions
 from jvm_optimizer.domain import integer
 from jvm_optimizer.journal import canonical
@@ -26,6 +26,10 @@ def prepare(template: RunConfiguration, *, study: str, blocks: int, order_seed: 
     integer('number of blocks', blocks)
     integer('order seed', order_seed, 0)
     integer('trial seed', trial_seed, 0)
+    normalized = parse_configuration(template.canonical_bytes)
+    if not isinstance(normalized, RunConfiguration):
+        raise ValueError('Baseline template must use configuration schema 1')
+    template = normalized
     if len(methods) < 2 or len(set(methods)) != len(methods) or not set(methods) <= set(METHODS):
         raise ValueError('Comparison requires distinct implemented methods')
     if not scales or blocks * len(methods) > 2000:

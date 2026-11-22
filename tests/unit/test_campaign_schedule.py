@@ -9,7 +9,7 @@ from pathlib import Path
 
 from jvm_optimizer.campaign_schedule import METHODS, parse_plan
 from jvm_optimizer.cli import _arguments, _campaign, _schedule, _verify_campaign_binding, execute
-from jvm_optimizer.configuration import DirectRunConfiguration, RunConfiguration, load_configuration
+from jvm_optimizer.configuration import DirectRunConfiguration, RunConfiguration, load_configuration, parse_configuration
 from jvm_optimizer.journal import Journal, canonical
 from jvm_optimizer.online import Proposal
 from research.prepare_campaign_plan import prepare
@@ -51,6 +51,15 @@ class CampaignScheduleTests(unittest.TestCase):
             self.assertEqual(self.scales, bound.scales)
             if isinstance(config, DirectRunConfiguration):
                 self.assertEqual(len(self.scales), config.strategy.total_trials)
+
+    def test_programmatic_template_uses_typed_config_bytes_after_disk_roundtrip(self) -> None:
+        template = replace(self.config, traffic=replace(self.config.traffic, warmup_s=160))
+        plan, configs = prepare(template, study='int-warmup', blocks=1, order_seed=55, trial_seed=75,
+                                scales=self.scales)
+        digest = hashlib.sha256(plan).hexdigest()
+        for session, config in configs.items():
+            parsed = parse_configuration(config.canonical_bytes + b'\n')
+            parse_plan(plan, digest, session).validate_config(parsed)
 
     def test_plan_rejects_wrong_hash_and_reordered_arm_even_with_new_hash(self) -> None:
         with self.assertRaisesRegex(ValueError, 'pinned SHA'):
