@@ -1,0 +1,10 @@
+{
+  "archive_bytes": 3614504,
+  "drive_file_id": "1xkPyeLA3cRKKsAAys9fzmnYa9QkxAtYp",
+  "drive_folder_id": "11qBF-Vmw77dBDIBCNiZmiMGX1BGNGTar",
+  "export_manifest_sha256": "6c5cef19a7f663f9f700cbd098012fa76a387743b8f2176a94c952f3e116e40f",
+  "remote_sha256_verified": false,
+  "session": "core-pilot-b001-direct-static",
+  "source_sha256": "9cf922a4a1c1d815382dd26fa2d76b1f0ad5aec7522f514b5887717085337ef2",
+  "status": "UPLOADED_SIZE_VERIFIED"
+}

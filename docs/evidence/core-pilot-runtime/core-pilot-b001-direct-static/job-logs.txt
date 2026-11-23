@@ -1,0 +1,1 @@
+{"status": "baseline_rejected", "error": "Baseline did not pass calibration; exploration is disabled"}
