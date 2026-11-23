@@ -55,3 +55,4 @@ outputs/cpu-followup-final/runs.csv -text whitespace=cr-at-eol
 outputs/cpu-followup-final/cpu-followup.svg -text -whitespace
 
 docs/evidence/core-pilot-runtime/** -text -whitespace
+docs/evidence/core-pilot-250-runtime/** -text -whitespace
