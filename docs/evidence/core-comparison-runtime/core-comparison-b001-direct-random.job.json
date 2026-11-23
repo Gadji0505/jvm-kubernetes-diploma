@@ -1,0 +1,128 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "jvm-core-comparison-b001-direct-random-config",
+        "namespace": "jvm-opt",
+        "labels": {
+          "app.kubernetes.io/name": "jvm-optimizer",
+          "jvm-opt/session": "core-comparison-b001-direct-random"
+        }
+      },
+      "immutable": true,
+      "data": {
+        "run.json": "{\"execution\":{\"controller\":{\"baseline\":{\"cpu_limit_m\":1000,\"cpu_request_m\":500,\"memory_limit_mib\":1024,\"memory_request_mib\":512,\"xms_mib\":128,\"xmx_mib\":512},\"change_limits\":{\"max_delta\":[256,512,500,1000,512,1024]},\"cooldown_s\":5.0,\"lease\":{\"duration_s\":60,\"poll_s\":1.0,\"renew_interval_s\":10.0,\"safety_margin_s\":5.0},\"lease_acquire_timeout_s\":90.0,\"max_consecutive_failures\":3,\"resize\":{\"native_reserve_mib\":128,\"poll_s\":0.25,\"timeout_s\":90.0},\"rollout\":{\"native_reserve_mib\":128,\"poll_s\":0.5,\"timeout_s\":180.0},\"route\":\"auto\",\"route_poll_s\":0.25,\"route_timeout_s\":10.0,\"shutdown_timeout_s\":240.0},\"gp\":{\"jitter\":1e-09,\"kernel\":\"matern52\",\"length_scale\":0.5,\"noise_variance\":0.01,\"signal_variance\":1.0},\"kubernetes_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_pages\":20,\"max_response_bytes\":8388608,\"page_size\":100,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"objective\":{\"cpu_baseline_m\":1000.0,\"cpu_weight\":0.4,\"latency_baseline_ms\":200.0,\"latency_weight\":0.2,\"memory_baseline_mib\":1024.0,\"memory_weight\":0.4},\"online\":{\"acquisition\":\"ei\",\"context_shift_threshold\":1.0,\"drift_threshold\":8.0,\"enumeration_limit\":4096,\"exploration\":0.01,\"history_size\":16,\"initial_points\":2,\"kappa\":2.0,\"repeat_every\":5,\"search\":{\"budget\":64,\"dispersal_probability\":0.1,\"method\":\"hybrid\",\"population\":8,\"seed\":0,\"step_size\":0.12,\"swim_steps\":3},\"seed\":3005,\"tune_every\":5,\"unique_attempts\":2000},\"prometheus_options\":{\"attempts\":3,\"backoff_s\":0.2,\"max_range_steps\":100000,\"max_response_bytes\":16777216,\"reject_warnings\":true,\"request_timeout_s\":5.0,\"total_timeout_s\":15.0},\"prometheus_url\":\"http://jvm-monitoring-prometheus.monitoring.svc:9090\",\"schema\":1,\"service\":{\"allow_loopback_proxy\":false,\"cluster_domain\":\"cluster.local\",\"name\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"port_name\":\"http\"},\"service_url\":\"http://jvm-platform-target.jvm-opt.svc:8080\",\"slo\":{\"error_fraction\":0.01,\"latency_p95_ms\":200.0,\"max_staleness_s\":30.0,\"min_completion_fraction\":0.99,\"min_coverage_fraction\":0.95,\"min_duration_s\":30.0,\"min_started\":100},\"space\":{\"axes\":[{\"high\":256,\"low\":64,\"step\":64},{\"high\":768,\"low\":256,\"step\":64},{\"high\":750,\"low\":250,\"step\":50},{\"high\":2000,\"low\":500,\"step\":100},{\"high\":896,\"low\":384,\"step\":64},{\"high\":1792,\"low\":768,\"step\":128}],\"native_reserve_mib\":128},\"traffic\":{\"runner\":{\"arrival_process\":\"deterministic\",\"concurrency\":32,\"max_requests\":1000000,\"max_response_bytes\":65536,\"max_scheduler_lag_s\":0.05,\"seed\":258906677026964,\"timeout_s\":5.0},\"stages\":[{\"allocation_kib\":0,\"block_kib\":64,\"cpu_iterations\":2000000,\"duration_s\":120.0,\"end_rps\":250.0,\"name\":\"cpu-followup\",\"profile\":\"CPU\",\"retain_kib\":0,\"start_rps\":250.0}],\"warmup_s\":160.0},\"window\":{\"alignment_tolerance_s\":0.002,\"max_sample_age_s\":15.0,\"rate_window_s\":30,\"step_s\":5.0},\"workload\":{\"container\":\"target\",\"deployment\":\"jvm-platform-target\",\"namespace\":\"jvm-opt\",\"port\":8080,\"selector\":\"app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target\"}},\"schema\":2,\"strategy\":{\"context_shift_threshold\":1.0,\"dispersal_probability\":0.1,\"method\":\"random\",\"population\":4,\"seed\":54622291229808,\"step_size\":0.12,\"swim_steps\":3,\"total_trials\":12}}",
+        "campaign-plan.json": "{\"arms\":[{\"block\":1,\"config_sha256\":\"6e8fd5a6f4616dcc5f0f49892dc416a7a950fb419de0c92205f9f21d238bf86f\",\"method\":\"direct-static\",\"order\":1,\"search_seed\":108169991218181,\"session\":\"core-comparison-b001-direct-static\",\"traffic_seed\":258906677026964},{\"block\":1,\"config_sha256\":\"2f3896359ec12cd3d998e8a76ed6fcbf15d7eedac59709c51fc11a7dd58c74de\",\"method\":\"direct-random\",\"order\":2,\"search_seed\":54622291229808,\"session\":\"core-comparison-b001-direct-random\",\"traffic_seed\":258906677026964},{\"block\":1,\"config_sha256\":\"8f6c70a4411a428b2a92c35c95629fcc4012fcb187fc74a5d8668255f451d870\",\"method\":\"bo-hybrid\",\"order\":3,\"search_seed\":26976948844365,\"session\":\"core-comparison-b001-bo-hybrid\",\"traffic_seed\":258906677026964},{\"block\":2,\"config_sha256\":\"9ba9739ec828ba5f7334849ca58d6af2cad24b0f64f4d2b2b888ed47f5d246e0\",\"method\":\"bo-hybrid\",\"order\":1,\"search_seed\":106977018190476,\"session\":\"core-comparison-b002-bo-hybrid\",\"traffic_seed\":55973333841621},{\"block\":2,\"config_sha256\":\"e600ea1c5f74bee255bac1be102b55ab04c85f465ef30aeb0d9362a16dd96de2\",\"method\":\"direct-random\",\"order\":2,\"search_seed\":259911915248981,\"session\":\"core-comparison-b002-direct-random\",\"traffic_seed\":55973333841621},{\"block\":2,\"config_sha256\":\"0ffd44e316c2bf4b0ae674d3e5b014f5932d6fa4f120175a1bcf80fe00f3cfe8\",\"method\":\"direct-static\",\"order\":3,\"search_seed\":108557149026252,\"session\":\"core-comparison-b002-direct-static\",\"traffic_seed\":55973333841621},{\"block\":3,\"config_sha256\":\"16e657ec5d41adb305f6a6f80dca789794a77b90484d30464a1678c8835feb66\",\"method\":\"direct-static\",\"order\":1,\"search_seed\":236695709545358,\"session\":\"core-comparison-b003-direct-static\",\"traffic_seed\":177916304614888},{\"block\":3,\"config_sha256\":\"55cfa3722ae955dd6f9d83b1cbd86a6d1630fc6230dd12d8404587bdeddfed2b\",\"method\":\"direct-random\",\"order\":2,\"search_seed\":218382186627934,\"session\":\"core-comparison-b003-direct-random\",\"traffic_seed\":177916304614888},{\"block\":3,\"config_sha256\":\"93da28ef1c5e78ef9aaabd52165f12e46463092423854708749dd88025e2b08d\",\"method\":\"bo-hybrid\",\"order\":3,\"search_seed\":100443404380703,\"session\":\"core-comparison-b003-bo-hybrid\",\"traffic_seed\":177916304614888}],\"order_seed\":52331,\"scales\":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],\"schema\":1,\"study\":\"core-comparison\"}\n"
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "Job",
+      "metadata": {
+        "name": "jvm-core-comparison-b001-direct-random",
+        "namespace": "jvm-opt",
+        "labels": {
+          "app.kubernetes.io/name": "jvm-optimizer",
+          "jvm-opt/session": "core-comparison-b001-direct-random"
+        }
+      },
+      "spec": {
+        "backoffLimit": 0,
+        "activeDeadlineSeconds": 5400,
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "jvm-optimizer",
+              "jvm-opt/session": "core-comparison-b001-direct-random"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "jvm-optimizer",
+            "automountServiceAccountToken": true,
+            "nodeSelector": {
+              "kubernetes.io/arch": "amd64"
+            },
+            "restartPolicy": "Never",
+            "terminationGracePeriodSeconds": 300,
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "runAsGroup": 10001,
+              "fsGroup": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "optimizer",
+                "image": "docker.io/library/jvm-opt-optimizer@sha256:fa03b927f64fe4d637d20b4afb60c0a65e626e231cf940bff691afd0066d88e0",
+                "imagePullPolicy": "Never",
+                "args": [
+                  "new",
+                  "/config/run.json",
+                  "--state-dir",
+                  "/data/core-comparison-b001-direct-random",
+                  "--campaign-plan",
+                  "/config/campaign-plan.json",
+                  "--campaign-plan-sha256",
+                  "1923a09d48b2ce0bf1688ce0b38cded2eab3fa4b8c79734abcbab903c23c921a",
+                  "--campaign-arm",
+                  "core-comparison-b001-direct-random"
+                ],
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "readOnlyRootFilesystem": true,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  },
+                  "limits": {
+                    "cpu": "2",
+                    "memory": "768Mi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "state",
+                    "mountPath": "/data"
+                  },
+                  {
+                    "name": "config",
+                    "mountPath": "/config",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "state",
+                "persistentVolumeClaim": {
+                  "claimName": "jvm-optimizer-state"
+                }
+              },
+              {
+                "name": "config",
+                "configMap": {
+                  "name": "jvm-core-comparison-b001-direct-random-config"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
