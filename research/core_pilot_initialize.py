@@ -11,7 +11,17 @@ from analysis.study_initialization import cohort, verify_initialization
 from analysis.study_initialize import run_module
 from analysis.warmup_statistics import require
 from jvm_optimizer.configuration import DirectRunConfiguration, load_configuration
+from jvm_optimizer.domain import Configuration, SearchSpace
 from jvm_optimizer.journal import canonical
+
+
+def detour_heap(space: SearchSpace, start: Configuration, target: Configuration) -> int:
+    axis = space.axes[0]
+    choices = (192, *range(axis.low, min(axis.high, target.xmx_mib) + 1, axis.step))
+    for xms in choices:
+        if xms not in (start.xms_mib, target.xms_mib) and space.contains(replace(target, xms_mib=xms)):
+            return xms
+    raise ValueError('No legal intermediate heap for a fresh JVM rollout')
 
 
 def initialize(baseline_path: Path, current_path: Path, output: Path) -> None:
@@ -23,21 +33,21 @@ def initialize(baseline_path: Path, current_path: Path, output: Path) -> None:
         raise ValueError('Direct policy required')
     target = baseline.execution.controller.baseline
     start = current.execution.controller.baseline
-    alternate = replace(target, xms_mib=192)
-    require(target.xms_mib == 128 and start.xms_mib != alternate.xms_mib,
-            'The core pilot resets via 192 MiB before restoring 128 MiB')
+    detour = detour_heap(baseline.execution.space, start, target)
+    alternate = replace(target, xms_mib=detour)
     intermediate = replace(baseline, execution=replace(baseline.execution, controller=replace(
         baseline.execution.controller, baseline=alternate)))
     output.mkdir(exist_ok=False)
     expected = output / 'initial-config.json'
-    first, second = output / 'operator-192-config.json', output / 'operator-128-config.json'
+    first = output / f'operator-{detour}-config.json'
+    second = output / f'operator-{target.xms_mib}-config.json'
     for path, config in ((expected, current), (first, intermediate), (second, baseline)):
         exact_file(path, config.canonical_bytes + b'\n')
-    preflight = output / 'pre-192-report.json'
+    preflight = output / f'pre-{detour}-report.json'
     run_module('analysis.study_preflight', ['--policy', str(first), '--expected-policy', str(expected),
-               '--maintenance', '--report', str(preflight)], output / 'pre-192.log')
+               '--maintenance', '--report', str(preflight)], output / f'pre-{detour}.log')
     reports, journals = [], []
-    for xms, config, initial, desired in ((192, first, expected, alternate), (128, second, first, target)):
+    for xms, config, initial, desired in ((detour, first, expected, alternate), (target.xms_mib, second, first, target)):
         report = output / f'operator-{xms}-report.json'
         journal = output / f'operator-{xms}.jsonl'
         run_module('analysis.study_operator', ['--policy', str(config), '--expected-policy', str(initial),
@@ -54,7 +64,8 @@ def initialize(baseline_path: Path, current_path: Path, output: Path) -> None:
         journals.append(journal)
         preflight = after
     proof = verify_initialization(reports[0], reports[1], preflight, journals[0], journals[1],
-                                  initial=start, desired=target, configuration_paths=(first, second))
+                                  initial=start, desired=target, configuration_paths=(first, second),
+                                  detour_xms_mib=detour)
     exact_file(output / 'initialization-proof.json', canonical(proof) + b'\n')
     print('Verified fresh JVM cohort at the pilot baseline')
 
