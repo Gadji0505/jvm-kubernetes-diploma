@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "session": "core-pilot-b001-direct-random",
+  "files": [
+    {
+      "path": "configuration.json",
+      "bytes": 3139,
+      "sha256": "00a72dd93126b392c474855acd5224a645167a6371533b4718f5f9b0041e9fa4"
+    },
+    {
+      "path": "model.jsonl",
+      "bytes": 6645,
+      "sha256": "66f72e69d1f221c14a0734b0bbada75211a6f16434e4923f13919ec8a1ee2f33"
+    },
+    {
+      "path": "model.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "operations.jsonl",
+      "bytes": 1047391,
+      "sha256": "bfc27a33f5320f30e01d1a170859bc1f67d079689568f47ff44595dab4d7738d"
+    },
+    {
+      "path": "operations.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "requests/trial-1-21e1058a-7347-4f67-bbcd-9a43774eda64.requests.jsonl",
+      "bytes": 32925665,
+      "sha256": "91d479644d4c4f4ef83734d4b008f17f5708e2f4e276ab3035d2b2fa92a18e61"
+    },
+    {
+      "path": "requests/trial-2-dd696407-3d80-4903-b694-959b84f30d43.requests.jsonl",
+      "bytes": 32968878,
+      "sha256": "2af7f8490670340220240bc09b157b5b158f2ad716d97f0948d08dd853de8992"
+    },
+    {
+      "path": "requests/trial-3-1563cb68-06f9-4dea-930f-60a067d5c4b8.requests.jsonl",
+      "bytes": 32959244,
+      "sha256": "e050267e4942056c5dd9bc7e5451be1fcf33e5f7a3ce433161335ff1ef33bd40"
+    },
+    {
+      "path": "requests/trial-4-d390d281-de36-46a2-b393-7e9383165f10.requests.jsonl",
+      "bytes": 32960833,
+      "sha256": "e034cf74f640c0695cbddacabfcab0f9a6b3218028c672b024ec20bd1919342d"
+    },
+    {
+      "path": "trials.jsonl",
+      "bytes": 16978,
+      "sha256": "f71a9e5e17e72116c39ae62793de029681bb302a74e664b9d1be99ada92f9afb"
+    },
+    {
+      "path": "trials.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    }
+  ],
+  "raw_bytes": 132888776,
+  "archive_sha256": "a51e48987ca678fe07eb98f2c32277682e1f007a3ab5dccaf396914af75f54de",
+  "archive_bytes": 17057339,
+  "transport": "exec-stdout-gzip-tar-v2",
+  "chunk_bytes": 1048576,
+  "exporter_pod_uid": "8e078f79-aa0b-4d68-9ec0-987d83c077d4",
+  "pvc_uid": "38458d00-3285-4088-8437-e5c98d776e9c",
+  "image": "docker.io/library/jvm-opt-optimizer@sha256:fa03b927f64fe4d637d20b4afb60c0a65e626e231cf940bff691afd0066d88e0",
+  "sender_sha256": "1d6d3546882a8a37f8200094f69a07821572845d776328363cdb22603ae7e10c",
+  "writer_jobs_terminal": true,
+  "journal_lock_mode": "shared_nonblocking_readonly",
+  "scope": "Byte-exact terminal session export; not verification of measurements or journal semantics",
+  "exporter_removed": true
+}
