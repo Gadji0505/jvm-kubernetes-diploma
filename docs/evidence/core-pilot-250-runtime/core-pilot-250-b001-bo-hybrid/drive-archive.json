@@ -1,0 +1,10 @@
+{
+  "archive_bytes": 10604463,
+  "drive_file_id": "101hP9v2jVbofZ7xsuQD90iHhkvNnM5Ni",
+  "drive_folder_id": "11qBF-Vmw77dBDIBCNiZmiMGX1BGNGTar",
+  "export_manifest_sha256": "ece30228b265afed86ab4fd9a87835a8fb2c919f9bb44ec2497af368bcf32353",
+  "remote_sha256_verified": false,
+  "session": "core-pilot-250-b001-bo-hybrid",
+  "source_sha256": "d5ab921293dd35f8056440068bbc2f9e5e34e765a4910689e8daf816c1e66bee",
+  "status": "UPLOADED_SIZE_VERIFIED"
+}
