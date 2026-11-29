@@ -7,7 +7,7 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-from jvm_optimizer.campaign_schedule import METHODS, parse_plan
+from jvm_optimizer.campaign_schedule import ABLATION_FROZEN_AXES, METHODS, parse_plan
 from jvm_optimizer.cli import _arguments, _campaign, _schedule, _verify_campaign_binding, execute
 from jvm_optimizer.configuration import DirectRunConfiguration, RunConfiguration, load_configuration, parse_configuration
 from jvm_optimizer.journal import Journal, canonical
@@ -60,6 +60,51 @@ class CampaignScheduleTests(unittest.TestCase):
         for session, config in configs.items():
             parsed = parse_configuration(config.canonical_bytes + b'\n')
             parse_plan(plan, digest, session).validate_config(parsed)
+
+    def test_ablation_preserves_common_policy_and_seals_each_axis_mask(self) -> None:
+        template = load_configuration(ROOT / 'docs/evidence/core-comparison-plan/core-comparison-b001-bo-hybrid.json')
+        assert isinstance(template, RunConfiguration)
+        methods = tuple(ABLATION_FROZEN_AXES)
+        options = dict(study='axis-test', blocks=2, order_seed=71, trial_seed=90, scales=(1.0,) * 12)
+        plan, configs = prepare(template, **options, methods=methods)
+        self.assertEqual((plan, configs), prepare(template, **options, methods=methods[::-1]))
+        with self.assertRaisesRegex(ValueError, 'three axis modes'):
+            prepare(template, **options, methods=methods[:2])
+        sha = hashlib.sha256(plan).hexdigest()
+        for session, config in configs.items():
+            assert isinstance(config, RunConfiguration)
+            bound = parse_plan(plan, sha, session)
+            bound.validate_config(parse_configuration(config.canonical_bytes))
+            self.assertEqual(template.space, config.space)
+            self.assertEqual(template.objective, config.objective)
+            self.assertEqual(template.slo, config.slo)
+            self.assertEqual(template.online.search, config.online.search)
+            self.assertEqual(template.controller.baseline, config.controller.baseline)
+            self.assertEqual(template.traffic, replace(config.traffic,
+                runner=replace(config.traffic.runner, seed=template.traffic.runner.seed)))
+            frozen = ABLATION_FROZEN_AXES[bound.arm.method]
+            baseline = config.controller.baseline
+            limits = config.controller.change_limits
+            region = limits.region(config.space, baseline)
+            self.assertEqual(frozen, tuple(i for i, a in enumerate(region.axes) if a.low == a.high))
+            self.assertEqual(tuple(0 if i in frozen else d for i, d in
+                enumerate(template.controller.change_limits.max_delta)), limits.max_delta)
+            if frozen:
+                wrong = replace(config, controller=replace(config.controller,
+                    change_limits=template.controller.change_limits))
+                document = json.loads(plan)
+                row = next(row for row in document['arms'] if row['session'] == session)
+                row['config_sha256'] = hashlib.sha256(wrong.canonical_bytes).hexdigest()
+                resealed = canonical(document) + b'\n'
+                with self.assertRaisesRegex(ValueError, 'ablation axes'):
+                    parse_plan(resealed, hashlib.sha256(resealed).hexdigest(), session).validate_config(wrong)
+                drifted = (replace(baseline, xms_mib=baseline.xms_mib + config.space.axes[0].step)
+                           if 0 in frozen else
+                           replace(baseline, cpu_request_m=baseline.cpu_request_m + config.space.axes[2].step))
+                config.space.validate(drifted)
+                proposal = Proposal(1, drifted, config.traffic.context(1.0), 0, 'baseline')
+                with self.assertRaisesRegex(ValueError, 'frozen ablation axis'):
+                    bound.verify_prefix(config, [proposal])
 
     def test_plan_rejects_wrong_hash_and_reordered_arm_even_with_new_hash(self) -> None:
         with self.assertRaisesRegex(ValueError, 'pinned SHA'):

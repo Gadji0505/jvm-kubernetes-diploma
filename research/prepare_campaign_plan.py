@@ -7,7 +7,9 @@ from dataclasses import asdict, replace
 from pathlib import Path
 from typing import cast
 
-from jvm_optimizer.campaign_schedule import CampaignArm, METHODS, identity, order_key, parse_plan
+from jvm_optimizer.campaign_schedule import (
+    ABLATION_FROZEN_AXES, METHODS, PLAN_METHODS, CampaignArm, identity, order_key, parse_plan,
+)
 from jvm_optimizer.configuration import CampaignConfiguration, DirectRunConfiguration, RunConfiguration, load_configuration, parse_configuration
 from jvm_optimizer.direct import DirectMethod, DirectOptions
 from jvm_optimizer.domain import integer
@@ -30,7 +32,7 @@ def prepare(template: RunConfiguration, *, study: str, blocks: int, order_seed: 
     if not isinstance(normalized, RunConfiguration):
         raise ValueError('Baseline template must use configuration schema 1')
     template = normalized
-    if len(methods) < 2 or len(set(methods)) != len(methods) or not set(methods) <= set(METHODS):
+    if len(methods) < 2 or len(set(methods)) != len(methods) or not set(methods) <= set(PLAN_METHODS):
         raise ValueError('Comparison requires distinct implemented methods')
     if not scales or blocks * len(methods) > 2000:
         raise ValueError('Comparison requires a trial schedule and at most 2000 campaigns')
@@ -44,7 +46,8 @@ def prepare(template: RunConfiguration, *, study: str, blocks: int, order_seed: 
         for order, method in enumerate(ordered, start=1):
             session = f'{study}-b{block:03d}-{method}'
             search_seed = seed_for(study, trial_seed, block, method)
-            family, variant = method.split('-', 1)
+            algorithm = 'bo-hybrid' if method in ABLATION_FROZEN_AXES else method
+            family, variant = algorithm.split('-', 1)
             config: CampaignConfiguration
             if family == 'direct':
                 direct = DirectOptions(method=cast(DirectMethod, variant), total_trials=len(scales), seed=search_seed)
@@ -53,6 +56,12 @@ def prepare(template: RunConfiguration, *, study: str, blocks: int, order_seed: 
                 options = replace(execution.online, seed=search_seed, search=replace(
                     execution.online.search, method=cast(SearchMethod, variant)))
                 config = replace(execution, online=options)
+                if method in ABLATION_FROZEN_AXES:
+                    frozen = ABLATION_FROZEN_AXES[method]
+                    limits = execution.controller.change_limits
+                    limits = replace(limits, max_delta=tuple(0 if i in frozen else d
+                                     for i, d in enumerate(limits.max_delta)))
+                    config = replace(config, controller=replace(execution.controller, change_limits=limits))
             configs[session] = config
             rows.append(CampaignArm(session, block, order, method, hashlib.sha256(config.canonical_bytes).hexdigest(),
                                     search_seed, traffic_seed))
@@ -72,7 +81,7 @@ def main() -> None:
     parser.add_argument('--blocks', required=True, type=int)
     parser.add_argument('--order-seed', required=True, type=int)
     parser.add_argument('--trial-seed', required=True, type=int)
-    parser.add_argument('--methods', choices=METHODS, nargs='+', default=METHODS)
+    parser.add_argument('--methods', choices=PLAN_METHODS, nargs='+', default=METHODS)
     budget = parser.add_mutually_exclusive_group(required=True)
     budget.add_argument('--budget', type=int)
     budget.add_argument('--scales', nargs='+', type=float)

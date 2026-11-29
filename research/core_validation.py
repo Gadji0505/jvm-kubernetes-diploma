@@ -9,11 +9,12 @@ from pathlib import Path
 from analysis.study_bundle import document
 from analysis.study_files import exact_file
 from analysis.warmup_statistics import ROOT, require, sha
-from jvm_optimizer.campaign_schedule import CampaignArm, load_plan, parse_plan
+from jvm_optimizer.campaign_schedule import ABLATION_FROZEN_AXES, CampaignArm, load_plan, parse_plan
 from jvm_optimizer.configuration import DirectRunConfiguration, execution_configuration, load_configuration
 from jvm_optimizer.direct import DirectOptions
 from jvm_optimizer.domain import Configuration
 from jvm_optimizer.journal import canonical
+from research.prepare_campaign_plan import seed_for
 
 
 def prepare(plan: Path, plan_sha: str, audit: Path, output: Path) -> dict[str, object]:
@@ -36,6 +37,10 @@ def prepare(plan: Path, plan_sha: str, audit: Path, output: Path) -> dict[str, o
             and rows[0]['mode'] == 'baseline', 'Search audit must contain the audited attempt prefix')
     require(output.resolve().is_relative_to(ROOT) and not output.exists(), 'Use a new workspace directory')
     search = execution_configuration(config)
+    ablation = bound.arm.method in ABLATION_FROZEN_AXES
+    if ablation:
+        for row in rows:
+            bound.verify_ablation_candidate(config, Configuration.from_dict(row['configuration']))
     accepted = [row for row in rows if row['keep_candidate']]
     selection: dict[str, object] = dict(schema=1, source_session=session,
         source_plan_sha256=plan_sha, search_audit_sha256=hashlib.sha256(audit_bytes).hexdigest(),
@@ -55,9 +60,13 @@ def prepare(plan: Path, plan_sha: str, audit: Path, output: Path) -> dict[str, o
         block = bound.arm.block
         windows: list[dict[str, object]] = []
         for window in (1, 2):
-            traffic_seed = 880000 + 2 * block + window - 1
+            if ablation:
+                traffic_seed = seed_for(bound.study, 0, block, f'validation-{window}-{plan_sha}')
+                name = f'axis-val-{plan_sha[:8]}-b{block:03d}-{bound.arm.method}-w{window}'
+            else:
+                traffic_seed = 880000 + 2 * block + window - 1
+                name = f'core-val-b{block:03d}-{bound.arm.method}-w{window}'
             require(traffic_seed != bound.arm.traffic_seed, 'Validation seed collides with search')
-            name = f'core-val-b{block:03d}-{bound.arm.method}-w{window}'
             execution = replace(search,
                 traffic=replace(search.traffic, runner=replace(search.traffic.runner, seed=traffic_seed)),
                 controller=replace(search.controller, baseline=selected))

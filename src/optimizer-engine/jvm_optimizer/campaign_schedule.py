@@ -10,13 +10,19 @@ from pathlib import Path
 from typing import cast
 
 from .configuration import CampaignConfiguration, DirectRunConfiguration, execution_configuration, validate_trial_budget
-from .domain import finite, integer
+from .domain import Configuration, finite, integer
 from .journal import canonical, mapping
 from .online import Proposal
 
 MAX_PLAN_BYTES = 512 * 1024
 METHODS = ("direct-static", "direct-random", "direct-pso", "direct-bfo", "direct-hybrid",
            "bo-random", "bo-pso", "bo-bfo", "bo-hybrid")
+ABLATION_FROZEN_AXES = {
+    "bo-hybrid-jvm-only": (2, 3, 4, 5),
+    "bo-hybrid-resources-only": (0, 1),
+    "bo-hybrid-joint": (),
+}
+PLAN_METHODS = (*METHODS, *ABLATION_FROZEN_AXES)
 
 
 def identity(value: object, name: str) -> str:
@@ -45,7 +51,7 @@ class CampaignArm:
         identity(self.session, "campaign session")
         integer("campaign block", self.block)
         integer("campaign order", self.order)
-        if self.method not in METHODS:
+        if self.method not in PLAN_METHODS:
             raise ValueError("Unknown campaign method")
         digest(self.config_sha256)
         integer("search seed", self.search_seed, 0)
@@ -81,6 +87,9 @@ class BoundCampaign:
                 raise ValueError("Direct physical budget differs from the campaign schedule")
         else:
             method, seed = "bo-" + config.online.search.method, config.online.seed
+            if method == "bo-hybrid" and self.arm.method in ABLATION_FROZEN_AXES:
+                self.validate_ablation_axes(config)
+                method = self.arm.method
         config_sha = hashlib.sha256(config.canonical_bytes).hexdigest()
         if (self.arm.config_sha256, self.arm.method, self.arm.search_seed, self.arm.traffic_seed) != (
                 config_sha, method, seed, execution.traffic.runner.seed):
@@ -92,6 +101,23 @@ class BoundCampaign:
             stages = execution.traffic.scaled(factor)
             if sum(stage.expected_arrivals for stage in stages) < execution.slo.min_started:
                 raise ValueError("Campaign rate is below the minimum measurement request count")
+
+    def validate_ablation_axes(self, config: CampaignConfiguration) -> None:
+        execution = execution_configuration(config)
+        limits = execution.controller.change_limits
+        frozen = ABLATION_FROZEN_AXES[self.arm.method]
+        region = limits.region(execution.space, execution.controller.baseline)
+        if (tuple(i for i, delta in enumerate(limits.max_delta) if delta == 0) != frozen
+                or tuple(i for i, axis in enumerate(region.axes) if axis.low == axis.high) != frozen):
+            raise ValueError("Campaign change limits or initial search region differ from the ablation axes")
+
+    def verify_ablation_candidate(self, config: CampaignConfiguration, candidate: Configuration) -> None:
+        frozen = ABLATION_FROZEN_AXES.get(self.arm.method, ())
+        if frozen:
+            baseline = execution_configuration(config).controller.baseline.values()
+            values = candidate.values()
+            if any(values[i] != baseline[i] for i in frozen):
+                raise ValueError("Candidate changed a frozen ablation axis")
 
     def verify_history(self, starts: Iterable[dict[str, object]], *, allow_empty: bool = False) -> None:
         expected = self.binding()
@@ -113,6 +139,7 @@ class BoundCampaign:
             if (ordinal > len(self.scales) or proposal.trial_id != ordinal or
                     proposal.context != traffic.context(self.scales[ordinal - 1])):
                 raise ValueError(f"Trial {ordinal} differs from the declared campaign prefix")
+            self.verify_ablation_candidate(config, proposal.configuration)
 
 
 def parse_plan(content: bytes, expected_sha256: str, session: str) -> BoundCampaign:
@@ -150,6 +177,8 @@ def parse_plan(content: bytes, expected_sha256: str, session: str) -> BoundCampa
     if blocks != list(range(1, len(blocks) + 1)) or [arm.block for arm in arms] != sorted(arm.block for arm in arms):
         raise ValueError("Campaign blocks must be consecutive")
     methods = {arm.method for arm in arms}
+    if methods.intersection(ABLATION_FROZEN_AXES) and methods != set(ABLATION_FROZEN_AXES):
+        raise ValueError("Ablation plans require the three axis modes together")
     previous_seeds: set[int] = set()
     for block in blocks:
         current = [arm for arm in arms if arm.block == block]
