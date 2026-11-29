@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "session": "core-val-b003-direct-static-w2",
+  "files": [
+    {
+      "path": "configuration.json",
+      "bytes": 3122,
+      "sha256": "88d8b20ea7eaa69038a5fe02ff86689d223d93b9920c1fc7f50666b540369cff"
+    },
+    {
+      "path": "model.jsonl",
+      "bytes": 1807,
+      "sha256": "4db4c1bcf3d0284a1dc05ba3e9205e9f954fbff13a146a960a4014178a018829"
+    },
+    {
+      "path": "model.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "operations.jsonl",
+      "bytes": 180969,
+      "sha256": "a966fbcd5bec615edae15e53755a58fc98628c9ced5a3a8d8251d4f2c786f413"
+    },
+    {
+      "path": "operations.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "requests/trial-1-6b530ada-c2d8-490d-b917-0b6d8a41967f.requests.jsonl",
+      "bytes": 20589550,
+      "sha256": "75972943da05408792bd3b5d21c21e703b563ccd4babdee396e227ee068b404b"
+    },
+    {
+      "path": "trials.jsonl",
+      "bytes": 6489,
+      "sha256": "9bd62ab5685758e2d8eebae0811282c811cfc408bf740aee3a2ab916df934bb6"
+    },
+    {
+      "path": "trials.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    }
+  ],
+  "raw_bytes": 20781940,
+  "archive_sha256": "dab32fccb1faa0c57f86bb59ef89bda3c2f82ed32c198601013f6c9f97af5c0d",
+  "archive_bytes": 2672708,
+  "transport": "exec-stdout-gzip-tar-v2",
+  "chunk_bytes": 1048576,
+  "exporter_pod_uid": "24bc9fd4-60cd-4d50-a16c-19ac37572f35",
+  "pvc_uid": "38458d00-3285-4088-8437-e5c98d776e9c",
+  "image": "docker.io/library/jvm-opt-optimizer@sha256:fa03b927f64fe4d637d20b4afb60c0a65e626e231cf940bff691afd0066d88e0",
+  "sender_sha256": "1d6d3546882a8a37f8200094f69a07821572845d776328363cdb22603ae7e10c",
+  "writer_jobs_terminal": true,
+  "journal_lock_mode": "shared_nonblocking_readonly",
+  "scope": "Byte-exact terminal session export; not verification of measurements or journal semantics",
+  "exporter_removed": true
+}

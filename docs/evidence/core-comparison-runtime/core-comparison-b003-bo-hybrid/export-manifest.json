@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "session": "core-comparison-b003-bo-hybrid",
+  "files": [
+    {
+      "path": "configuration.json",
+      "bytes": 2950,
+      "sha256": "2c7e591d12dd07ea318552bf369a754d8cae4876ce0846bd932fe87aa307aba3"
+    },
+    {
+      "path": "model.jsonl",
+      "bytes": 16449,
+      "sha256": "059862ecc554aebd1c57d8c9de88f7b699696a1386b08bd5c52ffd169bbb2df4"
+    },
+    {
+      "path": "model.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "operations.jsonl",
+      "bytes": 3160918,
+      "sha256": "7e13a77fceb733d79635a02d6a36383d7c0352a2ca5c86157e160f651805cbd4"
+    },
+    {
+      "path": "operations.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "requests/trial-1-f7fd0dab-d644-4a65-8c3f-445c0f50df53.requests.jsonl",
+      "bytes": 20604122,
+      "sha256": "33526e1a400b483ba2eec47fd5e17b2702b0da3bf07c728b72e6905f445f7d25"
+    },
+    {
+      "path": "requests/trial-10-db5dd782-ce30-4b77-adb1-e1f0a96def0f.requests.jsonl",
+      "bytes": 20589004,
+      "sha256": "825d80744ae91a1149696390239a77ee1365dd9852ceede06341592e340a40f1"
+    },
+    {
+      "path": "requests/trial-11-2f5175c4-2fd5-4c30-a7a7-7ba8c430389f.requests.jsonl",
+      "bytes": 20613760,
+      "sha256": "364eb238fe656568a4c96d3250ed238c88a08f324a68dd26d67d47ad4b72a13b"
+    },
+    {
+      "path": "requests/trial-12-1f025a85-196d-407d-a95d-054c97a25173.requests.jsonl",
+      "bytes": 20589388,
+      "sha256": "690e98abca9810077307b0a82459197bb110a08510b9e01e6fbeba6fbdae2f6a"
+    },
+    {
+      "path": "requests/trial-2-3ce0b4ee-368f-4d1f-8a23-a66c1a4bbf16.requests.jsonl",
+      "bytes": 20575332,
+      "sha256": "bacf52ddc6021191859f5d0b739211ab8932c748cdfa725ef2930846f3da008d"
+    },
+    {
+      "path": "requests/trial-3-a225e2e7-ed8b-4a61-bdc9-5f046cb33e19.requests.jsonl",
+      "bytes": 20588144,
+      "sha256": "50d1948a41b534c727ca1a0c488cd0381eae79471b6e19dd14012811d83fb9f3"
+    },
+    {
+      "path": "requests/trial-4-6a6d68ee-4b27-4d4b-a2b2-550f2a4497bc.requests.jsonl",
+      "bytes": 20531056,
+      "sha256": "d31a965372b1d55e0d4b56b8edc5f512edb2428888d11b4b2cafc9d6bae619ab"
+    },
+    {
+      "path": "requests/trial-5-96649f3c-de5f-4eed-b916-160994916320.requests.jsonl",
+      "bytes": 20609276,
+      "sha256": "73ee4a9d813fae08fd21151b3034fa0f4b6282a95483d3e858817fdbc3df1878"
+    },
+    {
+      "path": "requests/trial-6-c8437559-75ed-4754-872b-d65c2caf6638.requests.jsonl",
+      "bytes": 20573970,
+      "sha256": "d24949497873073fc3c2bfe00da6d46d65f5b74b74643a5bc8c08a0af9b279fa"
+    },
+    {
+      "path": "requests/trial-7-2113b809-3202-462f-ad6e-b0b5553b0361.requests.jsonl",
+      "bytes": 20605467,
+      "sha256": "18e5af9e3b586d330ce116a5e3e766eb7b2b64e645b8484b728552472326535f"
+    },
+    {
+      "path": "requests/trial-8-52ba89a0-7283-4d1a-9e2e-206d4d462c47.requests.jsonl",
+      "bytes": 20611426,
+      "sha256": "e3e2453b8c0fce7356b6bbaad9eb65558946235db7c043bd80431e0e6989825a"
+    },
+    {
+      "path": "requests/trial-9-90c4d12e-4d9f-4d01-be2c-f5ca6ae20ad2.requests.jsonl",
+      "bytes": 20559109,
+      "sha256": "11a188062ddf3a617bcf08b328978743d5cf338a9b574a3292cb02a714b740f2"
+    },
+    {
+      "path": "trials.jsonl",
+      "bytes": 45390,
+      "sha256": "824b25bf43dffce029fc59e7ad0838c7c8a2c3c7f99c20c0b6c423c23bef7737"
+    },
+    {
+      "path": "trials.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    }
+  ],
+  "raw_bytes": 250275764,
+  "archive_sha256": "203b9ec93481b14bf400de7454f95bec99900dd5aabb075d12c577aab6d1ab24",
+  "archive_bytes": 31266632,
+  "transport": "exec-stdout-gzip-tar-v2",
+  "chunk_bytes": 1048576,
+  "exporter_pod_uid": "4b7aa676-1eae-4a47-9a59-ada4a3a08e7b",
+  "pvc_uid": "38458d00-3285-4088-8437-e5c98d776e9c",
+  "image": "docker.io/library/jvm-opt-optimizer@sha256:fa03b927f64fe4d637d20b4afb60c0a65e626e231cf940bff691afd0066d88e0",
+  "sender_sha256": "1d6d3546882a8a37f8200094f69a07821572845d776328363cdb22603ae7e10c",
+  "writer_jobs_terminal": true,
+  "journal_lock_mode": "shared_nonblocking_readonly",
+  "scope": "Byte-exact terminal session export; not verification of measurements or journal semantics",
+  "exporter_removed": true
+}

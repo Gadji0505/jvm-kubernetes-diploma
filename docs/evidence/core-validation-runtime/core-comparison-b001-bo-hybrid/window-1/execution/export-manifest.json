@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "session": "core-val-b001-bo-hybrid-w1",
+  "files": [
+    {
+      "path": "configuration.json",
+      "bytes": 3131,
+      "sha256": "7f0b743f745f61e652084315f7dd06d842d08a8616b05efc8f867cb0700ec20f"
+    },
+    {
+      "path": "model.jsonl",
+      "bytes": 1790,
+      "sha256": "072645b37f9cad121234c9ef889cea281792d1246908ddaac3a3786a197a3bc7"
+    },
+    {
+      "path": "model.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "operations.jsonl",
+      "bytes": 181265,
+      "sha256": "914b909221c5826971665f140963f4a1237e2bc7b053314e0d2c77b6f01536fb"
+    },
+    {
+      "path": "operations.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "requests/trial-1-e143647b-4571-409f-bcc5-17167953c5ea.requests.jsonl",
+      "bytes": 20588888,
+      "sha256": "1145f6a3004923d015a6354a788b4ea7471986b7448ca306aef04eeeb1b2d612"
+    },
+    {
+      "path": "trials.jsonl",
+      "bytes": 6470,
+      "sha256": "42916ad270cfe796ec89dad3817c8fa044c6b1233ee635b14732af9feebe130a"
+    },
+    {
+      "path": "trials.jsonl.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    }
+  ],
+  "raw_bytes": 20781547,
+  "archive_sha256": "6c7f1aeba1c32c044ade063f3fb2a541d6b2252244b68186b29b1f184376a927",
+  "archive_bytes": 2645018,
+  "transport": "exec-stdout-gzip-tar-v2",
+  "chunk_bytes": 1048576,
+  "exporter_pod_uid": "ac5266b8-cd98-4782-aaea-1edb5664eb54",
+  "pvc_uid": "38458d00-3285-4088-8437-e5c98d776e9c",
+  "image": "docker.io/library/jvm-opt-optimizer@sha256:fa03b927f64fe4d637d20b4afb60c0a65e626e231cf940bff691afd0066d88e0",
+  "sender_sha256": "1d6d3546882a8a37f8200094f69a07821572845d776328363cdb22603ae7e10c",
+  "writer_jobs_terminal": true,
+  "journal_lock_mode": "shared_nonblocking_readonly",
+  "scope": "Byte-exact terminal session export; not verification of measurements or journal semantics",
+  "exporter_removed": true
+}
