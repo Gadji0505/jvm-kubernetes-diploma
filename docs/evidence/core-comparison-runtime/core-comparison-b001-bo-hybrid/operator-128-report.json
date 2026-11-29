@@ -1,0 +1,2836 @@
+{
+  "status": "PASS",
+  "started_at": 1795455338.072885,
+  "study": "core-pilot",
+  "inputs_sha256": {
+    "docs/evidence/core-comparison-runtime/core-comparison-b001-bo-hybrid/operator-128-config.json": "49731e52b49829e78e387869e8b3555b4d7220a904b7a8d788584f64de878417",
+    "docs/evidence/core-comparison-runtime/core-comparison-b001-bo-hybrid/operator-64-config.json": "684dbb1c1c158ae7d588ac20f84f5cdbac24fb993e2ca71e27c05fe12f81e478",
+    "docs/evidence/core-comparison-runtime/core-comparison-b001-bo-hybrid/after-64-report.json": "bce04ec6a8e39c1affee5528166c1a42ca809797d169967f3974b9cddba40ef7"
+  },
+  "operator_sha256": "91b89b86072277f346923ab22721f05d10ace48ff2f6497305c194c0ad3a5590",
+  "scope": "Explicit fresh-cohort maintenance; not a measured trial",
+  "before": {
+    "started_at": 1795455339.5741463,
+    "completed_at": 1795455339.6265936,
+    "deployment_uid": "e54c279e-5c1e-4399-ba01-fec94cab87f3",
+    "deployment_generation": 652,
+    "pods": [
+      {
+        "identity": {
+          "name": "jvm-platform-target-d4fbc4cd4-bhdtb",
+          "uid": "f24c23f5-dc9e-4f19-a7c6-14bbd909e893",
+          "jvm_run_id": "f24c23f5-dc9e-4f19-a7c6-14bbd909e893-e8c68211-fbd3-4800-ab71-867a345bcdf1",
+          "container_id": "containerd://9011ad126c82063fdfbc983b17796845774778f4b2513adf197df04b144ff66d"
+        },
+        "restarts": 0,
+        "last_termination_reason": null,
+        "initial_heap_bytes": 67108864,
+        "maximum_heap_bytes": 536870912,
+        "available_processors": 1,
+        "desired_resources": {
+          "cpu_request_m": 500,
+          "cpu_limit_m": 1000,
+          "memory_request_bytes": 536870912,
+          "memory_limit_bytes": 1073741824
+        },
+        "applied_resources": {
+          "cpu_request_m": 500,
+          "cpu_limit_m": 1000,
+          "memory_request_bytes": 536870912,
+          "memory_limit_bytes": 1073741824
+        },
+        "node": "jvm-opt-worker",
+        "qos_class": "Burstable",
+        "memory_events": {
+          "cgroup_path": "/",
+          "events_file": "/sys/fs/cgroup/memory.events.local",
+          "oom_events": 0,
+          "oom_kills": 0,
+          "max_events": 0,
+          "observed_at_epoch_millis": 1795455339596,
+          "scope": "cgroup_v2_local"
+        },
+        "raw_pod": {
+          "metadata": {
+            "name": "jvm-platform-target-d4fbc4cd4-bhdtb",
+            "generateName": "jvm-platform-target-d4fbc4cd4-",
+            "namespace": "jvm-opt",
+            "uid": "f24c23f5-dc9e-4f19-a7c6-14bbd909e893",
+            "resourceVersion": "539834",
+            "generation": 1,
+            "creationTimestamp": "2026-11-23T17:35:21Z",
+            "labels": {
+              "app.kubernetes.io/instance": "jvm-platform",
+              "app.kubernetes.io/managed-by": "Helm",
+              "app.kubernetes.io/name": "jvm-target",
+              "pod-template-hash": "d4fbc4cd4",
+              "research.jvm-opt/owner": "diploma"
+            },
+            "annotations": {
+              "kubectl.kubernetes.io/restartedAt": "2026-10-29T10:42:51+03:00",
+              "research.jvm-opt/vpa-baseline-reset": "462add50d8ba"
+            },
+            "ownerReferences": [
+              {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "jvm-platform-target-d4fbc4cd4",
+                "uid": "3a11fff6-c2b0-42cc-acc1-de289e8889ff",
+                "controller": true,
+                "blockOwnerDeletion": true
+              }
+            ],
+            "managedFields": [
+              {
+                "manager": "kube-controller-manager",
+                "operation": "Update",
+                "apiVersion": "v1",
+                "time": "2026-11-23T17:35:21Z",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                  "f:metadata": {
+                    "f:annotations": {
+                      ".": {},
+                      "f:kubectl.kubernetes.io/restartedAt": {},
+                      "f:research.jvm-opt/vpa-baseline-reset": {}
+                    },
+                    "f:generateName": {},
+                    "f:labels": {
+                      ".": {},
+                      "f:app.kubernetes.io/instance": {},
+                      "f:app.kubernetes.io/managed-by": {},
+                      "f:app.kubernetes.io/name": {},
+                      "f:pod-template-hash": {},
+                      "f:research.jvm-opt/owner": {}
+                    },
+                    "f:ownerReferences": {
+                      ".": {},
+                      "k:{\"uid\":\"3a11fff6-c2b0-42cc-acc1-de289e8889ff\"}": {}
+                    }
+                  },
+                  "f:spec": {
+                    "f:automountServiceAccountToken": {},
+                    "f:containers": {
+                      "k:{\"name\":\"target\"}": {
+                        ".": {},
+                        "f:env": {
+                          ".": {},
+                          "k:{\"name\":\"JAVA_TOOL_OPTIONS\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"JVM_RUN_ID\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          },
+                          "k:{\"name\":\"OTLP_METRICS_ENABLED\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"OTLP_METRICS_STEP\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"OTLP_METRICS_URL\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"POD_NAME\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          },
+                          "k:{\"name\":\"POD_NAMESPACE\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          },
+                          "k:{\"name\":\"POD_UID\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          }
+                        },
+                        "f:image": {},
+                        "f:imagePullPolicy": {},
+                        "f:livenessProbe": {
+                          ".": {},
+                          "f:failureThreshold": {},
+                          "f:httpGet": {
+                            ".": {},
+                            "f:path": {},
+                            "f:port": {},
+                            "f:scheme": {}
+                          },
+                          "f:periodSeconds": {},
+                          "f:successThreshold": {},
+                          "f:timeoutSeconds": {}
+                        },
+                        "f:name": {},
+                        "f:ports": {
+                          ".": {},
+                          "k:{\"containerPort\":8080,\"protocol\":\"TCP\"}": {
+                            ".": {},
+                            "f:containerPort": {},
+                            "f:name": {},
+                            "f:protocol": {}
+                          }
+                        },
+                        "f:readinessProbe": {
+                          ".": {},
+                          "f:failureThreshold": {},
+                          "f:httpGet": {
+                            ".": {},
+                            "f:path": {},
+                            "f:port": {},
+                            "f:scheme": {}
+                          },
+                          "f:periodSeconds": {},
+                          "f:successThreshold": {},
+                          "f:timeoutSeconds": {}
+                        },
+                        "f:resizePolicy": {},
+                        "f:resources": {
+                          ".": {},
+                          "f:limits": {
+                            ".": {},
+                            "f:cpu": {},
+                            "f:memory": {}
+                          },
+                          "f:requests": {
+                            ".": {},
+                            "f:cpu": {},
+                            "f:memory": {}
+                          }
+                        },
+                        "f:securityContext": {
+                          ".": {},
+                          "f:allowPrivilegeEscalation": {},
+                          "f:capabilities": {
+                            ".": {},
+                            "f:drop": {}
+                          },
+                          "f:readOnlyRootFilesystem": {}
+                        },
+                        "f:startupProbe": {
+                          ".": {},
+                          "f:failureThreshold": {},
+                          "f:httpGet": {
+                            ".": {},
+                            "f:path": {},
+                            "f:port": {},
+                            "f:scheme": {}
+                          },
+                          "f:periodSeconds": {},
+                          "f:successThreshold": {},
+                          "f:timeoutSeconds": {}
+                        },
+                        "f:terminationMessagePath": {},
+                        "f:terminationMessagePolicy": {},
+                        "f:volumeMounts": {
+                          ".": {},
+                          "k:{\"mountPath\":\"/tmp\"}": {
+                            ".": {},
+                            "f:mountPath": {},
+                            "f:name": {}
+                          }
+                        }
+                      }
+                    },
+                    "f:dnsPolicy": {},
+                    "f:enableServiceLinks": {},
+                    "f:restartPolicy": {},
+                    "f:schedulerName": {},
+                    "f:securityContext": {
+                      ".": {},
+                      "f:runAsGroup": {},
+                      "f:runAsNonRoot": {},
+                      "f:runAsUser": {},
+                      "f:seccompProfile": {
+                        ".": {},
+                        "f:type": {}
+                      }
+                    },
+                    "f:serviceAccount": {},
+                    "f:serviceAccountName": {},
+                    "f:terminationGracePeriodSeconds": {},
+                    "f:topologySpreadConstraints": {
+                      ".": {},
+                      "k:{\"topologyKey\":\"kubernetes.io/hostname\",\"whenUnsatisfiable\":\"DoNotSchedule\"}": {
+                        ".": {},
+                        "f:labelSelector": {},
+                        "f:maxSkew": {},
+                        "f:topologyKey": {},
+                        "f:whenUnsatisfiable": {}
+                      }
+                    },
+                    "f:volumes": {
+                      ".": {},
+                      "k:{\"name\":\"temporary\"}": {
+                        ".": {},
+                        "f:emptyDir": {
+                          ".": {},
+                          "f:medium": {},
+                          "f:sizeLimit": {}
+                        },
+                        "f:name": {}
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "manager": "kubelet",
+                "operation": "Update",
+                "apiVersion": "v1",
+                "time": "2026-11-23T17:35:30Z",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                  "f:status": {
+                    "f:allocatedResources": {
+                      ".": {},
+                      "f:cpu": {},
+                      "f:memory": {}
+                    },
+                    "f:conditions": {
+                      "k:{\"type\":\"ContainersReady\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      },
+                      "k:{\"type\":\"Initialized\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      },
+                      "k:{\"type\":\"PodReadyToStartContainers\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      },
+                      "k:{\"type\":\"PodScheduled\"}": {
+                        "f:observedGeneration": {}
+                      },
+                      "k:{\"type\":\"Ready\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      }
+                    },
+                    "f:containerStatuses": {},
+                    "f:hostIP": {},
+                    "f:hostIPs": {},
+                    "f:observedGeneration": {},
+                    "f:phase": {},
+                    "f:podIP": {},
+                    "f:podIPs": {
+                      ".": {},
+                      "k:{\"ip\":\"10.244.2.61\"}": {
+                        ".": {},
+                        "f:ip": {}
+                      }
+                    },
+                    "f:resources": {
+                      ".": {},
+                      "f:limits": {
+                        ".": {},
+                        "f:cpu": {},
+                        "f:memory": {}
+                      },
+                      "f:requests": {
+                        ".": {},
+                        "f:cpu": {},
+                        "f:memory": {}
+                      }
+                    },
+                    "f:startTime": {}
+                  }
+                },
+                "subresource": "status"
+              }
+            ]
+          },
+          "spec": {
+            "volumes": [
+              {
+                "name": "temporary",
+                "emptyDir": {
+                  "medium": "Memory",
+                  "sizeLimit": "64Mi"
+                }
+              }
+            ],
+            "containers": [
+              {
+                "name": "target",
+                "image": "jvm-opt-target@sha256:0d60df22ce4eeb272af0ff5d66d539a6284e49347d854ebb2666caf9580047c3",
+                "ports": [
+                  {
+                    "name": "http",
+                    "containerPort": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "JVM_RUN_ID",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.uid"
+                      }
+                    }
+                  },
+                  {
+                    "name": "POD_UID",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.uid"
+                      }
+                    }
+                  },
+                  {
+                    "name": "POD_NAME",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.name"
+                      }
+                    }
+                  },
+                  {
+                    "name": "POD_NAMESPACE",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.namespace"
+                      }
+                    }
+                  },
+                  {
+                    "name": "OTLP_METRICS_ENABLED",
+                    "value": "true"
+                  },
+                  {
+                    "name": "OTLP_METRICS_URL",
+                    "value": "http://jvm-otel-collector.monitoring.svc:4318/v1/metrics"
+                  },
+                  {
+                    "name": "OTLP_METRICS_STEP",
+                    "value": "5s"
+                  },
+                  {
+                    "name": "JAVA_TOOL_OPTIONS",
+                    "value": "-Xms64m -Xmx512m -XX:+UseG1GC -Xlog:gc*:stdout:time,level,tags"
+                  }
+                ],
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "1073741824"
+                  },
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "536870912"
+                  }
+                },
+                "resizePolicy": [
+                  {
+                    "resourceName": "cpu",
+                    "restartPolicy": "NotRequired"
+                  },
+                  {
+                    "resourceName": "memory",
+                    "restartPolicy": "NotRequired"
+                  }
+                ],
+                "volumeMounts": [
+                  {
+                    "name": "temporary",
+                    "mountPath": "/tmp"
+                  }
+                ],
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/actuator/health/liveness",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "timeoutSeconds": 2,
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "failureThreshold": 3
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/actuator/health/readiness",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "timeoutSeconds": 2,
+                  "periodSeconds": 2,
+                  "successThreshold": 1,
+                  "failureThreshold": 3
+                },
+                "startupProbe": {
+                  "httpGet": {
+                    "path": "/actuator/health/readiness",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "timeoutSeconds": 2,
+                  "periodSeconds": 2,
+                  "successThreshold": 1,
+                  "failureThreshold": 60
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true,
+                  "allowPrivilegeEscalation": false
+                }
+              }
+            ],
+            "restartPolicy": "Always",
+            "terminationGracePeriodSeconds": 30,
+            "dnsPolicy": "ClusterFirst",
+            "serviceAccountName": "jvm-platform-target",
+            "serviceAccount": "jvm-platform-target",
+            "automountServiceAccountToken": false,
+            "nodeName": "jvm-opt-worker",
+            "securityContext": {
+              "runAsUser": 10001,
+              "runAsGroup": 10001,
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "schedulerName": "default-scheduler",
+            "tolerations": [
+              {
+                "key": "node.kubernetes.io/not-ready",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              },
+              {
+                "key": "node.kubernetes.io/unreachable",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              }
+            ],
+            "priority": 0,
+            "enableServiceLinks": true,
+            "preemptionPolicy": "PreemptLowerPriority",
+            "topologySpreadConstraints": [
+              {
+                "maxSkew": 1,
+                "topologyKey": "kubernetes.io/hostname",
+                "whenUnsatisfiable": "DoNotSchedule",
+                "labelSelector": {
+                  "matchLabels": {
+                    "app.kubernetes.io/instance": "jvm-platform",
+                    "app.kubernetes.io/name": "jvm-target"
+                  }
+                }
+              }
+            ]
+          },
+          "status": {
+            "observedGeneration": 1,
+            "phase": "Running",
+            "conditions": [
+              {
+                "type": "PodReadyToStartContainers",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:22Z"
+              },
+              {
+                "type": "Initialized",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:22Z"
+              },
+              {
+                "type": "Ready",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:30Z"
+              },
+              {
+                "type": "ContainersReady",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:30Z"
+              },
+              {
+                "type": "PodScheduled",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:21Z"
+              }
+            ],
+            "hostIP": "172.18.0.2",
+            "hostIPs": [
+              {
+                "ip": "172.18.0.2"
+              }
+            ],
+            "podIP": "10.244.2.61",
+            "podIPs": [
+              {
+                "ip": "10.244.2.61"
+              }
+            ],
+            "startTime": "2026-11-23T17:35:22Z",
+            "containerStatuses": [
+              {
+                "name": "target",
+                "state": {
+                  "running": {
+                    "startedAt": "2026-11-23T17:35:22Z"
+                  }
+                },
+                "lastState": {},
+                "ready": true,
+                "restartCount": 0,
+                "image": "docker.io/library/jvm-opt-target:0.1.0-oom",
+                "imageID": "docker.io/library/import-2026-10-20@sha256:9b5605cc36e9556ae9d1cd8e45dfecc8528310578254470deccdf4433cf9eeb6",
+                "containerID": "containerd://9011ad126c82063fdfbc983b17796845774778f4b2513adf197df04b144ff66d",
+                "started": true,
+                "allocatedResources": {
+                  "cpu": "500m",
+                  "memory": "536870912"
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "1Gi"
+                  },
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "536870912"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "temporary",
+                    "mountPath": "/tmp"
+                  }
+                ],
+                "user": {
+                  "linux": {
+                    "uid": 10001,
+                    "gid": 10001,
+                    "supplementalGroups": [
+                      10001
+                    ]
+                  }
+                }
+              }
+            ],
+            "qosClass": "Burstable",
+            "allocatedResources": {
+              "cpu": "500m",
+              "memory": "536870912"
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "requests": {
+                "cpu": "489m",
+                "memory": "536870912"
+              }
+            }
+          }
+        },
+        "raw_configuration": {
+          "jvmRunId": "f24c23f5-dc9e-4f19-a7c6-14bbd909e893-e8c68211-fbd3-4800-ab71-867a345bcdf1",
+          "javaVersion": "21.0.11+10-LTS",
+          "initialHeapBytes": 67108864,
+          "maximumHeapBytes": 536870912,
+          "availableProcessors": 1,
+          "collectors": [
+            "G1 Young Generation",
+            "G1 Concurrent GC",
+            "G1 Old Generation"
+          ],
+          "memoryEvents": {
+            "available": true,
+            "unavailableReason": null,
+            "cgroupPath": "/",
+            "eventsFile": "/sys/fs/cgroup/memory.events.local",
+            "scope": "cgroup_v2_local",
+            "oomEvents": 0,
+            "oomKills": 0,
+            "maxEvents": 0,
+            "observedAtEpochMillis": 1795455339596
+          }
+        }
+      },
+      {
+        "identity": {
+          "name": "jvm-platform-target-d4fbc4cd4-wm4ns",
+          "uid": "32c524a4-4b09-484f-958a-a68f371fac7c",
+          "jvm_run_id": "32c524a4-4b09-484f-958a-a68f371fac7c-08c7b97b-7703-40d7-95dd-44f7de3b2ce2",
+          "container_id": "containerd://019d82917ee2b662bdb64dcb3900fd01e2efbd3e914d10be6eac3b1721ec1221"
+        },
+        "restarts": 0,
+        "last_termination_reason": null,
+        "initial_heap_bytes": 67108864,
+        "maximum_heap_bytes": 536870912,
+        "available_processors": 1,
+        "desired_resources": {
+          "cpu_request_m": 500,
+          "cpu_limit_m": 1000,
+          "memory_request_bytes": 536870912,
+          "memory_limit_bytes": 1073741824
+        },
+        "applied_resources": {
+          "cpu_request_m": 500,
+          "cpu_limit_m": 1000,
+          "memory_request_bytes": 536870912,
+          "memory_limit_bytes": 1073741824
+        },
+        "node": "jvm-opt-worker2",
+        "qos_class": "Burstable",
+        "memory_events": {
+          "cgroup_path": "/",
+          "events_file": "/sys/fs/cgroup/memory.events.local",
+          "oom_events": 0,
+          "oom_kills": 0,
+          "max_events": 0,
+          "observed_at_epoch_millis": 1795455339603,
+          "scope": "cgroup_v2_local"
+        },
+        "raw_pod": {
+          "metadata": {
+            "name": "jvm-platform-target-d4fbc4cd4-wm4ns",
+            "generateName": "jvm-platform-target-d4fbc4cd4-",
+            "namespace": "jvm-opt",
+            "uid": "32c524a4-4b09-484f-958a-a68f371fac7c",
+            "resourceVersion": "539770",
+            "generation": 1,
+            "creationTimestamp": "2026-11-23T17:35:13Z",
+            "labels": {
+              "app.kubernetes.io/instance": "jvm-platform",
+              "app.kubernetes.io/managed-by": "Helm",
+              "app.kubernetes.io/name": "jvm-target",
+              "pod-template-hash": "d4fbc4cd4",
+              "research.jvm-opt/owner": "diploma"
+            },
+            "annotations": {
+              "kubectl.kubernetes.io/restartedAt": "2026-10-29T10:42:51+03:00",
+              "research.jvm-opt/vpa-baseline-reset": "462add50d8ba"
+            },
+            "ownerReferences": [
+              {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "jvm-platform-target-d4fbc4cd4",
+                "uid": "3a11fff6-c2b0-42cc-acc1-de289e8889ff",
+                "controller": true,
+                "blockOwnerDeletion": true
+              }
+            ],
+            "managedFields": [
+              {
+                "manager": "kube-controller-manager",
+                "operation": "Update",
+                "apiVersion": "v1",
+                "time": "2026-11-23T17:35:13Z",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                  "f:metadata": {
+                    "f:annotations": {
+                      ".": {},
+                      "f:kubectl.kubernetes.io/restartedAt": {},
+                      "f:research.jvm-opt/vpa-baseline-reset": {}
+                    },
+                    "f:generateName": {},
+                    "f:labels": {
+                      ".": {},
+                      "f:app.kubernetes.io/instance": {},
+                      "f:app.kubernetes.io/managed-by": {},
+                      "f:app.kubernetes.io/name": {},
+                      "f:pod-template-hash": {},
+                      "f:research.jvm-opt/owner": {}
+                    },
+                    "f:ownerReferences": {
+                      ".": {},
+                      "k:{\"uid\":\"3a11fff6-c2b0-42cc-acc1-de289e8889ff\"}": {}
+                    }
+                  },
+                  "f:spec": {
+                    "f:automountServiceAccountToken": {},
+                    "f:containers": {
+                      "k:{\"name\":\"target\"}": {
+                        ".": {},
+                        "f:env": {
+                          ".": {},
+                          "k:{\"name\":\"JAVA_TOOL_OPTIONS\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"JVM_RUN_ID\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          },
+                          "k:{\"name\":\"OTLP_METRICS_ENABLED\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"OTLP_METRICS_STEP\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"OTLP_METRICS_URL\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"POD_NAME\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          },
+                          "k:{\"name\":\"POD_NAMESPACE\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          },
+                          "k:{\"name\":\"POD_UID\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          }
+                        },
+                        "f:image": {},
+                        "f:imagePullPolicy": {},
+                        "f:livenessProbe": {
+                          ".": {},
+                          "f:failureThreshold": {},
+                          "f:httpGet": {
+                            ".": {},
+                            "f:path": {},
+                            "f:port": {},
+                            "f:scheme": {}
+                          },
+                          "f:periodSeconds": {},
+                          "f:successThreshold": {},
+                          "f:timeoutSeconds": {}
+                        },
+                        "f:name": {},
+                        "f:ports": {
+                          ".": {},
+                          "k:{\"containerPort\":8080,\"protocol\":\"TCP\"}": {
+                            ".": {},
+                            "f:containerPort": {},
+                            "f:name": {},
+                            "f:protocol": {}
+                          }
+                        },
+                        "f:readinessProbe": {
+                          ".": {},
+                          "f:failureThreshold": {},
+                          "f:httpGet": {
+                            ".": {},
+                            "f:path": {},
+                            "f:port": {},
+                            "f:scheme": {}
+                          },
+                          "f:periodSeconds": {},
+                          "f:successThreshold": {},
+                          "f:timeoutSeconds": {}
+                        },
+                        "f:resizePolicy": {},
+                        "f:resources": {
+                          ".": {},
+                          "f:limits": {
+                            ".": {},
+                            "f:cpu": {},
+                            "f:memory": {}
+                          },
+                          "f:requests": {
+                            ".": {},
+                            "f:cpu": {},
+                            "f:memory": {}
+                          }
+                        },
+                        "f:securityContext": {
+                          ".": {},
+                          "f:allowPrivilegeEscalation": {},
+                          "f:capabilities": {
+                            ".": {},
+                            "f:drop": {}
+                          },
+                          "f:readOnlyRootFilesystem": {}
+                        },
+                        "f:startupProbe": {
+                          ".": {},
+                          "f:failureThreshold": {},
+                          "f:httpGet": {
+                            ".": {},
+                            "f:path": {},
+                            "f:port": {},
+                            "f:scheme": {}
+                          },
+                          "f:periodSeconds": {},
+                          "f:successThreshold": {},
+                          "f:timeoutSeconds": {}
+                        },
+                        "f:terminationMessagePath": {},
+                        "f:terminationMessagePolicy": {},
+                        "f:volumeMounts": {
+                          ".": {},
+                          "k:{\"mountPath\":\"/tmp\"}": {
+                            ".": {},
+                            "f:mountPath": {},
+                            "f:name": {}
+                          }
+                        }
+                      }
+                    },
+                    "f:dnsPolicy": {},
+                    "f:enableServiceLinks": {},
+                    "f:restartPolicy": {},
+                    "f:schedulerName": {},
+                    "f:securityContext": {
+                      ".": {},
+                      "f:runAsGroup": {},
+                      "f:runAsNonRoot": {},
+                      "f:runAsUser": {},
+                      "f:seccompProfile": {
+                        ".": {},
+                        "f:type": {}
+                      }
+                    },
+                    "f:serviceAccount": {},
+                    "f:serviceAccountName": {},
+                    "f:terminationGracePeriodSeconds": {},
+                    "f:topologySpreadConstraints": {
+                      ".": {},
+                      "k:{\"topologyKey\":\"kubernetes.io/hostname\",\"whenUnsatisfiable\":\"DoNotSchedule\"}": {
+                        ".": {},
+                        "f:labelSelector": {},
+                        "f:maxSkew": {},
+                        "f:topologyKey": {},
+                        "f:whenUnsatisfiable": {}
+                      }
+                    },
+                    "f:volumes": {
+                      ".": {},
+                      "k:{\"name\":\"temporary\"}": {
+                        ".": {},
+                        "f:emptyDir": {
+                          ".": {},
+                          "f:medium": {},
+                          "f:sizeLimit": {}
+                        },
+                        "f:name": {}
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "manager": "kubelet",
+                "operation": "Update",
+                "apiVersion": "v1",
+                "time": "2026-11-23T17:35:21Z",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                  "f:status": {
+                    "f:allocatedResources": {
+                      ".": {},
+                      "f:cpu": {},
+                      "f:memory": {}
+                    },
+                    "f:conditions": {
+                      "k:{\"type\":\"ContainersReady\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      },
+                      "k:{\"type\":\"Initialized\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      },
+                      "k:{\"type\":\"PodReadyToStartContainers\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      },
+                      "k:{\"type\":\"PodScheduled\"}": {
+                        "f:observedGeneration": {}
+                      },
+                      "k:{\"type\":\"Ready\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      }
+                    },
+                    "f:containerStatuses": {},
+                    "f:hostIP": {},
+                    "f:hostIPs": {},
+                    "f:observedGeneration": {},
+                    "f:phase": {},
+                    "f:podIP": {},
+                    "f:podIPs": {
+                      ".": {},
+                      "k:{\"ip\":\"10.244.1.49\"}": {
+                        ".": {},
+                        "f:ip": {}
+                      }
+                    },
+                    "f:resources": {
+                      ".": {},
+                      "f:limits": {
+                        ".": {},
+                        "f:cpu": {},
+                        "f:memory": {}
+                      },
+                      "f:requests": {
+                        ".": {},
+                        "f:cpu": {},
+                        "f:memory": {}
+                      }
+                    },
+                    "f:startTime": {}
+                  }
+                },
+                "subresource": "status"
+              }
+            ]
+          },
+          "spec": {
+            "volumes": [
+              {
+                "name": "temporary",
+                "emptyDir": {
+                  "medium": "Memory",
+                  "sizeLimit": "64Mi"
+                }
+              }
+            ],
+            "containers": [
+              {
+                "name": "target",
+                "image": "jvm-opt-target@sha256:0d60df22ce4eeb272af0ff5d66d539a6284e49347d854ebb2666caf9580047c3",
+                "ports": [
+                  {
+                    "name": "http",
+                    "containerPort": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "JVM_RUN_ID",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.uid"
+                      }
+                    }
+                  },
+                  {
+                    "name": "POD_UID",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.uid"
+                      }
+                    }
+                  },
+                  {
+                    "name": "POD_NAME",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.name"
+                      }
+                    }
+                  },
+                  {
+                    "name": "POD_NAMESPACE",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.namespace"
+                      }
+                    }
+                  },
+                  {
+                    "name": "OTLP_METRICS_ENABLED",
+                    "value": "true"
+                  },
+                  {
+                    "name": "OTLP_METRICS_URL",
+                    "value": "http://jvm-otel-collector.monitoring.svc:4318/v1/metrics"
+                  },
+                  {
+                    "name": "OTLP_METRICS_STEP",
+                    "value": "5s"
+                  },
+                  {
+                    "name": "JAVA_TOOL_OPTIONS",
+                    "value": "-Xms64m -Xmx512m -XX:+UseG1GC -Xlog:gc*:stdout:time,level,tags"
+                  }
+                ],
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "1073741824"
+                  },
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "536870912"
+                  }
+                },
+                "resizePolicy": [
+                  {
+                    "resourceName": "cpu",
+                    "restartPolicy": "NotRequired"
+                  },
+                  {
+                    "resourceName": "memory",
+                    "restartPolicy": "NotRequired"
+                  }
+                ],
+                "volumeMounts": [
+                  {
+                    "name": "temporary",
+                    "mountPath": "/tmp"
+                  }
+                ],
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/actuator/health/liveness",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "timeoutSeconds": 2,
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "failureThreshold": 3
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/actuator/health/readiness",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "timeoutSeconds": 2,
+                  "periodSeconds": 2,
+                  "successThreshold": 1,
+                  "failureThreshold": 3
+                },
+                "startupProbe": {
+                  "httpGet": {
+                    "path": "/actuator/health/readiness",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "timeoutSeconds": 2,
+                  "periodSeconds": 2,
+                  "successThreshold": 1,
+                  "failureThreshold": 60
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true,
+                  "allowPrivilegeEscalation": false
+                }
+              }
+            ],
+            "restartPolicy": "Always",
+            "terminationGracePeriodSeconds": 30,
+            "dnsPolicy": "ClusterFirst",
+            "serviceAccountName": "jvm-platform-target",
+            "serviceAccount": "jvm-platform-target",
+            "automountServiceAccountToken": false,
+            "nodeName": "jvm-opt-worker2",
+            "securityContext": {
+              "runAsUser": 10001,
+              "runAsGroup": 10001,
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "schedulerName": "default-scheduler",
+            "tolerations": [
+              {
+                "key": "node.kubernetes.io/not-ready",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              },
+              {
+                "key": "node.kubernetes.io/unreachable",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              }
+            ],
+            "priority": 0,
+            "enableServiceLinks": true,
+            "preemptionPolicy": "PreemptLowerPriority",
+            "topologySpreadConstraints": [
+              {
+                "maxSkew": 1,
+                "topologyKey": "kubernetes.io/hostname",
+                "whenUnsatisfiable": "DoNotSchedule",
+                "labelSelector": {
+                  "matchLabels": {
+                    "app.kubernetes.io/instance": "jvm-platform",
+                    "app.kubernetes.io/name": "jvm-target"
+                  }
+                }
+              }
+            ]
+          },
+          "status": {
+            "observedGeneration": 1,
+            "phase": "Running",
+            "conditions": [
+              {
+                "type": "PodReadyToStartContainers",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:13Z"
+              },
+              {
+                "type": "Initialized",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:13Z"
+              },
+              {
+                "type": "Ready",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:21Z"
+              },
+              {
+                "type": "ContainersReady",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:21Z"
+              },
+              {
+                "type": "PodScheduled",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:13Z"
+              }
+            ],
+            "hostIP": "172.18.0.4",
+            "hostIPs": [
+              {
+                "ip": "172.18.0.4"
+              }
+            ],
+            "podIP": "10.244.1.49",
+            "podIPs": [
+              {
+                "ip": "10.244.1.49"
+              }
+            ],
+            "startTime": "2026-11-23T17:35:13Z",
+            "containerStatuses": [
+              {
+                "name": "target",
+                "state": {
+                  "running": {
+                    "startedAt": "2026-11-23T17:35:14Z"
+                  }
+                },
+                "lastState": {},
+                "ready": true,
+                "restartCount": 0,
+                "image": "docker.io/library/jvm-opt-target:0.1.0-oom",
+                "imageID": "docker.io/library/import-2026-10-20@sha256:9b5605cc36e9556ae9d1cd8e45dfecc8528310578254470deccdf4433cf9eeb6",
+                "containerID": "containerd://019d82917ee2b662bdb64dcb3900fd01e2efbd3e914d10be6eac3b1721ec1221",
+                "started": true,
+                "allocatedResources": {
+                  "cpu": "500m",
+                  "memory": "536870912"
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "1Gi"
+                  },
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "536870912"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "temporary",
+                    "mountPath": "/tmp"
+                  }
+                ],
+                "user": {
+                  "linux": {
+                    "uid": 10001,
+                    "gid": 10001,
+                    "supplementalGroups": [
+                      10001
+                    ]
+                  }
+                }
+              }
+            ],
+            "qosClass": "Burstable",
+            "allocatedResources": {
+              "cpu": "500m",
+              "memory": "536870912"
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "requests": {
+                "cpu": "489m",
+                "memory": "536870912"
+              }
+            }
+          }
+        },
+        "raw_configuration": {
+          "jvmRunId": "32c524a4-4b09-484f-958a-a68f371fac7c-08c7b97b-7703-40d7-95dd-44f7de3b2ce2",
+          "javaVersion": "21.0.11+10-LTS",
+          "initialHeapBytes": 67108864,
+          "maximumHeapBytes": 536870912,
+          "availableProcessors": 1,
+          "collectors": [
+            "G1 Young Generation",
+            "G1 Concurrent GC",
+            "G1 Old Generation"
+          ],
+          "memoryEvents": {
+            "available": true,
+            "unavailableReason": null,
+            "cgroupPath": "/",
+            "eventsFile": "/sys/fs/cgroup/memory.events.local",
+            "scope": "cgroup_v2_local",
+            "oomEvents": 0,
+            "oomKills": 0,
+            "maxEvents": 0,
+            "observedAtEpochMillis": 1795455339603
+          }
+        }
+      }
+    ]
+  },
+  "after": {
+    "started_at": 1795455358.5840583,
+    "completed_at": 1795455358.6193902,
+    "deployment_uid": "e54c279e-5c1e-4399-ba01-fec94cab87f3",
+    "deployment_generation": 655,
+    "pods": [
+      {
+        "identity": {
+          "name": "jvm-platform-target-68bc45c785-w9qmk",
+          "uid": "272bd3ac-7637-43bf-8b3d-c55921f921b4",
+          "jvm_run_id": "272bd3ac-7637-43bf-8b3d-c55921f921b4-630c1b07-d427-42e5-a3ef-c2914c2ea49f",
+          "container_id": "containerd://0d608accf2cbd0d5462be58e48c09e85de42fcd3d97ffce911892dfa247bb44e"
+        },
+        "restarts": 0,
+        "last_termination_reason": null,
+        "initial_heap_bytes": 134217728,
+        "maximum_heap_bytes": 536870912,
+        "available_processors": 1,
+        "desired_resources": {
+          "cpu_request_m": 500,
+          "cpu_limit_m": 1000,
+          "memory_request_bytes": 536870912,
+          "memory_limit_bytes": 1073741824
+        },
+        "applied_resources": {
+          "cpu_request_m": 500,
+          "cpu_limit_m": 1000,
+          "memory_request_bytes": 536870912,
+          "memory_limit_bytes": 1073741824
+        },
+        "node": "jvm-opt-worker2",
+        "qos_class": "Burstable",
+        "memory_events": {
+          "cgroup_path": "/",
+          "events_file": "/sys/fs/cgroup/memory.events.local",
+          "oom_events": 0,
+          "oom_kills": 0,
+          "max_events": 0,
+          "observed_at_epoch_millis": 1795455358603,
+          "scope": "cgroup_v2_local"
+        },
+        "raw_pod": {
+          "metadata": {
+            "name": "jvm-platform-target-68bc45c785-w9qmk",
+            "generateName": "jvm-platform-target-68bc45c785-",
+            "namespace": "jvm-opt",
+            "uid": "272bd3ac-7637-43bf-8b3d-c55921f921b4",
+            "resourceVersion": "539995",
+            "generation": 1,
+            "creationTimestamp": "2026-11-23T17:35:48Z",
+            "labels": {
+              "app.kubernetes.io/instance": "jvm-platform",
+              "app.kubernetes.io/managed-by": "Helm",
+              "app.kubernetes.io/name": "jvm-target",
+              "pod-template-hash": "68bc45c785",
+              "research.jvm-opt/owner": "diploma"
+            },
+            "annotations": {
+              "kubectl.kubernetes.io/restartedAt": "2026-10-29T10:42:51+03:00",
+              "research.jvm-opt/vpa-baseline-reset": "462add50d8ba"
+            },
+            "ownerReferences": [
+              {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "jvm-platform-target-68bc45c785",
+                "uid": "dcf1df2d-0471-437a-8493-4b5d2c08c423",
+                "controller": true,
+                "blockOwnerDeletion": true
+              }
+            ],
+            "managedFields": [
+              {
+                "manager": "kube-controller-manager",
+                "operation": "Update",
+                "apiVersion": "v1",
+                "time": "2026-11-23T17:35:48Z",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                  "f:metadata": {
+                    "f:annotations": {
+                      ".": {},
+                      "f:kubectl.kubernetes.io/restartedAt": {},
+                      "f:research.jvm-opt/vpa-baseline-reset": {}
+                    },
+                    "f:generateName": {},
+                    "f:labels": {
+                      ".": {},
+                      "f:app.kubernetes.io/instance": {},
+                      "f:app.kubernetes.io/managed-by": {},
+                      "f:app.kubernetes.io/name": {},
+                      "f:pod-template-hash": {},
+                      "f:research.jvm-opt/owner": {}
+                    },
+                    "f:ownerReferences": {
+                      ".": {},
+                      "k:{\"uid\":\"dcf1df2d-0471-437a-8493-4b5d2c08c423\"}": {}
+                    }
+                  },
+                  "f:spec": {
+                    "f:automountServiceAccountToken": {},
+                    "f:containers": {
+                      "k:{\"name\":\"target\"}": {
+                        ".": {},
+                        "f:env": {
+                          ".": {},
+                          "k:{\"name\":\"JAVA_TOOL_OPTIONS\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"JVM_RUN_ID\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          },
+                          "k:{\"name\":\"OTLP_METRICS_ENABLED\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"OTLP_METRICS_STEP\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"OTLP_METRICS_URL\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"POD_NAME\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          },
+                          "k:{\"name\":\"POD_NAMESPACE\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          },
+                          "k:{\"name\":\"POD_UID\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          }
+                        },
+                        "f:image": {},
+                        "f:imagePullPolicy": {},
+                        "f:livenessProbe": {
+                          ".": {},
+                          "f:failureThreshold": {},
+                          "f:httpGet": {
+                            ".": {},
+                            "f:path": {},
+                            "f:port": {},
+                            "f:scheme": {}
+                          },
+                          "f:periodSeconds": {},
+                          "f:successThreshold": {},
+                          "f:timeoutSeconds": {}
+                        },
+                        "f:name": {},
+                        "f:ports": {
+                          ".": {},
+                          "k:{\"containerPort\":8080,\"protocol\":\"TCP\"}": {
+                            ".": {},
+                            "f:containerPort": {},
+                            "f:name": {},
+                            "f:protocol": {}
+                          }
+                        },
+                        "f:readinessProbe": {
+                          ".": {},
+                          "f:failureThreshold": {},
+                          "f:httpGet": {
+                            ".": {},
+                            "f:path": {},
+                            "f:port": {},
+                            "f:scheme": {}
+                          },
+                          "f:periodSeconds": {},
+                          "f:successThreshold": {},
+                          "f:timeoutSeconds": {}
+                        },
+                        "f:resizePolicy": {},
+                        "f:resources": {
+                          ".": {},
+                          "f:limits": {
+                            ".": {},
+                            "f:cpu": {},
+                            "f:memory": {}
+                          },
+                          "f:requests": {
+                            ".": {},
+                            "f:cpu": {},
+                            "f:memory": {}
+                          }
+                        },
+                        "f:securityContext": {
+                          ".": {},
+                          "f:allowPrivilegeEscalation": {},
+                          "f:capabilities": {
+                            ".": {},
+                            "f:drop": {}
+                          },
+                          "f:readOnlyRootFilesystem": {}
+                        },
+                        "f:startupProbe": {
+                          ".": {},
+                          "f:failureThreshold": {},
+                          "f:httpGet": {
+                            ".": {},
+                            "f:path": {},
+                            "f:port": {},
+                            "f:scheme": {}
+                          },
+                          "f:periodSeconds": {},
+                          "f:successThreshold": {},
+                          "f:timeoutSeconds": {}
+                        },
+                        "f:terminationMessagePath": {},
+                        "f:terminationMessagePolicy": {},
+                        "f:volumeMounts": {
+                          ".": {},
+                          "k:{\"mountPath\":\"/tmp\"}": {
+                            ".": {},
+                            "f:mountPath": {},
+                            "f:name": {}
+                          }
+                        }
+                      }
+                    },
+                    "f:dnsPolicy": {},
+                    "f:enableServiceLinks": {},
+                    "f:restartPolicy": {},
+                    "f:schedulerName": {},
+                    "f:securityContext": {
+                      ".": {},
+                      "f:runAsGroup": {},
+                      "f:runAsNonRoot": {},
+                      "f:runAsUser": {},
+                      "f:seccompProfile": {
+                        ".": {},
+                        "f:type": {}
+                      }
+                    },
+                    "f:serviceAccount": {},
+                    "f:serviceAccountName": {},
+                    "f:terminationGracePeriodSeconds": {},
+                    "f:topologySpreadConstraints": {
+                      ".": {},
+                      "k:{\"topologyKey\":\"kubernetes.io/hostname\",\"whenUnsatisfiable\":\"DoNotSchedule\"}": {
+                        ".": {},
+                        "f:labelSelector": {},
+                        "f:maxSkew": {},
+                        "f:topologyKey": {},
+                        "f:whenUnsatisfiable": {}
+                      }
+                    },
+                    "f:volumes": {
+                      ".": {},
+                      "k:{\"name\":\"temporary\"}": {
+                        ".": {},
+                        "f:emptyDir": {
+                          ".": {},
+                          "f:medium": {},
+                          "f:sizeLimit": {}
+                        },
+                        "f:name": {}
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "manager": "kubelet",
+                "operation": "Update",
+                "apiVersion": "v1",
+                "time": "2026-11-23T17:35:57Z",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                  "f:status": {
+                    "f:allocatedResources": {
+                      ".": {},
+                      "f:cpu": {},
+                      "f:memory": {}
+                    },
+                    "f:conditions": {
+                      "k:{\"type\":\"ContainersReady\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      },
+                      "k:{\"type\":\"Initialized\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      },
+                      "k:{\"type\":\"PodReadyToStartContainers\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      },
+                      "k:{\"type\":\"PodScheduled\"}": {
+                        "f:observedGeneration": {}
+                      },
+                      "k:{\"type\":\"Ready\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      }
+                    },
+                    "f:containerStatuses": {},
+                    "f:hostIP": {},
+                    "f:hostIPs": {},
+                    "f:observedGeneration": {},
+                    "f:phase": {},
+                    "f:podIP": {},
+                    "f:podIPs": {
+                      ".": {},
+                      "k:{\"ip\":\"10.244.1.50\"}": {
+                        ".": {},
+                        "f:ip": {}
+                      }
+                    },
+                    "f:resources": {
+                      ".": {},
+                      "f:limits": {
+                        ".": {},
+                        "f:cpu": {},
+                        "f:memory": {}
+                      },
+                      "f:requests": {
+                        ".": {},
+                        "f:cpu": {},
+                        "f:memory": {}
+                      }
+                    },
+                    "f:startTime": {}
+                  }
+                },
+                "subresource": "status"
+              }
+            ]
+          },
+          "spec": {
+            "volumes": [
+              {
+                "name": "temporary",
+                "emptyDir": {
+                  "medium": "Memory",
+                  "sizeLimit": "64Mi"
+                }
+              }
+            ],
+            "containers": [
+              {
+                "name": "target",
+                "image": "jvm-opt-target@sha256:0d60df22ce4eeb272af0ff5d66d539a6284e49347d854ebb2666caf9580047c3",
+                "ports": [
+                  {
+                    "name": "http",
+                    "containerPort": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "JVM_RUN_ID",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.uid"
+                      }
+                    }
+                  },
+                  {
+                    "name": "POD_UID",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.uid"
+                      }
+                    }
+                  },
+                  {
+                    "name": "POD_NAME",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.name"
+                      }
+                    }
+                  },
+                  {
+                    "name": "POD_NAMESPACE",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.namespace"
+                      }
+                    }
+                  },
+                  {
+                    "name": "OTLP_METRICS_ENABLED",
+                    "value": "true"
+                  },
+                  {
+                    "name": "OTLP_METRICS_URL",
+                    "value": "http://jvm-otel-collector.monitoring.svc:4318/v1/metrics"
+                  },
+                  {
+                    "name": "OTLP_METRICS_STEP",
+                    "value": "5s"
+                  },
+                  {
+                    "name": "JAVA_TOOL_OPTIONS",
+                    "value": "-Xms128m -Xmx512m -XX:+UseG1GC -Xlog:gc*:stdout:time,level,tags"
+                  }
+                ],
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "1073741824"
+                  },
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "536870912"
+                  }
+                },
+                "resizePolicy": [
+                  {
+                    "resourceName": "cpu",
+                    "restartPolicy": "NotRequired"
+                  },
+                  {
+                    "resourceName": "memory",
+                    "restartPolicy": "NotRequired"
+                  }
+                ],
+                "volumeMounts": [
+                  {
+                    "name": "temporary",
+                    "mountPath": "/tmp"
+                  }
+                ],
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/actuator/health/liveness",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "timeoutSeconds": 2,
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "failureThreshold": 3
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/actuator/health/readiness",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "timeoutSeconds": 2,
+                  "periodSeconds": 2,
+                  "successThreshold": 1,
+                  "failureThreshold": 3
+                },
+                "startupProbe": {
+                  "httpGet": {
+                    "path": "/actuator/health/readiness",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "timeoutSeconds": 2,
+                  "periodSeconds": 2,
+                  "successThreshold": 1,
+                  "failureThreshold": 60
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true,
+                  "allowPrivilegeEscalation": false
+                }
+              }
+            ],
+            "restartPolicy": "Always",
+            "terminationGracePeriodSeconds": 30,
+            "dnsPolicy": "ClusterFirst",
+            "serviceAccountName": "jvm-platform-target",
+            "serviceAccount": "jvm-platform-target",
+            "automountServiceAccountToken": false,
+            "nodeName": "jvm-opt-worker2",
+            "securityContext": {
+              "runAsUser": 10001,
+              "runAsGroup": 10001,
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "schedulerName": "default-scheduler",
+            "tolerations": [
+              {
+                "key": "node.kubernetes.io/not-ready",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              },
+              {
+                "key": "node.kubernetes.io/unreachable",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              }
+            ],
+            "priority": 0,
+            "enableServiceLinks": true,
+            "preemptionPolicy": "PreemptLowerPriority",
+            "topologySpreadConstraints": [
+              {
+                "maxSkew": 1,
+                "topologyKey": "kubernetes.io/hostname",
+                "whenUnsatisfiable": "DoNotSchedule",
+                "labelSelector": {
+                  "matchLabels": {
+                    "app.kubernetes.io/instance": "jvm-platform",
+                    "app.kubernetes.io/name": "jvm-target"
+                  }
+                }
+              }
+            ]
+          },
+          "status": {
+            "observedGeneration": 1,
+            "phase": "Running",
+            "conditions": [
+              {
+                "type": "PodReadyToStartContainers",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:49Z"
+              },
+              {
+                "type": "Initialized",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:48Z"
+              },
+              {
+                "type": "Ready",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:57Z"
+              },
+              {
+                "type": "ContainersReady",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:57Z"
+              },
+              {
+                "type": "PodScheduled",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:48Z"
+              }
+            ],
+            "hostIP": "172.18.0.4",
+            "hostIPs": [
+              {
+                "ip": "172.18.0.4"
+              }
+            ],
+            "podIP": "10.244.1.50",
+            "podIPs": [
+              {
+                "ip": "10.244.1.50"
+              }
+            ],
+            "startTime": "2026-11-23T17:35:48Z",
+            "containerStatuses": [
+              {
+                "name": "target",
+                "state": {
+                  "running": {
+                    "startedAt": "2026-11-23T17:35:49Z"
+                  }
+                },
+                "lastState": {},
+                "ready": true,
+                "restartCount": 0,
+                "image": "docker.io/library/jvm-opt-target:0.1.0-oom",
+                "imageID": "docker.io/library/import-2026-10-20@sha256:9b5605cc36e9556ae9d1cd8e45dfecc8528310578254470deccdf4433cf9eeb6",
+                "containerID": "containerd://0d608accf2cbd0d5462be58e48c09e85de42fcd3d97ffce911892dfa247bb44e",
+                "started": true,
+                "allocatedResources": {
+                  "cpu": "500m",
+                  "memory": "536870912"
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "1Gi"
+                  },
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "536870912"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "temporary",
+                    "mountPath": "/tmp"
+                  }
+                ],
+                "user": {
+                  "linux": {
+                    "uid": 10001,
+                    "gid": 10001,
+                    "supplementalGroups": [
+                      10001
+                    ]
+                  }
+                }
+              }
+            ],
+            "qosClass": "Burstable",
+            "allocatedResources": {
+              "cpu": "500m",
+              "memory": "536870912"
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "requests": {
+                "cpu": "489m",
+                "memory": "536870912"
+              }
+            }
+          }
+        },
+        "raw_configuration": {
+          "jvmRunId": "272bd3ac-7637-43bf-8b3d-c55921f921b4-630c1b07-d427-42e5-a3ef-c2914c2ea49f",
+          "javaVersion": "21.0.11+10-LTS",
+          "initialHeapBytes": 134217728,
+          "maximumHeapBytes": 536870912,
+          "availableProcessors": 1,
+          "collectors": [
+            "G1 Young Generation",
+            "G1 Concurrent GC",
+            "G1 Old Generation"
+          ],
+          "memoryEvents": {
+            "available": true,
+            "unavailableReason": null,
+            "cgroupPath": "/",
+            "eventsFile": "/sys/fs/cgroup/memory.events.local",
+            "scope": "cgroup_v2_local",
+            "oomEvents": 0,
+            "oomKills": 0,
+            "maxEvents": 0,
+            "observedAtEpochMillis": 1795455358603
+          }
+        }
+      },
+      {
+        "identity": {
+          "name": "jvm-platform-target-68bc45c785-wpwrd",
+          "uid": "aa3706d8-1c15-4d44-a61d-7c5c1d2fb101",
+          "jvm_run_id": "aa3706d8-1c15-4d44-a61d-7c5c1d2fb101-ecf7718c-c319-4dc2-b5ce-4bf96c6d834c",
+          "container_id": "containerd://66fef733a66a3edc47cbde6164749e6001cf2c39be1503e65866a85b61a7f275"
+        },
+        "restarts": 0,
+        "last_termination_reason": null,
+        "initial_heap_bytes": 134217728,
+        "maximum_heap_bytes": 536870912,
+        "available_processors": 1,
+        "desired_resources": {
+          "cpu_request_m": 500,
+          "cpu_limit_m": 1000,
+          "memory_request_bytes": 536870912,
+          "memory_limit_bytes": 1073741824
+        },
+        "applied_resources": {
+          "cpu_request_m": 500,
+          "cpu_limit_m": 1000,
+          "memory_request_bytes": 536870912,
+          "memory_limit_bytes": 1073741824
+        },
+        "node": "jvm-opt-worker",
+        "qos_class": "Burstable",
+        "memory_events": {
+          "cgroup_path": "/",
+          "events_file": "/sys/fs/cgroup/memory.events.local",
+          "oom_events": 0,
+          "oom_kills": 0,
+          "max_events": 0,
+          "observed_at_epoch_millis": 1795455358602,
+          "scope": "cgroup_v2_local"
+        },
+        "raw_pod": {
+          "metadata": {
+            "name": "jvm-platform-target-68bc45c785-wpwrd",
+            "generateName": "jvm-platform-target-68bc45c785-",
+            "namespace": "jvm-opt",
+            "uid": "aa3706d8-1c15-4d44-a61d-7c5c1d2fb101",
+            "resourceVersion": "539930",
+            "generation": 1,
+            "creationTimestamp": "2026-11-23T17:35:39Z",
+            "labels": {
+              "app.kubernetes.io/instance": "jvm-platform",
+              "app.kubernetes.io/managed-by": "Helm",
+              "app.kubernetes.io/name": "jvm-target",
+              "pod-template-hash": "68bc45c785",
+              "research.jvm-opt/owner": "diploma"
+            },
+            "annotations": {
+              "kubectl.kubernetes.io/restartedAt": "2026-10-29T10:42:51+03:00",
+              "research.jvm-opt/vpa-baseline-reset": "462add50d8ba"
+            },
+            "ownerReferences": [
+              {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "jvm-platform-target-68bc45c785",
+                "uid": "dcf1df2d-0471-437a-8493-4b5d2c08c423",
+                "controller": true,
+                "blockOwnerDeletion": true
+              }
+            ],
+            "managedFields": [
+              {
+                "manager": "kube-controller-manager",
+                "operation": "Update",
+                "apiVersion": "v1",
+                "time": "2026-11-23T17:35:39Z",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                  "f:metadata": {
+                    "f:annotations": {
+                      ".": {},
+                      "f:kubectl.kubernetes.io/restartedAt": {},
+                      "f:research.jvm-opt/vpa-baseline-reset": {}
+                    },
+                    "f:generateName": {},
+                    "f:labels": {
+                      ".": {},
+                      "f:app.kubernetes.io/instance": {},
+                      "f:app.kubernetes.io/managed-by": {},
+                      "f:app.kubernetes.io/name": {},
+                      "f:pod-template-hash": {},
+                      "f:research.jvm-opt/owner": {}
+                    },
+                    "f:ownerReferences": {
+                      ".": {},
+                      "k:{\"uid\":\"dcf1df2d-0471-437a-8493-4b5d2c08c423\"}": {}
+                    }
+                  },
+                  "f:spec": {
+                    "f:automountServiceAccountToken": {},
+                    "f:containers": {
+                      "k:{\"name\":\"target\"}": {
+                        ".": {},
+                        "f:env": {
+                          ".": {},
+                          "k:{\"name\":\"JAVA_TOOL_OPTIONS\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"JVM_RUN_ID\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          },
+                          "k:{\"name\":\"OTLP_METRICS_ENABLED\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"OTLP_METRICS_STEP\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"OTLP_METRICS_URL\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:value": {}
+                          },
+                          "k:{\"name\":\"POD_NAME\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          },
+                          "k:{\"name\":\"POD_NAMESPACE\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          },
+                          "k:{\"name\":\"POD_UID\"}": {
+                            ".": {},
+                            "f:name": {},
+                            "f:valueFrom": {
+                              ".": {},
+                              "f:fieldRef": {}
+                            }
+                          }
+                        },
+                        "f:image": {},
+                        "f:imagePullPolicy": {},
+                        "f:livenessProbe": {
+                          ".": {},
+                          "f:failureThreshold": {},
+                          "f:httpGet": {
+                            ".": {},
+                            "f:path": {},
+                            "f:port": {},
+                            "f:scheme": {}
+                          },
+                          "f:periodSeconds": {},
+                          "f:successThreshold": {},
+                          "f:timeoutSeconds": {}
+                        },
+                        "f:name": {},
+                        "f:ports": {
+                          ".": {},
+                          "k:{\"containerPort\":8080,\"protocol\":\"TCP\"}": {
+                            ".": {},
+                            "f:containerPort": {},
+                            "f:name": {},
+                            "f:protocol": {}
+                          }
+                        },
+                        "f:readinessProbe": {
+                          ".": {},
+                          "f:failureThreshold": {},
+                          "f:httpGet": {
+                            ".": {},
+                            "f:path": {},
+                            "f:port": {},
+                            "f:scheme": {}
+                          },
+                          "f:periodSeconds": {},
+                          "f:successThreshold": {},
+                          "f:timeoutSeconds": {}
+                        },
+                        "f:resizePolicy": {},
+                        "f:resources": {
+                          ".": {},
+                          "f:limits": {
+                            ".": {},
+                            "f:cpu": {},
+                            "f:memory": {}
+                          },
+                          "f:requests": {
+                            ".": {},
+                            "f:cpu": {},
+                            "f:memory": {}
+                          }
+                        },
+                        "f:securityContext": {
+                          ".": {},
+                          "f:allowPrivilegeEscalation": {},
+                          "f:capabilities": {
+                            ".": {},
+                            "f:drop": {}
+                          },
+                          "f:readOnlyRootFilesystem": {}
+                        },
+                        "f:startupProbe": {
+                          ".": {},
+                          "f:failureThreshold": {},
+                          "f:httpGet": {
+                            ".": {},
+                            "f:path": {},
+                            "f:port": {},
+                            "f:scheme": {}
+                          },
+                          "f:periodSeconds": {},
+                          "f:successThreshold": {},
+                          "f:timeoutSeconds": {}
+                        },
+                        "f:terminationMessagePath": {},
+                        "f:terminationMessagePolicy": {},
+                        "f:volumeMounts": {
+                          ".": {},
+                          "k:{\"mountPath\":\"/tmp\"}": {
+                            ".": {},
+                            "f:mountPath": {},
+                            "f:name": {}
+                          }
+                        }
+                      }
+                    },
+                    "f:dnsPolicy": {},
+                    "f:enableServiceLinks": {},
+                    "f:restartPolicy": {},
+                    "f:schedulerName": {},
+                    "f:securityContext": {
+                      ".": {},
+                      "f:runAsGroup": {},
+                      "f:runAsNonRoot": {},
+                      "f:runAsUser": {},
+                      "f:seccompProfile": {
+                        ".": {},
+                        "f:type": {}
+                      }
+                    },
+                    "f:serviceAccount": {},
+                    "f:serviceAccountName": {},
+                    "f:terminationGracePeriodSeconds": {},
+                    "f:topologySpreadConstraints": {
+                      ".": {},
+                      "k:{\"topologyKey\":\"kubernetes.io/hostname\",\"whenUnsatisfiable\":\"DoNotSchedule\"}": {
+                        ".": {},
+                        "f:labelSelector": {},
+                        "f:maxSkew": {},
+                        "f:topologyKey": {},
+                        "f:whenUnsatisfiable": {}
+                      }
+                    },
+                    "f:volumes": {
+                      ".": {},
+                      "k:{\"name\":\"temporary\"}": {
+                        ".": {},
+                        "f:emptyDir": {
+                          ".": {},
+                          "f:medium": {},
+                          "f:sizeLimit": {}
+                        },
+                        "f:name": {}
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "manager": "kubelet",
+                "operation": "Update",
+                "apiVersion": "v1",
+                "time": "2026-11-23T17:35:48Z",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                  "f:status": {
+                    "f:allocatedResources": {
+                      ".": {},
+                      "f:cpu": {},
+                      "f:memory": {}
+                    },
+                    "f:conditions": {
+                      "k:{\"type\":\"ContainersReady\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      },
+                      "k:{\"type\":\"Initialized\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      },
+                      "k:{\"type\":\"PodReadyToStartContainers\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      },
+                      "k:{\"type\":\"PodScheduled\"}": {
+                        "f:observedGeneration": {}
+                      },
+                      "k:{\"type\":\"Ready\"}": {
+                        ".": {},
+                        "f:lastProbeTime": {},
+                        "f:lastTransitionTime": {},
+                        "f:observedGeneration": {},
+                        "f:status": {},
+                        "f:type": {}
+                      }
+                    },
+                    "f:containerStatuses": {},
+                    "f:hostIP": {},
+                    "f:hostIPs": {},
+                    "f:observedGeneration": {},
+                    "f:phase": {},
+                    "f:podIP": {},
+                    "f:podIPs": {
+                      ".": {},
+                      "k:{\"ip\":\"10.244.2.62\"}": {
+                        ".": {},
+                        "f:ip": {}
+                      }
+                    },
+                    "f:resources": {
+                      ".": {},
+                      "f:limits": {
+                        ".": {},
+                        "f:cpu": {},
+                        "f:memory": {}
+                      },
+                      "f:requests": {
+                        ".": {},
+                        "f:cpu": {},
+                        "f:memory": {}
+                      }
+                    },
+                    "f:startTime": {}
+                  }
+                },
+                "subresource": "status"
+              }
+            ]
+          },
+          "spec": {
+            "volumes": [
+              {
+                "name": "temporary",
+                "emptyDir": {
+                  "medium": "Memory",
+                  "sizeLimit": "64Mi"
+                }
+              }
+            ],
+            "containers": [
+              {
+                "name": "target",
+                "image": "jvm-opt-target@sha256:0d60df22ce4eeb272af0ff5d66d539a6284e49347d854ebb2666caf9580047c3",
+                "ports": [
+                  {
+                    "name": "http",
+                    "containerPort": 8080,
+                    "protocol": "TCP"
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "JVM_RUN_ID",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.uid"
+                      }
+                    }
+                  },
+                  {
+                    "name": "POD_UID",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.uid"
+                      }
+                    }
+                  },
+                  {
+                    "name": "POD_NAME",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.name"
+                      }
+                    }
+                  },
+                  {
+                    "name": "POD_NAMESPACE",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.namespace"
+                      }
+                    }
+                  },
+                  {
+                    "name": "OTLP_METRICS_ENABLED",
+                    "value": "true"
+                  },
+                  {
+                    "name": "OTLP_METRICS_URL",
+                    "value": "http://jvm-otel-collector.monitoring.svc:4318/v1/metrics"
+                  },
+                  {
+                    "name": "OTLP_METRICS_STEP",
+                    "value": "5s"
+                  },
+                  {
+                    "name": "JAVA_TOOL_OPTIONS",
+                    "value": "-Xms128m -Xmx512m -XX:+UseG1GC -Xlog:gc*:stdout:time,level,tags"
+                  }
+                ],
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "1073741824"
+                  },
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "536870912"
+                  }
+                },
+                "resizePolicy": [
+                  {
+                    "resourceName": "cpu",
+                    "restartPolicy": "NotRequired"
+                  },
+                  {
+                    "resourceName": "memory",
+                    "restartPolicy": "NotRequired"
+                  }
+                ],
+                "volumeMounts": [
+                  {
+                    "name": "temporary",
+                    "mountPath": "/tmp"
+                  }
+                ],
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/actuator/health/liveness",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "timeoutSeconds": 2,
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "failureThreshold": 3
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/actuator/health/readiness",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "timeoutSeconds": 2,
+                  "periodSeconds": 2,
+                  "successThreshold": 1,
+                  "failureThreshold": 3
+                },
+                "startupProbe": {
+                  "httpGet": {
+                    "path": "/actuator/health/readiness",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "timeoutSeconds": 2,
+                  "periodSeconds": 2,
+                  "successThreshold": 1,
+                  "failureThreshold": 60
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "imagePullPolicy": "Never",
+                "securityContext": {
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true,
+                  "allowPrivilegeEscalation": false
+                }
+              }
+            ],
+            "restartPolicy": "Always",
+            "terminationGracePeriodSeconds": 30,
+            "dnsPolicy": "ClusterFirst",
+            "serviceAccountName": "jvm-platform-target",
+            "serviceAccount": "jvm-platform-target",
+            "automountServiceAccountToken": false,
+            "nodeName": "jvm-opt-worker",
+            "securityContext": {
+              "runAsUser": 10001,
+              "runAsGroup": 10001,
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "schedulerName": "default-scheduler",
+            "tolerations": [
+              {
+                "key": "node.kubernetes.io/not-ready",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              },
+              {
+                "key": "node.kubernetes.io/unreachable",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              }
+            ],
+            "priority": 0,
+            "enableServiceLinks": true,
+            "preemptionPolicy": "PreemptLowerPriority",
+            "topologySpreadConstraints": [
+              {
+                "maxSkew": 1,
+                "topologyKey": "kubernetes.io/hostname",
+                "whenUnsatisfiable": "DoNotSchedule",
+                "labelSelector": {
+                  "matchLabels": {
+                    "app.kubernetes.io/instance": "jvm-platform",
+                    "app.kubernetes.io/name": "jvm-target"
+                  }
+                }
+              }
+            ]
+          },
+          "status": {
+            "observedGeneration": 1,
+            "phase": "Running",
+            "conditions": [
+              {
+                "type": "PodReadyToStartContainers",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:40Z"
+              },
+              {
+                "type": "Initialized",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:39Z"
+              },
+              {
+                "type": "Ready",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:48Z"
+              },
+              {
+                "type": "ContainersReady",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:48Z"
+              },
+              {
+                "type": "PodScheduled",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-23T17:35:39Z"
+              }
+            ],
+            "hostIP": "172.18.0.2",
+            "hostIPs": [
+              {
+                "ip": "172.18.0.2"
+              }
+            ],
+            "podIP": "10.244.2.62",
+            "podIPs": [
+              {
+                "ip": "10.244.2.62"
+              }
+            ],
+            "startTime": "2026-11-23T17:35:39Z",
+            "containerStatuses": [
+              {
+                "name": "target",
+                "state": {
+                  "running": {
+                    "startedAt": "2026-11-23T17:35:40Z"
+                  }
+                },
+                "lastState": {},
+                "ready": true,
+                "restartCount": 0,
+                "image": "docker.io/library/jvm-opt-target:0.1.0-oom",
+                "imageID": "docker.io/library/import-2026-10-20@sha256:9b5605cc36e9556ae9d1cd8e45dfecc8528310578254470deccdf4433cf9eeb6",
+                "containerID": "containerd://66fef733a66a3edc47cbde6164749e6001cf2c39be1503e65866a85b61a7f275",
+                "started": true,
+                "allocatedResources": {
+                  "cpu": "500m",
+                  "memory": "536870912"
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "1Gi"
+                  },
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "536870912"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "temporary",
+                    "mountPath": "/tmp"
+                  }
+                ],
+                "user": {
+                  "linux": {
+                    "uid": 10001,
+                    "gid": 10001,
+                    "supplementalGroups": [
+                      10001
+                    ]
+                  }
+                }
+              }
+            ],
+            "qosClass": "Burstable",
+            "allocatedResources": {
+              "cpu": "500m",
+              "memory": "536870912"
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "requests": {
+                "cpu": "489m",
+                "memory": "536870912"
+              }
+            }
+          }
+        },
+        "raw_configuration": {
+          "jvmRunId": "aa3706d8-1c15-4d44-a61d-7c5c1d2fb101-ecf7718c-c319-4dc2-b5ce-4bf96c6d834c",
+          "javaVersion": "21.0.11+10-LTS",
+          "initialHeapBytes": 134217728,
+          "maximumHeapBytes": 536870912,
+          "availableProcessors": 1,
+          "collectors": [
+            "G1 Young Generation",
+            "G1 Concurrent GC",
+            "G1 Old Generation"
+          ],
+          "memoryEvents": {
+            "available": true,
+            "unavailableReason": null,
+            "cgroupPath": "/",
+            "eventsFile": "/sys/fs/cgroup/memory.events.local",
+            "scope": "cgroup_v2_local",
+            "oomEvents": 0,
+            "oomKills": 0,
+            "maxEvents": 0,
+            "observedAtEpochMillis": 1795455358602
+          }
+        }
+      }
+    ]
+  },
+  "desired": {
+    "xms_mib": 128,
+    "xmx_mib": 512,
+    "cpu_request_m": 500,
+    "cpu_limit_m": 1000,
+    "memory_request_mib": 512,
+    "memory_limit_mib": 1024
+  },
+  "operation_id": "62f40549-3779-4c67-8918-9113bb35e5d5",
+  "new_pods": true,
+  "no_traffic": true,
+  "finished_at": 1795455358.6391037
+}

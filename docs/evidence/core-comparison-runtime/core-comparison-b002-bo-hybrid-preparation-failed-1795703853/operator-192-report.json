@@ -1,0 +1,15 @@
+{
+  "status": "FAIL",
+  "started_at": 1795459267.8938916,
+  "study": "core-pilot",
+  "inputs_sha256": {
+    "docs/evidence/core-comparison-runtime/core-comparison-b002-bo-hybrid/operator-192-config.json": "f0bb4df82502b64b378cc6d09881a862f80ea0ad68b1d658259f8e6387707c13",
+    "docs/evidence/core-comparison-runtime/core-comparison-b002-bo-hybrid/initial-config.json": "763ae69ac1bb5a480407a5793a7980143def81ba435b25fd749b888b7003f86d",
+    "docs/evidence/core-comparison-runtime/core-comparison-b002-bo-hybrid/pre-192-report.json": "0b5f9ceadd0c1ab5dade791f92d4074a0979612eb74c4c83c80432f671312822"
+  },
+  "operator_sha256": "91b89b86072277f346923ab22721f05d10ace48ff2f6497305c194c0ad3a5590",
+  "scope": "Explicit fresh-cohort maintenance; not a measured trial",
+  "error_type": "KubernetesTransition",
+  "error": "Deployment is not fully rolled out and Ready",
+  "finished_at": 1795459309.4024906
+}

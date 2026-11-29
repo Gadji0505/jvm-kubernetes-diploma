@@ -12,7 +12,7 @@ from research.continue_comparison import PLAN, RUNTIME, run
 
 
 def run_queue(minutes: int) -> None:
-    require(70 <= minutes <= 240, 'Use a bounded comparison session')
+    require(70 <= minutes <= 360, 'Use a bounded comparison session')
     deadline = time.monotonic() + minutes * 60
     sha = PLAN.with_suffix('.sha256').read_text(encoding='ascii').strip()
     sessions = [row['session'] for row in document(PLAN.read_bytes())['arms']]

@@ -1,0 +1,53 @@
+{
+  "campaigns": [
+    {
+      "session": "core-comparison-b001-direct-static",
+      "attempts": 12,
+      "observations": 12,
+      "failed_trials": 0
+    },
+    {
+      "session": "core-comparison-b001-direct-random",
+      "attempts": 12,
+      "observations": 10,
+      "failed_trials": 2
+    },
+    {
+      "session": "core-comparison-b001-bo-hybrid",
+      "attempts": 12,
+      "observations": 11,
+      "failed_trials": 1
+    },
+    {
+      "session": "core-comparison-b002-bo-hybrid",
+      "attempts": 12,
+      "observations": 12,
+      "failed_trials": 0
+    },
+    {
+      "session": "core-comparison-b002-direct-random",
+      "attempts": 12,
+      "observations": 12,
+      "failed_trials": 0
+    },
+    {
+      "session": "core-comparison-b002-direct-static",
+      "attempts": 12,
+      "observations": 12,
+      "failed_trials": 0
+    },
+    {
+      "session": "core-comparison-b003-direct-static",
+      "attempts": 12,
+      "observations": 11,
+      "failed_trials": 1
+    },
+    {
+      "session": "core-comparison-b003-direct-random",
+      "attempts": 12,
+      "observations": 12,
+      "failed_trials": 0
+    }
+  ],
+  "audited_attempts": 96
+}

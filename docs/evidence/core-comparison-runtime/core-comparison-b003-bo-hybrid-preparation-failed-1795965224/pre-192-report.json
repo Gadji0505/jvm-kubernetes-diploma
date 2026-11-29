@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "started_at": 1795965113.028464,
+  "maintenance": true,
+  "policy_sha256": "a6d02c2167c8b5e57a294c4eb0b8463537a9c36195fb2a1e3ea9b23fd4c2e616",
+  "expected_policy_sha256": "7710ac604623af77e64f65572282d4a657311dd3e0462c579c83dbb8be90552f",
+  "error_type": "KubernetesError",
+  "error": "Kubernetes unavailable after bounded retries",
+  "finished_at": 1795965116.15512
+}

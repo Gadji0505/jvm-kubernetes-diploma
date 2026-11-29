@@ -1,0 +1,931 @@
+{
+  "status": "PASS",
+  "scope": "Functional real-cluster trace audit; not an algorithm comparison or uniform per-Pod traffic proof",
+  "session": "core-comparison-b001-bo-hybrid",
+  "binding": {
+    "controller_policy": {
+      "baseline": {
+        "cpu_limit_m": 1000,
+        "cpu_request_m": 500,
+        "memory_limit_mib": 1024,
+        "memory_request_mib": 512,
+        "xms_mib": 128,
+        "xmx_mib": 512
+      },
+      "change_limits": {
+        "max_delta": [
+          256,
+          512,
+          500,
+          1000,
+          512,
+          1024
+        ]
+      },
+      "cooldown_s": 5.0,
+      "lease": {
+        "duration_s": 60,
+        "poll_s": 1.0,
+        "renew_interval_s": 10.0,
+        "safety_margin_s": 5.0
+      },
+      "lease_acquire_timeout_s": 90.0,
+      "max_consecutive_failures": 3,
+      "resize": {
+        "native_reserve_mib": 128,
+        "poll_s": 0.25,
+        "timeout_s": 90.0
+      },
+      "rollout": {
+        "native_reserve_mib": 128,
+        "poll_s": 0.5,
+        "timeout_s": 180.0
+      },
+      "route": "auto",
+      "route_poll_s": 0.25,
+      "route_timeout_s": 10.0,
+      "shutdown_timeout_s": 240.0
+    },
+    "deployment_uid": "e54c279e-5c1e-4399-ba01-fec94cab87f3",
+    "engine_runtime": {
+      "aiohttp": "3.14.5",
+      "blas_num_threads": "1",
+      "build_provenance_sha256": "b1a6e1896585cd61f738b18c68b981b9072076d7acfeba506e695280a228f163",
+      "dependencies_sha256": "2fde2a1bf25613c85adde30008934d762119ea276c8cf075eaf05f57cf84f332",
+      "engine_version": "0.1.0",
+      "libc": [
+        "glibc",
+        "2.36"
+      ],
+      "machine": "x86_64",
+      "numpy": "2.3.5",
+      "python": "3.12.14",
+      "source_sha256": "790ee5ab7d760b92e249a486fa9cdb11abb22181e9a1ca281ede9d1f7fd233cc",
+      "system": "Linux"
+    },
+    "gp": {
+      "jitter": 1e-09,
+      "kernel": "matern52",
+      "length_scale": 0.5,
+      "noise_variance": 0.01,
+      "signal_variance": 1.0
+    },
+    "image_ids": [
+      "docker.io/library/import-2026-10-20@sha256:9b5605cc36e9556ae9d1cd8e45dfecc8528310578254470deccdf4433cf9eeb6"
+    ],
+    "kubernetes_origin": "https://kubernetes.default.svc",
+    "normalized_spec": "6a15641ed0b6020f4ff065968b17e467a907186dbe914518a1ca3c0b85078b3a",
+    "online_options": {
+      "acquisition": "ei",
+      "context_shift_threshold": 1.0,
+      "drift_threshold": 8.0,
+      "enumeration_limit": 4096,
+      "exploration": 0.01,
+      "history_size": 16,
+      "initial_points": 2,
+      "kappa": 2.0,
+      "repeat_every": 5,
+      "search": {
+        "budget": 64,
+        "dispersal_probability": 0.1,
+        "method": "hybrid",
+        "population": 8,
+        "seed": 0,
+        "step_size": 0.12,
+        "swim_steps": 3
+      },
+      "seed": 26976948844365,
+      "tune_every": 5,
+      "unique_attempts": 2000
+    },
+    "program": {
+      "runner": {
+        "arrival_process": "deterministic",
+        "concurrency": 32,
+        "max_requests": 1000000,
+        "max_response_bytes": 65536,
+        "max_scheduler_lag_s": 0.05,
+        "seed": 258906677026964,
+        "timeout_s": 5.0
+      },
+      "stages": [
+        {
+          "allocation_kib": 0,
+          "block_kib": 64,
+          "cpu_iterations": 2000000,
+          "duration_s": 120.0,
+          "end_rps": 250.0,
+          "name": "cpu-followup",
+          "profile": "CPU",
+          "retain_kib": 0,
+          "start_rps": 250.0
+        }
+      ],
+      "warmup_s": 160.0
+    },
+    "prometheus_origin": "http://jvm-monitoring-prometheus.monitoring.svc:9090",
+    "schema": 1,
+    "service_origin": "http://jvm-platform-target.jvm-opt.svc:8080",
+    "traffic_service_identity": {
+      "spec_sha256": "16f39176d3b8243475a6ba5b57aa3428f319f15e63ffed3d77a61a4dfe83639d",
+      "uid": "249aaa17-b0af-4a88-b6ff-2acbdc601b60"
+    },
+    "traffic_service_ref": {
+      "allow_loopback_proxy": false,
+      "cluster_domain": "cluster.local",
+      "name": "jvm-platform-target",
+      "namespace": "jvm-opt",
+      "port": 8080,
+      "port_name": "http"
+    },
+    "window_policy": {
+      "alignment_tolerance_s": 0.002,
+      "max_sample_age_s": 15.0,
+      "rate_window_s": 30,
+      "step_s": 5.0
+    },
+    "workload": {
+      "container": "target",
+      "deployment": "jvm-platform-target",
+      "namespace": "jvm-opt",
+      "port": 8080,
+      "selector": "app.kubernetes.io/instance=jvm-platform,app.kubernetes.io/name=jvm-target"
+    }
+  },
+  "attempts": 12,
+  "observations": 11,
+  "failed_trials": 1,
+  "trials": [
+    {
+      "trial": 1,
+      "mode": "baseline",
+      "route": "baseline",
+      "configuration": {
+        "xms_mib": 128,
+        "xmx_mib": 512,
+        "cpu_request_m": 500,
+        "cpu_limit_m": 1000,
+        "memory_request_mib": 512,
+        "memory_limit_mib": 1024
+      },
+      "keep_candidate": true,
+      "failure": null,
+      "revocation": null,
+      "predicted_mean": null,
+      "predicted_std": null,
+      "reference_objective": null,
+      "proposal_work": {
+        "acquisition_evaluations": 0,
+        "proposal_prediction_rows": 0,
+        "elapsed_ns": 11772
+      },
+      "objective": 0.40612660854860894,
+      "measurement": {
+        "coverage_fraction": 1.0,
+        "cpu_mean_cores": 0.9502403641017318,
+        "dropped": 0,
+        "ended_at": 1795455646.6343925,
+        "failed": 0,
+        "gc_pause_p99_ms": 19.613274327262605,
+        "heap_peak_mib": 155.6723175048828,
+        "latency_p95_ms": 6.126608548608914,
+        "latency_p99_ms": 9.516197919478476,
+        "max_staleness_s": 6.601000070571899,
+        "memory_peak_mib": 522.421875,
+        "oom_kills": 0,
+        "restarts": 0,
+        "scheduled": 30000,
+        "started": 30000,
+        "started_at": 1795455526.6343925,
+        "succeeded": 30000,
+        "throttled_fraction": 0.17073170731707318
+      },
+      "traffic": {
+        "warmup": {
+          "scheduled": 40000,
+          "started": 39082,
+          "succeeded": 39055,
+          "dropped": 918,
+          "failed": 27,
+          "p95_ms": 15.006102201403575,
+          "p99_ms": 70.63744830904069
+        },
+        "measure": {
+          "scheduled": 30000,
+          "started": 30000,
+          "succeeded": 30000,
+          "dropped": 0,
+          "failed": 0,
+          "p95_ms": 6.126608548608914,
+          "p99_ms": 9.516197919478476
+        }
+      },
+      "complete_steps": 24,
+      "expected_steps": 24
+    },
+    {
+      "trial": 2,
+      "mode": "initial",
+      "route": "rollout",
+      "configuration": {
+        "xms_mib": 192,
+        "xmx_mib": 448,
+        "cpu_request_m": 400,
+        "cpu_limit_m": 900,
+        "memory_request_mib": 704,
+        "memory_limit_mib": 1024
+      },
+      "keep_candidate": false,
+      "failure": "trial_error:TelemetryError",
+      "revocation": null,
+      "predicted_mean": null,
+      "predicted_std": null,
+      "reference_objective": 0.40612660854860894,
+      "proposal_work": {
+        "acquisition_evaluations": 0,
+        "proposal_prediction_rows": 0,
+        "elapsed_ns": 59328897
+      }
+    },
+    {
+      "trial": 3,
+      "mode": "initial",
+      "route": "rollout",
+      "configuration": {
+        "xms_mib": 256,
+        "xmx_mib": 448,
+        "cpu_request_m": 350,
+        "cpu_limit_m": 1600,
+        "memory_request_mib": 448,
+        "memory_limit_mib": 896
+      },
+      "keep_candidate": true,
+      "failure": null,
+      "revocation": null,
+      "predicted_mean": null,
+      "predicted_std": null,
+      "reference_objective": 0.40612660854860894,
+      "proposal_work": {
+        "acquisition_evaluations": 0,
+        "proposal_prediction_rows": 0,
+        "elapsed_ns": 228356
+      },
+      "objective": 0.32065212290047235,
+      "measurement": {
+        "coverage_fraction": 1.0,
+        "cpu_mean_cores": 0.9579056391903137,
+        "dropped": 0,
+        "ended_at": 1795456280.8510206,
+        "failed": 0,
+        "gc_pause_p99_ms": 9.98720248,
+        "heap_peak_mib": 285.7082977294922,
+        "latency_p95_ms": 5.652122900472278,
+        "latency_p99_ms": 5.9978576386049545,
+        "max_staleness_s": 6.156000137329102,
+        "memory_peak_mib": 656.32421875,
+        "oom_kills": 0,
+        "restarts": 0,
+        "scheduled": 30000,
+        "started": 30000,
+        "started_at": 1795456160.8510206,
+        "succeeded": 30000,
+        "throttled_fraction": 0.0
+      },
+      "traffic": {
+        "warmup": {
+          "scheduled": 40000,
+          "started": 40000,
+          "succeeded": 40000,
+          "dropped": 0,
+          "failed": 0,
+          "p95_ms": 6.200954199221798,
+          "p99_ms": 7.802401690071227
+        },
+        "measure": {
+          "scheduled": 30000,
+          "started": 30000,
+          "succeeded": 30000,
+          "dropped": 0,
+          "failed": 0,
+          "p95_ms": 5.652122900472278,
+          "p99_ms": 5.9978576386049545
+        }
+      },
+      "complete_steps": 24,
+      "expected_steps": 24
+    },
+    {
+      "trial": 4,
+      "mode": "bayesian",
+      "route": "rollout",
+      "configuration": {
+        "xms_mib": 256,
+        "xmx_mib": 512,
+        "cpu_request_m": 400,
+        "cpu_limit_m": 1700,
+        "memory_request_mib": 448,
+        "memory_limit_mib": 1024
+      },
+      "keep_candidate": false,
+      "failure": null,
+      "revocation": null,
+      "predicted_mean": 0.3500416765787183,
+      "predicted_std": 0.040594935706867015,
+      "reference_objective": 0.3206521229004723,
+      "proposal_work": {
+        "acquisition_evaluations": 64,
+        "proposal_prediction_rows": 1,
+        "elapsed_ns": 26020385
+      },
+      "objective": 0.34079044164963246,
+      "measurement": {
+        "coverage_fraction": 1.0,
+        "cpu_mean_cores": 0.961821350003116,
+        "dropped": 0,
+        "ended_at": 1795456581.1758306,
+        "failed": 0,
+        "gc_pause_p99_ms": 9.784680239889745,
+        "heap_peak_mib": 283.90576934814453,
+        "latency_p95_ms": 5.790441649632427,
+        "latency_p99_ms": 6.244847480797446,
+        "max_staleness_s": 6.5940001010894775,
+        "memory_peak_mib": 682.39453125,
+        "oom_kills": 0,
+        "restarts": 0,
+        "scheduled": 30000,
+        "started": 30000,
+        "started_at": 1795456461.1758306,
+        "succeeded": 30000,
+        "throttled_fraction": 0.006097560975609756
+      },
+      "traffic": {
+        "warmup": {
+          "scheduled": 40000,
+          "started": 40000,
+          "succeeded": 40000,
+          "dropped": 0,
+          "failed": 0,
+          "p95_ms": 6.207781297398807,
+          "p99_ms": 7.775620568208091
+        },
+        "measure": {
+          "scheduled": 30000,
+          "started": 30000,
+          "succeeded": 30000,
+          "dropped": 0,
+          "failed": 0,
+          "p95_ms": 5.790441649632427,
+          "p99_ms": 6.244847480797446
+        }
+      },
+      "complete_steps": 24,
+      "expected_steps": 24
+    },
+    {
+      "trial": 5,
+      "mode": "remeasure",
+      "route": "in_place",
+      "configuration": {
+        "xms_mib": 256,
+        "xmx_mib": 448,
+        "cpu_request_m": 350,
+        "cpu_limit_m": 1600,
+        "memory_request_mib": 448,
+        "memory_limit_mib": 896
+      },
+      "keep_candidate": false,
+      "failure": null,
+      "revocation": null,
+      "predicted_mean": 0.32154849914098754,
+      "predicted_std": 0.0035780955856222784,
+      "reference_objective": 0.3206521229004723,
+      "proposal_work": {
+        "acquisition_evaluations": 0,
+        "proposal_prediction_rows": 1,
+        "elapsed_ns": 1360032
+      },
+      "objective": 0.32065832770007924,
+      "measurement": {
+        "coverage_fraction": 1.0,
+        "cpu_mean_cores": 0.9512786230433776,
+        "dropped": 0,
+        "ended_at": 1795456882.1265042,
+        "failed": 0,
+        "gc_pause_p99_ms": 27.62648315893901,
+        "heap_peak_mib": 312.32762145996094,
+        "latency_p95_ms": 5.658327700079191,
+        "latency_p99_ms": 6.050455448742337,
+        "max_staleness_s": 7.367999792098999,
+        "memory_peak_mib": 670.7734375,
+        "oom_kills": 0,
+        "restarts": 0,
+        "scheduled": 30000,
+        "started": 30000,
+        "started_at": 1795456762.1265042,
+        "succeeded": 30000,
+        "throttled_fraction": 0.0075187969924812035
+      },
+      "traffic": {
+        "warmup": {
+          "scheduled": 40000,
+          "started": 39993,
+          "succeeded": 39993,
+          "dropped": 7,
+          "failed": 0,
+          "p95_ms": 6.205249002232805,
+          "p99_ms": 8.056534962168776
+        },
+        "measure": {
+          "scheduled": 30000,
+          "started": 30000,
+          "succeeded": 30000,
+          "dropped": 0,
+          "failed": 0,
+          "p95_ms": 5.658327700079191,
+          "p99_ms": 6.050455448742337
+        }
+      },
+      "complete_steps": 24,
+      "expected_steps": 24
+    },
+    {
+      "trial": 6,
+      "mode": "bayesian",
+      "route": "rollout",
+      "configuration": {
+        "xms_mib": 192,
+        "xmx_mib": 256,
+        "cpu_request_m": 250,
+        "cpu_limit_m": 2000,
+        "memory_request_mib": 896,
+        "memory_limit_mib": 1792
+      },
+      "keep_candidate": false,
+      "failure": null,
+      "revocation": null,
+      "predicted_mean": 0.3478631128357398,
+      "predicted_std": 0.03503618492635933,
+      "reference_objective": 0.3206521229004723,
+      "proposal_work": {
+        "acquisition_evaluations": 64,
+        "proposal_prediction_rows": 1,
+        "elapsed_ns": 14062819
+      },
+      "objective": 0.45545443435044325,
+      "measurement": {
+        "coverage_fraction": 1.0,
+        "cpu_mean_cores": 0.9776851564032204,
+        "dropped": 0,
+        "ended_at": 1795457183.4060934,
+        "failed": 0,
+        "gc_pause_p99_ms": 9.66087891,
+        "heap_peak_mib": 241.78469848632812,
+        "latency_p95_ms": 5.454434350443194,
+        "latency_p99_ms": 5.85494863105894,
+        "max_staleness_s": 3.633000135421753,
+        "memory_peak_mib": 598.86328125,
+        "oom_kills": 0,
+        "restarts": 0,
+        "scheduled": 30000,
+        "started": 30000,
+        "started_at": 1795457063.4060934,
+        "succeeded": 30000,
+        "throttled_fraction": 0.0
+      },
+      "traffic": {
+        "warmup": {
+          "scheduled": 40000,
+          "started": 40000,
+          "succeeded": 40000,
+          "dropped": 0,
+          "failed": 0,
+          "p95_ms": 6.126129651041356,
+          "p99_ms": 7.374381071805447
+        },
+        "measure": {
+          "scheduled": 30000,
+          "started": 30000,
+          "succeeded": 30000,
+          "dropped": 0,
+          "failed": 0,
+          "p95_ms": 5.454434350443194,
+          "p99_ms": 5.85494863105894
+        }
+      },
+      "complete_steps": 24,
+      "expected_steps": 24
+    },
+    {
+      "trial": 7,
+      "mode": "bayesian",
+      "route": "rollout",
+      "configuration": {
+        "xms_mib": 192,
+        "xmx_mib": 768,
+        "cpu_request_m": 400,
+        "cpu_limit_m": 2000,
+        "memory_request_mib": 704,
+        "memory_limit_mib": 896
+      },
+      "keep_candidate": false,
+      "failure": null,
+      "revocation": null,
+      "predicted_mean": 0.36906331863544994,
+      "predicted_std": 0.05297980702326317,
+      "reference_objective": 0.3206521229004723,
+      "proposal_work": {
+        "acquisition_evaluations": 64,
+        "proposal_prediction_rows": 1,
+        "elapsed_ns": 24156115
+      },
+      "objective": 0.44049749745046246,
+      "measurement": {
+        "coverage_fraction": 1.0,
+        "cpu_mean_cores": 0.9781438510742996,
+        "dropped": 0,
+        "ended_at": 1795457493.9304607,
+        "failed": 0,
+        "gc_pause_p99_ms": 9.674859920000001,
+        "heap_peak_mib": 203.6393280029297,
+        "latency_p95_ms": 5.4974974504624186,
+        "latency_p99_ms": 5.797682469585013,
+        "max_staleness_s": 4.747999906539917,
+        "memory_peak_mib": 581.83203125,
+        "oom_kills": 0,
+        "restarts": 0,
+        "scheduled": 30000,
+        "started": 30000,
+        "started_at": 1795457373.9304607,
+        "succeeded": 30000,
+        "throttled_fraction": 0.0
+      },
+      "traffic": {
+        "warmup": {
+          "scheduled": 40000,
+          "started": 40000,
+          "succeeded": 40000,
+          "dropped": 0,
+          "failed": 0,
+          "p95_ms": 5.95215539884788,
+          "p99_ms": 7.425200269908266
+        },
+        "measure": {
+          "scheduled": 30000,
+          "started": 30000,
+          "succeeded": 30000,
+          "dropped": 0,
+          "failed": 0,
+          "p95_ms": 5.4974974504624186,
+          "p99_ms": 5.797682469585013
+        }
+      },
+      "complete_steps": 24,
+      "expected_steps": 24
+    },
+    {
+      "trial": 8,
+      "mode": "bayesian",
+      "route": "rollout",
+      "configuration": {
+        "xms_mib": 192,
+        "xmx_mib": 640,
+        "cpu_request_m": 250,
+        "cpu_limit_m": 600,
+        "memory_request_mib": 768,
+        "memory_limit_mib": 768
+      },
+      "keep_candidate": false,
+      "failure": null,
+      "revocation": null,
+      "predicted_mean": 0.38709963463265207,
+      "predicted_std": 0.05429475607516746,
+      "reference_objective": 0.3206521229004723,
+      "proposal_work": {
+        "acquisition_evaluations": 64,
+        "proposal_prediction_rows": 1,
+        "elapsed_ns": 12978363
+      },
+      "objective": 0.47418060839986753,
+      "measurement": {
+        "coverage_fraction": 1.0,
+        "cpu_mean_cores": 0.9509659260622737,
+        "dropped": 0,
+        "ended_at": 1795457822.7759237,
+        "failed": 0,
+        "gc_pause_p99_ms": 87.68891532,
+        "heap_peak_mib": 224.8472137451172,
+        "latency_p95_ms": 74.1806083998675,
+        "latency_p99_ms": 145.24902378041398,
+        "max_staleness_s": 6.58899998664856,
+        "memory_peak_mib": 597.50390625,
+        "oom_kills": 0,
+        "restarts": 0,
+        "scheduled": 30000,
+        "started": 30000,
+        "started_at": 1795457702.7759237,
+        "succeeded": 30000,
+        "throttled_fraction": 1.0
+      },
+      "traffic": {
+        "warmup": {
+          "scheduled": 40000,
+          "started": 38453,
+          "succeeded": 38450,
+          "dropped": 1547,
+          "failed": 3,
+          "p95_ms": 193.06830539916223,
+          "p99_ms": 285.9423820400065
+        },
+        "measure": {
+          "scheduled": 30000,
+          "started": 30000,
+          "succeeded": 30000,
+          "dropped": 0,
+          "failed": 0,
+          "p95_ms": 74.1806083998675,
+          "p99_ms": 145.24902378041398
+        }
+      },
+      "complete_steps": 24,
+      "expected_steps": 24
+    },
+    {
+      "trial": 9,
+      "mode": "bayesian",
+      "route": "rollout",
+      "configuration": {
+        "xms_mib": 256,
+        "xmx_mib": 384,
+        "cpu_request_m": 650,
+        "cpu_limit_m": 1600,
+        "memory_request_mib": 512,
+        "memory_limit_mib": 896
+      },
+      "keep_candidate": false,
+      "failure": null,
+      "revocation": null,
+      "predicted_mean": 0.3718687093415673,
+      "predicted_std": 0.054848158709454864,
+      "reference_objective": 0.3206521229004723,
+      "proposal_work": {
+        "acquisition_evaluations": 64,
+        "proposal_prediction_rows": 1,
+        "elapsed_ns": 12394462
+      },
+      "objective": 0.46539158949910325,
+      "measurement": {
+        "coverage_fraction": 1.0,
+        "cpu_mean_cores": 0.938881766715217,
+        "dropped": 0,
+        "ended_at": 1795458137.4752533,
+        "failed": 0,
+        "gc_pause_p99_ms": 6.9737288171794845,
+        "heap_peak_mib": 305.7739944458008,
+        "latency_p95_ms": 5.391589499103233,
+        "latency_p99_ms": 5.707681059959597,
+        "max_staleness_s": 6.806999921798706,
+        "memory_peak_mib": 673.55078125,
+        "oom_kills": 0,
+        "restarts": 0,
+        "scheduled": 30000,
+        "started": 30000,
+        "started_at": 1795458017.4752533,
+        "succeeded": 30000,
+        "throttled_fraction": 0.0
+      },
+      "traffic": {
+        "warmup": {
+          "scheduled": 40000,
+          "started": 39956,
+          "succeeded": 39943,
+          "dropped": 44,
+          "failed": 13,
+          "p95_ms": 5.913285999852302,
+          "p99_ms": 29.68652484841453
+        },
+        "measure": {
+          "scheduled": 30000,
+          "started": 30000,
+          "succeeded": 30000,
+          "dropped": 0,
+          "failed": 0,
+          "p95_ms": 5.391589499103233,
+          "p99_ms": 5.707681059959597
+        }
+      },
+      "complete_steps": 24,
+      "expected_steps": 24
+    },
+    {
+      "trial": 10,
+      "mode": "remeasure",
+      "route": "in_place",
+      "configuration": {
+        "xms_mib": 256,
+        "xmx_mib": 448,
+        "cpu_request_m": 350,
+        "cpu_limit_m": 1600,
+        "memory_request_mib": 448,
+        "memory_limit_mib": 896
+      },
+      "keep_candidate": false,
+      "failure": null,
+      "revocation": null,
+      "predicted_mean": 0.3212903751460935,
+      "predicted_std": 0.004327085671617815,
+      "reference_objective": 0.3206521229004723,
+      "proposal_work": {
+        "acquisition_evaluations": 0,
+        "proposal_prediction_rows": 1,
+        "elapsed_ns": 1162241
+      },
+      "objective": 0.3227593169502635,
+      "measurement": {
+        "coverage_fraction": 1.0,
+        "cpu_mean_cores": 1.099971608762334,
+        "dropped": 10,
+        "ended_at": 1795458437.7274685,
+        "failed": 0,
+        "gc_pause_p99_ms": 155.24517074,
+        "heap_peak_mib": 306.4518585205078,
+        "latency_p95_ms": 7.759316950263439,
+        "latency_p99_ms": 12.21844345064208,
+        "max_staleness_s": 6.6600000858306885,
+        "memory_peak_mib": 705.80078125,
+        "oom_kills": 0,
+        "restarts": 0,
+        "scheduled": 30000,
+        "started": 29990,
+        "started_at": 1795458317.7274685,
+        "succeeded": 29990,
+        "throttled_fraction": 0.03829787234042553
+      },
+      "traffic": {
+        "warmup": {
+          "scheduled": 40000,
+          "started": 39977,
+          "succeeded": 39977,
+          "dropped": 23,
+          "failed": 0,
+          "p95_ms": 5.958217799302543,
+          "p99_ms": 7.529818278951266
+        },
+        "measure": {
+          "scheduled": 30000,
+          "started": 29990,
+          "succeeded": 29990,
+          "dropped": 10,
+          "failed": 0,
+          "p95_ms": 7.759316950263439,
+          "p99_ms": 12.21844345064208
+        }
+      },
+      "complete_steps": 24,
+      "expected_steps": 24
+    },
+    {
+      "trial": 11,
+      "mode": "bayesian",
+      "route": "rollout",
+      "configuration": {
+        "xms_mib": 64,
+        "xmx_mib": 768,
+        "cpu_request_m": 600,
+        "cpu_limit_m": 600,
+        "memory_request_mib": 576,
+        "memory_limit_mib": 1792
+      },
+      "keep_candidate": false,
+      "failure": null,
+      "revocation": null,
+      "predicted_mean": 0.39758347787626874,
+      "predicted_std": 0.0629513192501457,
+      "reference_objective": 0.3206521229004723,
+      "proposal_work": {
+        "acquisition_evaluations": 64,
+        "proposal_prediction_rows": 1,
+        "elapsed_ns": 2243228135
+      },
+      "objective": 0.5530478734970908,
+      "measurement": {
+        "coverage_fraction": 1.0,
+        "cpu_mean_cores": 0.9701986965842407,
+        "dropped": 0,
+        "ended_at": 1795458843.9784145,
+        "failed": 0,
+        "gc_pause_p99_ms": 19.387674403080506,
+        "heap_peak_mib": 139.03710174560547,
+        "latency_p95_ms": 88.0478734970909,
+        "latency_p99_ms": 142.6811354887652,
+        "max_staleness_s": 4.884999990463257,
+        "memory_peak_mib": 530.5,
+        "oom_kills": 0,
+        "restarts": 0,
+        "scheduled": 30000,
+        "started": 30000,
+        "started_at": 1795458723.9784145,
+        "succeeded": 30000,
+        "throttled_fraction": 1.0
+      },
+      "traffic": {
+        "warmup": {
+          "scheduled": 40000,
+          "started": 38351,
+          "succeeded": 38351,
+          "dropped": 1649,
+          "failed": 0,
+          "p95_ms": 187.248669499863,
+          "p99_ms": 279.8274669985279
+        },
+        "measure": {
+          "scheduled": 30000,
+          "started": 30000,
+          "succeeded": 30000,
+          "dropped": 0,
+          "failed": 0,
+          "p95_ms": 88.0478734970909,
+          "p99_ms": 142.6811354887652
+        }
+      },
+      "complete_steps": 24,
+      "expected_steps": 24
+    },
+    {
+      "trial": 12,
+      "mode": "bayesian",
+      "route": "rollout",
+      "configuration": {
+        "xms_mib": 256,
+        "xmx_mib": 512,
+        "cpu_request_m": 300,
+        "cpu_limit_m": 1400,
+        "memory_request_mib": 448,
+        "memory_limit_mib": 768
+      },
+      "keep_candidate": true,
+      "failure": null,
+      "revocation": null,
+      "predicted_mean": 0.34298412404677575,
+      "predicted_std": 0.04859345176183164,
+      "reference_objective": 0.3206521229004723,
+      "proposal_work": {
+        "acquisition_evaluations": 64,
+        "proposal_prediction_rows": 1,
+        "elapsed_ns": 31023921
+      },
+      "objective": 0.3004135784506348,
+      "measurement": {
+        "coverage_fraction": 1.0,
+        "cpu_mean_cores": 0.9351583894634435,
+        "dropped": 0,
+        "ended_at": 1795459157.5250857,
+        "failed": 0,
+        "gc_pause_p99_ms": 9.702821939999998,
+        "heap_peak_mib": 277.12931060791016,
+        "latency_p95_ms": 5.413578450634771,
+        "latency_p99_ms": 5.915253551639805,
+        "max_staleness_s": 8.039000034332275,
+        "memory_peak_mib": 673.0234375,
+        "oom_kills": 0,
+        "restarts": 0,
+        "scheduled": 30000,
+        "started": 30000,
+        "started_at": 1795459037.5250857,
+        "succeeded": 30000,
+        "throttled_fraction": 0.0
+      },
+      "traffic": {
+        "warmup": {
+          "scheduled": 40000,
+          "started": 39958,
+          "succeeded": 39920,
+          "dropped": 42,
+          "failed": 38,
+          "p95_ms": 5.711599050500382,
+          "p99_ms": 32.769981971794834
+        },
+        "measure": {
+          "scheduled": 30000,
+          "started": 30000,
+          "succeeded": 30000,
+          "dropped": 0,
+          "failed": 0,
+          "p95_ms": 5.413578450634771,
+          "p99_ms": 5.915253551639805
+        }
+      },
+      "complete_steps": 24,
+      "expected_steps": 24
+    }
+  ],
+  "campaign": {
+    "study": "core-comparison",
+    "plan_sha256": "1923a09d48b2ce0bf1688ce0b38cded2eab3fa4b8c79734abcbab903c23c921a",
+    "session": "core-comparison-b001-bo-hybrid",
+    "block": 1,
+    "order": 3,
+    "method": "bo-hybrid"
+  },
+  "planned_attempts": 12,
+  "unused_attempts": 0
+}
