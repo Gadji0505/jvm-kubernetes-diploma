@@ -1,0 +1,12 @@
+{
+  "status": "PLANNED_PILOT_ONLY",
+  "plan_sha256": "6ab8af492c2dcfdd1a8990e18b1ef520fbe67b2973e3e20b83ab180625588434",
+  "search_campaigns": 3,
+  "trials_per_campaign": 4,
+  "traffic_seconds": 3360,
+  "blocks": 1,
+  "rate_rps": 250,
+  "free_disk_bytes": 20688236544,
+  "scope": "Pilot for checking axis restrictions and execution. Confirmatory effect estimates require separate blocks.",
+  "storage": "Keep existing data and all new pilot exports locally. No deletion. Remote archive verification remains pending."
+}
