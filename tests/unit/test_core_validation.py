@@ -11,6 +11,7 @@ from research.prepare_campaign_plan import prepare as prepare_search
 from jvm_optimizer.campaign_schedule import ABLATION_FROZEN_AXES, load_plan
 from jvm_optimizer.configuration import load_configuration, DirectRunConfiguration, RunConfiguration
 from jvm_optimizer.journal import canonical
+from scripts.render_optimizer_job import render
 from test_online import scratch_directory
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -83,6 +84,8 @@ class ValidationAssemblyTests(unittest.TestCase):
                     assert isinstance(fixed, DirectRunConfiguration)
                     window = load_plan(folder / 'plan.json', item['plan_sha256'], item['session'])
                     window.validate_config(fixed)
+                    render(fixed, image='runner@sha256:' + 'a' * 64, job='jvm-' + item['session'],
+                           session=item['session'], mode='new', campaign=window, active_deadline_seconds=900)
                     self.assertEqual(baseline, fixed.execution.controller.baseline.to_dict())
                 if bound.arm.method == 'bo-hybrid-jvm-only':
                     baseline['cpu_request_m'] += template.space.axes[2].step

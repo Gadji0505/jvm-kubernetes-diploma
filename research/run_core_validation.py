@@ -2,8 +2,6 @@
 from __future__ import annotations
 
 import argparse
-import subprocess
-import sys
 import time
 from dataclasses import replace
 from pathlib import Path
@@ -11,31 +9,44 @@ from pathlib import Path
 from analysis.study_bundle import document
 from analysis.study_files import exact_file
 from analysis.study_preflight import inventory, isolated
-from analysis.warmup_statistics import ROOT, require, sha
+from analysis.warmup_statistics import require, sha
 from jvm_optimizer.campaign_schedule import load_plan
 from jvm_optimizer.configuration import DirectRunConfiguration, load_configuration
 from jvm_optimizer.domain import Configuration
-from jvm_optimizer.journal import Journal, canonical
-from research.continue_comparison import IMAGE, PLAN, RUNTIME
+from jvm_optimizer.journal import canonical
+from research.continue_comparison import (
+    CORE, SeriesPaths, add_series_arguments, audit_export, observe_job, predecessor, series_lock, series_paths,
+)
 from research.core_pilot_initialize import initialize
 from research.core_validation import prepare
 from scripts.render_optimizer_job import render
 from scripts.smoke_kubernetes_writes import kubectl
 
-OUTPUT = ROOT / 'docs/evidence/core-validation-runtime'
-
-
 def saved_window(folder: Path, name: str, plan: Path, digest: str) -> Configuration:
     bound = load_plan(plan, digest, name)
+    policy = load_configuration(plan.with_name(name + '.json'))
+    bound.validate_config(policy)
+    require(isinstance(policy, DirectRunConfiguration), 'Independent window must use a direct configuration')
+    assert isinstance(policy, DirectRunConfiguration)
+    export = document((folder / 'export-manifest.json').read_bytes())
+    created = document((folder / 'job-created.json').read_bytes())
+    ended = document((folder / 'job-terminal.json').read_bytes())
+    require(export['status'] == 'PASS' and export['session'] == name
+            and created['metadata']['uid'] == ended['metadata']['uid']
+            and ended['metadata']['name'] == 'jvm-' + name
+            and any(c['type'] in ('Complete', 'Failed') and c['status'] == 'True'
+                    for c in ended['status']['conditions']), 'Independent window terminal evidence differs')
     audit = document((folder / 'verification.json').read_bytes())
     require(audit['status'] == 'PASS' and audit['campaign'] == bound.binding()
             and audit['attempts'] == 1 and audit['trials'][0]['mode'] == 'baseline',
             'Independent window audit differs from its sealed policy')
-    return Configuration.from_dict(audit['trials'][0]['configuration'])
+    result = Configuration.from_dict(audit['trials'][0]['configuration'])
+    require(result == policy.execution.controller.baseline, 'Independent window changed its fixed configuration')
+    return result
 
 
 def execute_window(live: Path, plan: Path, digest: str, name: str, expected: Configuration,
-                   runtime: Path, selection: Path) -> Configuration:
+                   runtime: Path, selection: Path, paths: SeriesPaths = CORE) -> Configuration:
     config_path = plan.with_name(name + '.json')
     policy = load_configuration(config_path)
     if not isinstance(policy, DirectRunConfiguration):
@@ -44,6 +55,8 @@ def execute_window(live: Path, plan: Path, digest: str, name: str, expected: Con
             'Independent window policy must hold one fixed configuration')
     binding = load_plan(plan, digest, name)
     binding.validate_config(policy)
+    destination = paths.exports / name
+    require(not destination.exists(), 'Existing window export requires UID reconciliation')
     job_name = 'jvm-' + name
     for kind, key in (('job', job_name), ('configmap', job_name + '-config')):
         require(not kubectl('-n', 'jvm-opt', 'get', f'{kind}/{key}', '--ignore-not-found', '-o', 'name').strip(),
@@ -54,7 +67,9 @@ def execute_window(live: Path, plan: Path, digest: str, name: str, expected: Con
         policy.execution.controller, baseline=expected)))
     exact_file(prior_path, prior.canonical_bytes + b'\n')
     manifest_path = plan.with_name('job-manifest.json')
-    manifest = render(policy, image=document(IMAGE.read_bytes())['cluster_reference'], job=job_name, session=name,
+    imported = document(paths.image.read_bytes())
+    require(imported['status'] == 'PASS', 'Runner image has no passing import audit')
+    manifest = render(policy, image=imported['cluster_reference'], job=job_name, session=name,
                       mode='new', campaign=binding, active_deadline_seconds=900)
     exact_file(manifest_path, canonical(manifest) + b'\n')
     kubectl('-n', 'jvm-opt', 'create', '--dry-run=server', '-f', str(manifest_path), '-o', 'name')
@@ -70,56 +85,44 @@ def execute_window(live: Path, plan: Path, digest: str, name: str, expected: Con
     uid = current['metadata']['uid']
     exact_file(live / 'job-created.json', canonical(current) + b'\n')
     print('STARTED_VALIDATION', name, uid, flush=True)
-    deadline = time.monotonic() + 1080
-    while True:
-        require(current['metadata']['uid'] == uid, 'Validation Job UID changed')
-        terminal = next((c['type'] for c in current.get('status', {}).get('conditions', [])
-                         if c['status'] == 'True' and c['type'] in ('Complete', 'Failed')), None)
-        if terminal is not None:
-            break
-        require(time.monotonic() < deadline, 'Observation expired; reconcile the same Job')
-        time.sleep(10)
-        current = fetch()
-    exact_file(live / 'job-terminal.json', canonical(current) + b'\n')
-    logs = kubectl('-n', 'jvm-opt', 'logs', f'job/{job_name}')
-    exact_file(live / 'job-logs.txt', logs.encode('utf-8'))
+    return finish_window(live, plan, digest, name, runtime, paths)
+
+
+def finish_window(live: Path, plan: Path, digest: str, name: str, runtime: Path,
+                  paths: SeriesPaths, *, seconds: int = 1080) -> Configuration:
+    load_plan(plan, digest, name)
+    terminal, logs, uid = observe_job(live, name, seconds=seconds)
     summary = document(next(line for line in reversed(logs.splitlines()) if line.startswith('{')).encode())
     require((terminal == 'Complete' and summary['status'] == 'complete' and summary['total_attempts'] == 1)
             or (terminal == 'Failed' and summary['status'] == 'baseline_rejected'),
             'Unexpected stop; retain the window and reconcile before continuing')
-    destination = ROOT / 'artifacts/runtime' / name
-    subprocess.run([sys.executable, str(ROOT / 'scripts/export_optimizer_stream.py'), '--session', name,
-                    '--output', str(destination), '--provenance', str(IMAGE)], cwd=ROOT, check=True)
-    subprocess.run([sys.executable, str(ROOT / 'scripts/verify_online_session.py'), str(destination),
-                    '--attempts', '1', '--require-modes', 'baseline', '--runtime-evidence', str(runtime),
-                    '--campaign-plan', str(plan), '--campaign-plan-sha256', digest], cwd=ROOT, check=True)
-    for artifact in ('verification.json', 'export-manifest.json'):
-        exact_file(live / artifact, (destination / artifact).read_bytes())
+    audit_export(live, name, paths, plan=plan, digest=digest, attempts=1, runtime=runtime)
     print('AUDITED_VALIDATION', name, uid, flush=True)
     return saved_window(live, name, plan, digest)
 
 
-def run(deadline: float) -> None:
-    arms = document(PLAN.read_bytes())['arms']
-    digest = PLAN.with_suffix('.sha256').read_text().strip()
-    last = RUNTIME / arms[-1]['session']
+def run(deadline: float, paths: SeriesPaths = CORE) -> None:
+    arms = document(paths.plan.read_bytes())['arms']
+    digest = paths.digest
+    last_session = arms[-1]['session']
+    load_plan(paths.plan, digest, last_session)
+    last = paths.search / last_session
     while not (last / 'export-manifest.json').is_file():
         require(time.time() + 900 < deadline, 'Not enough time remains after search')
         time.sleep(20)
     time.sleep(2)
-    OUTPUT.mkdir(exist_ok=True)
-    with Journal(RUNTIME / 'continuation.jsonl'):
-        previous = document((last / 'verification.json').read_bytes())
-        current = next(Configuration.from_dict(row['configuration']) for row in reversed(previous['trials'])
-                       if row['keep_candidate'])
-        runtime = last / 'runner-result.json'
+    with series_lock():
+        paths.validation.mkdir(exist_ok=True)
+        current, _ = predecessor(paths, last_session, wait_minutes=0)
         for arm in arms:
             source = arm['session']
-            search = RUNTIME / source
-            root = OUTPUT / source
+            predecessor(paths, source, wait_minutes=0)
+            search = paths.search / source
+            runtime = search / 'runner-result.json'
+            root = paths.validation / source
             selection_path = root / 'selection.json'
             if not root.exists():
-                prepare(PLAN, digest, search / 'verification.json', root)
+                prepare(paths.plan, digest, search / 'verification.json', root)
             choice = document(selection_path.read_bytes())
             require(choice['source_plan_sha256'] == digest and choice['source_session'] == source
                     and choice['search_audit_sha256'] == sha(search / 'verification.json'),
@@ -132,15 +135,20 @@ def run(deadline: float) -> None:
                 if (live / 'export-manifest.json').exists():
                     current = saved_window(live, name, plan, window['plan_sha256'])
                     continue
-                require(not live.exists(), 'Reconcile the existing window before continuing')
-                if time.time() + 900 >= deadline:
+                if time.time() + 1380 >= deadline:
                     print('VALIDATION_TIME_WINDOW_FINISHED', name, flush=True)
                     return
-                current = execute_window(live, plan, window['plan_sha256'], name, current, runtime, selection_path)
+                if live.exists():
+                    require((live / 'job-created.json').is_file(), 'Reconcile the existing window before continuing')
+                    current = finish_window(live, plan, window['plan_sha256'], name, runtime, paths)
+                else:
+                    current = execute_window(live, plan, window['plan_sha256'], name, current, runtime, selection_path, paths)
         print('INDEPENDENT_VALIDATION_COMPLETE', flush=True)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--deadline', required=True, type=float)
-    run(parser.parse_args().deadline)
+    add_series_arguments(parser)
+    args = parser.parse_args()
+    run(args.deadline, series_paths(args))

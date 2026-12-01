@@ -62,7 +62,8 @@ def prepare(plan: Path, plan_sha: str, audit: Path, output: Path) -> dict[str, o
         for window in (1, 2):
             if ablation:
                 traffic_seed = seed_for(bound.study, 0, block, f'validation-{window}-{plan_sha}')
-                name = f'axis-val-{plan_sha[:8]}-b{block:03d}-{bound.arm.method}-w{window}'
+                axis_mode = bound.arm.method.removeprefix('bo-hybrid-')
+                name = f'ax-{plan_sha[:12]}-b{block:03d}-{axis_mode}-w{window}'
             else:
                 traffic_seed = 880000 + 2 * block + window - 1
                 name = f'core-val-b{block:03d}-{bound.arm.method}-w{window}'
