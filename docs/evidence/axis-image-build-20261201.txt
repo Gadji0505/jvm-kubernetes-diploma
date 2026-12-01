@@ -1,0 +1,53 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.88kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.14-slim-bookworm@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a
+#2 DONE 2.1s
+
+#3 [internal] load build context
+#3 transferring context: 14.23kB 0.0s done
+#3 DONE 0.1s
+
+#4 [stage-0 1/8] FROM docker.io/library/python:3.12.14-slim-bookworm@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a
+#4 resolve docker.io/library/python:3.12.14-slim-bookworm@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a 0.1s done
+#4 DONE 0.1s
+
+#5 [stage-0 2/8] WORKDIR /opt/jvm-optimizer
+#5 CACHED
+
+#6 [stage-0 3/8] COPY infra/optimizer/requirements-linux-amd64.txt ./requirements.txt
+#6 CACHED
+
+#7 [stage-0 4/8] COPY infra/optimizer/build-provenance.json ./build-provenance.json
+#7 CACHED
+
+#8 [stage-0 5/8] RUN --mount=type=bind,source=.tools/optimizer-wheels,target=/wheels,readonly --network=none     python -c "import hashlib,json,pathlib; p=pathlib.Path; assert hashlib.sha256(p('requirements.txt').read_bytes()).hexdigest()==json.loads(p('build-provenance.json').read_bytes())['requirements_sha256']"     && python -m pip install --no-cache-dir --disable-pip-version-check     --no-index --find-links=/wheels --only-binary=:all: --require-hashes -r requirements.txt     && python -m pip check     && install -d -m 0750 -o 10001 -g 10001 /data
+#8 CACHED
+
+#9 [stage-0 6/8] COPY src/optimizer-engine/jvm_optimizer ./engine/jvm_optimizer
+#9 DONE 0.6s
+
+#10 [stage-0 7/8] COPY src/load-generator/jvm_load ./load/jvm_load
+#10 DONE 0.3s
+
+#11 [stage-0 8/8] COPY infra/optimizer/example.json ./example.json
+#11 DONE 0.4s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 1.2s done
+#12 exporting manifest sha256:953992d802ac0e16a7cfdd8c0e57619c46ec10acf3eecd0b8a9b391217bbcd53
+#12 exporting manifest sha256:953992d802ac0e16a7cfdd8c0e57619c46ec10acf3eecd0b8a9b391217bbcd53 0.2s done
+#12 exporting config sha256:231a2b737598688948789d9f4230a19bc39eb19b8316d733194fea96faec045e
+#12 exporting config sha256:231a2b737598688948789d9f4230a19bc39eb19b8316d733194fea96faec045e 0.1s done
+#12 exporting attestation manifest sha256:afa6d9fc9374aa2e031cb07dff2e0a52037ea73f584e91a158e7af45529ef09b
+#12 exporting attestation manifest sha256:afa6d9fc9374aa2e031cb07dff2e0a52037ea73f584e91a158e7af45529ef09b 0.1s done
+#12 exporting manifest list sha256:2b78e140e094ebaa825c173105ecd4059c0ff34a354061c1e3e64480b19e6914
+#12 exporting manifest list sha256:2b78e140e094ebaa825c173105ecd4059c0ff34a354061c1e3e64480b19e6914 0.1s done
+#12 naming to docker.io/library/jvm-opt-optimizer:axis-study-candidate 0.0s done
+#12 unpacking to docker.io/library/jvm-opt-optimizer:axis-study-candidate
+#12 unpacking to docker.io/library/jvm-opt-optimizer:axis-study-candidate 0.4s done
+#12 DONE 2.3s
