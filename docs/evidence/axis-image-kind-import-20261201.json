@@ -1,0 +1,163 @@
+{
+  "cluster_config_digest": "sha256:231a2b737598688948789d9f4230a19bc39eb19b8316d733194fea96faec045e",
+  "cluster_reference": "docker.io/library/jvm-opt-optimizer@sha256:2b78e140e094ebaa825c173105ecd4059c0ff34a354061c1e3e64480b19e6914",
+  "local_descriptor_id": "sha256:2b78e140e094ebaa825c173105ecd4059c0ff34a354061c1e3e64480b19e6914",
+  "local_image": "jvm-opt-optimizer:axis-study-candidate",
+  "nodes": {
+    "jvm-opt-control-plane": {
+      "config": {
+        "ArgsEscaped": true,
+        "Cmd": [
+          "check",
+          "/opt/jvm-optimizer/example.json"
+        ],
+        "Entrypoint": [
+          "python",
+          "-m",
+          "jvm_optimizer.cli"
+        ],
+        "Env": [
+          "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "LANG=C.UTF-8",
+          "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+          "PYTHON_VERSION=3.12.14",
+          "PYTHON_SHA256=5c8462af5790baf43a321a1559dbe0db06d1be4300fb85fb53c40060668e548a",
+          "PYTHONUTF8=1",
+          "PYTHONUNBUFFERED=1",
+          "PYTHONDONTWRITEBYTECODE=1",
+          "OPENBLAS_NUM_THREADS=1",
+          "OMP_NUM_THREADS=1",
+          "PYTHONPATH=/opt/jvm-optimizer/engine:/opt/jvm-optimizer/load"
+        ],
+        "StopSignal": "SIGTERM",
+        "User": "10001:10001",
+        "WorkingDir": "/opt/jvm-optimizer"
+      },
+      "id": "sha256:231a2b737598688948789d9f4230a19bc39eb19b8316d733194fea96faec045e",
+      "repo_digests": [
+        "docker.io/library/import-2026-12-01@sha256:7c1ac3ad93f43cccc420c07f9e45e90e50e00c0f9cb0d2e4f112f4fe1c652835",
+        "docker.io/library/jvm-opt-optimizer@sha256:2b78e140e094ebaa825c173105ecd4059c0ff34a354061c1e3e64480b19e6914"
+      ],
+      "repo_tags": [
+        "docker.io/library/jvm-opt-optimizer:axis-study-candidate"
+      ],
+      "rootfs_diff_ids": [
+        "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+        "sha256:16df0073c13c96653ee2b601b16e514321513eb4af983de156c2d4e17df8a5d9",
+        "sha256:9639007baab8a136bc468bd5d757fdf79cf5d77b6ff2a87889071252e334fab3",
+        "sha256:abca6d63c9dbe51fa3bc42e75e0387da12803ef64430ad151814e468d5e1c203",
+        "sha256:7204ea49b6c6b661e8a87cd03a29ab11d4fd3dfecf9bca97581c248f2b8bf815",
+        "sha256:3c8450d55120f5abed4d7bb63224359a152aabcf45d1e7c59d47621c2321bd8f",
+        "sha256:34b9bf8557ed20616b47b75aa70aeb80d7146e2b2947b3903df77ddffff8934e",
+        "sha256:d0bfd226aa64a8f4330162f1f7ea2a9d6ffb5beda6a5c5d006bc67b955001893",
+        "sha256:769845d6e7ba8407ceba4532e5bd75d4d42ae3d7af529c87271d39eca231d2fa",
+        "sha256:5aff6ffc7215e3778469d037de1254a138d90ed212189fb7eddc3fd3b4b6c605",
+        "sha256:405249a30631ad1505c71a622d0552ca7d57190cd4382a08add6f16fe2ac4158"
+      ]
+    },
+    "jvm-opt-worker": {
+      "config": {
+        "ArgsEscaped": true,
+        "Cmd": [
+          "check",
+          "/opt/jvm-optimizer/example.json"
+        ],
+        "Entrypoint": [
+          "python",
+          "-m",
+          "jvm_optimizer.cli"
+        ],
+        "Env": [
+          "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "LANG=C.UTF-8",
+          "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+          "PYTHON_VERSION=3.12.14",
+          "PYTHON_SHA256=5c8462af5790baf43a321a1559dbe0db06d1be4300fb85fb53c40060668e548a",
+          "PYTHONUTF8=1",
+          "PYTHONUNBUFFERED=1",
+          "PYTHONDONTWRITEBYTECODE=1",
+          "OPENBLAS_NUM_THREADS=1",
+          "OMP_NUM_THREADS=1",
+          "PYTHONPATH=/opt/jvm-optimizer/engine:/opt/jvm-optimizer/load"
+        ],
+        "StopSignal": "SIGTERM",
+        "User": "10001:10001",
+        "WorkingDir": "/opt/jvm-optimizer"
+      },
+      "id": "sha256:231a2b737598688948789d9f4230a19bc39eb19b8316d733194fea96faec045e",
+      "repo_digests": [
+        "docker.io/library/import-2026-12-01@sha256:7c1ac3ad93f43cccc420c07f9e45e90e50e00c0f9cb0d2e4f112f4fe1c652835",
+        "docker.io/library/jvm-opt-optimizer@sha256:2b78e140e094ebaa825c173105ecd4059c0ff34a354061c1e3e64480b19e6914"
+      ],
+      "repo_tags": [
+        "docker.io/library/jvm-opt-optimizer:axis-study-candidate"
+      ],
+      "rootfs_diff_ids": [
+        "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+        "sha256:16df0073c13c96653ee2b601b16e514321513eb4af983de156c2d4e17df8a5d9",
+        "sha256:9639007baab8a136bc468bd5d757fdf79cf5d77b6ff2a87889071252e334fab3",
+        "sha256:abca6d63c9dbe51fa3bc42e75e0387da12803ef64430ad151814e468d5e1c203",
+        "sha256:7204ea49b6c6b661e8a87cd03a29ab11d4fd3dfecf9bca97581c248f2b8bf815",
+        "sha256:3c8450d55120f5abed4d7bb63224359a152aabcf45d1e7c59d47621c2321bd8f",
+        "sha256:34b9bf8557ed20616b47b75aa70aeb80d7146e2b2947b3903df77ddffff8934e",
+        "sha256:d0bfd226aa64a8f4330162f1f7ea2a9d6ffb5beda6a5c5d006bc67b955001893",
+        "sha256:769845d6e7ba8407ceba4532e5bd75d4d42ae3d7af529c87271d39eca231d2fa",
+        "sha256:5aff6ffc7215e3778469d037de1254a138d90ed212189fb7eddc3fd3b4b6c605",
+        "sha256:405249a30631ad1505c71a622d0552ca7d57190cd4382a08add6f16fe2ac4158"
+      ]
+    },
+    "jvm-opt-worker2": {
+      "config": {
+        "ArgsEscaped": true,
+        "Cmd": [
+          "check",
+          "/opt/jvm-optimizer/example.json"
+        ],
+        "Entrypoint": [
+          "python",
+          "-m",
+          "jvm_optimizer.cli"
+        ],
+        "Env": [
+          "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "LANG=C.UTF-8",
+          "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+          "PYTHON_VERSION=3.12.14",
+          "PYTHON_SHA256=5c8462af5790baf43a321a1559dbe0db06d1be4300fb85fb53c40060668e548a",
+          "PYTHONUTF8=1",
+          "PYTHONUNBUFFERED=1",
+          "PYTHONDONTWRITEBYTECODE=1",
+          "OPENBLAS_NUM_THREADS=1",
+          "OMP_NUM_THREADS=1",
+          "PYTHONPATH=/opt/jvm-optimizer/engine:/opt/jvm-optimizer/load"
+        ],
+        "StopSignal": "SIGTERM",
+        "User": "10001:10001",
+        "WorkingDir": "/opt/jvm-optimizer"
+      },
+      "id": "sha256:231a2b737598688948789d9f4230a19bc39eb19b8316d733194fea96faec045e",
+      "repo_digests": [
+        "docker.io/library/import-2026-12-01@sha256:7c1ac3ad93f43cccc420c07f9e45e90e50e00c0f9cb0d2e4f112f4fe1c652835",
+        "docker.io/library/jvm-opt-optimizer@sha256:2b78e140e094ebaa825c173105ecd4059c0ff34a354061c1e3e64480b19e6914"
+      ],
+      "repo_tags": [
+        "docker.io/library/jvm-opt-optimizer:axis-study-candidate"
+      ],
+      "rootfs_diff_ids": [
+        "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+        "sha256:16df0073c13c96653ee2b601b16e514321513eb4af983de156c2d4e17df8a5d9",
+        "sha256:9639007baab8a136bc468bd5d757fdf79cf5d77b6ff2a87889071252e334fab3",
+        "sha256:abca6d63c9dbe51fa3bc42e75e0387da12803ef64430ad151814e468d5e1c203",
+        "sha256:7204ea49b6c6b661e8a87cd03a29ab11d4fd3dfecf9bca97581c248f2b8bf815",
+        "sha256:3c8450d55120f5abed4d7bb63224359a152aabcf45d1e7c59d47621c2321bd8f",
+        "sha256:34b9bf8557ed20616b47b75aa70aeb80d7146e2b2947b3903df77ddffff8934e",
+        "sha256:d0bfd226aa64a8f4330162f1f7ea2a9d6ffb5beda6a5c5d006bc67b955001893",
+        "sha256:769845d6e7ba8407ceba4532e5bd75d4d42ae3d7af529c87271d39eca231d2fa",
+        "sha256:5aff6ffc7215e3778469d037de1254a138d90ed212189fb7eddc3fd3b4b6c605",
+        "sha256:405249a30631ad1505c71a622d0552ca7d57190cd4382a08add6f16fe2ac4158"
+      ]
+    }
+  },
+  "scope": "Actual local build rootfs/config/platform equals imported CRI image on all three owned nodes; not a publisher signature",
+  "status": "PASS"
+}
