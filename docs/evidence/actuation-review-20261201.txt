@@ -1,0 +1,19 @@
+test_accepted_intent_reconciles_replacement_pod (test_actuation_http.ActuationHttpTests.test_accepted_intent_reconciles_replacement_pod) ... ok
+test_annotation_status_conflict_rereads_instead_of_stale_retry (test_actuation_http.ActuationHttpTests.test_annotation_status_conflict_rereads_instead_of_stale_retry) ... ok
+test_changed_deployment_generation_and_corrupt_intent_block (test_actuation_http.ActuationHttpTests.test_changed_deployment_generation_and_corrupt_intent_block) ... ok
+test_cohort_apply_accept_rollback_and_extra_keys (test_actuation_http.ActuationHttpTests.test_cohort_apply_accept_rollback_and_extra_keys) ... ok
+test_heap_qos_native_reserve_and_restart_policy_reject_before_intent (test_actuation_http.ActuationHttpTests.test_heap_qos_native_reserve_and_restart_policy_reject_before_intent) ... ok
+test_infeasible_and_unready_candidates_roll_back (test_actuation_http.ActuationHttpTests.test_infeasible_and_unready_candidates_roll_back) ... ok
+test_invalid_planned_identity_is_rejected_without_remote_writes (test_actuation_http.ActuationHttpTests.test_invalid_planned_identity_is_rejected_without_remote_writes) ... ok
+test_no_resize_api_returns_explicit_rollout_requirement (test_actuation_http.ActuationHttpTests.test_no_resize_api_returns_explicit_rollout_requirement) ... ok
+test_partial_failure_restores_every_pod (test_actuation_http.ActuationHttpTests.test_partial_failure_restores_every_pod) ... ok
+test_pending_trial_recovered_with_new_lease_and_journal (test_actuation_http.ActuationHttpTests.test_pending_trial_recovered_with_new_lease_and_journal) ... ok
+test_planned_operation_identity_survives_remote_apply_and_rejects_reuse (test_actuation_http.ActuationHttpTests.test_planned_operation_identity_survives_remote_apply_and_rejects_reuse) ... ok
+test_replaced_process_cannot_accept_original_trial (test_actuation_http.ActuationHttpTests.test_replaced_process_cannot_accept_original_trial) ... ok
+test_unknown_pod_write_is_read_back_without_duplicate (test_actuation_http.ActuationHttpTests.test_unknown_pod_write_is_read_back_without_duplicate) ... ok
+test_vpa_or_lost_lease_prevents_blind_rollback_then_recovery (test_actuation_http.ActuationHttpTests.test_vpa_or_lost_lease_prevents_blind_rollback_then_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 19.318s
+
+OK

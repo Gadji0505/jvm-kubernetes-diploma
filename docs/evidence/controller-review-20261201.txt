@@ -1,0 +1,89 @@
+test_active_vpa_blocks_before_any_target_write (test_controller_http.ControllerHttpTests.test_active_vpa_blocks_before_any_target_write) ... Executing <Task pending name='Task-6' coro=<ControllerHttpTests.test_active_vpa_blocks_before_any_target_write() running at C:\Users\User\Documents\ChatGPT\Дипломная 2\artifacts\runtime\timing-bracket-repair\tests\integration\test_controller_http.py:571> wait_for=<_OverlappedFuture pending cb=[Task.task_wakeup()] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\windows_events.py:605> cb=[_run_until_complete_cb() at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:181] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:100> took 0.234 seconds
+ok
+test_apply_preflight_rejects_a_caller_proposal_outside_the_bound_region (test_controller_http.ControllerHttpTests.test_apply_preflight_rejects_a_caller_proposal_outside_the_bound_region) ... ok
+test_auto_selects_real_inplace_route_when_heap_and_qos_stay_fixed (test_controller_http.ControllerHttpTests.test_auto_selects_real_inplace_route_when_heap_and_qos_stay_fixed) ... ok
+test_bad_baseline_disables_exploration (test_controller_http.ControllerHttpTests.test_bad_baseline_disables_exploration) ... ok
+test_baseline_initial_and_bayesian_trials_use_real_http_and_new_measurements (test_controller_http.ControllerHttpTests.test_baseline_initial_and_bayesian_trials_use_real_http_and_new_measurements) ... ok
+test_baseline_process_change_after_window_disables_exploration (test_controller_http.ControllerHttpTests.test_baseline_process_change_after_window_disables_exploration) ... ok
+test_changed_context_requires_new_baseline_before_exploration (test_controller_http.ControllerHttpTests.test_changed_context_requires_new_baseline_before_exploration) ... ok
+test_changed_service_selector_does_not_prevent_safe_workload_rollback (test_controller_http.ControllerHttpTests.test_changed_service_selector_does_not_prevent_safe_workload_rollback) ... ok
+test_child_oom_during_resize_rolls_back_before_sending_new_traffic (test_controller_http.ControllerHttpTests.test_child_oom_during_resize_rolls_back_before_sending_new_traffic) ... ok
+test_child_oom_during_traffic_is_an_infeasible_observation_without_a_restart (test_controller_http.ControllerHttpTests.test_child_oom_during_traffic_is_an_infeasible_observation_without_a_restart) ... ok
+test_clock_rejection_preserves_raw_clock_evidence (test_controller_http.ControllerHttpTests.test_clock_rejection_preserves_raw_clock_evidence) ... ok
+test_deleted_service_does_not_prevent_safe_workload_rollback (test_controller_http.ControllerHttpTests.test_deleted_service_does_not_prevent_safe_workload_rollback) ... ok
+test_deleted_service_is_not_required_to_reopen_and_recover_an_interrupted_trial (test_controller_http.ControllerHttpTests.test_deleted_service_is_not_required_to_reopen_and_recover_an_interrupted_trial) ... ok
+test_explicit_rollout_resources_route_records_replaced_processes (test_controller_http.ControllerHttpTests.test_explicit_rollout_resources_route_records_replaced_processes) ... ok
+test_external_image_change_prevents_any_trial_write (test_controller_http.ControllerHttpTests.test_external_image_change_prevents_any_trial_write) ... ok
+test_failure_stop_allows_recovery_but_new_learning_needs_explicit_recalibration_reset (test_controller_http.ControllerHttpTests.test_failure_stop_allows_recovery_but_new_learning_needs_explicit_recalibration_reset) ... ok
+test_foreign_endpoint_after_measurement_revokes_accept (test_controller_http.ControllerHttpTests.test_foreign_endpoint_after_measurement_revokes_accept) ... ok
+test_frozen_search_runs_new_http_measurements_instead_of_stalling_or_caching (test_controller_http.ControllerHttpTests.test_frozen_search_runs_new_http_measurements_instead_of_stalling_or_caching) ... ok
+test_missing_sensor_rejects_new_trial_before_any_target_write (test_controller_http.ControllerHttpTests.test_missing_sensor_rejects_new_trial_before_any_target_write) ... ok
+test_new_session_finalizes_durable_accept_without_repeating_the_measurement (test_controller_http.ControllerHttpTests.test_new_session_finalizes_durable_accept_without_repeating_the_measurement) ... ERROR
+Retained failing HTTP protocol evidence: C:\Users\User\Documents\ChatGPT\Дипломная 2\artifacts\runtime\timing-bracket-repair\artifacts\test-runs\actuation-50d92a0899b5403bb53c873fadca614c
+test_new_session_rolls_back_interrupted_applied_trial (test_controller_http.ControllerHttpTests.test_new_session_rolls_back_interrupted_applied_trial) ... Executing <Task pending name='Task-11075' coro=<ControllerHttpTests.test_new_session_rolls_back_interrupted_applied_trial() running at C:\Users\User\Documents\ChatGPT\Дипломная 2\artifacts\runtime\timing-bracket-repair\tests\integration\test_controller_http.py:589> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\tasks.py:712> cb=[_run_until_complete_cb() at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:181] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:100> took 0.172 seconds
+Executing <Task pending name='Task-11075' coro=<ControllerHttpTests.test_new_session_rolls_back_interrupted_applied_trial() running at C:\Users\User\Documents\ChatGPT\Дипломная 2\artifacts\runtime\timing-bracket-repair\tests\integration\test_controller_http.py:595> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:448> cb=[_run_until_complete_cb() at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:181] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:100> took 0.109 seconds
+ok
+test_nonmanaged_spec_change_prevents_any_trial_write (test_controller_http.ControllerHttpTests.test_nonmanaged_spec_change_prevents_any_trial_write) ... ok
+test_oom_after_window_vetoes_accept_but_preserves_actual_window_result (test_controller_http.ControllerHttpTests.test_oom_after_window_vetoes_accept_but_preserves_actual_window_result) ... Executing <Task pending name='Task-11583' coro=<ControllerHttpTests.test_oom_after_window_vetoes_accept_but_preserves_actual_window_result() running at C:\Users\User\Documents\ChatGPT\Дипломная 2\artifacts\runtime\timing-bracket-repair\tests\integration\test_controller_http.py:312> wait_for=<_OverlappedFuture pending cb=[Task.task_wakeup()] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\windows_events.py:605> cb=[_run_until_complete_cb() at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:181] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:100> took 0.110 seconds
+ok
+test_oom_in_new_rollout_container_is_not_treated_as_an_old_historical_event (test_controller_http.ControllerHttpTests.test_oom_in_new_rollout_container_is_not_treated_as_an_old_historical_event) ... ok
+test_optimizer_policy_cannot_override_environment_binding (test_controller_http.ControllerHttpTests.test_optimizer_policy_cannot_override_environment_binding) ... ok
+test_orphan_model_proposal_is_preserved_as_unapplied_failure (test_controller_http.ControllerHttpTests.test_orphan_model_proposal_is_preserved_as_unapplied_failure) ... ok
+test_post_measurement_restart_revokes_accept_and_restores_safe_configuration (test_controller_http.ControllerHttpTests.test_post_measurement_restart_revokes_accept_and_restores_safe_configuration) ... ok
+test_program_shape_cannot_change_under_the_same_history (test_controller_http.ControllerHttpTests.test_program_shape_cannot_change_under_the_same_history) ... ok
+test_prometheus_failure_rolls_back_and_does_not_invent_an_observation (test_controller_http.ControllerHttpTests.test_prometheus_failure_rolls_back_and_does_not_invent_an_observation) ... ok
+test_recreated_service_does_not_prevent_safe_workload_rollback (test_controller_http.ControllerHttpTests.test_recreated_service_does_not_prevent_safe_workload_rollback) ... ok
+test_reopened_durable_accept_uses_persisted_initial_kernel_counters (test_controller_http.ControllerHttpTests.test_reopened_durable_accept_uses_persisted_initial_kernel_counters) ... ERROR
+Retained failing HTTP protocol evidence: C:\Users\User\Documents\ChatGPT\Дипломная 2\artifacts\runtime\timing-bracket-repair\artifacts\test-runs\actuation-980148e2eb2a40c8866aa1a3efc5d2cd
+test_resources_only_region_preserves_real_jvm_identities_and_bounds (test_controller_http.ControllerHttpTests.test_resources_only_region_preserves_real_jvm_identities_and_bounds) ... ok
+test_sensor_loss_after_window_vetoes_accept_and_still_restores_resources (test_controller_http.ControllerHttpTests.test_sensor_loss_after_window_vetoes_accept_and_still_restores_resources) ... ok
+test_sensor_loss_during_traffic_rolls_back_without_a_numeric_observation (test_controller_http.ControllerHttpTests.test_sensor_loss_during_traffic_rolls_back_without_a_numeric_observation) ... ok
+test_stop_during_warmup_rolls_back_and_fsyncs_interrupted_log (test_controller_http.ControllerHttpTests.test_stop_during_warmup_rolls_back_and_fsyncs_interrupted_log) ... ok
+test_task_cancellation_finishes_rollback_before_propagating (test_controller_http.ControllerHttpTests.test_task_cancellation_finishes_rollback_before_propagating) ... ok
+test_unexpected_initial_actual_config_is_rejected_without_overwriting_it (test_controller_http.ControllerHttpTests.test_unexpected_initial_actual_config_is_rejected_without_overwriting_it) ... ok
+test_valid_http_errors_are_learned_as_infeasible_after_rollback (test_controller_http.ControllerHttpTests.test_valid_http_errors_are_learned_as_infeasible_after_rollback) ... ok
+
+======================================================================
+ERROR: test_new_session_finalizes_durable_accept_without_repeating_the_measurement (test_controller_http.ControllerHttpTests.test_new_session_finalizes_durable_accept_without_repeating_the_measurement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\artifacts\runtime\timing-bracket-repair\tests\integration\test_controller_http.py", line 559, in test_new_session_finalizes_durable_accept_without_repeating_the_measurement
+    report = await self.collector.collect(scope, load, applied.after.window_to(after))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\artifacts\runtime\timing-bracket-repair\src\optimizer-engine\jvm_optimizer\telemetry.py", line 295, in collect
+    matrices = {key: self._aligned(value, scope, grid_start, grid_step, steps, key == "identity")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\artifacts\runtime\timing-bracket-repair\src\optimizer-engine\jvm_optimizer\telemetry.py", line 216, in _aligned
+    raise TelemetryError("Metric timestamp does not align with the requested query grid")
+jvm_optimizer.telemetry.TelemetryError: Metric timestamp does not align with the requested query grid
+
+======================================================================
+ERROR: test_reopened_durable_accept_uses_persisted_initial_kernel_counters (test_controller_http.ControllerHttpTests.test_reopened_durable_accept_uses_persisted_initial_kernel_counters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\artifacts\runtime\timing-bracket-repair\tests\integration\test_controller_http.py", line 350, in test_reopened_durable_accept_uses_persisted_initial_kernel_counters
+    report = await self.collector.collect(scope, load, applied.after.window_to(after))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\artifacts\runtime\timing-bracket-repair\src\optimizer-engine\jvm_optimizer\telemetry.py", line 295, in collect
+    matrices = {key: self._aligned(value, scope, grid_start, grid_step, steps, key == "identity")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Дипломная 2\artifacts\runtime\timing-bracket-repair\src\optimizer-engine\jvm_optimizer\telemetry.py", line 216, in _aligned
+    raise TelemetryError("Metric timestamp does not align with the requested query grid")
+jvm_optimizer.telemetry.TelemetryError: Metric timestamp does not align with the requested query grid
+
+----------------------------------------------------------------------
+Ran 38 tests in 199.017s
+
+FAILED (errors=2)

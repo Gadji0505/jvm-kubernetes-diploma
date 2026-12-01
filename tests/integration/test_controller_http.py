@@ -14,11 +14,12 @@ for directory in (".tools/python", "src/optimizer-engine", "src/load-generator")
 
 from aiohttp import web
 import test_actuation_http as protocol
-from jvm_load.runner import RunnerOptions, run_load
+from jvm_load.runner import ClockSample, RunnerOptions, run_load
+from jvm_load.clock_projection import MAX_SAMPLE_GAP_S, fit_projection
 from jvm_load.schedule import TrafficStage
 from jvm_optimizer.actuation import InPlaceActuator, RecoveryRequired, ResizePolicy, configuration_of
 from jvm_optimizer.controller import (BaselineRejected, ControllerPolicy, OnlineController, TrialFailureLimit,
-    TrafficProgram, controller_binding)
+    TrafficProgram, _sample_traffic_clock, controller_binding)
 from jvm_optimizer.coordination import KubernetesLease
 from jvm_optimizer.domain import Axis, ChangeLimits, SearchSpace
 from jvm_optimizer.objective import SLO
@@ -33,6 +34,22 @@ from jvm_optimizer.trials import TrialLedger
 
 class ControllerFixture(protocol.ActuationFixture):
     """Real HTTP adapters/state machine, with explicitly synthetic protocol metrics."""
+
+    async def measured_traffic(self, name):
+        before = ClockSample.capture()
+        samples = []
+        sampler = asyncio.create_task(_sample_traffic_clock(samples, 0.1))
+        try:
+            _, load = await run_load(self.service, self.program.stages, self.program.runner,
+                self.scratch / name, warmup_s=self.program.warmup_s, clock=before)
+        finally:
+            after = ClockSample.capture()
+            sampler.cancel()
+            await asyncio.gather(sampler, return_exceptions=True)
+        projection = fit_projection([before, *samples, after], max_gap_s=MAX_SAMPLE_GAP_S,
+                                    residual_budget_s=self.window.clock_offset_budget_s)
+        return load, (projection.traffic_time_to_utc(load.started_at),
+                      projection.traffic_time_to_utc(load.offered_end_at))
 
     async def asyncSetUp(self):
         await super().asyncSetUp()
@@ -343,11 +360,11 @@ class ControllerHttpTests(ControllerFixture):
             applied = await actor.apply(proposal.configuration, proposal.trial_id, operation_id=op)
             self.ledger.applied(op, applied.after.identities, tuple(p.restarts for p in applied.after.pods), applied.after.memory_events)
             self.ledger.measuring(op)
-            _, load = await run_load(self.service, self.program.stages, self.program.runner,
-                self.scratch / 'before-oom-crash.jsonl', warmup_s=self.program.warmup_s)
+            load, query_window = await self.measured_traffic('before-oom-crash.jsonl')
             after = await controller.reader.snapshot()
             scope = MetricScope('jvm-opt', 'target', applied.after.identities, proposal.trial_id)
-            report = await self.collector.collect(scope, load, applied.after.window_to(after))
+            report = await self.collector.collect(scope, load, applied.after.window_to(after),
+                                                  query_window_utc=query_window)
             self.assertTrue(self.ledger.decide(op, report.measurement).accept)
         self.inject_memory_fault('kill')
         offered = self.work_requests
@@ -552,11 +569,11 @@ class ControllerHttpTests(ControllerFixture):
             applied = await actor.apply(proposal.configuration, proposal.trial_id, operation_id=op)
             self.ledger.applied(op, applied.after.identities, tuple(p.restarts for p in applied.after.pods), applied.after.memory_events)
             self.ledger.measuring(op)
-            _, load = await run_load(self.service, self.program.stages, self.program.runner,
-                self.scratch / 'pre-crash-traffic.jsonl', warmup_s=self.program.warmup_s)
+            load, query_window = await self.measured_traffic('pre-crash-traffic.jsonl')
             after = await controller.reader.snapshot()
             scope = MetricScope('jvm-opt', 'target', applied.after.identities, proposal.trial_id)
-            report = await self.collector.collect(scope, load, applied.after.window_to(after))
+            report = await self.collector.collect(scope, load, applied.after.window_to(after),
+                                                  query_window_utc=query_window)
             self.assertTrue(self.ledger.decide(op, report.measurement).accept)
         traffic_before = self.work_requests
         controller = await self.reopen_controller()

@@ -1,0 +1,17 @@
+test_delegated_recovery_preserves_native_reserve_policy (test_rollout_http.RolloutHttpTests.test_delegated_recovery_preserves_native_reserve_policy) ... ok
+test_external_spec_and_corrupt_intent_block (test_rollout_http.RolloutHttpTests.test_external_spec_and_corrupt_intent_block) ... ok
+test_failed_and_timedout_rollouts_return_previous_config (test_rollout_http.RolloutHttpTests.test_failed_and_timedout_rollouts_return_previous_config) ... ok
+test_fresh_journal_recovers_pending_rollout (test_rollout_http.RolloutHttpTests.test_fresh_journal_recovers_pending_rollout) ... ok
+test_heap_rollout_accept_and_rollback (test_rollout_http.RolloutHttpTests.test_heap_rollout_accept_and_rollback) ... ok
+test_inplace_promotion_and_actual_previous_config_restore (test_rollout_http.RolloutHttpTests.test_inplace_promotion_and_actual_previous_config_restore) ... ok
+test_invalid_rollout_identity_never_changes_remote_state (test_rollout_http.RolloutHttpTests.test_invalid_rollout_identity_never_changes_remote_state) ... ok
+test_pending_inplace_blocks_rollout_and_completed_rollout_delegates_recovery (test_rollout_http.RolloutHttpTests.test_pending_inplace_blocks_rollout_and_completed_rollout_delegates_recovery) ... ok
+test_planned_rollout_identity_and_reuse_guard (test_rollout_http.RolloutHttpTests.test_planned_rollout_identity_and_reuse_guard) ... ok
+test_rollout_works_without_resize_api (test_rollout_http.RolloutHttpTests.test_rollout_works_without_resize_api) ... ok
+test_same_canonical_config_does_not_require_new_pods (test_rollout_http.RolloutHttpTests.test_same_canonical_config_does_not_require_new_pods) ... ok
+test_unknown_rollout_write_is_confirmed_without_duplicate (test_rollout_http.RolloutHttpTests.test_unknown_rollout_write_is_confirmed_without_duplicate) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 13.729s
+
+OK

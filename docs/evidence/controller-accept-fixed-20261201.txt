@@ -1,0 +1,8 @@
+test_new_session_finalizes_durable_accept_without_repeating_the_measurement (test_controller_http.ControllerHttpTests.test_new_session_finalizes_durable_accept_without_repeating_the_measurement) ... Executing <Task pending name='Task-6' coro=<ControllerHttpTests.test_new_session_finalizes_durable_accept_without_repeating_the_measurement() running at C:\Users\User\Documents\ChatGPT\Дипломная 2\artifacts\runtime\timing-bracket-repair\tests\integration\test_controller_http.py:561> wait_for=<_OverlappedFuture pending cb=[Task.task_wakeup()] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\windows_events.py:605> cb=[_run_until_complete_cb() at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:181] created at C:\Users\User\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:100> took 0.234 seconds
+ok
+test_reopened_durable_accept_uses_persisted_initial_kernel_counters (test_controller_http.ControllerHttpTests.test_reopened_durable_accept_uses_persisted_initial_kernel_counters) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 11.382s
+
+OK
