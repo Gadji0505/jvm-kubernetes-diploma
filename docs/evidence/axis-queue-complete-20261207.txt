@@ -1,0 +1,115 @@
+{"plan_sha256": "6ab8af492c2dcfdd1a8990e18b1ef520fbe67b2973e3e20b83ab180625588434", "campaigns": [{"session": "axis-pilot-b001-bo-hybrid-jvm-only", "audited": true}, {"session": "axis-pilot-b001-bo-hybrid-joint", "audited": true}, {"session": "axis-pilot-b001-bo-hybrid-resources-only", "audited": true}], "minutes": 240}
+ALREADY_AUDITED axis-pilot-b001-bo-hybrid-jvm-only
+ALREADY_AUDITED axis-pilot-b001-bo-hybrid-joint
+ALREADY_AUDITED axis-pilot-b001-bo-hybrid-resources-only
+COMPARISON_SEARCH_COMPLETE
+Verified fresh JVM cohort at the pilot baseline
+STARTED_VALIDATION ax-6ab8af492c2d-b001-jvm-only-w1 54750fee-70fe-4f85-b017-fa036c1fdfbe
+OBSERVING 54750fee-70fe-4f85-b017-fa036c1fdfbe
+OBSERVING 54750fee-70fe-4f85-b017-fa036c1fdfbe
+OBSERVING 54750fee-70fe-4f85-b017-fa036c1fdfbe
+OBSERVING 54750fee-70fe-4f85-b017-fa036c1fdfbe
+OBSERVING 54750fee-70fe-4f85-b017-fa036c1fdfbe
+OBSERVING 54750fee-70fe-4f85-b017-fa036c1fdfbe
+OBSERVING 54750fee-70fe-4f85-b017-fa036c1fdfbe
+OBSERVING 54750fee-70fe-4f85-b017-fa036c1fdfbe
+OBSERVING 54750fee-70fe-4f85-b017-fa036c1fdfbe
+OBSERVING 54750fee-70fe-4f85-b017-fa036c1fdfbe
+OBSERVING 54750fee-70fe-4f85-b017-fa036c1fdfbe
+OBSERVING 54750fee-70fe-4f85-b017-fa036c1fdfbe
+PASS streamed 8 files/ 20775723 raw bytes; 2557733 archive bytes; UID-precondition cleanup confirmed; PVC retained
+PASS three real journal hash chains/replay, independent raw traffic counts/quantiles, exact kernel delta, route bracket; source files unchanged
+{"attempts": 1, "observations": 1, "failed_trials": 0, "trials": [{"trial": 1, "mode": "baseline", "route": "baseline", "keep_candidate": true}]}
+AUDITED_VALIDATION ax-6ab8af492c2d-b001-jvm-only-w1 54750fee-70fe-4f85-b017-fa036c1fdfbe
+Verified fresh JVM cohort at the pilot baseline
+STARTED_VALIDATION ax-6ab8af492c2d-b001-jvm-only-w2 4791452e-4a15-470b-9925-1af7236bdc80
+OBSERVING 4791452e-4a15-470b-9925-1af7236bdc80
+OBSERVING 4791452e-4a15-470b-9925-1af7236bdc80
+OBSERVING 4791452e-4a15-470b-9925-1af7236bdc80
+OBSERVING 4791452e-4a15-470b-9925-1af7236bdc80
+OBSERVING 4791452e-4a15-470b-9925-1af7236bdc80
+OBSERVING 4791452e-4a15-470b-9925-1af7236bdc80
+OBSERVING 4791452e-4a15-470b-9925-1af7236bdc80
+OBSERVING 4791452e-4a15-470b-9925-1af7236bdc80
+OBSERVING 4791452e-4a15-470b-9925-1af7236bdc80
+OBSERVING 4791452e-4a15-470b-9925-1af7236bdc80
+OBSERVING 4791452e-4a15-470b-9925-1af7236bdc80
+OBSERVING 4791452e-4a15-470b-9925-1af7236bdc80
+PASS streamed 8 files/ 20790095 raw bytes; 2580720 archive bytes; UID-precondition cleanup confirmed; PVC retained
+PASS three real journal hash chains/replay, independent raw traffic counts/quantiles, exact kernel delta, route bracket; source files unchanged
+{"attempts": 1, "observations": 1, "failed_trials": 0, "trials": [{"trial": 1, "mode": "baseline", "route": "baseline", "keep_candidate": true}]}
+AUDITED_VALIDATION ax-6ab8af492c2d-b001-jvm-only-w2 4791452e-4a15-470b-9925-1af7236bdc80
+Verified fresh JVM cohort at the pilot baseline
+STARTED_VALIDATION ax-6ab8af492c2d-b001-joint-w1 b67eebb3-994c-40f1-a7be-0c5b078717d5
+OBSERVING b67eebb3-994c-40f1-a7be-0c5b078717d5
+OBSERVING b67eebb3-994c-40f1-a7be-0c5b078717d5
+OBSERVING b67eebb3-994c-40f1-a7be-0c5b078717d5
+OBSERVING b67eebb3-994c-40f1-a7be-0c5b078717d5
+OBSERVING b67eebb3-994c-40f1-a7be-0c5b078717d5
+OBSERVING b67eebb3-994c-40f1-a7be-0c5b078717d5
+OBSERVING b67eebb3-994c-40f1-a7be-0c5b078717d5
+OBSERVING b67eebb3-994c-40f1-a7be-0c5b078717d5
+OBSERVING b67eebb3-994c-40f1-a7be-0c5b078717d5
+OBSERVING b67eebb3-994c-40f1-a7be-0c5b078717d5
+OBSERVING b67eebb3-994c-40f1-a7be-0c5b078717d5
+OBSERVING b67eebb3-994c-40f1-a7be-0c5b078717d5
+PASS streamed 8 files/ 20777859 raw bytes; 2604894 archive bytes; UID-precondition cleanup confirmed; PVC retained
+PASS three real journal hash chains/replay, independent raw traffic counts/quantiles, exact kernel delta, route bracket; source files unchanged
+{"attempts": 1, "observations": 1, "failed_trials": 0, "trials": [{"trial": 1, "mode": "baseline", "route": "baseline", "keep_candidate": true}]}
+AUDITED_VALIDATION ax-6ab8af492c2d-b001-joint-w1 b67eebb3-994c-40f1-a7be-0c5b078717d5
+Verified fresh JVM cohort at the pilot baseline
+STARTED_VALIDATION ax-6ab8af492c2d-b001-joint-w2 a24c1f0b-9992-41d8-86a5-f57e9a5bf7ae
+OBSERVING a24c1f0b-9992-41d8-86a5-f57e9a5bf7ae
+OBSERVING a24c1f0b-9992-41d8-86a5-f57e9a5bf7ae
+OBSERVING a24c1f0b-9992-41d8-86a5-f57e9a5bf7ae
+OBSERVING a24c1f0b-9992-41d8-86a5-f57e9a5bf7ae
+OBSERVING a24c1f0b-9992-41d8-86a5-f57e9a5bf7ae
+OBSERVING a24c1f0b-9992-41d8-86a5-f57e9a5bf7ae
+OBSERVING a24c1f0b-9992-41d8-86a5-f57e9a5bf7ae
+OBSERVING a24c1f0b-9992-41d8-86a5-f57e9a5bf7ae
+OBSERVING a24c1f0b-9992-41d8-86a5-f57e9a5bf7ae
+OBSERVING a24c1f0b-9992-41d8-86a5-f57e9a5bf7ae
+OBSERVING a24c1f0b-9992-41d8-86a5-f57e9a5bf7ae
+OBSERVING a24c1f0b-9992-41d8-86a5-f57e9a5bf7ae
+PASS streamed 8 files/ 20798555 raw bytes; 2606323 archive bytes; UID-precondition cleanup confirmed; PVC retained
+PASS three real journal hash chains/replay, independent raw traffic counts/quantiles, exact kernel delta, route bracket; source files unchanged
+{"attempts": 1, "observations": 1, "failed_trials": 0, "trials": [{"trial": 1, "mode": "baseline", "route": "baseline", "keep_candidate": true}]}
+AUDITED_VALIDATION ax-6ab8af492c2d-b001-joint-w2 a24c1f0b-9992-41d8-86a5-f57e9a5bf7ae
+Verified fresh JVM cohort at the pilot baseline
+STARTED_VALIDATION ax-6ab8af492c2d-b001-resources-only-w1 c91eb2f6-3770-4141-a9eb-977c6b382884
+OBSERVING c91eb2f6-3770-4141-a9eb-977c6b382884
+OBSERVING c91eb2f6-3770-4141-a9eb-977c6b382884
+OBSERVING c91eb2f6-3770-4141-a9eb-977c6b382884
+OBSERVING c91eb2f6-3770-4141-a9eb-977c6b382884
+OBSERVING c91eb2f6-3770-4141-a9eb-977c6b382884
+OBSERVING c91eb2f6-3770-4141-a9eb-977c6b382884
+OBSERVING c91eb2f6-3770-4141-a9eb-977c6b382884
+OBSERVING c91eb2f6-3770-4141-a9eb-977c6b382884
+OBSERVING c91eb2f6-3770-4141-a9eb-977c6b382884
+OBSERVING c91eb2f6-3770-4141-a9eb-977c6b382884
+OBSERVING c91eb2f6-3770-4141-a9eb-977c6b382884
+OBSERVING c91eb2f6-3770-4141-a9eb-977c6b382884
+PASS streamed 8 files/ 20783052 raw bytes; 2603765 archive bytes; UID-precondition cleanup confirmed; PVC retained
+PASS three real journal hash chains/replay, independent raw traffic counts/quantiles, exact kernel delta, route bracket; source files unchanged
+{"attempts": 1, "observations": 1, "failed_trials": 0, "trials": [{"trial": 1, "mode": "baseline", "route": "baseline", "keep_candidate": true}]}
+AUDITED_VALIDATION ax-6ab8af492c2d-b001-resources-only-w1 c91eb2f6-3770-4141-a9eb-977c6b382884
+Verified fresh JVM cohort at the pilot baseline
+STARTED_VALIDATION ax-6ab8af492c2d-b001-resources-only-w2 1c64e437-761f-44fa-b4e1-d9849d918ae7
+OBSERVING 1c64e437-761f-44fa-b4e1-d9849d918ae7
+OBSERVING 1c64e437-761f-44fa-b4e1-d9849d918ae7
+OBSERVING 1c64e437-761f-44fa-b4e1-d9849d918ae7
+OBSERVING 1c64e437-761f-44fa-b4e1-d9849d918ae7
+OBSERVING 1c64e437-761f-44fa-b4e1-d9849d918ae7
+OBSERVING 1c64e437-761f-44fa-b4e1-d9849d918ae7
+OBSERVING 1c64e437-761f-44fa-b4e1-d9849d918ae7
+OBSERVING 1c64e437-761f-44fa-b4e1-d9849d918ae7
+OBSERVING 1c64e437-761f-44fa-b4e1-d9849d918ae7
+OBSERVING 1c64e437-761f-44fa-b4e1-d9849d918ae7
+OBSERVING 1c64e437-761f-44fa-b4e1-d9849d918ae7
+OBSERVING 1c64e437-761f-44fa-b4e1-d9849d918ae7
+PASS streamed 8 files/ 20788062 raw bytes; 2630952 archive bytes; UID-precondition cleanup confirmed; PVC retained
+PASS three real journal hash chains/replay, independent raw traffic counts/quantiles, exact kernel delta, route bracket; source files unchanged
+{"attempts": 1, "observations": 1, "failed_trials": 0, "trials": [{"trial": 1, "mode": "baseline", "route": "baseline", "keep_candidate": true}]}
+AUDITED_VALIDATION ax-6ab8af492c2d-b001-resources-only-w2 1c64e437-761f-44fa-b4e1-d9849d918ae7
+INDEPENDENT_VALIDATION_COMPLETE
+SESSION_QUEUE_COMPLETE
