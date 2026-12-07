@@ -1,0 +1,31 @@
++ python3.12 --version
+Python 3.12.16
++ git rev-parse HEAD
+23350d60922491d98ae08b0fa0c998183e40cafc
++ python3.12 -m research.summarize_core_comparison docs/evidence/core-recomputed.json
+108 4 18
+{'direct-static': {'pairs': [{'block': 1, 'both_pass': True, 'resource_difference': -0.10499999999999998, 'resource_reduction_pct': 26.249999999999996}, {'block': 2, 'both_pass': True, 'resource_difference': -0.10999999999999999, 'resource_reduction_pct': 27.499999999999993}, {'block': 3, 'both_pass': True, 'resource_difference': -0.10999999999999999, 'resource_reduction_pct': 27.499999999999993}], 'median_reduction_pct': 27.499999999999993}, 'direct-random': {'pairs': [{'block': 1, 'both_pass': True, 'resource_difference': -0.044999999999999984, 'resource_reduction_pct': 13.235294117647056}, {'block': 2, 'both_pass': True, 'resource_difference': -0.06999999999999995, 'resource_reduction_pct': 19.444444444444432}, {'block': 3, 'both_pass': True, 'resource_difference': -0.020000000000000018, 'resource_reduction_pct': 6.451612903225811}], 'median_reduction_pct': 13.235294117647056}}
++ cmp docs/evidence/core-recomputed.json outputs/core-comparison/summary.json
++ sha256sum outputs/core-comparison/summary.json outputs/axis-pilot/summary.json
+a4b0a57a74e85d4e479853213e7feaaf64a0aad669a27a5393341529e82e724c  outputs/core-comparison/summary.json
+40410353327346c3895d90fac34acd4e3cc04ce0a6cef54741f5d25f192b8127  outputs/axis-pilot/summary.json
++ python3.12 docs/evidence/2026-12-07-defense-audit.py . --archive-index docs/evidence/2026-12-07-defense-audit.tsv
+core-comparison plan 1923a09d48b2ce0bf1688ce0b38cded2eab3fa4b8c79734abcbab903c23c921a
+  b001 direct-static             attempts=12 last retained=#8 R=0.400 failures=none
+  b001 direct-random             attempts=12 last retained=#9 R=0.340 failures=['6:trial_error:TelemetryError', '7:trial_error:TelemetryError']
+  b001 bo-hybrid                 attempts=12 last retained=#12 R=0.295 failures=['2:trial_error:TelemetryError']
+  b002 bo-hybrid                 attempts=12 last retained=#10 R=0.290 failures=none
+  b002 direct-random             attempts=12 last retained=#12 R=0.360 failures=none
+  b002 direct-static             attempts=12 last retained=#9 R=0.400 failures=none
+  b003 direct-static             attempts=12 last retained=#12 R=0.400 failures=['8:trial_error:TelemetryError']
+  b003 direct-random             attempts=12 last retained=#6 R=0.310 failures=none
+  b003 bo-hybrid                 attempts=12 last retained=#11 R=0.290 failures=none
+  totals={'attempts': 108, 'failed': 4, 'windows': 18, 'scheduled': 540000, 'warmup_failed': 186, 'warmup_dropped': 2686}; measured p95 range=5.238903–5.387045 ms
+  direct-static: pairwise=[26.250000, 27.500000, 27.500000]%; median=27.500000%
+  direct-random: pairwise=[13.235294, 19.444444, 6.451613]%; median=13.235294%
+axis-pilot plan 6ab8af492c2dcfdd1a8990e18b1ef520fbe67b2973e3e20b83ab180625588434
+  b001 bo-hybrid-jvm-only        attempts=4 last retained=#3 R=0.400 failures=none
+  b001 bo-hybrid-joint           attempts=4 last retained=#4 R=0.370 failures=none
+  b001 bo-hybrid-resources-only  attempts=4 last retained=#4 R=0.370 failures=none
+  totals={'attempts': 12, 'failed': 0, 'windows': 6, 'scheduled': 180000, 'warmup_failed': 0, 'warmup_dropped': 1621}; measured p95 range=5.175291–5.422447 ms
+PASS: 36 audit/export/job chains verified; raw archives themselves not rehashed.
