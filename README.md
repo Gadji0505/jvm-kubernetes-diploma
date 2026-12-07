@@ -2,13 +2,19 @@
 
 Исследовательская система online Bayesian Optimization и гибридного поиска конфигураций JVM и контейнерных ресурсов. Полное задание: [assignment.txt](docs/assignment.txt), план: [ROADMAP.md](ROADMAP.md), требования: [requirements.md](docs/requirements.md). Текущее состояние и точное действие для продолжения: [STATE.md](STATE.md).
 
-Для передачи проекта см. [оставшиеся работы](docs/REMAINING_WORK.md) и [готовый промпт для другого ИИ](docs/AI_HANDOFF_PROMPT.md).
+См. [план оставшихся работ](docs/REMAINING_WORK.md) и [матрицу доказательств](docs/evidence-matrix.md).
+
+## Результаты основной части
+
+В [сравнении трёх методов](outputs/core-comparison/summary.json) учтены 108 поисковых попыток, включая 4 сбоя, и 18 отдельных проверочных окон. Во всех 18 окнах выполнены SLO. В трёх блоках медианное снижение взвешенного показателя запросов CPU и памяти для BO с гибридным поиском составило 27,5% относительно фиксированных настроек и 13,2% относительно случайного поиска. Это результат для конкретных весов, нагрузки и стенда. Он не измеряет фактическое потребление или экономию денег.
+
+[Пилот по осям настройки](outputs/axis-pilot/summary.json) содержит один блок, 12 поисковых попыток и 6 отдельных окон с выполнением SLO. Настройка ресурсов и совместная настройка дали одинаковое снижение показателя на 7,5% относительно исходной конфигурации. Дополнительное преимущество совместной настройки не установлено.
 
 ## Реализованные компоненты
 
 Java21/Spring Boot target-service выполняет настраиваемую CPU/allocation/retention нагрузку и экспортирует Micrometer/OTLP, JVM identity и точные cgroup v2 memory events. Python engine содержит GP, EI/UCB, PSO/BFO/hybrid acquisition search, общий online controller, Kubernetes/Prometheus adapters, open-loop load generator и durable журналы. InPlaceActuator и RolloutActuator поддерживают rollback и восстановление. Helm/RBAC/QoS, Prometheus, OTel Collector, Grafana и отдельная инфраструктура VPA проверены на лабораторном стенде.
 
-Concrete DirectOptimizer поддерживает static/random/PSO/BFO/hybrid через тот же controller. Он сохраняет каждое предложение, actual region и реальный результат либо failure, восстанавливает partial population и включает baseline/ошибки в immutable physical budget. GP и predicted scores для direct не создаются. Schema1 CLI запускает BO, schema2 envelope — выбранный direct method с immutable budget. Новый Linux runtime для direct собран, прошёл offline probes и actual schema2 check Job; physical direct trials ещё предстоят. [ADR0012](docs/adr/0012-physical-direct-search-protocol.md) фиксирует границы реализации.
+Concrete DirectOptimizer поддерживает static/random/PSO/BFO/hybrid через тот же controller. Он сохраняет каждое предложение, actual region и реальный результат либо failure, восстанавливает partial population и включает baseline/ошибки в immutable physical budget. GP и predicted scores для direct не создаются. Schema1 CLI запускает BO, schema2 envelope — выбранный direct method с immutable budget. Linux-раннер для direct проверен офлайн и в Kubernetes Job; ниже приведены отдельные стендовые проверки методов. [ADR0012](docs/adr/0012-physical-direct-search-protocol.md) фиксирует границы реализации.
 
 ## Проверки и запуск
 
@@ -23,7 +29,7 @@ $env:PYTHONUTF8 = '1'
 
 Нужны Python3.12+ и зависимости из `pyproject.toml`; для target — JDK21/Maven, для контейнерных и кластерных проверок — Docker/Kubernetes. Скрипт тестирования использует локальные dependencies в `.tools/python`, если они установлены. Фактические пути инструментов и ограничения Windows записаны в STATE.
 
-Текущие unit:176 PASS6.648s, strict Pyright0;11целевых CLI HTTP tests PASS117.620s (BO и5direct methods). На предыдущем checkpoint полный130HTTP tests прошёл за347.360s; полный138test discover после schema2 не запускался. Первый запуск имел1failure в существующем frozen-remeasurement тесте из-за несогласованных временных границ, все8directHTTP tests прошли. Исходные журналы сохранены в [failure evidence](docs/evidence/phase-7-direct-http-failure/manifest.json); добавлена точная диагностика timestamp без ослабления проверки,3целевых повтора PASS. Причина исходного временного расхождения остаётся неустановленной; успешный повтор не является её исправлением. Итог — в STATE и `docs/evidence/phase-7-direct-http-final.txt`. Java25JUnit/HTTP/OTLP tests и Docker child OOM проверены на предыдущем checkpoint; Java-код текущим шагом не менялся.
+Итоги актуальных и исторических проверок, включая привязку тестов к исходной ревизии и среде, приведены в [STATE](STATE.md) и [матрице доказательств](docs/evidence-matrix.md). Сохранённые логи не заменяют новый прогон на текущей версии.
 
 HTTP fixtures используют реальные loopback clients и файлы с явно синтетическими Kubernetes/Prometheus datasets. Их результаты не являются измерениями производительности JVM. Unit/math tests на аналитических функциях также не доказывают ускорение приложения.
 
@@ -59,10 +65,9 @@ Trial8 принят: Xms192/Xmx448MiB, CPU400/1200m, memory448/896MiB. Trial9 в
 
 ## Что ещё необходимо для диплома
 
-Нужны функциональные пробы BFO и hybrid с новым закреплённым image; масштабируемый export; пилот нагрузки/дисперсии, пререгистрация, равные бюджеты/повторы/seeds, абляции, nonstationary сценарии, VPA сравнение и независимая validation. Затем — статистика, научные графики/XLSX, итоговые главы, оформление DOCX/PDF и проверка требований R01–R18. Превосходство BO/BFPSO пока не доказано.
+Основное сравнение завершено. В расширенной части предстоят повторные блоки по осям настройки, оценка вклада гибридного поиска, испытания при меняющейся нагрузке и сравнение с VPA. Отдельно проверяются чувствительность к весам и порогам SLO и воспроизводимость исторических серий на закреплённых ревизиях.
 
-Открыть `obsidian_vault` как хранилище Obsidian и начать с `00_MOC/00_Главная_Карта_Диплома.md`. Сейчас60связанных заметок; полный построчный разбор всего проекта и подготовка защиты ещё продолжаются. Результаты курсовых служат материалом анализа, а не новыми измерениями.
-
+Для подготовки к защите открой [основную часть](outputs/semester/), [тезисы защиты](docs/defense-core.md) и хранилище `obsidian_vault` с [главной картой](obsidian_vault/00_MOC/00_Главная_Карта_Диплома.md). Курсовые работы служат материалом анализа и не добавляют измерений к основной серии.
 
 Новая physical direct static-сессия проверена отдельно:6attempts/6observations/0failures за645s, одна конфигурация/JVM cohort и6fresh windows. Все4800warmup+7200measured HTTPsuccess,13/13fresh steps в каждом окне, kernelOOMdelta0/restart0.13raw files4647116bytes экспортированы readonly и независимо проверены; [static proof](docs/evidence/phase-7-direct-static/static-proof.json), [CSV](docs/evidence/phase-7-direct-static/static-windows.csv). Разброс p95 2.551–2.803ms при неизменных ресурсах описывает временную вариативность, не преимущество алгоритма. Random physical trace также проверен:6наблюдений/0failures,5реальных rollouts и5rollback по худшему objective,4800+7200success,13/13fresh steps. Final safe восстановлен; [данные](docs/evidence/phase-7-direct-random/direct-physical-proof.json). Это функциональная проверка, не доказательство превосходства метода; PSO physical trace тоже проверен:6observations/0failures,5rollouts+rollback и независимое воспроизведение raw координат с ошибкой0.0; [PSO proof](docs/evidence/phase-7-direct-pso/pso-kinematics-proof.json). BFO также проверен:6observations/0failures, независимые initial/tumble/swim equations совпали с raw trace (ошибка0.0); [BFO proof](docs/evidence/phase-7-direct-bfo/chemotaxis-equations-proof.json). Reproduction/dispersal при B6 не достигнуты; hybrid physical trial завершён через resume той же сессии:6observations/0failures, PSO+BFO equations maxerror0.0 и три byte-exact prefixes исходного отказа проверены; [hybrid proof](docs/evidence/phase-7-direct-hybrid/chemotaxis-equations-proof.json), [continuity](docs/evidence/phase-7-direct-hybrid/continuity-proof.json). Все эти малые запуски функциональные; контролируемое сравнение ещё впереди. [Проект исследовательского протокола](docs/research-protocol.md) ожидает пилота и фиксации параметров.
 
@@ -73,7 +78,7 @@ Trial8 принят: Xms192/Xmx448MiB, CPU400/1200m, memory448/896MiB. Trial9 в
 Потоковый экспорт больших сессий:
 
 ```powershell
-& 'C:/Users/User/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' scripts/export_optimizer_stream.py --session direct-hybrid-7-0e --output docs/evidence/next-campaign-stream --provenance docs/evidence/phase-7-direct-runner-import.json
+& '<путь к Python 3.12>' scripts/export_optimizer_stream.py --session direct-hybrid-7-0e --output docs/evidence/next-campaign-stream --provenance docs/evidence/phase-7-direct-runner-import.json
 ```
 
 Output должен быть новым. После экспорта нужен независимый verify_online_session.py с подходящим runtime evidence. Проверены две реальные сессии и отдельный80MiB transport corpus; [evidence](docs/evidence/phase-7-stream-large-release-proof.json). Этот тест не является JVM benchmark. Legacy logs exporter сохранён; streaming использует bounded chunks, shared locks, receipt/CRC и UID-precondition cleanup.
