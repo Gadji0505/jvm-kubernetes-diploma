@@ -1,0 +1,9 @@
+{
+  "pid": 23568,
+  "started_at_utc": "2026-12-07T15:30:37.9703726Z",
+  "latest_finish_utc": "2026-12-07T19:30:37.9746067Z",
+  "series": "artifacts/runtime/axis-pilot-20261201",
+  "stdout": "C:\\Users\\User\\Documents\\ChatGPT\\Дипломная 2\\artifacts\\runtime\\timing-bracket-repair\\artifacts\\runtime\\axis-queue-4h-086389c75083459ab9e402c58733c24a\\stdout.log",
+  "stderr": "C:\\Users\\User\\Documents\\ChatGPT\\Дипломная 2\\artifacts\\runtime\\timing-bracket-repair\\artifacts\\runtime\\axis-queue-4h-086389c75083459ab9e402c58733c24a\\stderr.log",
+  "plan_sha256": "6ab8af492c2dcfdd1a8990e18b1ef520fbe67b2973e3e20b83ab180625588434"
+}
