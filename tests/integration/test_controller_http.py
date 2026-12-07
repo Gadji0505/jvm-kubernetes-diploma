@@ -328,7 +328,10 @@ class ControllerHttpTests(ControllerFixture):
         self.assertEqual(1, len(self.model.observations))
 
     async def test_oom_after_window_vetoes_accept_but_preserves_actual_window_result(self):
-        controller = await self.make_controller(seed=14)
+        # The resource-saving candidate must reach the post-window OOM guard.
+        # Timing is measured and checked by the existing latency SLO.
+        objective = ObjectivePolicy(cpu_weight=0.5, memory_weight=0.5, latency_weight=0)
+        controller = await self.make_controller(seed=14, objective=objective)
         await controller.run([1])
         self.memory_fault_on_gc = 'kill'
         records = await controller.run([1])
