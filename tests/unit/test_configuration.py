@@ -118,7 +118,7 @@ class RuntimeIdentityTests(unittest.TestCase):
         with scratch_directory() as directory:
             root = Path(directory)
             for relative in original.files:
-                if relative.suffix == '.pyc':
+                if relative.is_absolute() or '..' in relative.parts or relative.suffix == '.pyc':
                     continue
                 target = root / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
