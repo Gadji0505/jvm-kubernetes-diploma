@@ -22,7 +22,7 @@ from jvm_optimizer.controller import (BaselineRejected, ControllerPolicy, Online
     TrafficProgram, _sample_traffic_clock, controller_binding)
 from jvm_optimizer.coordination import KubernetesLease
 from jvm_optimizer.domain import Axis, ChangeLimits, SearchSpace
-from jvm_optimizer.objective import SLO
+from jvm_optimizer.objective import ObjectivePolicy, SLO
 from jvm_optimizer.online import OnlineOptimizer, OnlineOptions
 from jvm_optimizer.prometheus import ClientOptions, PrometheusClient, range_grid
 from jvm_optimizer.rollout import RolloutActuator, RolloutPolicy
@@ -146,13 +146,15 @@ class ControllerFixture(protocol.ActuationFixture):
         await self.extra.cleanup()
         await super().asyncTearDown()
 
-    async def make_controller(self, route='auto', seed=17, limits=None, max_failures=3):
+    async def make_controller(self, route='auto', seed=17, limits=None, max_failures=3,
+                              objective=ObjectivePolicy()):
         self.space = SearchSpace((Axis(64, 128, 64), Axis(448, 512, 64), Axis(400, 500, 100),
             Axis(900, 1000, 100), Axis(448, 512, 64), Axis(960, 1024, 64)))
         self.slo = SLO(latency_p95_ms=500, min_duration_s=0.2, min_started=4)
+        self.objective = objective
         self.options = OnlineOptions(seed=seed, initial_points=2, history_size=8, repeat_every=7,
             tune_every=2, search=SearchOptions(budget=32, population=4))
-        self.model = OnlineOptimizer(self.scratch / 'model.jsonl', self.space, self.slo, options=self.options)
+        self.model = OnlineOptimizer(self.scratch / 'model.jsonl', self.space, self.slo, policy=self.objective, options=self.options)
         self.program = TrafficProgram((TrafficStage('steady', 0.3, 24, 24),), warmup_s=1.1,
             runner=RunnerOptions(max_scheduler_lag_s=0.3, timeout_s=0.5))
         self.policy = ControllerPolicy(self.baseline, route=route, cooldown_s=0,
@@ -161,7 +163,7 @@ class ControllerFixture(protocol.ActuationFixture):
             change_limits=limits if limits is not None else ChangeLimits(),
             resize=ResizePolicy(timeout_s=1, poll_s=0.01), rollout=RolloutPolicy(timeout_s=1, poll_s=0.01))
         binding = await controller_binding(self.client, self.ref, self.model, self.collector, self.service, self.program, self.policy, traffic_service=self.traffic_service)
-        self.ledger = TrialLedger(self.scratch / 'trials.jsonl', binding, space=self.space, slo=self.slo)
+        self.ledger = TrialLedger(self.scratch / 'trials.jsonl', binding, space=self.space, slo=self.slo, policy=self.objective)
         self.controller = OnlineController(self.client, self.ref, self.model, self.ledger, self.journal,
             self.collector, self.service, self.program, self.policy, self.scratch / 'requests', traffic_service=self.traffic_service)
         return self.controller
@@ -172,9 +174,9 @@ class ControllerFixture(protocol.ActuationFixture):
     async def reopen_controller(self):
         self.ledger.close()
         self.model.close()
-        self.model = OnlineOptimizer(self.scratch / 'model.jsonl', self.space, self.slo, options=self.options)
+        self.model = OnlineOptimizer(self.scratch / 'model.jsonl', self.space, self.slo, policy=self.objective, options=self.options)
         binding = TrialLedger.read_binding(self.scratch / 'trials.jsonl')
-        self.ledger = TrialLedger(self.scratch / 'trials.jsonl', binding, space=self.space, slo=self.slo)
+        self.ledger = TrialLedger(self.scratch / 'trials.jsonl', binding, space=self.space, slo=self.slo, policy=self.objective)
         self.controller = OnlineController(self.client, self.ref, self.model, self.ledger, self.journal,
             self.collector, self.service, self.program, self.policy, self.scratch / 'requests', traffic_service=self.traffic_service)
         return self.controller
@@ -262,7 +264,7 @@ class ControllerHttpTests(ControllerFixture):
 
         await self.make_controller()
         self.model.close()
-        self.model = ConflictingPolicy(self.scratch / 'model.jsonl', self.space, self.slo, options=self.options)
+        self.model = ConflictingPolicy(self.scratch / 'model.jsonl', self.space, self.slo, policy=self.objective, options=self.options)
         before = copy.deepcopy(self.target_writes())
         with self.assertRaisesRegex(ValueError, 'cannot override workload or runtime'):
             await controller_binding(self.client, self.ref, self.model, self.collector, self.service,
@@ -527,7 +529,11 @@ class ControllerHttpTests(ControllerFixture):
 
 
     async def test_post_measurement_restart_revokes_accept_and_restores_safe_configuration(self):
-        controller = await self.make_controller(seed=14)
+        # The scenario requires a resource-saving candidate to get as far as
+        # provisional acceptance. Loopback latency depends on host scheduling;
+        # keep it under the real test SLO, but do not use it to rank this pair.
+        objective = ObjectivePolicy(cpu_weight=0.5, memory_weight=0.5, latency_weight=0)
+        controller = await self.make_controller(seed=14, objective=objective)
         await controller.run([1])
         self.restart_on_gc = True
         records = await controller.run([1])
