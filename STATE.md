@@ -2,6 +2,14 @@
 
 ## Текущий шаг
 
+- Current Phase & Step: 15.12.2026. Независимая проверка PR № 1 в review/thesis-finalization.
+- Completed: из GitHub получена версия 2060d07 с материалами защиты.
+- Test Status: python -m unittest -v test_defense_archives: Ran 3 tests, OK. PASS archives=36 files=396 compressed_bytes=380665305 raw_bytes=2999182000. Сводка совпала побайтово. До добавления тестов Ran 378 tests, FAILED (failures=4, errors=6).
+- Obsidian Sync: заметка 92 дополнена сверкой 36 архивов.
+- Next Immediate Action: воспроизвести исторические тесты с исходниками закреплённых ревизий в изоляции.
+
+## Предыдущий шаг
+
 - Current Phase & Step: 08.12.2026 проверено завершение пилота и всех шести независимых окон. Очередь остановилась штатно.
 - Completed: Основная часть и её сводка в main. Сгенерированы и проверены 9 тестовых конфигураций расширенной серии. Аудит отклоняет изменение замороженных осей. Поиск и подтверждающие окна поддерживают режимы JVM-only, resources-only и joint.
 - Test Status: PASS, SESSION_QUEUE_COMPLETE в журнале. Пересверены планы, выбранные конфигурации, аудит поиска, UID и два окна каждого режима. Все 6 окон выполнили SLO, по 30000 успешных запросов. Сводка outputs/axis-pilot/summary.json. Пилот имеет один блок.
