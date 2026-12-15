@@ -4,9 +4,9 @@
 
 - Current Phase & Step: 15.12.2026. Независимая проверка PR № 1 в review/thesis-finalization.
 - Completed: версия 2060d07 проверена, сводка и 36 архивов сверены. Проверены 25 страниц PDF и 11 слайдов. Выполнены 22 архивные проверки на пяти ревизиях.
-- Test Status: python -m unittest discover -s tests/unit -v: Ran 388 tests in 169.291s, OK. Журнал docs/evidence/2026-12-15-unit-windows.txt. PASS archives=36 files=396 compressed_bytes=380665305 raw_bytes=2999182000. Сводка совпала побайтово. До добавления тестов Ran 378 tests, FAILED (failures=4, errors=6).
+- Test Status: python -m unittest discover -s tests/unit -v: Ran 393 tests in 138.217s, OK. Журнал docs/evidence/2026-12-15-clean-tree.txt. PASS archives=36 files=396 compressed_bytes=380665305 raw_bytes=2999182000. Сводка совпала побайтово. До добавления тестов Ran 378 tests, FAILED (failures=4, errors=6).
 - Obsidian Sync: заметка 92 дополнена сверкой 36 архивов и разбором исторических тестов.
-- Next Immediate Action: проверить воспроизводимость чистой установки без локального JAR и сверить нерешённые пункты основной части с docs/evidence-matrix.md.
+- Next Immediate Action: проверить восстановление одного экспорта из отдельного хранилища и сверить R01, R07, R08, R18 с фактическим состоянием стенда. Основную ветку не менять до проверки PR.
 
 ## Предыдущий шаг
 
@@ -474,3 +474,5 @@ Added note79_Аудит_JIT_GC_и_границы_scrape; note78/MOC updated, the
 Storage до main: CPU request-only projectionB97@800~2.29GB против PVCrequest1GiB; request не доказанная physical quota. Нужны actualPV/host capacity, verified compressed archives/rehydration/retention без удаления единственной копии данных. Нельзя подменять research outcomes маленькими functional traces или transport corpus. Превосходство алгоритма не доказано. Goalcomplete только после всех исходных требований и проверок.
 
 15.12.2026. Контрольная точка fd328f7 опубликована в тестовой ветке.
+
+15.12.2026. Проверена переносимость исходного JAR в чистой выгрузке. Зависимости и история Git использованы локально. Раздел 4.48 и заметка 92 содержат анализ чувствительности. Слайды проверены в PowerPoint. Материалы в PR № 1 без слияния.
