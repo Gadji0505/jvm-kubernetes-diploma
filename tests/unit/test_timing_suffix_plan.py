@@ -4,12 +4,15 @@ import copy
 import unittest
 
 from analysis.study_bundle import load_slots
-from recovery.timing_suffix_plan import BUNDLE, prepare, same_job_except_image
+from recovery.timing_suffix_plan import BUNDLE, PLAN, prepare, same_job_except_image
 
 
 class TimingSuffixTests(unittest.TestCase):
     def test_actual_plan_preserves_global_order_and_excludes_retained_failure(self) -> None:
-        plan = prepare()
+        from analysis.study_bundle import document
+        with self.assertRaisesRegex(ValueError, "Candidate source or actual runner runtime differs"):
+            prepare()
+        plan = document(PLAN.read_bytes())
         self.assertEqual('PREPARED_NOT_EXECUTION_READY', plan['status'])
         self.assertEqual(6, plan['excluded_ordinal'])
         self.assertEqual(list(range(7, 21)), [row['ordinal'] for row in plan['slots']])

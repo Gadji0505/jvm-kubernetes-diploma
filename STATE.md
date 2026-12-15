@@ -3,10 +3,10 @@
 ## Текущий шаг
 
 - Current Phase & Step: 15.12.2026. Независимая проверка PR № 1 в review/thesis-finalization.
-- Completed: из GitHub получена версия 2060d07 с материалами защиты.
-- Test Status: python -m unittest -v test_defense_archives: Ran 3 tests, OK. PASS archives=36 files=396 compressed_bytes=380665305 raw_bytes=2999182000. Сводка совпала побайтово. До добавления тестов Ran 378 tests, FAILED (failures=4, errors=6).
-- Obsidian Sync: заметка 92 дополнена сверкой 36 архивов.
-- Next Immediate Action: воспроизвести исторические тесты с исходниками закреплённых ревизий в изоляции.
+- Completed: версия 2060d07 проверена, сводка и 36 архивов сверены. Проверены 25 страниц PDF и 11 слайдов. Выполнены 22 архивные проверки на пяти ревизиях.
+- Test Status: python -m unittest discover -s tests/unit -v: Ran 388 tests in 169.291s, OK. Журнал docs/evidence/2026-12-15-unit-windows.txt. PASS archives=36 files=396 compressed_bytes=380665305 raw_bytes=2999182000. Сводка совпала побайтово. До добавления тестов Ran 378 tests, FAILED (failures=4, errors=6).
+- Obsidian Sync: заметка 92 дополнена сверкой 36 архивов и разбором исторических тестов.
+- Next Immediate Action: проверить воспроизводимость чистой установки без локального JAR и сверить нерешённые пункты основной части с docs/evidence-matrix.md.
 
 ## Предыдущий шаг
 
@@ -472,3 +472,5 @@ Added note79_Аудит_JIT_GC_и_границы_scrape; note78/MOC updated, the
 Осталось: независимое уточнение CPUpressure threshold; allocation/GC/warmup и independent fixed-rate repeats/variance; protocol freeze/equalbudgets/seeds/initializationcontrols; direct+BO+VPA comparisons; JVM-only/resources-only/joint ablations; stationary/nonstationary/drift; independentvalidation/CI/effect sizes/sensitivity; scientificCSV/XLSX/figures; итоговые главы00–06/заключение/проверенные первоисточники; полный line walkthrough/defense; DOCX/PDF export с визуальнойQA; clean-environment launch/fullregression и требование-по-требованию R01–R18 audit.
 
 Storage до main: CPU request-only projectionB97@800~2.29GB против PVCrequest1GiB; request не доказанная physical quota. Нужны actualPV/host capacity, verified compressed archives/rehydration/retention без удаления единственной копии данных. Нельзя подменять research outcomes маленькими functional traces или transport corpus. Превосходство алгоритма не доказано. Goalcomplete только после всех исходных требований и проверок.
+
+15.12.2026. Контрольная точка fd328f7 опубликована в тестовой ветке.

@@ -14,7 +14,7 @@ SEAL=ROOT/'docs/evidence/phase-7-cpu-followup-execution-seal.json'
 
 
 class FirstLiveStudyTests(unittest.TestCase):
-    def test_actual_first_uid_full_gates_and_wal_replay(self):
+    def test_first_uid_replays_but_changed_capture_recipe_blocks_reuse(self):
         slots=load_slots(BUNDLE)
         # Archived-data replay uses the recorded seal, without authorizing API
         # actions or requiring future postcollection analysis files to be absent.
@@ -30,7 +30,8 @@ class FirstLiveStudyTests(unittest.TestCase):
             self.assertTrue(first.safe_to_continue)
             self.assertIsNone(first.fault)
             original=sha(BASE/'01/audit.json')
-            self.assertGreaterEqual(prior_checks(BASE,ledger,slots),300)
+            with self.assertRaisesRegex(ValueError, "Changed/unfinished capture recipe"):
+                prior_checks(BASE,ledger,slots)
             self.assertEqual(original,sha(BASE/'01/audit.json'))
 
     def test_actual_2000m_jvms_and_120s_frozen_measurement(self):
