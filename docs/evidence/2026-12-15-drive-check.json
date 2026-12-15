@@ -1,0 +1,56 @@
+{
+  "scope": "direct children of the designated folder only",
+  "metadata": [
+    {
+      "name": "core-pilot-250-b001-bo-hybrid-session.tar.gz",
+      "size": 10604463,
+      "sha256": "d5ab921293dd35f8056440068bbc2f9e5e34e765a4910689e8daf816c1e66bee",
+      "manifest": "docs/evidence/core-pilot-250-runtime/core-pilot-250-b001-bo-hybrid/export-manifest.json"
+    },
+    {
+      "name": "core-pilot-250-b001-direct-random-session.tar.gz",
+      "size": 10598643,
+      "sha256": "81e2104efa741e688a9d4563e8347012cdb5f2c86c4f2616e2996d8cbfb3bc9c",
+      "manifest": "docs/evidence/core-pilot-250-runtime/core-pilot-250-b001-direct-random/export-manifest.json"
+    },
+    {
+      "name": "core-pilot-250-b001-direct-random-session.tar.gz",
+      "size": 10598643,
+      "sha256": "81e2104efa741e688a9d4563e8347012cdb5f2c86c4f2616e2996d8cbfb3bc9c",
+      "manifest": "docs/evidence/core-pilot-250-runtime/core-pilot-250-b001-direct-random/export-manifest.json"
+    },
+    {
+      "name": "core-pilot-250-b001-direct-static-session.tar.gz",
+      "size": 10565092,
+      "sha256": "cdb59f6d05ffeb6037e74e76a0b4a119c6326f736bff91d7448d67102dd2d3c2",
+      "manifest": "docs/evidence/core-pilot-250-runtime/core-pilot-250-b001-direct-static/export-manifest.json"
+    },
+    {
+      "name": "core-pilot-b001-direct-static-session.tar.gz",
+      "size": 3614504,
+      "sha256": "9cf922a4a1c1d815382dd26fa2d76b1f0ad5aec7522f514b5887717085337ef2",
+      "manifest": "docs/evidence/core-pilot-runtime/core-pilot-b001-direct-static/export-manifest.json"
+    },
+    {
+      "name": "core-pilot-b001-direct-random-session.tar.gz",
+      "size": 17057339,
+      "sha256": "a51e48987ca678fe07eb98f2c32277682e1f007a3ab5dccaf396914af75f54de",
+      "manifest": "docs/evidence/core-pilot-runtime/core-pilot-b001-direct-random/export-manifest.json"
+    },
+    {
+      "name": "cpu-followup-slot20-session.tar.gz",
+      "size": 11327627,
+      "sha256": "294479883e946f581bf787b0ecd7a21599dfb1c974c170be0720effe8f6d8fac",
+      "manifest": "docs/evidence/phase-7-cpu-followup-slot20/20/archive/roundtrip.json"
+    }
+  ],
+  "downloaded_and_rehashed": [
+    "294479883e946f581bf787b0ecd7a21599dfb1c974c170be0720effe8f6d8fac",
+    "81e2104efa741e688a9d4563e8347012cdb5f2c86c4f2616e2996d8cbfb3bc9c",
+    "9cf922a4a1c1d815382dd26fa2d76b1f0ad5aec7522f514b5887717085337ef2",
+    "a51e48987ca678fe07eb98f2c32277682e1f007a3ab5dccaf396914af75f54de",
+    "cdb59f6d05ffeb6037e74e76a0b4a119c6326f736bff91d7448d67102dd2d3c2",
+    "d5ab921293dd35f8056440068bbc2f9e5e34e765a4910689e8daf816c1e66bee"
+  ],
+  "current_36_matching_hashes": []
+}
