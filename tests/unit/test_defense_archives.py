@@ -42,4 +42,3 @@ class ArchiveTests(unittest.TestCase):
         self.write(b"abc", session="other")
         with self.assertRaisesRegex(ValueError, "Receipt"):
             verify(self.path, self.meta)
-

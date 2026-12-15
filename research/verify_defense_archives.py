@@ -79,4 +79,3 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     main(parser.parse_args().directory)
-
