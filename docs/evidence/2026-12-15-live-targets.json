@@ -1,0 +1,176 @@
+{
+  "status": "PASS_READ_ONLY",
+  "at": "2026-12-15T17:26:56.292958+00:00",
+  "context": "kind-jvm-opt",
+  "pod_access": "--as=system:serviceaccount:jvm-opt:jvm-optimizer",
+  "prometheus_access": "kubeconfig user",
+  "targets": {
+    "jvm-platform-target-bc975cbdb-8fgtk": {
+      "uid": "5c92f777-16f1-4d93-a33d-f0ac133fe0c8",
+      "run": "5c92f777-16f1-4d93-a33d-f0ac133fe0c8-f230a679-fb3b-45d2-add2-9be7d0906977",
+      "restarts": 2,
+      "java": "21.0.11+10-LTS",
+      "resources": {
+        "requests": {
+          "cpu": "300m",
+          "memory": "671088640"
+        },
+        "limits": {
+          "cpu": "1100m",
+          "memory": "1073741824"
+        }
+      },
+      "heap_bytes": [
+        134217728,
+        536870912
+      ]
+    },
+    "jvm-platform-target-bc975cbdb-xccp4": {
+      "uid": "f0eed63b-20dd-4ce9-ab3c-318ea4f5f8b5",
+      "run": "f0eed63b-20dd-4ce9-ab3c-318ea4f5f8b5-67119a33-5a3b-4867-b246-ace7466fdab7",
+      "restarts": 2,
+      "java": "21.0.11+10-LTS",
+      "resources": {
+        "requests": {
+          "cpu": "300m",
+          "memory": "671088640"
+        },
+        "limits": {
+          "cpu": "1100m",
+          "memory": "1073741824"
+        }
+      },
+      "heap_bytes": [
+        134217728,
+        536870912
+      ]
+    }
+  },
+  "query": "timestamp(jvm_memory_used_bytes{namespace=\"jvm-opt\",job=\"target\",area=\"heap\"})",
+  "max_age_seconds": {
+    "jvm-platform-target-bc975cbdb-8fgtk": 2.4269580841064453,
+    "jvm-platform-target-bc975cbdb-xccp4": 1.9709579944610596
+  },
+  "samples": [
+    {
+      "metric": {
+        "application": "jvm-target-service",
+        "area": "heap",
+        "container": "target",
+        "endpoint": "http",
+        "id": "G1 Eden Space",
+        "instance": "10.244.2.6:8080",
+        "job": "target",
+        "jvm_run_id": "5c92f777-16f1-4d93-a33d-f0ac133fe0c8-f230a679-fb3b-45d2-add2-9be7d0906977",
+        "namespace": "jvm-opt",
+        "pod": "jvm-platform-target-bc975cbdb-8fgtk",
+        "pod_uid": "5c92f777-16f1-4d93-a33d-f0ac133fe0c8",
+        "service": "jvm-platform-target"
+      },
+      "value": [
+        1797355616.288,
+        "1797355613.866"
+      ]
+    },
+    {
+      "metric": {
+        "application": "jvm-target-service",
+        "area": "heap",
+        "container": "target",
+        "endpoint": "http",
+        "id": "G1 Old Gen",
+        "instance": "10.244.2.6:8080",
+        "job": "target",
+        "jvm_run_id": "5c92f777-16f1-4d93-a33d-f0ac133fe0c8-f230a679-fb3b-45d2-add2-9be7d0906977",
+        "namespace": "jvm-opt",
+        "pod": "jvm-platform-target-bc975cbdb-8fgtk",
+        "pod_uid": "5c92f777-16f1-4d93-a33d-f0ac133fe0c8",
+        "service": "jvm-platform-target"
+      },
+      "value": [
+        1797355616.288,
+        "1797355613.866"
+      ]
+    },
+    {
+      "metric": {
+        "application": "jvm-target-service",
+        "area": "heap",
+        "container": "target",
+        "endpoint": "http",
+        "id": "G1 Survivor Space",
+        "instance": "10.244.2.6:8080",
+        "job": "target",
+        "jvm_run_id": "5c92f777-16f1-4d93-a33d-f0ac133fe0c8-f230a679-fb3b-45d2-add2-9be7d0906977",
+        "namespace": "jvm-opt",
+        "pod": "jvm-platform-target-bc975cbdb-8fgtk",
+        "pod_uid": "5c92f777-16f1-4d93-a33d-f0ac133fe0c8",
+        "service": "jvm-platform-target"
+      },
+      "value": [
+        1797355616.288,
+        "1797355613.866"
+      ]
+    },
+    {
+      "metric": {
+        "application": "jvm-target-service",
+        "area": "heap",
+        "container": "target",
+        "endpoint": "http",
+        "id": "G1 Eden Space",
+        "instance": "10.244.1.3:8080",
+        "job": "target",
+        "jvm_run_id": "f0eed63b-20dd-4ce9-ab3c-318ea4f5f8b5-67119a33-5a3b-4867-b246-ace7466fdab7",
+        "namespace": "jvm-opt",
+        "pod": "jvm-platform-target-bc975cbdb-xccp4",
+        "pod_uid": "f0eed63b-20dd-4ce9-ab3c-318ea4f5f8b5",
+        "service": "jvm-platform-target"
+      },
+      "value": [
+        1797355616.288,
+        "1797355614.322"
+      ]
+    },
+    {
+      "metric": {
+        "application": "jvm-target-service",
+        "area": "heap",
+        "container": "target",
+        "endpoint": "http",
+        "id": "G1 Old Gen",
+        "instance": "10.244.1.3:8080",
+        "job": "target",
+        "jvm_run_id": "f0eed63b-20dd-4ce9-ab3c-318ea4f5f8b5-67119a33-5a3b-4867-b246-ace7466fdab7",
+        "namespace": "jvm-opt",
+        "pod": "jvm-platform-target-bc975cbdb-xccp4",
+        "pod_uid": "f0eed63b-20dd-4ce9-ab3c-318ea4f5f8b5",
+        "service": "jvm-platform-target"
+      },
+      "value": [
+        1797355616.288,
+        "1797355614.322"
+      ]
+    },
+    {
+      "metric": {
+        "application": "jvm-target-service",
+        "area": "heap",
+        "container": "target",
+        "endpoint": "http",
+        "id": "G1 Survivor Space",
+        "instance": "10.244.1.3:8080",
+        "job": "target",
+        "jvm_run_id": "f0eed63b-20dd-4ce9-ab3c-318ea4f5f8b5-67119a33-5a3b-4867-b246-ace7466fdab7",
+        "namespace": "jvm-opt",
+        "pod": "jvm-platform-target-bc975cbdb-xccp4",
+        "pod_uid": "f0eed63b-20dd-4ce9-ab3c-318ea4f5f8b5",
+        "service": "jvm-platform-target"
+      },
+      "value": [
+        1797355616.288,
+        "1797355614.322"
+      ]
+    }
+  ]
+}

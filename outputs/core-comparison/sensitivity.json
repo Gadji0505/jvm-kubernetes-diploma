@@ -1,0 +1,138 @@
+{
+  "scope": "fixed selected configurations only",
+  "source_sha256": "a4b0a57a74e85d4e479853213e7feaaf64a0aad669a27a5393341529e82e724c",
+  "comparisons": [
+    {
+      "cpu_share": 0,
+      "control": "direct-static",
+      "reductions_pct": [
+        12.5,
+        25.0,
+        25.0
+      ],
+      "median_pct": 25.0
+    },
+    {
+      "cpu_share": 0,
+      "control": "direct-random",
+      "reductions_pct": [
+        12.5,
+        25.0,
+        0.0
+      ],
+      "median_pct": 12.5
+    },
+    {
+      "cpu_share": 0.25,
+      "control": "direct-static",
+      "reductions_pct": [
+        19.375,
+        26.25,
+        26.25
+      ],
+      "median_pct": 26.25
+    },
+    {
+      "cpu_share": 0.25,
+      "control": "direct-random",
+      "reductions_pct": [
+        12.837838,
+        22.368421,
+        3.278689
+      ],
+      "median_pct": 12.837838
+    },
+    {
+      "cpu_share": 0.5,
+      "control": "direct-static",
+      "reductions_pct": [
+        26.25,
+        27.5,
+        27.5
+      ],
+      "median_pct": 27.5
+    },
+    {
+      "cpu_share": 0.5,
+      "control": "direct-random",
+      "reductions_pct": [
+        13.235294,
+        19.444444,
+        6.451613
+      ],
+      "median_pct": 13.235294
+    },
+    {
+      "cpu_share": 0.75,
+      "control": "direct-static",
+      "reductions_pct": [
+        33.125,
+        28.75,
+        28.75
+      ],
+      "median_pct": 28.75
+    },
+    {
+      "cpu_share": 0.75,
+      "control": "direct-random",
+      "reductions_pct": [
+        13.709677,
+        16.176471,
+        9.52381
+      ],
+      "median_pct": 13.709677
+    },
+    {
+      "cpu_share": 1,
+      "control": "direct-static",
+      "reductions_pct": [
+        40.0,
+        30.0,
+        30.0
+      ],
+      "median_pct": 30.0
+    },
+    {
+      "cpu_share": 1,
+      "control": "direct-random",
+      "reductions_pct": [
+        14.285714,
+        12.5,
+        12.5
+      ],
+      "median_pct": 12.5
+    }
+  ],
+  "passing_windows_out_of_six_by_p95_ms": {
+    "5.25": {
+      "direct-static": 1,
+      "direct-random": 0,
+      "bo-hybrid": 0
+    },
+    "5.3": {
+      "direct-static": 2,
+      "direct-random": 3,
+      "bo-hybrid": 1
+    },
+    "5.35": {
+      "direct-static": 5,
+      "direct-random": 4,
+      "bo-hybrid": 4
+    },
+    "5.4": {
+      "direct-static": 6,
+      "direct-random": 6,
+      "bo-hybrid": 6
+    },
+    "10": {
+      "direct-static": 6,
+      "direct-random": 6,
+      "bo-hybrid": 6
+    },
+    "200": {
+      "direct-static": 6,
+      "direct-random": 6,
+      "bo-hybrid": 6
+    }
+  }
+}

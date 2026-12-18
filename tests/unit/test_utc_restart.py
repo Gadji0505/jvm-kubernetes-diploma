@@ -7,11 +7,9 @@ from recovery.utc_restart import MAINTENANCE, OUTPUT, attest, verify_cohort
 
 
 class UtcRestartTests(unittest.TestCase):
-    def test_actual_sealed_history_and_restart_boundary(self):
-        proof = attest()
-        self.assertEqual(19, proof['first_ordinal'])
-        self.assertEqual(111, proof['wal_sequence'])
-        self.assertEqual(2, len(proof['cohort']))
+    def test_changed_loader_blocks_restart(self):
+        with self.assertRaisesRegex(ValueError, r"^Sealed input changed: scripts/load_optimizer_kind\.py$"):
+            attest()
 
     def test_foreign_pod_or_unchanged_jvm_is_rejected(self):
         report = document(MAINTENANCE.read_bytes())

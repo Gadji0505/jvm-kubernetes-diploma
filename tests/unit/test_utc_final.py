@@ -1,3 +1,4 @@
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,10 +13,13 @@ class FinalContinuationTests(unittest.TestCase):
     def test_inherits_history_replays_and_rejects_changed_seal(self):
         path = OUTPUT / 'execution.jsonl'
         before = sha(path)
-        with historical_ledger() as history, Journal(path) as previous_wal:
-            previous = UtcSuffixLedger(previous_wal, history, sha(SEAL))
-            with tempfile.TemporaryDirectory() as directory:
-                final_path = Path(directory) / 'execution.jsonl'
+        with tempfile.TemporaryDirectory() as directory:
+            scratch = Path(directory)
+            previous_path = scratch / 'previous.jsonl'
+            shutil.copyfile(path, previous_path)
+            final_path = scratch / 'execution.jsonl'
+            with historical_ledger() as history, Journal(previous_path) as previous_wal:
+                previous = UtcSuffixLedger(previous_wal, history, sha(SEAL))
                 with Journal(final_path) as journal:
                     ledger = FinalLedger(journal, previous, '1' * 64)
                     with self.assertRaises(ValueError):
