@@ -26,3 +26,20 @@
 Для проверки планов без запуска используйте python -m unittest -v test_extended_series с путями из [инструкции](../tests/historical/README.md). Тесты формируют 25 поисковых и 50 проверочных заданий на тестовых входах. Они не доказывают выполнение экспериментов. Только реальные аудиты и проверочные окна входят в результаты.
 
 Переменная нагрузка и сравнение с VPA требуют отдельных протоколов. Они не включены в приведённые бюджеты.
+
+## Получение сводки
+
+Из корня проекта в среде тестов запускают команду для соответствующей серии.
+
+```powershell
+python -m research.summarize_extended axis-repeat 'artifacts/runtime/axis-repeat/search' 'artifacts/runtime/axis-repeat/validation'
+python -m research.summarize_extended bo-search 'artifacts/runtime/bo-search/search' 'artifacts/runtime/bo-search/validation'
+```
+
+Контрольный расчёт по завершённому пилоту выполняется независимо от доступности кластера.
+
+```powershell
+python -m research.summarize_extended axis-pilot 'docs/evidence/axis-pilot-runtime' 'docs/evidence/axis-pilot-validation-20261207'
+```
+
+Сводка использует проверенные журналы и манифесты выгрузки. При неполном наборе поисковых кампаний или окон поле missing перечисляет недостающие записи, а итоговые сравнения остаются пустыми. При расхождении закреплённых параметров или повторном использовании задания расчёт прерывается. Аудит исходных архивов выполняют отдельно. Статус AUDITED означает наличие всех проверенных записей. Успех по SLO отражает поле validation_pass. Число вычислений и длительность предложений относятся только к записям с proposal_work.
