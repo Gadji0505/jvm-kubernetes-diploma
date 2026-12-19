@@ -2,6 +2,14 @@
 
 ## Текущий шаг
 
+- Current Phase & Step: 19.12.2026. Расширенное исследование, axis-repeat, первый блок, совместная настройка.
+- Completed: пересчёт 144 трасс опубликован в 90fceda7. Подготовлены планы axis-repeat и bo-search, протокол docs/extended-study.md. Серия bo-search не запущена.
+- Test Status: python -m unittest -v test_extended_series test_core_validation test_series_execution, Ran 9 tests in 2.409s, OK. Перед стартом PASS_READ_ONLY. Первый Job Running, UID 7f5bc700-b77b-48d0-95e4-6117b4c62550, перезапусков 0 при первом чтении.
+- Obsidian Sync: в заметке 92 разобраны различия двух серий.
+- Next Immediate Action: проверить процесс 19352 с временем запуска 19.12.2026 19:36:06 МСК, файлы artifacts/runtime/axis-repeat/session-20261219.out и .err и Job по UID через kubeconfig-kind.yaml. Очередь 230 минут. Сверить терминальные результаты и сохранить проверенные сводки. Не повторять существующие задания. На вопросы, требующие решения пользователя, приостановить работу до его возвращения.
+
+## Предыдущая проверка
+
 - Current Phase & Step: 15.12.2026. Независимая проверка PR № 1 в review/thesis-finalization.
 - Completed: версия 2060d07 проверена, сводка и 36 архивов сверены. Проверены 25 страниц PDF и 11 слайдов. Выполнены 22 архивные проверки на пяти ревизиях.
 - Test Status: python -m research.check_live_targets, PASS_READ_ONLY. python -m unittest -v test_live_targets, Ran 4 tests, OK. Ранее python -m unittest discover -s tests/unit -v: Ran 393 tests in 138.217s, OK. Журнал docs/evidence/2026-12-15-clean-tree.txt. PASS archives=36 files=396 compressed_bytes=380665305 raw_bytes=2999182000. Сводка совпала побайтово. До добавления тестов Ran 378 tests, FAILED (failures=4, errors=6).
