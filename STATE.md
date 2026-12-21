@@ -2,6 +2,14 @@
 
 ## Текущий шаг
 
+- Current Phase & Step: 21.12.2026. Сверены постановка задачи и выводы расширенной версии в Markdown.
+- Completed: аннотация, введение, раздел 4.53 и заключение. research/resource_tradeoffs.py воспроизводит сводку из аудитов и считает парные изменения заявок и лимитов. Относительно фиксированной настройки медианы изменений заявки CPU, заявки памяти и лимита CPU составили -30 %, -25 % и +60 %.
+- Test Status: python -m unittest test_resource_tradeoffs test_paired_telemetry test_extended_summary, Ran 11 tests, OK.
+- Obsidian Sync: 96_Заявки_и_лимиты_на_защите.
+- Next Immediate Action: проверить структуру основной и расширенной рукописей, собрать читаемую расширенную версию отдельно от outputs/semester. Для живых запусков дождаться нового окна, затем сверить кластер и продолжить axis-repeat с третьей кампании. RQ3 ещё не запускалась.
+
+## Очередь RQ3
+
 - Current Phase & Step: 21.12.2026. Офлайн-подготовка очереди RQ3.
 - Completed: research/run_drift_queue.py, порядок восьми кампаний и воспроизведение стартовых журналов. Проверено на двух стартах axis-repeat и временной копии первой кампании. Нагрузка не запускалась.
 - Test Status: python -m unittest test_drift_queue test_drift_summary test_drift_plan test_online test_extended_series, Ran 31 tests, OK. Повреждённая копия журнала отклонена.

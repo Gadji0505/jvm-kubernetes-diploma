@@ -1,0 +1,128 @@
+{
+  "direction": "BO minus control, per container",
+  "source_sha256": "a4b0a57a74e85d4e479853213e7feaaf64a0aad669a27a5393341529e82e724c",
+  "comparisons": {
+    "direct-static": {
+      "blocks": [
+        {
+          "block": 1,
+          "delta": {
+            "cpu_request_m": -200,
+            "memory_request_mib": -64,
+            "cpu_limit_m": 400,
+            "memory_limit_mib": -256
+          },
+          "change_pct": {
+            "cpu_request_m": -40.0,
+            "memory_request_mib": -12.5,
+            "cpu_limit_m": 40.0,
+            "memory_limit_mib": -25.0
+          },
+          "cpu_contribution": -0.08,
+          "memory_contribution": -0.025
+        },
+        {
+          "block": 2,
+          "delta": {
+            "cpu_request_m": -150,
+            "memory_request_mib": -128,
+            "cpu_limit_m": 700,
+            "memory_limit_mib": 0
+          },
+          "change_pct": {
+            "cpu_request_m": -30.0,
+            "memory_request_mib": -25.0,
+            "cpu_limit_m": 70.0,
+            "memory_limit_mib": 0.0
+          },
+          "cpu_contribution": -0.06,
+          "memory_contribution": -0.05
+        },
+        {
+          "block": 3,
+          "delta": {
+            "cpu_request_m": -150,
+            "memory_request_mib": -128,
+            "cpu_limit_m": 600,
+            "memory_limit_mib": 128
+          },
+          "change_pct": {
+            "cpu_request_m": -30.0,
+            "memory_request_mib": -25.0,
+            "cpu_limit_m": 60.0,
+            "memory_limit_mib": 12.5
+          },
+          "cpu_contribution": -0.06,
+          "memory_contribution": -0.05
+        }
+      ],
+      "median_change_pct": {
+        "cpu_request_m": -30.0,
+        "memory_request_mib": -25.0,
+        "cpu_limit_m": 60.0,
+        "memory_limit_mib": 0.0
+      }
+    },
+    "direct-random": {
+      "blocks": [
+        {
+          "block": 1,
+          "delta": {
+            "cpu_request_m": -50,
+            "memory_request_mib": -64,
+            "cpu_limit_m": 100,
+            "memory_limit_mib": -640
+          },
+          "change_pct": {
+            "cpu_request_m": -14.285714285714286,
+            "memory_request_mib": -12.5,
+            "cpu_limit_m": 7.6923076923076925,
+            "memory_limit_mib": -45.45454545454545
+          },
+          "cpu_contribution": -0.02,
+          "memory_contribution": -0.025
+        },
+        {
+          "block": 2,
+          "delta": {
+            "cpu_request_m": -50,
+            "memory_request_mib": -128,
+            "cpu_limit_m": 300,
+            "memory_limit_mib": -512
+          },
+          "change_pct": {
+            "cpu_request_m": -12.5,
+            "memory_request_mib": -25.0,
+            "cpu_limit_m": 21.428571428571427,
+            "memory_limit_mib": -33.333333333333336
+          },
+          "cpu_contribution": -0.02,
+          "memory_contribution": -0.05
+        },
+        {
+          "block": 3,
+          "delta": {
+            "cpu_request_m": -50,
+            "memory_request_mib": 0,
+            "cpu_limit_m": 600,
+            "memory_limit_mib": 384
+          },
+          "change_pct": {
+            "cpu_request_m": -12.5,
+            "memory_request_mib": 0.0,
+            "cpu_limit_m": 60.0,
+            "memory_limit_mib": 50.0
+          },
+          "cpu_contribution": -0.02,
+          "memory_contribution": 0.0
+        }
+      ],
+      "median_change_pct": {
+        "cpu_request_m": -12.5,
+        "memory_request_mib": -12.5,
+        "cpu_limit_m": 21.428571428571427,
+        "memory_limit_mib": -33.333333333333336
+      }
+    }
+  }
+}
