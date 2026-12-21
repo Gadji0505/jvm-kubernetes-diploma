@@ -1,0 +1,1 @@
+{"arms":[{"block":1,"config_sha256":"64921333b5133dce3f8538357d739bb95faeb67e8209fa163ff3d7c72633c292","method":"bo-hybrid","order":1,"search_seed":13324191119446,"session":"drift-p03-keep-b001-bo-hybrid","traffic_seed":198293578953866}],"order_seed":0,"scales":[0.32,0.32,0.32,0.32,1.0,1.0,1.0,1.0,0.32,0.32,0.32,0.32],"schema":1,"study":"drift-p03-keep"}

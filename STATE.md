@@ -2,6 +2,14 @@
 
 ## Текущий шаг
 
+- Current Phase & Step: 21.12.2026. Подготовка RQ3 завершена без запуска нагрузки.
+- Completed: docs/evidence/drift-plan, четыре пары, по 12 попыток на каждый режим в паре. Методика в docs/extended-study.md. Физических наблюдений RQ3 пока нет.
+- Test Status: python -m unittest test_drift_plan test_online test_extended_series, 24 OK. Проверены восемь описаний Job без обращения к кластеру.
+- Obsidian Sync: 93_Смена_нагрузки_и_история.
+- Next Immediate Action: при новом окне продолжить axis-repeat с третьей кампании после проверки состояния кластера. Отдельно подготовить проверку журналов RQ3 до запуска пар.
+
+## Предыдущий шаг
+
 - Current Phase & Step: 21.12.2026. Сессия завершена штатно перед axis-repeat-b001-bo-hybrid-resources-only. Очередь не запущена.
 - Completed: 2 из 9 поисковых кампаний, 24 наблюдения без технических сбоев. Два архива проверены. Протокол docs/extended-study.md, глава 4.51.
 - Test Status: python -m research.check_search_exports axis-repeat, 38 файлов, 720000/720000 в измерительной фазе. python -m unittest -v test_search_checkpoint test_extended_summary test_extended_series, Ran 8 tests, OK. --check подтвердил первые два аудита.
