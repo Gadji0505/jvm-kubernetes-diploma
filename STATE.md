@@ -2,6 +2,14 @@
 
 ## Текущий шаг
 
+- Current Phase & Step: 21.12.2026. Офлайн-подготовка очереди RQ3.
+- Completed: research/run_drift_queue.py, порядок восьми кампаний и воспроизведение стартовых журналов. Проверено на двух стартах axis-repeat и временной копии первой кампании. Нагрузка не запускалась.
+- Test Status: python -m unittest test_drift_queue test_drift_summary test_drift_plan test_online test_extended_series, Ran 31 tests, OK. Повреждённая копия журнала отклонена.
+- Obsidian Sync: 95_Начало_парного_эксперимента.
+- Next Immediate Action: при новом выделенном времени сверить кластер и продолжить axis-repeat с третьей кампании. Затем bo-search. Перед RQ3 сохранить отдельную подтверждённую исходную политику. До живых запусков проверить полноту итоговых глав и соответствие выводов текущим данным.
+
+## Проверка журналов
+
 - Current Phase & Step: 21.12.2026. Проверка журналов и парных показателей RQ3 завершена на уровне кода.
 - Completed: research/summarize_drift.py, глава 4.52. Пять реальных архивов постоянной нагрузки, 60 попыток, 57 допустимых, 2 нарушения completion_slo, 1 сбой телеметрии. Физических результатов RQ3 нет.
 - Test Status: python -m unittest test_drift_summary test_drift_plan test_online test_extended_series, Ran 26 tests, OK.
