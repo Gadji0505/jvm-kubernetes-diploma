@@ -2,6 +2,14 @@
 
 ## Текущий шаг
 
+- Current Phase & Step: 21.12.2026. Проверка журналов и парных показателей RQ3 завершена на уровне кода.
+- Completed: research/summarize_drift.py, глава 4.52. Пять реальных архивов постоянной нагрузки, 60 попыток, 57 допустимых, 2 нарушения completion_slo, 1 сбой телеметрии. Физических результатов RQ3 нет.
+- Test Status: python -m unittest test_drift_summary test_drift_plan test_online test_extended_series, Ran 26 tests, OK.
+- Obsidian Sync: 94_Как_считать_выполнение_SLO.
+- Next Immediate Action: при новом окне на ноутбуке сверить состояние кластера и продолжить axis-repeat с третьей кампании. До запуска RQ3 проверить подготовку начальной конфигурации и порядок отдельных Job с помощью research/continue_comparison.py.
+
+## План RQ3
+
 - Current Phase & Step: 21.12.2026. Подготовка RQ3 завершена без запуска нагрузки.
 - Completed: docs/evidence/drift-plan, четыре пары, по 12 попыток на каждый режим в паре. Методика в docs/extended-study.md. Физических наблюдений RQ3 пока нет.
 - Test Status: python -m unittest test_drift_plan test_online test_extended_series, 24 OK. Проверены восемь описаний Job без обращения к кластеру.
