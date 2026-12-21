@@ -59,3 +59,10 @@ docs/evidence/core-pilot-250-runtime/** -text -whitespace
 docs/evidence/core-comparison-runtime/** -text -whitespace
 docs/evidence/core-validation-runtime/** -text -whitespace
 docs/evidence/axis-pilot-validation-20261207/** -text -whitespace
+# Preserve the original Windows receipts bound by the UTC continuation plan.
+docs/evidence/utc-projection-live-probe/intent.json -text -whitespace
+docs/evidence/utc-projection-live-probe/proof.json -text -whitespace
+docs/evidence/utc-projection-live-probe/runtime-check.json -text -whitespace
+docs/evidence/utc-projection-live-probe/supplementary/audit.json -text -whitespace
+
+docs/evidence/axis-repeat-runtime/** -text -whitespace

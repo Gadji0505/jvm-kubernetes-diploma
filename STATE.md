@@ -2,6 +2,78 @@
 
 ## Текущий шаг
 
+- Current Phase & Step: 21.12.2026. Слайды и доклад расширенной версии в outputs/extended.
+- Completed: Защита.pptx, Защита.pdf и Доклад.md. 11 слайдов, заметки и две таблицы. В PowerPoint проверено редактирование и повторное открытие временной копии. Оригиналы в outputs/defense сохранены.
+- Test Status: python -m scripts.check_extended_slides, PASS 11 slides, 11 notes, 2 editable tables, PDF text, budget, holdouts and tradeoffs. python -m scripts.check_extended_manuscript, PASS 32 pages.
+- Obsidian Sync: 98_Защита_расширенной_версии.
+- Next Immediate Action: сверить сводную матрицу требований и список оставшихся проверок с фактическим состоянием проекта. Физические серии продолжать при новом выделенном времени с третьей кампании axis-repeat после проверки кластера.
+
+## Расширенная рукопись
+
+- Current Phase & Step: 21.12.2026. Подготовлена расширенная редакция в outputs/extended. Семестровые файлы сохранены.
+- Completed: Word и PDF, 32 страницы. Добавлены аннотация, анализ ресурсов и границ выводов, описание повторной серии и плана RQ3. Шаблон кафедры не предоставлен. Восстановление из исходников описано в outputs/extended/README.md.
+- Test Status: python -m scripts.check_extended_manuscript, PASS 32 pages, 7 entries, 6 tables, 12 math objects, 1 figure. Проверен экспорт Microsoft Word, просмотрены страницы и финальные изменения.
+- Obsidian Sync: 97_Как_читать_расширенную_версию.
+- Next Immediate Action: сверить презентацию и доклад с расширенной редакцией, отдельно от семестровых материалов. Для физических экспериментов требуется новое окно на ноутбуке, продолжение axis-repeat с третьей кампании после сверки кластера. Результатов RQ3 пока нет.
+
+## Сверка глав
+
+- Current Phase & Step: 21.12.2026. Сверены постановка задачи и выводы расширенной версии в Markdown.
+- Completed: аннотация, введение, раздел 4.53 и заключение. research/resource_tradeoffs.py воспроизводит сводку из аудитов и считает парные изменения заявок и лимитов. Относительно фиксированной настройки медианы изменений заявки CPU, заявки памяти и лимита CPU составили -30 %, -25 % и +60 %.
+- Test Status: python -m unittest test_resource_tradeoffs test_paired_telemetry test_extended_summary, Ran 11 tests, OK.
+- Obsidian Sync: 96_Заявки_и_лимиты_на_защите.
+- Next Immediate Action: проверить структуру основной и расширенной рукописей, собрать читаемую расширенную версию отдельно от outputs/semester. Для живых запусков дождаться нового окна, затем сверить кластер и продолжить axis-repeat с третьей кампании. RQ3 ещё не запускалась.
+
+## Очередь RQ3
+
+- Current Phase & Step: 21.12.2026. Офлайн-подготовка очереди RQ3.
+- Completed: research/run_drift_queue.py, порядок восьми кампаний и воспроизведение стартовых журналов. Проверено на двух стартах axis-repeat и временной копии первой кампании. Нагрузка не запускалась.
+- Test Status: python -m unittest test_drift_queue test_drift_summary test_drift_plan test_online test_extended_series, Ran 31 tests, OK. Повреждённая копия журнала отклонена.
+- Obsidian Sync: 95_Начало_парного_эксперимента.
+- Next Immediate Action: при новом выделенном времени сверить кластер и продолжить axis-repeat с третьей кампании. Затем bo-search. Перед RQ3 сохранить отдельную подтверждённую исходную политику. До живых запусков проверить полноту итоговых глав и соответствие выводов текущим данным.
+
+## Проверка журналов
+
+- Current Phase & Step: 21.12.2026. Проверка журналов и парных показателей RQ3 завершена на уровне кода.
+- Completed: research/summarize_drift.py, глава 4.52. Пять реальных архивов постоянной нагрузки, 60 попыток, 57 допустимых, 2 нарушения completion_slo, 1 сбой телеметрии. Физических результатов RQ3 нет.
+- Test Status: python -m unittest test_drift_summary test_drift_plan test_online test_extended_series, Ran 26 tests, OK.
+- Obsidian Sync: 94_Как_считать_выполнение_SLO.
+- Next Immediate Action: при новом окне на ноутбуке сверить состояние кластера и продолжить axis-repeat с третьей кампании. До запуска RQ3 проверить подготовку начальной конфигурации и порядок отдельных Job с помощью research/continue_comparison.py.
+
+## План RQ3
+
+- Current Phase & Step: 21.12.2026. Подготовка RQ3 завершена без запуска нагрузки.
+- Completed: docs/evidence/drift-plan, четыре пары, по 12 попыток на каждый режим в паре. Методика в docs/extended-study.md. Физических наблюдений RQ3 пока нет.
+- Test Status: python -m unittest test_drift_plan test_online test_extended_series, 24 OK. Проверены восемь описаний Job без обращения к кластеру.
+- Obsidian Sync: 93_Смена_нагрузки_и_история.
+- Next Immediate Action: при новом окне продолжить axis-repeat с третьей кампании после проверки состояния кластера. Отдельно подготовить проверку журналов RQ3 до запуска пар.
+
+## Предыдущий шаг
+
+- Current Phase & Step: 21.12.2026. Сессия завершена штатно перед axis-repeat-b001-bo-hybrid-resources-only. Очередь не запущена.
+- Completed: 2 из 9 поисковых кампаний, 24 наблюдения без технических сбоев. Два архива проверены. Протокол docs/extended-study.md, глава 4.51.
+- Test Status: python -m research.check_search_exports axis-repeat, 38 файлов, 720000/720000 в измерительной фазе. python -m unittest -v test_search_checkpoint test_extended_summary test_extended_series, Ran 8 tests, OK. --check подтвердил первые два аудита.
+- Obsidian Sync: в заметке 92 разобраны повторяющиеся конфигурации.
+- Next Immediate Action: при новом выделенном времени на ноутбуке сверить состояние kind-jvm-opt с последней принятой конфигурацией. Продолжить существующую очередь axis-repeat с третьей кампании по исходному SHA. До этого не запускать нагрузку. Остались семь кампаний и до 18 окон, затем bo-search. Публикация архивов на Google Диск ещё не согласована.
+
+## Предыдущий шаг
+
+- Current Phase & Step: 19.12.2026. Расширенное исследование, axis-repeat, первый блок, совместная настройка.
+- Completed: пересчёт 144 трасс опубликован в 90fceda7. Подготовлены планы axis-repeat и bo-search, протокол docs/extended-study.md. Серия bo-search не запущена.
+- Test Status: python -m unittest -v test_extended_series test_core_validation test_series_execution, Ran 9 tests in 2.409s, OK. Перед стартом PASS_READ_ONLY. Первый Job Running, UID 7f5bc700-b77b-48d0-95e4-6117b4c62550, перезапусков 0 при первом чтении.
+- Obsidian Sync: в заметке 92 разобраны различия двух серий.
+- Next Immediate Action: проверить процесс 19352 с временем запуска 19.12.2026 19:36:06 МСК, файлы artifacts/runtime/axis-repeat/session-20261219.out и .err и Job по UID через kubeconfig-kind.yaml. Очередь 230 минут. Сверить терминальные результаты и сохранить проверенные сводки. Не повторять существующие задания. На вопросы, требующие решения пользователя, приостановить работу до его возвращения.
+
+## Предыдущая проверка
+
+- Current Phase & Step: 15.12.2026. Независимая проверка PR № 1 в review/thesis-finalization.
+- Completed: версия 2060d07 проверена, сводка и 36 архивов сверены. Проверены 25 страниц PDF и 11 слайдов. Выполнены 22 архивные проверки на пяти ревизиях.
+- Test Status: python -m research.check_live_targets, PASS_READ_ONLY. python -m unittest -v test_live_targets, Ran 4 tests, OK. Ранее python -m unittest discover -s tests/unit -v: Ran 393 tests in 138.217s, OK. Журнал docs/evidence/2026-12-15-clean-tree.txt. PASS archives=36 files=396 compressed_bytes=380665305 raw_bytes=2999182000. Сводка совпала побайтово. До добавления тестов Ran 378 tests, FAILED (failures=4, errors=6).
+- Obsidian Sync: заметка 92 дополнена сверкой архивов, разбором исторических тестов и проверкой JVM после перезапуска.
+- Next Immediate Action: проверить R01, R07 и R08 на чистом развёртывании. Для резервирования согласовать выгрузку 36 архивов по реестру в закрытую папку. Все локальные копии сохранить. Основную ветку не менять до проверки PR.
+
+## Предыдущий шаг
+
 - Current Phase & Step: 08.12.2026 проверено завершение пилота и всех шести независимых окон. Очередь остановилась штатно.
 - Completed: Основная часть и её сводка в main. Сгенерированы и проверены 9 тестовых конфигураций расширенной серии. Аудит отклоняет изменение замороженных осей. Поиск и подтверждающие окна поддерживают режимы JVM-only, resources-only и joint.
 - Test Status: PASS, SESSION_QUEUE_COMPLETE в журнале. Пересверены планы, выбранные конфигурации, аудит поиска, UID и два окна каждого режима. Все 6 окон выполнили SLO, по 30000 успешных запросов. Сводка outputs/axis-pilot/summary.json. Пилот имеет один блок.
@@ -464,3 +536,29 @@ Added note79_Аудит_JIT_GC_и_границы_scrape; note78/MOC updated, the
 Осталось: независимое уточнение CPUpressure threshold; allocation/GC/warmup и independent fixed-rate repeats/variance; protocol freeze/equalbudgets/seeds/initializationcontrols; direct+BO+VPA comparisons; JVM-only/resources-only/joint ablations; stationary/nonstationary/drift; independentvalidation/CI/effect sizes/sensitivity; scientificCSV/XLSX/figures; итоговые главы00–06/заключение/проверенные первоисточники; полный line walkthrough/defense; DOCX/PDF export с визуальнойQA; clean-environment launch/fullregression и требование-по-требованию R01–R18 audit.
 
 Storage до main: CPU request-only projectionB97@800~2.29GB против PVCrequest1GiB; request не доказанная physical quota. Нужны actualPV/host capacity, verified compressed archives/rehydration/retention без удаления единственной копии данных. Нельзя подменять research outcomes маленькими functional traces или transport corpus. Превосходство алгоритма не доказано. Goalcomplete только после всех исходных требований и проверок.
+
+15.12.2026. Контрольная точка fd328f7 опубликована в тестовой ветке.
+
+15.12.2026. Проверена переносимость исходного JAR в чистой выгрузке. Зависимости и история Git использованы локально. Раздел 4.48 и заметка 92 содержат анализ чувствительности. Слайды проверены в PowerPoint. Материалы в PR № 1 без слияния.
+
+После a7c3d7db проверены метрики после запуска kind-jvm-opt и скачаны для сверки шесть уникальных ранних архивов. Docker Desktop остановлен после проверки.
+
+Начата независимая сверка задержек по HTTP-трассам 24 проверочных окон. Проверить границы прогрева, число запросов и p95.
+
+16.12.2026. Пауза по просьбе пользователя. Пересчёт 144 HTTP-трасс записан в docs/evidence/2026-12-16-http-replay.json. Основные проверочные окна 540000/540000, пилот 180000/180000. Пять тестов test_http_replay прошли. Следующий шаг: оформить результат в отчёте и Obsidian, зафиксировать research/replay_http_traces.py, tests/unit/test_http_replay.py и протокол в тестовой ветке. Выгрузка 36 архивов ждёт подтверждения.
+
+19.12.2026. Сверены 144 трассы, 10 080 000 записей с прогревом. python -m unittest -v test_http_replay, Ran 5 tests, OK. Обновлена заметка 92. Начата расширенная версия, подготовка независимых блоков по осям и по способу поиска.
+
+19.12.2026. Подготовка отдельной сводки расширенных сравнений. Первая кампания активна, PID и UID совпали при проверке 19:39.
+
+19.12.2026. Сводка research/summarize_extended.py воспроизвела результат одного блока пилота, 6 проверочных окон и нулевое снижение R совместного режима относительно настройки только ресурсов. python -m unittest -v test_extended_summary test_extended_series, Ran 7 tests, OK. Обновлены протокол и заметка 92. На 19:42 первое задание axis-repeat активно, итоговых данных ещё нет. Следующий шаг: сверить исходный UID и терминальные файлы первой кампании.
+
+19.12.2026. Сопоставление запроса ресурсов и телеметрии в проверочных окнах. Проверить разброс по блокам и чувствительность медианы.
+
+19.12.2026. Сверка 18 окон основной серии завершена. Рабочий набор памяти относительно фиксированных настроек вырос на 28,35 % по медиане парных изменений. Независимая сверка PowerShell совпала по трём блокам. python -m unittest -v test_paired_telemetry test_core_sensitivity test_extended_summary, Ran 11 tests, OK. Контрольные суммы шести материалов совпали после обновления доклада. Обновлены глава 4.50, заключение и заметка 92. Следующий шаг: проверить очередь axis-repeat по UID и сохранить результаты завершённых кампаний.
+
+19.12.2026. Проверить перенос подтверждённой конфигурации после промежуточного изменения ресурсов. Текущую очередь не прерывать.
+
+19.12.2026. Инструмент promote_resource_baseline проверяет последнюю непрерывную последовательность аудитов для --after-session и запись операции изменения ресурсов. python -m unittest -v test_resource_promotion test_extended_series test_series_execution, Ran 11 tests, OK. Протокол и заметка 92 обновлены. Проверено на сохранённых данных пилота. Живой перенос не запускался. Не вмешиваться в активное задание. Дождаться его терминального результата и сверить экспорт.
+
+21.12.2026. Сверка двух завершённых кампаний axis-repeat после штатного завершения окна очереди.

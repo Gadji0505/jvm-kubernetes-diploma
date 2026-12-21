@@ -10,9 +10,21 @@ from analysis.study_bundle import document
 from analysis.warmup_statistics import require
 from jvm_optimizer.campaign_schedule import load_plan
 from jvm_optimizer.configuration import load_configuration
-from research.continue_comparison import add_series_arguments, predecessor, series_paths
+from research.continue_comparison import SeriesPaths, add_series_arguments, predecessor, series_paths
 from research.run_comparison_queue import run_queue
 from research.run_core_validation import run as validate, saved_window
+
+
+def search_complete(paths: SeriesPaths, arms: list[dict[str, str]]) -> bool:
+    """A time boundary before a fresh campaign is resumable. Partial output is not."""
+    for arm in arms:
+        session = arm['session']
+        folder = paths.search / session
+        if not folder.exists():
+            print('SESSION_TIME_WINDOW_FINISHED', session, flush=True)
+            return False
+        predecessor(paths, session, 0)
+    return True
 
 
 def main() -> None:
@@ -49,9 +61,8 @@ def main() -> None:
             raise OSError('Unable to keep this measurement session awake')
     try:
         run_queue(min(args.minutes, 360), paths)
-        # Refuse validation if search stopped because the time window ran out.
-        for arm in arms:
-            predecessor(paths, arm['session'], 0)
+        if not search_complete(paths, arms):
+            return
         validate(deadline, paths)
         for arm in arms:
             root = paths.validation / arm['session']

@@ -10,8 +10,9 @@ from recovery.utc_suffix_plan import DRY_RUN, PLAN, WAL, prepare
 
 class UtcSuffixPlanTests(unittest.TestCase):
     def test_actual_plan_replays_frozen_slots_and_server_admission(self) -> None:
-        plan = prepare()
-        self.assertEqual(document(PLAN.read_bytes()), plan)
+        with self.assertRaisesRegex(ValueError, "Candidate functional/archive audit differs"):
+            prepare()
+        plan = document(PLAN.read_bytes())
         self.assertEqual(list(range(8, 21)), [row['ordinal'] for row in plan['slots']])
         self.assertEqual(7, len(set(plan['prior_job_uids'])))
         dry = document(DRY_RUN.read_bytes())

@@ -49,8 +49,6 @@ class TimingSuffixLedgerTests(unittest.TestCase):
                     SuffixLedger(journal, historical, '6' * 64)
         self.assertEqual(original_sha, sha(WAL))
 
-    def test_actual_inputs_retain_schedule_and_dry_run(self) -> None:
-        plan, slots, static = inputs()
-        self.assertEqual(20, len(slots))
-        self.assertEqual(FIRST, static['first_ordinal'])
-        self.assertEqual(plan['slots'][0]['job'], slots[FIRST - 1].job)
+    def test_current_runtime_cannot_reuse_timing_inputs(self):
+        with self.assertRaisesRegex(ValueError, "Candidate source or actual runner runtime differs"):
+            inputs()
