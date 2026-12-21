@@ -2,6 +2,14 @@
 
 ## Текущий шаг
 
+- Current Phase & Step: 21.12.2026. Слайды и доклад расширенной версии в outputs/extended.
+- Completed: Защита.pptx, Защита.pdf и Доклад.md. 11 слайдов, заметки и две таблицы. В PowerPoint проверено редактирование и повторное открытие временной копии. Оригиналы в outputs/defense сохранены.
+- Test Status: python -m scripts.check_extended_slides, PASS 11 slides, 11 notes, 2 editable tables, PDF text, budget, holdouts and tradeoffs. python -m scripts.check_extended_manuscript, PASS 32 pages.
+- Obsidian Sync: 98_Защита_расширенной_версии.
+- Next Immediate Action: сверить сводную матрицу требований и список оставшихся проверок с фактическим состоянием проекта. Физические серии продолжать при новом выделенном времени с третьей кампании axis-repeat после проверки кластера.
+
+## Расширенная рукопись
+
 - Current Phase & Step: 21.12.2026. Подготовлена расширенная редакция в outputs/extended. Семестровые файлы сохранены.
 - Completed: Word и PDF, 32 страницы. Добавлены аннотация, анализ ресурсов и границ выводов, описание повторной серии и плана RQ3. Шаблон кафедры не предоставлен. Восстановление из исходников описано в outputs/extended/README.md.
 - Test Status: python -m scripts.check_extended_manuscript, PASS 32 pages, 7 entries, 6 tables, 12 math objects, 1 figure. Проверен экспорт Microsoft Word, просмотрены страницы и финальные изменения.
