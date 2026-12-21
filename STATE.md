@@ -2,6 +2,14 @@
 
 ## Текущий шаг
 
+- Current Phase & Step: 21.12.2026. Сессия завершена штатно перед axis-repeat-b001-bo-hybrid-resources-only. Очередь не запущена.
+- Completed: 2 из 9 поисковых кампаний, 24 наблюдения без технических сбоев. Два архива проверены. Протокол docs/extended-study.md, глава 4.51.
+- Test Status: python -m research.check_search_exports axis-repeat, 38 файлов, 720000/720000 в измерительной фазе. python -m unittest -v test_search_checkpoint test_extended_summary test_extended_series, Ran 8 tests, OK. --check подтвердил первые два аудита.
+- Obsidian Sync: в заметке 92 разобраны повторяющиеся конфигурации.
+- Next Immediate Action: при новом выделенном времени на ноутбуке сверить состояние kind-jvm-opt с последней принятой конфигурацией. Продолжить существующую очередь axis-repeat с третьей кампании по исходному SHA. До этого не запускать нагрузку. Остались семь кампаний и до 18 окон, затем bo-search. Публикация архивов на Google Диск ещё не согласована.
+
+## Предыдущий шаг
+
 - Current Phase & Step: 19.12.2026. Расширенное исследование, axis-repeat, первый блок, совместная настройка.
 - Completed: пересчёт 144 трасс опубликован в 90fceda7. Подготовлены планы axis-repeat и bo-search, протокол docs/extended-study.md. Серия bo-search не запущена.
 - Test Status: python -m unittest -v test_extended_series test_core_validation test_series_execution, Ran 9 tests in 2.409s, OK. Перед стартом PASS_READ_ONLY. Первый Job Running, UID 7f5bc700-b77b-48d0-95e4-6117b4c62550, перезапусков 0 при первом чтении.
@@ -504,3 +512,5 @@ Storage до main: CPU request-only projectionB97@800~2.29GB против PVCreq
 19.12.2026. Проверить перенос подтверждённой конфигурации после промежуточного изменения ресурсов. Текущую очередь не прерывать.
 
 19.12.2026. Инструмент promote_resource_baseline проверяет последнюю непрерывную последовательность аудитов для --after-session и запись операции изменения ресурсов. python -m unittest -v test_resource_promotion test_extended_series test_series_execution, Ran 11 tests, OK. Протокол и заметка 92 обновлены. Проверено на сохранённых данных пилота. Живой перенос не запускался. Не вмешиваться в активное задание. Дождаться его терминального результата и сверить экспорт.
+
+21.12.2026. Сверка двух завершённых кампаний axis-repeat после штатного завершения окна очереди.

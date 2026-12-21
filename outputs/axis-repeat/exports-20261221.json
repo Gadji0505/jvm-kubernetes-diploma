@@ -1,0 +1,30 @@
+[
+  {
+    "session": "axis-repeat-b001-bo-hybrid-joint",
+    "files": 19,
+    "archive_bytes": 31258355,
+    "archive_sha256": "2aa1acf5845972b8ee89df5d749c280ae8a330e21ab5b3b4ff073ae8df7a74ff",
+    "attempts": 12,
+    "unique_configurations": 10,
+    "measured": {
+      "scheduled": 360000,
+      "succeeded": 360000,
+      "failed": 0,
+      "dropped": 0
+    }
+  },
+  {
+    "session": "axis-repeat-b001-bo-hybrid-jvm-only",
+    "files": 19,
+    "archive_bytes": 31754315,
+    "archive_sha256": "d1b91d2334cfd343ae97cfadf5130756b0c32b42f1c1da3d2f2da479e6b57576",
+    "attempts": 12,
+    "unique_configurations": 10,
+    "measured": {
+      "scheduled": 360000,
+      "succeeded": 360000,
+      "failed": 0,
+      "dropped": 0
+    }
+  }
+]

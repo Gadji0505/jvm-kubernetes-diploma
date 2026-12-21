@@ -64,3 +64,5 @@ docs/evidence/utc-projection-live-probe/intent.json -text -whitespace
 docs/evidence/utc-projection-live-probe/proof.json -text -whitespace
 docs/evidence/utc-projection-live-probe/runtime-check.json -text -whitespace
 docs/evidence/utc-projection-live-probe/supplementary/audit.json -text -whitespace
+
+docs/evidence/axis-repeat-runtime/** -text -whitespace
